@@ -1,4 +1,4 @@
-name: Atualizar heróis diariamente
+name: Atualizar Pocket e herois diariamente
 on:
   schedule:
     - cron: '47 9 * * *'
@@ -17,18 +17,18 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Coletar Top 5 e builds de cada herói
+      - name: Coletar Top 5, builds e guias
         run: python3 scripts/atualizar-heroi.py
       - name: Publicar na main
         run: |
-          git add data/heroes
+          git add data pocket-daily.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: atualiza Top 5 e builds dos herois"
+          git commit -m "data: atualiza Top 5, builds e guias"
           git push origin HEAD:main

@@ -5,8 +5,13 @@ from datetime import datetime, timezone
 ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
 LISTA=ROOT/'scripts'/'herois-ativos.json'
+GUIDES=ROOT/'data'/'item-guides.json'
+OVERRIDE={50:ROOT/'pocket-daily.json'}
 TOP=5
+POOL=25
 WINDOW_DAYS=60
+STATS_DAYS=60
+W_RANK,W_USE,W_WIN=0.45,0.30,0.25
 REGIONS=['Europe','Asia','NAmerica','SAmerica','Oceania']
 PER_REGION=40
 MAX_CANDIDATES=120
@@ -90,8 +95,59 @@ def badge_of(e):
     r,s=e.get('ranked_rank'),e.get('ranked_subrank')
     return r*10+s if isinstance(r,int) and isinstance(s,int) else 0
 
+def valid_badge(b):
+    return isinstance(b,int) and 0<=b<=116 and (b==0 or 1<=b%10<=6)
+
+def clamp(x):
+    return max(0.0,min(1.0,x))
+
+def wilson(wins,n,z=1.96):
+    if n<=0:return 0.0
+    p=wins/n
+    return max(0.0,(p+z*z/(2*n)-z*((p*(1-p)+z*z/(4*n))/n)**0.5)/(1+z*z/n))
+
+CAT={'weapon':'Arma','vitality':'Vitalidade','spirit':'Espírito'}
+FOCO={'weapon':'seu dano de arma é o que decide a luta e você consegue manter o alvo na mira','vitality':'você fica na linha de frente e precisa aguentar mais tempo vivo','spirit':'suas habilidades e o poder de espírito são seu principal dano ou utilidade'}
+
+def names_of(ids,items,limit):
+    return ', '.join(items[str(i)]['name'] for i in ids[:limit] if str(i) in items)
+
+def guide_for(it,items,by_cat):
+    cat=CAT[it['category']]
+    kind='ativo' if it.get('active') else 'passivo'
+    stats=[f"{v['value']} {v['label']}" for s in it['sections'] for v in s['stats']][:3]
+    why=f'Item de {cat} ({kind}).'
+    why+=(' Entrega '+', '.join(stats)+'.') if stats else ' O efeito principal está na aba Ficha.'
+    comps=names_of(it['components'],items,4)
+    if comps:why+=' É uma evolução de '+comps+'.'
+    ups=names_of(it['upgrades'],items,3)
+    cost=it.get('cost')
+    if cost is None:
+        when='Preço não informado no catálogo; avalie pelo efeito.'
+    else:
+        phase='início da partida' if cost<=1000 else 'meio da partida' if cost<=3500 else 'fim da partida'
+        price=f'{cost:,}'.replace(',','.')
+        when=f'Pelo preço ({price} almas), costuma entrar no {phase}.'
+    if ups:when+=' Também é base para '+ups+'.'
+    keep='Segure se '+FOCO[it['category']]+'.'
+    if it.get('active'):keep+=' Vale mais se você usar a ativação com frequência.'
+    swap='Pense em trocar se '+(f'você já pode comprar uma evolução ({ups}) ou ' if ups else '')+'outro item cobrir melhor o que falta na luta.'
+    others=[]
+    if cost is not None:
+        others=sorted((o for o in by_cat[it['category']] if o['id']!=it['id'] and o.get('cost') is not None),key=lambda o:abs(o['cost']-cost))[:4]
+    opts=('Considere: '+', '.join(o['name'] for o in others)+' (mesma categoria e preço próximo).') if others else 'Sem alternativas próximas no catálogo.'
+    return [{'title':'POR QUE PEGAR','text':why,'kind':'why'},{'title':'QUANDO PEGAR','text':when,'kind':'when'},{'title':'SEGURA SE...','text':keep,'kind':'keep'},{'title':'PENSA EM TROCAR SE...','text':swap,'kind':'swap'},{'title':'OUTRAS OPÇÕES','text':opts,'kind':'options'}]
+
+def write_guides(items):
+    by_cat={c:[i for i in items.values() if i.get('category')==c] for c in CAT}
+    out={str(it['id']):{'blocks':guide_for(it,items,by_cat)} for it in items.values() if it.get('category') in CAT}
+    if len(out)<50:raise ValueError('Poucos itens para guias')
+    GUIDES.parent.mkdir(parents=True,exist_ok=True)
+    GUIDES.write_text(json.dumps({'schema':1,'generatedAt':NOW,'method':'automatico-catalogo','items':out},ensure_ascii=False,separators=(',',':')))
+    print('guias gerados:',len(out))
+
 def collect(hero,items,assets_at,asset_error,rank_names):
-    hid=hero['id'];hname=hero['name'];target=OUT/f'{hid}.json'
+    hid=hero['id'];hname=hero['name'];target=OVERRIDE.get(hid,OUT/f'{hid}.json')
     previous=json.loads(target.read_text()) if target.exists() else {}
     old={p['id']:p for p in previous.get('players',[])}
     errors=['assets'] if asset_error else []
@@ -99,7 +155,7 @@ def collect(hero,items,assets_at,asset_error,rank_names):
         items=previous.get('items')
         if not items:raise RuntimeError('Catálogo indisponível e sem snapshot anterior')
         assets_at=previous.get('assetsAt')
-    deadline=time.time()+4*60
+    deadline=time.time()+5*60
     candidates=[]
     for region in REGIONS:
         try:
@@ -114,9 +170,9 @@ def collect(hero,items,assets_at,asset_error,rank_names):
             candidates.append({'region':region,'rank':rank,'name':str(e.get('account_name') or '').strip(),'ids':ids[:3],'badge':badge_of(e)})
     if not candidates:raise RuntimeError(f'Ranking de {hname} indisponível; snapshot anterior preservado')
     candidates.sort(key=lambda c:(-c['badge'],c['rank'],REGIONS.index(c['region'])))
-    selected=[];seen=set();checked=0
+    pool=[];seen=set();checked=0
     for c in candidates[:MAX_CANDIDATES]:
-        if len(selected)>=TOP or time.time()>deadline:break
+        if len(pool)>=POOL or time.time()>deadline:break
         for account in c['ids']:
             if account in seen:continue
             seen.add(account);checked+=1
@@ -124,34 +180,49 @@ def collect(hero,items,assets_at,asset_error,rank_names):
                 found=builds(get(f'builds?hero_id={hid}&author_id={account}&only_latest=true&limit=100'),account,hid)
             except Exception:
                 continue
-            selected.append({'id':account,'name':c['name'] or old.get(account,{}).get('name') or 'Conta '+str(account),'region':c['region'],'leaderboardRank':c['rank'],'builds':found})
+            pool.append({'id':account,'name':c['name'] or old.get(account,{}).get('name') or 'Conta '+str(account),'region':c['region'],'leaderboardRank':c['rank'],'badge':c['badge'],'builds':found})
             break
         time.sleep(0.3)
-    if not selected:raise RuntimeError(f'Nenhum jogador elegível de {hname} com build recente; snapshot anterior preservado')
-    ids=','.join(str(s['id']) for s in selected)
+    if not pool:raise RuntimeError(f'Nenhum jogador elegível de {hname} com build recente; snapshot anterior preservado')
+    ids=','.join(str(s['id']) for s in pool)
     try:
         raw=get('players/rank?account_ids='+ids)
         if not isinstance(raw,list):raise ValueError('Ranks inválidos')
         ranks={r['account_id']:r for r in raw}
     except Exception:ranks={};errors.append('ranks')
-    end=int(time.time());start=end-30*86400
+    end=int(time.time());start=end-STATS_DAYS*86400
     try:
         raw=get(f'players/hero-stats?account_ids={ids}&hero_ids={hid}&game_mode=normal&match_mode=ranked&min_unix_timestamp={start}&max_unix_timestamp={end}')
         if not isinstance(raw,list):raise ValueError('Estatísticas inválidas')
         stats={s['account_id']:s for s in raw if s.get('hero_id')==hid}
     except Exception:stats={};errors.append('stats')
+    for s in pool:
+        r=ranks.get(s['id'])
+        badge=r['badge'] if r and valid_badge(r.get('badge')) else s['badge']
+        badge=badge if valid_badge(badge) else 0
+        st=stats.get(s['id'])
+        ok=bool(st and isinstance(st.get('matches_played'),int) and isinstance(st.get('wins'),int) and 0<=st['wins']<=st['matches_played'])
+        matches=st['matches_played'] if ok else 0
+        wins=st['wins'] if ok else 0
+        rank_score=clamp(0.7*badge/116+0.3*(1-(s['leaderboardRank']-1)/PER_REGION))
+        use_score=clamp(matches/50)
+        win_score=clamp((wilson(wins,matches)-0.35)/0.30)
+        s['badgeUsed']=badge;s['statsOk']=ok;s['matches']=matches;s['wins']=wins
+        s['parts']={'rank':round(rank_score,3),'use':round(use_score,3),'win':round(win_score,3)}
+        s['score']=round(W_RANK*rank_score+W_USE*use_score+W_WIN*win_score,4)
+    pool.sort(key=lambda s:(-s['score'],-s['badgeUsed'],s['leaderboardRank']))
+    selected=pool[:TOP]
     players=[]
     for position,s in enumerate(selected,1):
         account=s['id']
         p=dict(old.get(account,{}))
-        p.update(id=account,name=s['name'],position=position,region=s['region'],leaderboardRank=s['leaderboardRank'],builds=s['builds'],buildsAt=NOW,errors=[])
-        rank=ranks.get(account)
-        if rank and isinstance(rank.get('badge'),int) and 0<=rank['badge']<=116 and (rank['badge']==0 or 1<=rank['badge']%10<=6):
-            p['rank']={'badge':rank['badge'],'tier':rank['badge']//10,'subrank':rank['badge']%10};p['rankAt']=NOW
+        p.update(id=account,name=s['name'],position=position,region=s['region'],leaderboardRank=s['leaderboardRank'],score=s['score'],scoreParts=s['parts'],builds=s['builds'],buildsAt=NOW,errors=[])
+        r=ranks.get(account)
+        if r and valid_badge(r.get('badge')):
+            p['rank']={'badge':r['badge'],'tier':r['badge']//10,'subrank':r['badge']%10};p['rankAt']=NOW
         else:p['errors'].append('rank')
-        stat=stats.get(account)
-        if stat and isinstance(stat.get('matches_played'),int) and isinstance(stat.get('wins'),int) and 0<=stat['wins']<=stat['matches_played']:
-            p['stats']={'matches':stat['matches_played'],'wins':stat['wins'],'from':start,'to':end};p['statsAt']=NOW
+        if s['statsOk']:
+            p['stats']={'matches':s['matches'],'wins':s['wins'],'from':start,'to':end};p['statsAt']=NOW
         else:
             p.pop('stats',None);p['errors'].append('stats')
         players.append(p)
@@ -160,11 +231,13 @@ def collect(hero,items,assets_at,asset_error,rank_names):
         expanded=needed|{str(i) for key in needed if key in items for i in items[key]['components']+items[key]['upgrades']}
         if expanded==needed:break
         needed=expanded
-    payload={'schema':1,'heroId':hid,'heroName':hname,'attemptAt':NOW,'assetsAt':assets_at,'errors':errors,'rankNames':rank_names,'selection':{'windowDays':WINDOW_DAYS,'cutoff':CUTOFF,'candidatesChecked':checked,'selectedAt':NOW},'players':players,'items':{k:v for k,v in items.items() if k in needed}}
+    selection={'windowDays':WINDOW_DAYS,'statsDays':STATS_DAYS,'cutoff':CUTOFF,'candidatesChecked':checked,'poolSize':len(pool),'weights':{'rank':W_RANK,'use':W_USE,'win':W_WIN},'selectedAt':NOW}
+    payload={'schema':1,'heroId':hid,'heroName':hname,'attemptAt':NOW,'assetsAt':assets_at,'errors':errors,'rankNames':rank_names,'selection':selection,'players':players,'items':{k:v for k,v in items.items() if k in needed}}
     encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':'))
     if len(encoded)>3000000:raise ValueError('Snapshot acima do limite')
+    target.parent.mkdir(parents=True,exist_ok=True)
     temp=target.with_suffix('.tmp');temp.write_text(encoded);temp.replace(target)
-    print(json.dumps({'hero':hname,'players':[(p['position'],p['name'],p['region'],len(p['builds'])) for p in players],'candidates_checked':checked,'items':len(payload['items']),'preserved_sources':errors}))
+    print(json.dumps({'hero':hname,'players':[(p['position'],p['name'],p['region'],p['score'],len(p['builds'])) for p in players],'pool':len(pool),'candidates_checked':checked,'items':len(payload['items']),'preserved_sources':errors}))
 
 heroes=json.loads(LISTA.read_text())
 OUT.mkdir(parents=True,exist_ok=True)
@@ -172,6 +245,9 @@ try:
     items=normalize(get('assets/items?language=english'));assets_at=NOW;asset_error=False
 except Exception:
     items=None;assets_at=None;asset_error=True
+if items:
+    try:write_guides(items)
+    except Exception as exc:print('FALHA guias',exc)
 rank_names={str(i):n for i,n in enumerate(['Obscurus','Initiate','Seeker','Acolyte','Sentinel','Mystic','Ritualist','Emissary','Oracle','Phantom','Ascendant','Eternus'])}
 try:
     raw=get('assets/ranks?language=english')

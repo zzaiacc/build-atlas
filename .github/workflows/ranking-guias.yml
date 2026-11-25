@@ -1,0 +1,63 @@
+name: Ranking por pontuacao e guias de itens
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ranking-guias.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Aplicar ajustes nas paginas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          GUIDE=r"""function guideHtml(id){const g=window.__itemGuides?.items?.[String(id)];if(!g||!Array.isArray(g.blocks))return '<p class="effect">Guia ainda não disponível para este item.</p>';return g.blocks.map(b=>'<div class="guide-block'+(b.kind==='swap'?' swap':'')+'"><h3>'+E(b.title)+'</h3><p>'+E(b.text)+'</p></div>').join('')+'<p class="source-note">Guia gerado automaticamente a partir do catálogo do jogo (categoria, preço, atributos e relações de componentes). Não é análise de jogador ou de especialista e não considera o patch atual.</p>'}"""
+          OPEN="function open(id,button,push=true){"
+          INIT="if(!snapshot.players.length)return;data=snapshot;"
+          INIT_NEW=INIT+"try{const g=await fetch('data/item-guides.json',{cache:'no-cache'});if(g.ok)window.__itemGuides=await g.json()}catch(error){}"
+          TXT_OLD="ordenados por patente e posição, somente com builds atualizadas nos últimos 60 dias."
+          TXT_NEW="ordenados por uma pontuação (patente, partidas com o herói e taxa de vitória), somente com builds atualizadas nos últimos 60 dias."
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text()
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:60])
+                  s=s.replace(old,new)
+              p.write_text(s)
+          patch('players-pocket.js',[
+            (TXT_OLD,TXT_NEW),
+            ("partidas · últimos 30 dias","partidas · últimos 60 dias"),
+            (OPEN,GUIDE+OPEN),
+            (r"""'<p class="effect">Build pública vinculada ao ID da conta. Recomendações de compra, manutenção e troca ainda não informadas para esta referência. Não copiamos a análise de SunnyDrive.</p>'""","guideHtml(id)"),
+            (INIT,INIT_NEW)])
+          patch('hero-builds.js',[
+            (TXT_OLD,TXT_NEW),
+            ("partidas · últimos 30 dias","partidas · últimos 60 dias"),
+            (OPEN,GUIDE+OPEN),
+            (r"""aria-pressed="true">Ficha</button>'+(i.upgrades.length?""",r"""aria-pressed="true">Ficha</button><button data-tab="guide" aria-pressed="false">Guia</button>'+(i.upgrades.length?"""),
+            (r"""Guia editorial em preparação.</p></div>'+(i.upgrades.length?'<div data-pane="upgrades""",r"""Veja a aba Guia.</p></div><div data-pane="guide" hidden>'+guideHtml(id)+'</div>'+(i.upgrades.length?'<div data-pane="upgrades"""),
+            (INIT,INIT_NEW)])
+          PY
+      - name: Conferir sintaxe
+        run: |
+          node --check players-pocket.js
+          node --check hero-builds.js
+      - name: Gravar na main
+        run: |
+          git add players-pocket.js hero-builds.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: guias de itens e pontuacao do ranking nas paginas"
+          git push origin HEAD:main
