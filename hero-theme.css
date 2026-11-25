@@ -42,3 +42,13 @@ html[data-hero] .guide-block.swap{background:var(--hs1);border-left-color:var(--
 html[data-hero] .guide-block h3{color:var(--ha)}
 html[data-hero] .preview{background:var(--hs1)}
 @media(prefers-reduced-motion:reduce){html[data-hero] .multi-picker summary,html[data-hero] .picker-trigger{transition:none}}
+/* seletor-horizontal:inicio */
+.hero-switcher .multi-picker summary{display:flex;align-items:center;gap:12px;list-style:none;min-height:48px}
+.hero-switcher .multi-picker summary::-webkit-details-marker{display:none}
+.hero-switcher .multi-picker summary::marker{content:''}
+.hero-switcher .multi-picker summary small{display:inline;margin:0;white-space:nowrap}
+.hero-switcher .multi-picker summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.hero-switcher .multi-picker summary::after{content:'';flex:none;width:8px;height:8px;border-right:2px solid var(--ha,var(--gold,#d6bf81));border-bottom:2px solid var(--ha,var(--gold,#d6bf81));transform:rotate(45deg) translateY(-2px);transition:transform .16s}
+.hero-switcher .multi-picker[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.hero-switcher .multi-picker summary::after{transition:none}}
+/* seletor-horizontal:fim */
