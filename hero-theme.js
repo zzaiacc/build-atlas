@@ -1,0 +1,11 @@
+(()=>{'use strict';
+const T={50:'#0c1710',81:'#130e22'};
+const p=location.pathname;let id=null;
+if(/\/pocket(\.html)?\/?$/.test(p))id=50;
+else if(/\/hero(\.html)?\/?$/.test(p)){const r=new URLSearchParams(location.search).get('hero');if(r&&/^[0-9]+$/.test(r))id=Number(r)}
+if(!T[id])return;
+document.documentElement.dataset.hero=String(id);
+let m=document.querySelector('meta[name="theme-color"]');
+if(!m){m=document.createElement('meta');m.name='theme-color';document.head.append(m)}
+m.content=T[id];
+})();

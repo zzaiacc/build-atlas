@@ -1,0 +1,40 @@
+/* Tema por heroi: so cores. Variaveis definidas por heroi; sem data-hero o site fica como antes. */
+html[data-hero="50"]{--hp:#4ade80;--ha:#fb923c;--hbg:#0c1710;--hs1:#12221a;--hs2:#1a3324;--hsel:#22402c;--hl:#4ade8040;--hl2:#4ade8085;--hwash:#4ade8026;--hwash2:#fb923c24;--muted:#a9bdb0;--line:#2a4a37}
+html[data-hero="81"]{--hp:#60a5fa;--ha:#f472b6;--hbg:#130e22;--hs1:#1b1530;--hs2:#261d44;--hsel:#33265a;--hl:#60a5fa40;--hl2:#60a5fa85;--hwash:#60a5fa26;--hwash2:#f472b624;--muted:#b4b0cc;--line:#3a2f63}
+html[data-hero]{--gold:var(--hp);color-scheme:dark}
+html[data-hero] body{background:var(--hbg)}
+html[data-hero] header{border-bottom-color:var(--hl)}
+html[data-hero] :focus-visible,html[data-hero] button:focus-visible,html[data-hero] input:focus-visible,html[data-hero] summary:focus-visible{outline-color:var(--ha)}
+html[data-hero] .hero{border-color:var(--hl2);background:var(--hs1)}
+html[data-hero] .hero:after{background:radial-gradient(70% 120% at 100% 100%,var(--hwash2),transparent 60%),radial-gradient(60% 110% at 90% 0%,var(--hwash),transparent 60%),linear-gradient(90deg,var(--hbg) 5%,var(--hbg)d9 42%,var(--hbg)20)}
+html[data-hero] .hero .portrait{border-color:var(--ha);background:var(--hs2)}
+html[data-hero] .badge{border-color:var(--ha);color:var(--ha)}
+html[data-hero] .eyebrow{color:var(--ha)}
+html[data-hero] .panel{background:var(--hs1);border-color:var(--hl)}
+html[data-hero] input,html[data-hero] select,html[data-hero] .search{background:var(--hs1);border-color:var(--hl2)}
+html[data-hero] .multi-picker summary,html[data-hero] .picker-trigger{background:linear-gradient(145deg,var(--hs2),var(--hs1));border-color:var(--hl2);color:#f0eee6;transition:border-color .16s,background-color .16s}
+html[data-hero] .multi-picker summary small,html[data-hero] .picker-label{color:var(--ha)}
+html[data-hero] .multi-picker summary:hover,html[data-hero] .multi-picker[open] summary,html[data-hero] .picker-trigger:hover,html[data-hero] .picker-trigger[aria-expanded=true]{border-color:var(--ha);background:linear-gradient(145deg,var(--hsel),var(--hs2))}
+html[data-hero] .multi-picker:focus-within{outline-color:var(--ha)}
+html[data-hero] .multi-menu,html[data-hero] .picker-menu{background:var(--hs1);border-color:var(--hp)}
+html[data-hero] .hero-search{background:var(--hbg);border-color:var(--hl2);color:#f0eee6}
+html[data-hero] .multi-menu button:hover,html[data-hero] .multi-menu button[aria-pressed=true],html[data-hero] .picker-option:hover,html[data-hero] .picker-option:focus,html[data-hero] .picker-option[aria-selected=true]{background:var(--hsel);border-color:var(--ha);color:#fff}
+html[data-hero] .hero-option small,html[data-hero] .picker-check{color:var(--ha)}
+html[data-hero] .multi-head,html[data-hero] .player-reference{background:linear-gradient(110deg,var(--hs2),var(--hs1) 65%,var(--hsel));border-color:var(--hl2)}
+html[data-hero] .multi-head .eyebrow,html[data-hero] .player-reference .player-caption{color:var(--ha)}
+html[data-hero] .tile{background:var(--hs1);border-color:var(--hl)}
+html[data-hero] .pill,html[data-hero] .tags>span{background:var(--hbg);border-color:var(--hl2)}
+html[data-hero] .build-about{border-color:var(--hl);background:var(--hbg)}
+html[data-hero] .build-about summary,html[data-hero] .route-separator{color:var(--hp)}
+html[data-hero] .route-step{border-color:var(--ha);background:var(--hbg)}
+html[data-hero] dialog{background:var(--hs1)}
+html[data-hero] .item-head{background:repeating-linear-gradient(145deg,transparent 0 25px,#ffffff05 25px 40px),linear-gradient(120deg,var(--wash),var(--hs1))}
+html[data-hero] dialog .tabs,html[data-hero] .dialog-foot{background:var(--hbg);border-color:var(--hl)}
+html[data-hero] .item-meta{border-bottom-color:var(--hl)}
+html[data-hero] .related{background:var(--hs2);border-color:var(--hl)}
+html[data-hero] .related:hover{background:var(--hsel)}
+html[data-hero] .guide-block{background:var(--hs2);border-color:var(--hl);border-left-color:var(--hp)}
+html[data-hero] .guide-block.swap{background:var(--hs1);border-left-color:var(--ha)}
+html[data-hero] .guide-block h3{color:var(--ha)}
+html[data-hero] .preview{background:var(--hs1)}
+@media(prefers-reduced-motion:reduce){html[data-hero] .multi-picker summary,html[data-hero] .picker-trigger{transition:none}}
