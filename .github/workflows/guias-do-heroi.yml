@@ -1,0 +1,55 @@
+name: Guias especificos por heroi
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/guias-do-heroi.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Aplicar ajustes no script e nas paginas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text()
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:60])
+                  s=s.replace(old,new)
+              p.write_text(s)
+          NOTE_OLD="Guia gerado automaticamente a partir do catálogo do jogo (categoria, preço, atributos e relações de componentes). Não é análise de jogador ou de especialista e não considera o patch atual."
+          NOTE_NEW="Por que pegar e quando pegar levam em conta o kit do herói (arma, habilidades e cooldowns); os demais blocos são gerais. Texto gerado por regras a partir de dados do jogo, não é análise de jogador e não considera o patch atual."
+          RET_OLD=r"""return g.blocks.map(b=>'<div class="guide-block'"""
+          def ret_new(hid):
+              return "const h=window.__itemGuides?.heroes?.["+hid+"]?.[String(id)];return g.blocks.map(b=>h&&h[b.kind]?{...b,text:h[b.kind]}:b).map(b=>'<div class="+chr(34)+"guide-block'"
+          IMP="from datetime import datetime, timezone"
+          patch('scripts/atualizar-heroi.py',[(IMP,IMP+chr(10)+"from perfis_herois import hero_guides"),("'method':'automatico-catalogo','items':out}","'method':'automatico-catalogo','items':out,'heroes':hero_guides(items)}")])
+          patch('players-pocket.js',[(RET_OLD,ret_new("'50'")),(NOTE_OLD,NOTE_NEW)])
+          patch('hero-builds.js',[(RET_OLD,ret_new("String(heroId)")),(NOTE_OLD,NOTE_NEW)])
+          PY
+      - name: Gerar guias e dados
+        run: python3 scripts/atualizar-heroi.py
+      - name: Conferir sintaxe
+        run: |
+          node --check players-pocket.js
+          node --check hero-builds.js
+      - name: Gravar na main
+        run: |
+          git add scripts data pocket-daily.json players-pocket.js hero-builds.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: guias de itens especificos por heroi"
+          git push origin HEAD:main
