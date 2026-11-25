@@ -1,0 +1,74 @@
+name: Limpar textos do guia
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/limpar-guia.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ajustar gerador e paginas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs,strict=True):
+              p=Path(path);s=p.read_text()
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:
+                      if strict:sys.exit('Trecho nao encontrado em '+path+': '+old[:70])
+                      print('Ignorado em',path);continue
+                  s=s.replace(old,new)
+              p.write_text(s)
+          NEW_HELPERS=r"""def clean_name(n):
+              n=str(n or '').strip()
+              return bool(n) and '_' not in n and re.fullmatch(r"[\w' .:&+!\-]+",n) is not None
+          def usable(o):
+              return clean_name(o.get('name')) and bool(o.get('image')) and isinstance(o.get('cost'),int) and o['cost']>0
+          def join_names(n):
+              return n[0] if len(n)==1 else ', '.join(n[:-1])+' e '+n[-1]
+          def pick_alternatives(it,pool,cost):
+              mine=set(familias(it))
+              cand=[o for o in pool if o['id']!=it['id'] and usable(o)]
+              return sorted(cand,key=lambda o:(0 if mine&set(familias(o)) else 1,abs(o['cost']-cost)))[:3]
+          def names_of(ids,items,limit):
+              found=[items[str(i)]['name'] for i in ids if str(i) in items and clean_name(items[str(i)]['name'])]
+              return ', '.join(found[:limit])"""
+          OLD_NAMES="def names_of(ids,items,limit):"+chr(10)+"    return ', '.join(items[str(i)]['name'] for i in ids[:limit] if str(i) in items)"
+          patch('scripts/atualizar-heroi.py',[
+            ("from perfis_herois import hero_guides","from perfis_herois import hero_guides, familias"),
+            (OLD_NAMES,NEW_HELPERS),
+            ("others=sorted((o for o in by_cat[it['category']] if o['id']!=it['id'] and o.get('cost') is not None),key=lambda o:abs(o['cost']-cost))[:4]","others=pick_alternatives(it,by_cat[it['category']],cost)"),
+            ("opts=('Considere: '+', '.join(o['name'] for o in others)+' (mesma categoria e preço próximo).') if others else 'Sem alternativas próximas no catálogo.'","opts=('Alternativas na mesma faixa: '+join_names([o['name'] for o in others])+'.') if others else ''"),
+            (",{'title':'OUTRAS OPÇÕES','text':opts,'kind':'options'}]","]+([{'title':'OUTRAS OPÇÕES','text':opts,'kind':'options'}] if opts else [])")])
+          A=":b).map(b=>'<div class="+chr(34)+"guide-block"
+          B=":b).filter(b=>b.text&&!/_|\\bundefined\\b|\\bnull\\b|\\bNaN\\b/.test(b.text)).map(b=>'<div class="+chr(34)+"guide-block"
+          for f in ('players-pocket.js','hero-builds.js'):
+              patch(f,[(A,B)],strict=False)
+          PY
+      - name: Gerar guias e dados
+        run: python3 scripts/atualizar-heroi.py
+      - name: Conferir sintaxe
+        run: |
+          python3 -m py_compile scripts/atualizar-heroi.py
+          node --check players-pocket.js
+          node --check hero-builds.js
+      - name: Gravar na main
+        run: |
+          git add scripts data pocket-daily.json players-pocket.js hero-builds.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: limpa textos do guia (nomes tecnicos e blocos vazios)"
+          git push origin HEAD:main
