@@ -1,0 +1,42 @@
+name: Corrige travamento do script de marca
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/corrige-travamento.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remover o observador que reescrevia textos em loop
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path('hero-portal.js');s=p.read_text()
+          A="rename(document.documentElement);document.querySelectorAll('[alt],[aria-label]').forEach(e=>{for(const a of ['alt','aria-label'])if(e.hasAttribute(a))e.setAttribute(a,e.getAttribute(a).replace(old,'Deadlove'))});"
+          B="new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')rename(r.target);else r.addedNodes.forEach(rename)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});"
+          for t in (A,B):
+              if t in s:s=s.replace(t,'')
+          if 'MutationObserver' in s or 'rename(document' in s:sys.exit('Ajuste nao aplicado')
+          p.write_text(s)
+          PY
+      - name: Conferir sintaxe
+        run: node --check hero-portal.js
+      - name: Gravar na main
+        run: |
+          git add hero-portal.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: remove loop do observador de textos que travava as paginas"
+          git push origin HEAD:main
