@@ -2,7 +2,7 @@
 # cruzados com os atributos de cada item do catalogo.
 PH={'early':'Na lane','mid':'No meio do jogo','late':'No late'}
 
-KEYS=[('spirit lifesteal','SL'),('bullet lifesteal','BL'),('lifesteal','BL'),('weapon damage','WD'),('bullet damage','WD'),('fire rate','FR'),('ammo','AM'),('clip','AM'),('reload','RL'),('bullet velocity','BV'),('projectile speed','BV'),('spirit power','SP'),('cooldown','CD'),('charge','CH'),('radius','RG'),('range','RG'),('duration','DU'),('spirit resist','SR'),('bullet resist','BR'),('resist','BR'),('regen','HP'),('health','HP'),('heal','HP'),('move speed','MV'),('sprint','MV'),('stamina','MV'),('dash','MV'),('crit','CR'),('headshot','CR'),('barrier','BA'),('shield','BA'),('melee','ME'),('slow','CC'),('silence','CC'),('stun','CC'),('disarm','CC')]
+KEYS=[('melee','ME'),('spirit lifesteal','SL'),('bullet lifesteal','BL'),('lifesteal','BL'),('weapon damage','WD'),('bullet damage','WD'),('fire rate','FR'),('ammo','AM'),('clip','AM'),('reload','RL'),('bullet velocity','BV'),('projectile speed','BV'),('spirit power','SP'),('cooldown','CD'),('charge','CH'),('radius','RG'),('range','RG'),('duration','DU'),('spirit resist','SR'),('bullet resist','BR'),('resist','BR'),('regen','HP'),('health','HP'),('heal','HP'),('move speed','MV'),('sprint','MV'),('stamina','MV'),('dash','MV'),('crit','CR'),('headshot','CR'),('barrier','BA'),('shield','BA'),('melee','ME'),('slow','CC'),('silence','CC'),('stun','CC'),('disarm','CC')]
 
 PESOS={
 81:{'SP':1.0,'CD':.95,'CH':.9,'SL':.85,'BA':.8,'RG':.8,'FR':.75,'DU':.7,'MV':.7,'CC':.7,'BV':.65,'SR':.65,'AM':.6,'RL':.6,'HP':.6,'WD':.55,'BR':.55,'BL':.3,'CR':.2,'ME':.1},
@@ -104,7 +104,7 @@ def hero_text(hid,item):
     prim=ordem[0] if ordem else 'GEN'
     n=int(item['id'])%2
     why=banco[prim]['why'][n]
-    if len(ordem)>1 and ordem[1]!=prim:
+    if len(ordem)>1 and ordem[1]!=prim and pesos.get(ordem[1],.3)>=.3:
         why+=' Bônus extra: '+banco[ordem[1]]['short']+'.'
     quando=banco[prim]['when'][(n+int(item['id'])//7)%2]
     return {'why':why,'when':PH[fase(item)]+', '+quando}
@@ -118,3 +118,11 @@ def hero_guides(items):
                 mapa[str(it['id'])]=hero_text(hid,it)
         out[str(hid)]=mapa
     return out
+
+
+import json as _json
+from pathlib import Path as _Path
+for _f in sorted((_Path(__file__).parent/'perfis').glob('h*.json')):
+    _d=_json.loads(_f.read_text(encoding='utf-8'));_i=int(_d['id'])
+    PESOS[_i]=_d['pesos'];BANCO[_i]=_d['banco']
+    OVERRIDES[_i]={k:tuple(v) for k,v in _d.get('overrides',{}).items()}

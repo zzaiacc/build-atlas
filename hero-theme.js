@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const T={50:'#0c1710',81:'#130e22'};
+const T={50:'#0c1710',81:'#130e22',6:'#180e09'};window.__readyHeroes=Object.keys(T).map(Number);
 const p=location.pathname;let id=null;
 if(/\/pocket(\.html)?\/?$/.test(p))id=50;
 else if(/\/hero(\.html)?\/?$/.test(p)){const r=new URLSearchParams(location.search).get('hero');if(r&&/^[0-9]+$/.test(r))id=Number(r)}

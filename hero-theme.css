@@ -1,6 +1,9 @@
 /* Tema por heroi: so cores. Variaveis definidas por heroi; sem data-hero o site fica como antes. */
 html[data-hero="50"]{--hp:#4ade80;--ha:#fb923c;--hbg:#0c1710;--hs1:#12221a;--hs2:#1a3324;--hsel:#22402c;--hl:#4ade8040;--hl2:#4ade8085;--hwash:#4ade8026;--hwash2:#fb923c24;--muted:#a9bdb0;--line:#2a4a37}
 html[data-hero="81"]{--hp:#60a5fa;--ha:#f472b6;--hbg:#130e22;--hs1:#1b1530;--hs2:#261d44;--hsel:#33265a;--hl:#60a5fa40;--hl2:#60a5fa85;--hwash:#60a5fa26;--hwash2:#f472b624;--muted:#b4b0cc;--line:#3a2f63}
+/* temas-heroi:inicio */
+html[data-hero="6"]{--hp:#f97316;--ha:#fbbf24;--hbg:#180e09;--hs1:#231510;--hs2:#33201a;--hsel:#46291f;--hl:#f9731640;--hl2:#f9731685;--hwash:#f9731626;--hwash2:#fbbf2424;--muted:#c4b2a6;--line:#4a2e22}
+/* temas-heroi:fim */
 html[data-hero]{--gold:var(--hp);color-scheme:dark}
 html[data-hero] body{background:var(--hbg)}
 html[data-hero] header{border-bottom-color:var(--hl)}
