@@ -1,0 +1,58 @@
+name: Renomear Kocmoclock para Deadlove
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/renomear-deadlove.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Trocar nomes e arquivos
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          EXT={'.html','.js','.css','.md','.txt','.json','.svg','.webmanifest','.xml','.toml'}
+          SKIP={'.git','.github','data','node_modules'}
+          changed=[]
+          for p in sorted(Path('.').rglob('*')):
+              if not p.is_file() or p.suffix.lower() not in EXT:continue
+              if SKIP & set(p.parts) or p.name=='pocket-daily.json':continue
+              s=p.read_text(encoding='utf-8')
+              n=s.replace('Kocmoclock','Deadlove').replace('KOCMOCLOCK','DEADLOVE').replace('kocmoclock','deadlove')
+              n=n.replace('assets/logo-deadlove.webp','assets/logo-deadlove.svg').replace('width="440" height="71"','width="400" height="132"')
+              n=n.replace('assets/favicon-deadlove.png?v=1" type="image/png"','assets/favicon-deadlove.svg?v=1" type="image/svg+xml"').replace('assets/favicon-deadlove.png','assets/favicon-deadlove.svg')
+              if n!=s:
+                  p.write_text(n,encoding='utf-8');changed.append(str(p))
+          print('alterados:',changed)
+          for p in sorted(Path('.').rglob('*')):
+              if not p.is_file() or SKIP & set(p.parts):continue
+              if 'kocmoclock' not in p.name.lower():continue
+              if p.parts[0]=='assets' and p.suffix.lower() in {'.webp','.png'}:
+                  subprocess.run(['git','rm','-f',str(p)],check=True)
+              else:
+                  subprocess.run(['git','mv',str(p),str(p.with_name(p.name.lower().replace('kocmoclock','deadlove')))],check=True)
+          PY
+          echo "Restantes:"
+          grep -rIil kocmoclock . --exclude-dir=.git --exclude-dir=.github --exclude-dir=data --exclude=pocket-daily.json || true
+      - name: Conferir sintaxe dos scripts
+        run: |
+          for f in *.js; do node --check "$f"; done
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "brand: troca Kocmoclock por Deadlove em todo o site"
+          git push origin HEAD:main
