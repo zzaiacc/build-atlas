@@ -1,6 +1,7 @@
 import json, re, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
+from perfis_herois import hero_guides
 
 ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
@@ -143,7 +144,7 @@ def write_guides(items):
     out={str(it['id']):{'blocks':guide_for(it,items,by_cat)} for it in items.values() if it.get('category') in CAT}
     if len(out)<50:raise ValueError('Poucos itens para guias')
     GUIDES.parent.mkdir(parents=True,exist_ok=True)
-    GUIDES.write_text(json.dumps({'schema':1,'generatedAt':NOW,'method':'automatico-catalogo','items':out},ensure_ascii=False,separators=(',',':')))
+    GUIDES.write_text(json.dumps({'schema':1,'generatedAt':NOW,'method':'automatico-catalogo','items':out,'heroes':hero_guides(items)},ensure_ascii=False,separators=(',',':')))
     print('guias gerados:',len(out))
 
 def collect(hero,items,assets_at,asset_error,rank_names):
