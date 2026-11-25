@@ -1,0 +1,41 @@
+/* Revisão editorial; não valida mecânicas no patch atual. Preserva o catálogo importado em data.js. */
+(() => {
+'use strict';
+const revisions = [
+[3862866912, 'A cura do disparo especial ajuda a recuperar vida entre as trocas e a permanecer na rota.', 'Considere quando o desgaste está forçando recuos frequentes. Não trate essa sustentação como proteção contra uma sequência de dano capaz de eliminar você rapidamente.'],
+[1998374645, 'Acrescenta dano espiritual quando uma habilidade atende à condição de ativação do item.', 'Considere quando você consegue acertar com frequência habilidades que ativam o efeito. Não conte com Affliction para ativá-lo, conforme a ressalva registrada no guia.'],
+[1976391348, 'A explosão de dano espiritual com lentidão complementa suas aproximações e ajuda a dificultar a saída dos adversários.', 'Considere quando você consegue chegar perto dos alvos, mas precisa de mais controle para continuar a sequência.'],
+[1009965641, 'Aparece nesta referência como parte do investimento econômico associado a Cultist Sacrifice.', 'Avalie dentro desse plano de progressão, não como uma compra obrigatória em qualquer partida.', 'Pendência: O campo de descrição está vazio. A relação de componente com Cultist Sacrifice precisa ser conferida no catálogo antes de apresentarmos essa evolução como validada.'],
+[709540378, 'O ativo consome um NPC inimigo para conceder recursos adicionais e um bônus temporário, favorecendo um plano de progressão econômica.', 'Considere quando você terá oportunidades recorrentes de usar o ativo em NPCs. O benefício depende de aproveitar essas oportunidades; não é um ativo para atingir heróis.'],
+[1342610602, 'Aumenta o dano de arma contra alvos próximos, favorecendo trocas em curta distância.', 'Considere quando você consegue permanecer perto o suficiente para aproveitar o bônus sem se expor além do que consegue suportar.'],
+[600033864, 'Ajuda a preparar uma aproximação aérea e escolher o ângulo de entrada antes do confronto.', 'Considere quando posicionamento e acesso aos alvos são seus principais obstáculos. Planeje o uso antes do contato: a descrição importada impede a ativação por cinco segundos após sofrer um ataque de herói inimigo.'],
+[3970837787, 'Concede Spirit e redução de recarga enquanto você está acima do limite de vida exigido pelo item.', 'Considere quando você consegue iniciar as trocas com bastante vida. O bônus é condicional: no catálogo importado, exige estar acima de 65% de vida.'],
+[2121044373, 'Acrescenta dano a habilidades que cumprem seu requisito de ativação. A descrição importada informa que o dano adicional ignora resistência espiritual.', 'Considere quando sua sequência consegue ativar o efeito de forma consistente. Não escolha apenas pelo nome do item nem conte com Affliction para ativá-lo.'],
+[2081037738, 'Aplicações válidas de dano espiritual reduzem a resistência espiritual do alvo, preparando as próximas fontes desse tipo de dano.', 'Considere quando você consegue conectar dano espiritual em sequência. Não conte com Affliction como fonte de aplicação do efeito, conforme a ressalva do guia.'],
+[343572757, 'Ao cumprir o requisito de dano espiritual em uma janela curta, provoca uma explosão e uma queimadura que também reduz a cura recebida pelo alvo.', 'Considere quando sua sequência consegue cumprir o gatilho com regularidade. O efeito tem recarga por alvo; não conte com ativações contínuas sobre o mesmo inimigo nem com Affliction para dispará-lo.'],
+[3261353684, 'Reduz a recarga das habilidades, permitindo disponibilizar novamente as ferramentas do kit mais cedo.', 'Considere quando a espera pelas habilidades está limitando sua participação nas lutas, mais do que a falta de dano de uma única sequência.'],
+[915014646, 'Amplia o investimento em redução de recarga, incluindo habilidades e itens na descrição importada.', 'Considere quando tanto as habilidades quanto os itens ativos são importantes para seu plano e suas recargas continuam limitando as próximas ações.'],
+[7409189, 'Na proposta editorial atual, ocupa o papel de investimento em Spirit Power para fortalecer efeitos com escalamento compatível.', 'Considere quando você já consegue executar sua sequência e procura aumentar seu impacto, em vez de resolver primeiro um problema de acesso aos alvos ou sobrevivência.', 'Pendência: A descrição está vazia no arquivo. Os atributos e os efeitos beneficiados precisam ser conferidos antes de detalharmos ganhos específicos.'],
+[2519598785, 'Na proposta editorial atual, representa um investimento maior em Spirit Power.', 'Considere quando ampliar o poder da sequência é mais importante para a situação do que adquirir uma resposta defensiva ou uma ferramenta de aproximação.', 'Pendência: A descrição está vazia. Não publicar valores, efeitos adicionais ou relações de evolução sem conferir o catálogo.'],
+[2717651715, 'Aumenta a duração dos efeitos de habilidades e itens aos quais esse atributo se aplica.', 'Considere quando prolongar um efeito específico ajuda seu plano. Não presuma que duração adicional aumenta o dano total de todas as habilidades.'],
+[1193964439, 'Aumenta o alcance e o raio dos efeitos compatíveis de habilidades e itens.', 'Considere quando a área ou o alcance dos efeitos está dificultando acertar os alvos. O benefício depende de quais ferramentas recebem essa ampliação.'],
+[3005970438, 'Aplicações válidas de dano espiritual acumulam amplificação do seu dano espiritual contra o alvo.', 'Considere quando você consegue manter aplicações sucessivas sobre o adversário. Não conte com Affliction para gerar os efeitos de item, conforme a ressalva registrada.'],
+[3812615317, 'A explosão em expansão combina dano espiritual, congelamento e lentidão para acrescentar controle em área.', 'Considere quando dificultar a movimentação dos adversários ajuda mais a sequência do que outra compra de dano imediato.', 'Relação de evolução com Cold Front não validada nesta revisão. A descrição disponível sustenta os efeitos do ativo, mas não demonstra a relação de componente entre os dois itens.'],
+[3731635960, 'A proposta atual do guia é oferecer uma resposta a efeitos negativos removíveis.', 'Considere somente depois de confirmar que o efeito que está atrapalhando você pode ser removido e que o ativo pode ser usado naquela situação.', 'Pendência: A descrição está vazia. As afirmações anteriores sobre ultimates, stun e sono precisam ser verificadas antes de voltarem ao texto como regras definitivas.'],
+[3361811174, 'A proposta atual do guia é oferecer uma proteção temporária contra dano letal.', 'Considere quando o problema é morrer antes de conseguir executar uma resposta, desde que o funcionamento e as condições do item sejam confirmados.', 'Pendência: A descrição está vazia. O gatilho, a duração e as penalidades de dano e cura mencionadas no texto anterior ainda precisam de validação.'],
+[951866250, 'A proposta atual do guia é responder a determinados efeitos de controle com um benefício defensivo.', 'Considere somente após confirmar que o controle que interrompe suas entradas está entre os efeitos contemplados pelo item.', 'Pendência: A descrição está vazia. A concessão de barreira, a redução de recargas e a lista de controles compatíveis não devem aparecer como verificadas nesta revisão.'],
+[2533252781, 'O ativo permite entrar temporariamente em um estado de invulnerabilidade, acrescentando uma janela defensiva.', 'Considere quando você consegue antecipar um momento de dano e ativar o item a tempo. A descrição disponível não esclarece todas as restrições de uso sob controle; não o apresente como saída garantida de qualquer situação.']
+];
+const items = window.BUILD_ATLAS.items;
+const byId = new Map(items.map(item => [item.id, item]));
+if (new Set(revisions.map(row => row[0])).size !== revisions.length || revisions.length !== items.length || revisions.some(row => !byId.has(row[0]))) {
+  throw new Error('Revisão editorial incompatível com o catálogo de itens.');
+}
+for (const [id, why, when, note] of revisions) {
+  const item = byId.get(id);
+  item.why = why;
+  item.when = when;
+  if (note) item.description = [item.description, note].filter(Boolean).join(' ');
+}
+window.BUILD_ATLAS.editorial_revision = '2026-11-25.1';
+})();
