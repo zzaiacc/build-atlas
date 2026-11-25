@@ -1,41 +1,43 @@
-/* Revisão editorial; não valida mecânicas no patch atual. Preserva o catálogo importado em data.js. */
+/* Sugestões editoriais em revisão, sem horários observados. */
 (() => {
-'use strict';
-const revisions = [
-[3862866912, 'A cura do disparo especial ajuda a recuperar vida entre as trocas e a permanecer na rota.', 'Considere quando o desgaste está forçando recuos frequentes. Não trate essa sustentação como proteção contra uma sequência de dano capaz de eliminar você rapidamente.'],
-[1998374645, 'Acrescenta dano espiritual quando uma habilidade atende à condição de ativação do item.', 'Considere quando você consegue acertar com frequência habilidades que ativam o efeito. Não conte com Affliction para ativá-lo, conforme a ressalva registrada no guia.'],
-[1976391348, 'A explosão de dano espiritual com lentidão complementa suas aproximações e ajuda a dificultar a saída dos adversários.', 'Considere quando você consegue chegar perto dos alvos, mas precisa de mais controle para continuar a sequência.'],
-[1009965641, 'Aparece nesta referência como parte do investimento econômico associado a Cultist Sacrifice.', 'Avalie dentro desse plano de progressão, não como uma compra obrigatória em qualquer partida.', 'Pendência: O campo de descrição está vazio. A relação de componente com Cultist Sacrifice precisa ser conferida no catálogo antes de apresentarmos essa evolução como validada.'],
-[709540378, 'O ativo consome um NPC inimigo para conceder recursos adicionais e um bônus temporário, favorecendo um plano de progressão econômica.', 'Considere quando você terá oportunidades recorrentes de usar o ativo em NPCs. O benefício depende de aproveitar essas oportunidades; não é um ativo para atingir heróis.'],
-[1342610602, 'Aumenta o dano de arma contra alvos próximos, favorecendo trocas em curta distância.', 'Considere quando você consegue permanecer perto o suficiente para aproveitar o bônus sem se expor além do que consegue suportar.'],
-[600033864, 'Ajuda a preparar uma aproximação aérea e escolher o ângulo de entrada antes do confronto.', 'Considere quando posicionamento e acesso aos alvos são seus principais obstáculos. Planeje o uso antes do contato: a descrição importada impede a ativação por cinco segundos após sofrer um ataque de herói inimigo.'],
-[3970837787, 'Concede Spirit e redução de recarga enquanto você está acima do limite de vida exigido pelo item.', 'Considere quando você consegue iniciar as trocas com bastante vida. O bônus é condicional: no catálogo importado, exige estar acima de 65% de vida.'],
-[2121044373, 'Acrescenta dano a habilidades que cumprem seu requisito de ativação. A descrição importada informa que o dano adicional ignora resistência espiritual.', 'Considere quando sua sequência consegue ativar o efeito de forma consistente. Não escolha apenas pelo nome do item nem conte com Affliction para ativá-lo.'],
-[2081037738, 'Aplicações válidas de dano espiritual reduzem a resistência espiritual do alvo, preparando as próximas fontes desse tipo de dano.', 'Considere quando você consegue conectar dano espiritual em sequência. Não conte com Affliction como fonte de aplicação do efeito, conforme a ressalva do guia.'],
-[343572757, 'Ao cumprir o requisito de dano espiritual em uma janela curta, provoca uma explosão e uma queimadura que também reduz a cura recebida pelo alvo.', 'Considere quando sua sequência consegue cumprir o gatilho com regularidade. O efeito tem recarga por alvo; não conte com ativações contínuas sobre o mesmo inimigo nem com Affliction para dispará-lo.'],
-[3261353684, 'Reduz a recarga das habilidades, permitindo disponibilizar novamente as ferramentas do kit mais cedo.', 'Considere quando a espera pelas habilidades está limitando sua participação nas lutas, mais do que a falta de dano de uma única sequência.'],
-[915014646, 'Amplia o investimento em redução de recarga, incluindo habilidades e itens na descrição importada.', 'Considere quando tanto as habilidades quanto os itens ativos são importantes para seu plano e suas recargas continuam limitando as próximas ações.'],
-[7409189, 'Na proposta editorial atual, ocupa o papel de investimento em Spirit Power para fortalecer efeitos com escalamento compatível.', 'Considere quando você já consegue executar sua sequência e procura aumentar seu impacto, em vez de resolver primeiro um problema de acesso aos alvos ou sobrevivência.', 'Pendência: A descrição está vazia no arquivo. Os atributos e os efeitos beneficiados precisam ser conferidos antes de detalharmos ganhos específicos.'],
-[2519598785, 'Na proposta editorial atual, representa um investimento maior em Spirit Power.', 'Considere quando ampliar o poder da sequência é mais importante para a situação do que adquirir uma resposta defensiva ou uma ferramenta de aproximação.', 'Pendência: A descrição está vazia. Não publicar valores, efeitos adicionais ou relações de evolução sem conferir o catálogo.'],
-[2717651715, 'Aumenta a duração dos efeitos de habilidades e itens aos quais esse atributo se aplica.', 'Considere quando prolongar um efeito específico ajuda seu plano. Não presuma que duração adicional aumenta o dano total de todas as habilidades.'],
-[1193964439, 'Aumenta o alcance e o raio dos efeitos compatíveis de habilidades e itens.', 'Considere quando a área ou o alcance dos efeitos está dificultando acertar os alvos. O benefício depende de quais ferramentas recebem essa ampliação.'],
-[3005970438, 'Aplicações válidas de dano espiritual acumulam amplificação do seu dano espiritual contra o alvo.', 'Considere quando você consegue manter aplicações sucessivas sobre o adversário. Não conte com Affliction para gerar os efeitos de item, conforme a ressalva registrada.'],
-[3812615317, 'A explosão em expansão combina dano espiritual, congelamento e lentidão para acrescentar controle em área.', 'Considere quando dificultar a movimentação dos adversários ajuda mais a sequência do que outra compra de dano imediato.', 'Relação de evolução com Cold Front não validada nesta revisão. A descrição disponível sustenta os efeitos do ativo, mas não demonstra a relação de componente entre os dois itens.'],
-[3731635960, 'A proposta atual do guia é oferecer uma resposta a efeitos negativos removíveis.', 'Considere somente depois de confirmar que o efeito que está atrapalhando você pode ser removido e que o ativo pode ser usado naquela situação.', 'Pendência: A descrição está vazia. As afirmações anteriores sobre ultimates, stun e sono precisam ser verificadas antes de voltarem ao texto como regras definitivas.'],
-[3361811174, 'A proposta atual do guia é oferecer uma proteção temporária contra dano letal.', 'Considere quando o problema é morrer antes de conseguir executar uma resposta, desde que o funcionamento e as condições do item sejam confirmados.', 'Pendência: A descrição está vazia. O gatilho, a duração e as penalidades de dano e cura mencionadas no texto anterior ainda precisam de validação.'],
-[951866250, 'A proposta atual do guia é responder a determinados efeitos de controle com um benefício defensivo.', 'Considere somente após confirmar que o controle que interrompe suas entradas está entre os efeitos contemplados pelo item.', 'Pendência: A descrição está vazia. A concessão de barreira, a redução de recargas e a lista de controles compatíveis não devem aparecer como verificadas nesta revisão.'],
-[2533252781, 'O ativo permite entrar temporariamente em um estado de invulnerabilidade, acrescentando uma janela defensiva.', 'Considere quando você consegue antecipar um momento de dano e ativar o item a tempo. A descrição disponível não esclarece todas as restrições de uso sob controle; não o apresente como saída garantida de qualquer situação.']
+const rows = [
+[3862866912,'Early','Pode trocar','Ajuda a recuperar vida entre as trocas e ficar na lane.','Se o poke está te mandando pra base. Não vai te salvar de um combo inteiro.'],
+[1998374645,'Early','Pode trocar','Dá dano extra quando sua habilidade cumpre o gatilho do item.','Se você consegue ativar o efeito nas trocas. Não conte com Affliction para isso.'],
+[1976391348,'Early / Mid','Controle','Dano em área e slow pra dificultar a fuga de quem está perto.','Se você chega no alvo, mas ele escapa antes de terminar o combo.'],
+[1009965641,'Early','Economia','Entra no plano de farm desta referência, junto de Cultist Sacrifice.','Se vai investir em economia. Não é compra obrigatória.'],
+[709540378,'Mid','Pode trocar','Usa um NPC inimigo pra gerar recursos e ganhar um buff temporário.','Se você vai usar o ativo com frequência. Não serve para mirar em heróis.'],
+[1342610602,'Early','Pode trocar','Mais dano de arma quando você joga perto do alvo.','Se dá pra encaixar os tiros de perto sem se entregar.'],
+[600033864,'Mid','Entrada','Ajuda a escolher por onde entrar na fight antes de começar a troca.','Se falta acesso aos alvos. Planeje antes: o catálogo bloqueia o uso por 5s após ataque de herói.'],
+[3970837787,'Early / Mid','Condicional','Dá Spirit e redução de cooldown enquanto sua vida está alta.','Se você entra saudável nas trocas. O catálogo exige mais de 65% de vida.'],
+[2121044373,'Mid','Dano','Adiciona dano quando a habilidade cumpre o gatilho. O catálogo diz que esse dano extra ignora resistência espiritual.','Se seu combo ativa o efeito com frequência. Affliction não deve ser contado como gatilho.'],
+[2081037738,'Early / Mid','Amplificação','Dano espiritual válido reduz a resistência espiritual do alvo.','Se você consegue acertar várias fontes de dano em sequência. Não conte com Affliction para aplicar.'],
+[343572757,'Late','Dano','Cumpriu o gatilho de dano espiritual? Vem explosão, queimadura e redução de cura no alvo.','Se seu combo ativa o efeito com consistência. Há cooldown por alvo; Affliction não deve ser contado como gatilho.'],
+[3261353684,'Mid','Cooldown','Suas habilidades voltam mais cedo.','Se você perde oportunidades porque o kit ainda está em cooldown.'],
+[915014646,'Late','Cooldown','Investe mais em cooldown de habilidades e itens, segundo o catálogo.','Se a espera pelo kit e pelos ativos está travando suas próximas jogadas.'],
+[7409189,'Early / Mid','Em revisão','A ideia aqui é investir em Spirit pra fortalecer o kit.','Se você já acerta o combo e precisa de mais impacto. Os atributos ainda precisam de checagem.'],
+[2519598785,'Late','Em revisão','A proposta é investir mais em Spirit.','Se falta poder no combo, não uma resposta urgente pra sobreviver. Atributos ainda em checagem.'],
+[2717651715,'Mid / Late','Utilidade','Faz efeitos compatíveis de habilidades e itens durarem mais.','Se prolongar um efeito específico ajuda seu plano. Mais duração não significa mais dano em todo caso.'],
+[1193964439,'Mid / Late','Utilidade','Amplia alcance e área dos efeitos compatíveis.','Se os alvos ficam na beirada e você não consegue pegar com o efeito. Confira quais ferramentas recebem o bônus.'],
+[3005970438,'Late','Amplificação','Acumula amplificação do seu dano espiritual com aplicações válidas no alvo.','Se você consegue continuar aplicando dano. Não conte com Affliction para gerar efeitos de item.'],
+[3812615317,'Late','Controle','Explosão em área com dano espiritual, congelamento e slow.','Se segurar os alvos ajuda mais a fight do que comprar só dano.'],
+[3731635960,'Situacional','Em revisão','A proposta é responder a efeitos negativos que podem ser removidos.','Antes de comprar, confirme se remove o efeito que está te atrapalhando e se pode ser usado naquela situação.'],
+[3361811174,'Situacional','Em revisão','A proposta é ganhar uma chance contra dano letal.','Se você morre antes de reagir. O funcionamento e as condições ainda precisam de checagem.'],
+[951866250,'Situacional','Em revisão','A proposta é responder a certos controles com proteção.','Confirme antes se o controle que te para está coberto pelo item.'],
+[2533252781,'Situacional','Defesa','Abre uma janela curta de invulnerabilidade.','Se você consegue antecipar o dano e apertar o ativo a tempo. Não é saída garantida de qualquer controle.']
 ];
+const pending = new Set([1009965641,7409189,2519598785,3731635960,3361811174,951866250]);
 const items = window.BUILD_ATLAS.items;
-const byId = new Map(items.map(item => [item.id, item]));
-if (new Set(revisions.map(row => row[0])).size !== revisions.length || revisions.length !== items.length || revisions.some(row => !byId.has(row[0]))) {
-  throw new Error('Revisão editorial incompatível com o catálogo de itens.');
+const map = new Map(items.map(i => [i.id,i]));
+if (map.size !== items.length || rows.length !== items.length || new Set(rows.map(r=>r[0])).size !== rows.length || rows.some(r=>!map.has(r[0]))) throw Error('Catálogo incompatível com a revisão.');
+for (const [id,phase,role,why,when] of rows) {
+ const i=map.get(id); Object.assign(i,{phase,role,why,when});
+ i.keep='Enquanto ajuda no seu plano e não falta espaço pra resolver um problema mais urgente.';
+ i.swap='Com os slots cheios, compare o impacto deste item com o que está faltando na próxima fight. Não venda no automático.';
+ i.options='Falta dano? Compare as opções de Dano. Falta alcance ou controle? Veja Área e duração ou Controle e mobilidade. Precisa sobreviver? Confira os defensivos opcionais. Não são trocas equivalentes nem obrigatórias.';
+ i.note=pending.has(id)?'Descrição incompleta no arquivo importado. Efeitos, atributos e restrições ainda precisam de checagem.':'';
 }
-for (const [id, why, when, note] of revisions) {
-  const item = byId.get(id);
-  item.why = why;
-  item.when = when;
-  if (note) item.description = [item.description, note].filter(Boolean).join(' ');
-}
-window.BUILD_ATLAS.editorial_revision = '2026-11-25.1';
+Object.assign(map.get(709540378),{keep:'Enquanto você aproveita o ativo e o buff ainda faz diferença. Não é só um item contra minions.',swap:'Full build e precisando de espaço? É candidato a sair se um item de combate ou defesa resolve melhor a próxima fight. Leve o buff em conta antes de vender.',options:'Precisando evitar dano por uma janela curta? Compare Ethereal Shift. Para duração, área ou cooldown, confira Superior Duration, Greater Expansion e Transcendent Cooldown. São alternativas editoriais por necessidade, não trocas 1 por 1 garantidas.'});
+map.get(3812615317).note='A relação de evolução com Cold Front ainda não foi validada nesta revisão.';
+map.get(1009965641).note+=' A relação de componente com Cultist Sacrifice está em revisão neste catálogo.';
+window.BUILD_ATLAS.editorial_revision='2026-11-25.2';
 })();
