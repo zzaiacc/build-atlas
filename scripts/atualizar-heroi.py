@@ -1,7 +1,7 @@
 import json, re, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
-from perfis_herois import hero_guides
+from perfis_herois import hero_guides, familias
 
 ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
@@ -110,8 +110,20 @@ def wilson(wins,n,z=1.96):
 CAT={'weapon':'Arma','vitality':'Vitalidade','spirit':'Espírito'}
 FOCO={'weapon':'seu dano de arma é o que decide a luta e você consegue manter o alvo na mira','vitality':'você fica na linha de frente e precisa aguentar mais tempo vivo','spirit':'suas habilidades e o poder de espírito são seu principal dano ou utilidade'}
 
+def clean_name(n):
+    n=str(n or '').strip()
+    return bool(n) and '_' not in n and re.fullmatch(r"[\w' .:&+!\-]+",n) is not None
+def usable(o):
+    return clean_name(o.get('name')) and bool(o.get('image')) and isinstance(o.get('cost'),int) and o['cost']>0
+def join_names(n):
+    return n[0] if len(n)==1 else ', '.join(n[:-1])+' e '+n[-1]
+def pick_alternatives(it,pool,cost):
+    mine=set(familias(it))
+    cand=[o for o in pool if o['id']!=it['id'] and usable(o)]
+    return sorted(cand,key=lambda o:(0 if mine&set(familias(o)) else 1,abs(o['cost']-cost)))[:3]
 def names_of(ids,items,limit):
-    return ', '.join(items[str(i)]['name'] for i in ids[:limit] if str(i) in items)
+    found=[items[str(i)]['name'] for i in ids if str(i) in items and clean_name(items[str(i)]['name'])]
+    return ', '.join(found[:limit])
 
 def guide_for(it,items,by_cat):
     cat=CAT[it['category']]
@@ -135,9 +147,9 @@ def guide_for(it,items,by_cat):
     swap='Pense em trocar se '+(f'você já pode comprar uma evolução ({ups}) ou ' if ups else '')+'outro item cobrir melhor o que falta na luta.'
     others=[]
     if cost is not None:
-        others=sorted((o for o in by_cat[it['category']] if o['id']!=it['id'] and o.get('cost') is not None),key=lambda o:abs(o['cost']-cost))[:4]
-    opts=('Considere: '+', '.join(o['name'] for o in others)+' (mesma categoria e preço próximo).') if others else 'Sem alternativas próximas no catálogo.'
-    return [{'title':'POR QUE PEGAR','text':why,'kind':'why'},{'title':'QUANDO PEGAR','text':when,'kind':'when'},{'title':'SEGURA SE...','text':keep,'kind':'keep'},{'title':'PENSA EM TROCAR SE...','text':swap,'kind':'swap'},{'title':'OUTRAS OPÇÕES','text':opts,'kind':'options'}]
+        others=pick_alternatives(it,by_cat[it['category']],cost)
+    opts=('Alternativas na mesma faixa: '+join_names([o['name'] for o in others])+'.') if others else ''
+    return [{'title':'POR QUE PEGAR','text':why,'kind':'why'},{'title':'QUANDO PEGAR','text':when,'kind':'when'},{'title':'SEGURA SE...','text':keep,'kind':'keep'},{'title':'PENSA EM TROCAR SE...','text':swap,'kind':'swap'}]+([{'title':'OUTRAS OPÇÕES','text':opts,'kind':'options'}] if opts else [])
 
 def write_guides(items):
     by_cat={c:[i for i in items.values() if i.get('category')==c] for c in CAT}
