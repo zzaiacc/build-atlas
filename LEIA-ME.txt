@@ -1,0 +1,28 @@
+BUILD ATLAS — BETA 0.1
+
+ABRIR LOCALMENTE
+Extraia o ZIP inteiro e abra index.html. Mantenha styles.css, app.js, data.js e favicon.svg ao lado dele. Internet é necessária para as imagens externas. Não há dependências para instalar.
+
+PUBLICAÇÃO
+A raiz pública é esta pasta: index.html deve estar no nível principal. Não há etapa de build, servidor próprio ou credenciais incluídas. Este pacote ainda não foi publicado.
+
+ATUALIZAÇÕES
+Conteúdo em data.js; lógica em app.js; visual em styles.css. Uma nova versão exige substituir os arquivos publicados. Não há coleta ou atualização automática.
+
+LIMITAÇÕES
+Guia em revisão, apenas uma referência. Não há top 5 calculado. Dados importados não estão fixados em um patch. Mecânicas e recomendações exigem revisão. Fotos externas podem falhar: há alternativa com iniciais. Ícone de alma estilizado, não oficial. Teste de navegador ainda pendente.
+
+TESTE ANTES DE DIVULGAR
+[ ] Abrir a pasta extraída e conferir 23 itens.
+[ ] Conferir imagens e simular falha de carregamento.
+[ ] Buscar item existente e inexistente.
+[ ] Conferir filtros Ativos e Defensivos opcionais.
+[ ] Alternar por função e organização original.
+[ ] Hover, clique para fixar, toque, clique fora e Esc.
+[ ] Navegar por Tab e verificar foco visível.
+[ ] Testar no celular real, em retrato e paisagem.
+[ ] Conferir cartões nas bordas da tela.
+[ ] Rever conteúdo editorial antes de retirar o aviso de revisão.
+
+FONTES
+Arquivos pocket-sunnydrive-validacao.json e pocket-estatisticas-teste.json enviados pelo usuário. Dados fornecidos pela Deadlock API, sem novas consultas ao abrir o pacote. Projeto independente, sem vínculo com a Valve.
