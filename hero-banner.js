@@ -13,7 +13,7 @@ if(!name)return;
 let small='',bg='';
 try{
 const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);
-const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english&only_active=true',{signal:controller.signal});clearTimeout(timer);
+const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:controller.signal});clearTimeout(timer);
 const list=await r.json();const im=(Array.isArray(list)?list.find(x=>x.id===heroId):null)?.images||{};
 small=im.icon_image_small_webp||im.icon_image_small||'';
 bg=im.background_image_webp||im.background_image||'';
