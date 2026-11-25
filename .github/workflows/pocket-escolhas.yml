@@ -1,0 +1,46 @@
+name: Preservar conjuntos de alternativas
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pocket-escolhas.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Manter alternativas no mesmo conjunto
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('players-pocket.js');s=p.read_text()
+          if 'stages,title:optionName(g)' in s:
+              raise SystemExit(0)
+          old="for(let n=0;n<3;n++)if(groups[n].length)choices.push({kind,stage:n,title:optionName(g),subtitle:stageNames[n],items:orderItems(groups[n])})"
+          new="if(kind==='alternatives'){const stages=[...new Set(g.items.map(id=>phaseOf(g,id)))].sort((a,b)=>a-b);if(stages.length)choices.push({kind,stage:stages[0],stages,title:optionName(g),subtitle:stages.map(n=>stageNames[n]).join(' / '),items:orderItems(g.items)})}else "+old
+          assert s.count(old)==1
+          s=s.replace(old,new)
+          oldfilter="phaseFilter==='all'||phaseFilter===String(group.stage)||phaseFilter===group.kind"
+          newfilter="phaseFilter==='all'||(group.stages||[group.stage]).includes(Number(phaseFilter))||phaseFilter===group.kind"
+          assert s.count(oldfilter)==1
+          s=s.replace(oldfilter,newfilter)
+          p.write_text(s)
+          PY
+      - name: Conferir sintaxe
+        run: node --check players-pocket.js
+      - name: Gravar correção na main
+        run: |
+          git add players-pocket.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: mantem alternativas unidas nos filtros de fase"
+          git push origin HEAD:main
