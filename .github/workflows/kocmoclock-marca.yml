@@ -1,0 +1,62 @@
+name: Aplicar marca Kocmoclock
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kocmoclock-marca.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  marca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Integrar a arte anexada e renomear o site
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, re
+          from pathlib import Path
+          logo=base64.b64decode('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',validate=True)
+          icon=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEVwjFxjfFJaa0dDY0U9TjU3QCorRjIoPisuOickOikrNiQkNSYgNyceNSYeMiQbMiQdLiAYLSAXKR0XJxwUKB0VJhsUJhsTJhsXJRoVJRsVJRoUJRsUJRoSJRsTJBoPIBh8S6IxAAACjElEQVR42i1UWYKsIAwMmxDZQZihUbj/LV/seaUfSMpKTAphjjHvft99jbp3zb7kutbd+t1pdy64/xZzl7qtNMVn71xqa64vbuiE2dZyLnNuUzDGxugxUOzFhDlvihcdI+PPad5LKZs9ltV/SBxIpq2kWwa2x7PTufdMhiiYV78pxVtI0qlz8LNYo6RSrjxFGaNfBtUwX/16gChanSdqrV1w/kep55sFSEBHkzgcSqXgtRSEw8VsTMY1bhjbO1TIwFulDwEERrd0WQUfVoPZMKvfA5jTQcIXTAoG3FWVsXdYwRkTJfBAr/O09q8CiLRm7rQ+LlgYSUsCyweo/bTa9+bwxIMxa4NbUDGY7OnxArnLGKPXskGil0z06BpkRCr34EzAqmPO3lrZimntBdPFZcjB2O3xLWu/BOr8eBLTr6qYqYB31liJglOGOl6JPtqHH/qgvQsRQrQmKa3FH4EytN5/+WFMEsx5DznSfKwJklGK1sb4tPac3P3YdIDOVINOpqNxTvD0EKO9RUrhiwqa6Ziha1VqpA8hxn7qi31yHRr1kWl/wYpS70uZCyNp7BeG0yROtTXz1KiVvKC2q3qhk1wqozjjPvxKVSWP1OrWPHLcSYUzRHdIQXHtkrJ1CxnrhLZiRCZzPUNy+omC4tQ8vFISGNeAMRZeSJ0+NJIfGBM+GKm2PaWM93gJd9Xzkpx9IY6I6gzkbStdWW2QJzuZsm4amDwOzNG7fNXzrIpsPT4feMe3CuaSnkJ2+ZzrN50Kr/DGCdB6G22RK0q2hkB+Nza3N/4NQX9pba7o4nXlQMjXldA3Or90KMnV/7FmdD7l7HPwLtT1ndtn/qX4T1kl54g5FTpx7UM79GsY/wCsIz0FCnKZpgAAAABJRU5ErkJggg==',validate=True)
+          assert hashlib.sha256(logo).hexdigest()=='a7195a95b99acea0ea195d1e68c9bca812c5860d2e0811a7f0a490e477fc9258'
+          assert hashlib.sha256(icon).hexdigest()=='9f66008013483e42865f9eba6d23a68154150c90c9d942aa817126ba00f9c940'
+          Path('assets').mkdir(exist_ok=True)
+          Path('assets/logo-kocmoclock.webp').write_bytes(logo)
+          Path('assets/favicon-kocmoclock.png').write_bytes(icon)
+          Path('favicon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><title>Kocmoclock</title><image width="32" height="32" href="data:image/png;base64,'+base64.b64encode(icon).decode()+'"/></svg>')
+          Path('kocmoclock-brand.css').write_text('.kocmoclock-brand{display:inline-flex;align-items:center;max-width:100%;text-decoration:none}.kocmoclock-brand img{display:block;width:280px;max-width:100%;height:auto}.kocmoclock-collection-brand{display:inline-flex;margin-bottom:18px;max-width:100%}.kocmoclock-collection-brand img{width:320px;max-width:100%;height:auto}@media(max-width:480px){.kocmoclock-brand img{width:205px}body>header{align-items:center;gap:12px;padding:14px}body>header>span{font-size:9px;white-space:nowrap}}\n')
+          brand='<a class="kocmoclock-brand" href="index.html" aria-label="Kocmoclock — página inicial"><img src="assets/logo-kocmoclock.webp" alt="Kocmoclock" width="440" height="71"></a>'
+          for filename in ['index.html','coleta-pocket.html']:
+              path=Path(filename);html=path.read_text()
+              html=html.replace('Build Atlas','Kocmoclock').replace('BUILD ATLAS','KOCMOCLOCK')
+              html=re.sub(r'<link[^>]+rel="icon"[^>]*>','',html)
+              if 'kocmoclock-brand.css' not in html:
+                  html=html.replace('</head>','<meta name="application-name" content="Kocmoclock"><link rel="icon" href="assets/favicon-kocmoclock.png?v=1" type="image/png"><link rel="stylesheet" href="kocmoclock-brand.css"></head>')
+              if filename=='index.html':
+                  html=html.replace('<span class="brand">BUILD<span class="gold">ATLAS</span></span>',brand)
+                  html=html.replace('<title>Kocmoclock — Pocket / SunnyDrive</title>','<title>Kocmoclock — Builds de Pocket / Deadlock</title>')
+                  html=html.replace('content="Pocket sem enrolação:','content="Kocmoclock: Pocket sem enrolação:')
+                  html=html.replace('Referência SunnyDrive · entenda o item, adapte a build.','Builds públicas · entenda o item, adapte a build.')
+                  assert 'assets/logo-kocmoclock.webp' in html
+              elif 'kocmoclock-collection-brand' not in html:
+                  html=html.replace('<main>','<main>'+brand.replace('kocmoclock-brand','kocmoclock-collection-brand')+'<br>',1)
+              assert 'Build Atlas' not in html
+              path.write_text(html)
+          Path('README.md').write_text('# Kocmoclock\n\nSite de builds de Deadlock, começando com Pocket. Cinco contas de referência, builds públicas, fichas de itens e conteúdo editorial em revisão. Não é top 5 global.\n\nIdentidade cósmica com a arte anexada pelo usuário, sem cadeado. Símbolo dimensionado para ficar pouco maior que as letras. Logo e favicon locais em assets/.\n\nDados atualizados pelo workflow pocket-diario.yml às 09h17 UTC, com preservação dos últimos registros válidos em caso de falhas. A análise editorial não é atualizada automaticamente.\n\nNome público: Kocmoclock. Repositório zzaiacc/build-atlas e endereço build-atlas-82kc.netlify.app preservados. Deploy no Netlify e teste visual devem ser confirmados separadamente.\n')
+          Path('LEIA-ME.txt').write_text('KOCMOCLOCK — BETA\n\nPUBLICAÇÃO\nSite estático. Raiz pública: pasta do repositório. Preservar arquivos JS, CSS e assets/. Sem credenciais no navegador.\n\nATUALIZAÇÃO DIÁRIA\n.github/workflows/pocket-diario.yml consulta builds, ranks, estatísticas de Pocket e catálogo às 09h17 UTC. Datas de coleta e falhas aparecem na interface. Agendamento sujeito à disponibilidade do GitHub Actions.\n\nIDENTIDADE\nLogo cósmico derivado da imagem enviada pelo usuário. assets/logo-kocmoclock.webp e assets/favicon-kocmoclock.png. Sem cadeado. Não alterar os símbolos oficiais de itens, almas, heróis e ranks.\n\nLIMITAÇÕES\nBuilds públicas não comprovam uso nas partidas nem identidade pessoal. Não há top 5 global validado. Builds antigas e de teste precisam de revisão. Tradução do catálogo diário e análise editorial ainda em revisão. Publicação no Netlify e teste em navegador precisam ser conferidos.\n')
+          print('Identidade Kocmoclock preparada; builds e workflow diário preservados.')
+          PY
+      - name: Gravar a identidade na main
+        run: |
+          git add assets/logo-kocmoclock.webp assets/favicon-kocmoclock.png favicon.svg kocmoclock-brand.css index.html coleta-pocket.html README.md LEIA-ME.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "brand: publica Kocmoclock com logo cosmico aprovado"
+          git push origin HEAD:main
