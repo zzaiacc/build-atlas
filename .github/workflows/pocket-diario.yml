@@ -1,0 +1,33 @@
+name: Atualizar Pocket diariamente
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pocket-diario.yml'
+      - 'scripts/atualizar-pocket.py'
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Coletar e validar dados
+        run: python3 scripts/atualizar-pocket.py
+      - name: Publicar snapshot na main
+        run: |
+          git add pocket-daily.json index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: atualiza referencias de Pocket"
+          git push origin HEAD:main
