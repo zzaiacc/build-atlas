@@ -1,11 +1,11 @@
 (()=>{'use strict';
-const old=/Kocmoclock/g;
-function rename(root){function text(n){if(n.nodeType===3&&!n.parentElement?.closest('script,style')&&n.data.includes('Kocmoclock'))n.data=n.data.replace(old,'Deadlove')}if(root.nodeType===3){text(root);return}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())text(n)}
+const old=/Deadlove/g;
+function rename(root){function text(n){if(n.nodeType===3&&!n.parentElement?.closest('script,style')&&n.data.includes('Deadlove'))n.data=n.data.replace(old,'Deadlove')}if(root.nodeType===3){text(root);return}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())text(n)}
 rename(document.documentElement);document.querySelectorAll('[alt],[aria-label]').forEach(e=>{for(const a of ['alt','aria-label'])if(e.hasAttribute(a))e.setAttribute(a,e.getAttribute(a).replace(old,'Deadlove'))});
-const logo=document.querySelector('.kocmoclock-brand img');if(logo){logo.src='assets/logo-deadlove.svg?v=1';logo.alt='Deadlove';logo.width=400;logo.height=132}
+const logo=document.querySelector('.deadlove-brand img');if(logo){logo.src='assets/logo-deadlove.svg?v=1';logo.alt='Deadlove';logo.width=400;logo.height=132}
 const icon=document.querySelector('link[rel="icon"]');if(icon){icon.href='assets/favicon-deadlove.svg?v=1';icon.type='image/svg+xml'}
 let meta=document.querySelector('meta[name="application-name"]');if(!meta){meta=document.createElement('meta');meta.name='application-name';document.head.append(meta)}meta.content='Deadlove';
-const style=document.createElement('style');style.textContent='.kocmoclock-brand{width:auto;max-width:100%}.kocmoclock-brand img{width:260px!important;height:auto!important;max-width:72vw;display:block}@media(max-width:600px){.kocmoclock-brand img{width:210px!important}}';document.head.append(style);
+const style=document.createElement('style');style.textContent='.deadlove-brand{width:auto;max-width:100%}.deadlove-brand img{width:260px!important;height:auto!important;max-width:72vw;display:block}@media(max-width:600px){.deadlove-brand img{width:210px!important}}';document.head.append(style);
 new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')rename(r.target);else r.addedNodes.forEach(rename)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
 })();
 (()=>{'use strict';

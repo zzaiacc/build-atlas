@@ -1,4 +1,4 @@
-KOCMOCLOCK — BETA
+DEADLOVE — BETA
 
 PUBLICAÇÃO
 Site estático. Raiz pública: pasta do repositório. Preservar arquivos JS, CSS e assets/. Sem credenciais no navegador.
@@ -7,7 +7,7 @@ ATUALIZAÇÃO DIÁRIA
 .github/workflows/pocket-diario.yml consulta builds, ranks, estatísticas de Pocket e catálogo às 09h17 UTC. Datas de coleta e falhas aparecem na interface. Agendamento sujeito à disponibilidade do GitHub Actions.
 
 IDENTIDADE
-Logo cósmico derivado da imagem enviada pelo usuário. assets/logo-kocmoclock.webp e assets/favicon-kocmoclock.png. Sem cadeado. Não alterar os símbolos oficiais de itens, almas, heróis e ranks.
+Logo cósmico derivado da imagem enviada pelo usuário. assets/logo-deadlove.svg e assets/favicon-deadlove.svg. Sem cadeado. Não alterar os símbolos oficiais de itens, almas, heróis e ranks.
 
 LIMITAÇÕES
 Builds públicas não comprovam uso nas partidas nem identidade pessoal. Não há top 5 global validado. Builds antigas e de teste precisam de revisão. Tradução do catálogo diário e análise editorial ainda em revisão. Publicação no Netlify e teste em navegador precisam ser conferidos.
