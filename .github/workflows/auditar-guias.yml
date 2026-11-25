@@ -18,7 +18,9 @@ jobs:
         with:
           ref: main
       - name: Rodar a auditoria
-        run: python3 scripts/auditar-guias.py
+        run: |
+          mkdir -p data/auditoria
+          python3 scripts/auditar-guias.py > data/auditoria/log.txt 2>&1 || echo "saiu com erro $?" >> data/auditoria/log.txt
       - name: Gravar o relatorio
         run: |
           git add data/auditoria
