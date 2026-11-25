@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Preparar o carregador de perfis
+      - name: Preparar o carregador de perfis e as imagens
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -49,6 +49,10 @@ jobs:
           if 'hero-theme.js' not in t:
               if t.count('</head>')==1:i.write_text(t.replace('</head>','<script src="hero-theme.js"></script></head>'))
               else:print('index.html: head nao encontrado')
+          KEYS="['selection_image_webp','icon_hero_card_webp','icon_image_small_webp','selection_image','icon_hero_card','icon_image_small']"
+          NEWBY="const by=new Map(raw.map(h=>{const im=h.images||{};return [h.id,{image:"+KEYS+".map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'))||''}]}));"
+          patch('hero-portal.js',[("heroes?language=english&only_active=true'","heroes?language=english'"),("const by=new Map(rows.map(r=>[r.id,r]));",NEWBY)],strict=False)
+          patch('hero-banner.js',[("heroes?language=english&only_active=true'","heroes?language=english'")],strict=False)
           PY
       - name: Montar temas e lista de herois
         run: python3 scripts/montar-temas.py
@@ -60,6 +64,7 @@ jobs:
           node --check hero-theme.js
           node --check hero-nav.js
           node --check hero-portal.js
+          node --check hero-banner.js
       - name: Gravar na main
         run: |
           git add -A
@@ -67,4 +72,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "feat: aplica perfis de heroi (tema, guias e coleta)"
-          git push origin HEAD:main
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
