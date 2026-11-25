@@ -1,11 +1,19 @@
-import json, os, re, time, urllib.request
+import json, os, re, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
 ROOT=Path('.')
 TARGET=ROOT/'pocket-daily.json'
-PLAYERS=[('SunnyDrive',217021090),('lymriee',1130169492),('blue space',839036325),('Friiedys',299442935),('Lickel',1041277404)]
+HERO=50
+TOP=5
+WINDOW_DAYS=60
+REGIONS=['Europe','Asia','NAmerica','SAmerica','Oceania']
+PER_REGION=40
+MAX_CANDIDATES=120
+DEADLINE=time.time()+9*60
 NOW=datetime.now(timezone.utc).isoformat()
+CUTOFF=int(time.time())-WINDOW_DAYS*86400
+
 def get(path):
     error=None
     for attempt in range(2):
@@ -63,14 +71,25 @@ def builds(raw,account):
     result=[]
     for entry in raw:
         b=entry.get('hero_build',{})
-        if b.get('hero_id')!=50 or b.get('author_account_id')!=account or b.get('development_build'):continue
+        if b.get('hero_id')!=HERO or b.get('author_account_id')!=account or b.get('development_build'):continue
+        updated=b.get('last_updated_timestamp')
+        if not isinstance(updated,(int,float)) or updated<CUTOFF:continue
         groups=[{'name':str(g.get('name','Não informado')),'optional':bool(g.get('optional')),'items':[m['ability_id'] for m in g.get('mods',[]) if isinstance(m.get('ability_id'),int)]} for g in b.get('details',{}).get('mod_categories',[])]
         if not any(g['items'] for g in groups):continue
         if not isinstance(b.get('hero_build_id'),int):continue
-        result.append({'id':b['hero_build_id'],'name':b.get('name','Não informado'),'version':b.get('version'),'updated':b.get('last_updated_timestamp'),'groups':groups})
-    if not result:raise ValueError('Nenhuma build correspondente')
-    if len(raw)>=100:raise ValueError('Lista de builds possivelmente truncada')
+        result.append({'id':b['hero_build_id'],'name':b.get('name','Não informado'),'version':b.get('version'),'updated':int(updated),'groups':groups})
+    if not result:raise ValueError('Nenhuma build recente')
     return sorted(result,key=lambda b:b.get('updated') or 0,reverse=True)
+
+def entries_of(raw):
+    if isinstance(raw,dict):raw=raw.get('entries') or raw.get('leaderboard') or []
+    return raw if isinstance(raw,list) else []
+
+def badge_of(e):
+    b=e.get('badge_level')
+    if isinstance(b,int):return b
+    r,s=e.get('ranked_rank'),e.get('ranked_subrank')
+    return r*10+s if isinstance(r,int) and isinstance(s,int) else 0
 
 previous=json.loads(TARGET.read_text()) if TARGET.exists() else {}
 old={p['id']:p for p in previous.get('players',[])}
@@ -80,7 +99,38 @@ try:
 except Exception:
     if not previous.get('items'):raise
     items=previous['items'];assets_at=previous.get('assetsAt');errors.append('assets')
-ids=','.join(str(a) for _,a in PLAYERS)
+
+candidates=[]
+for region in REGIONS:
+    try:
+        rows=entries_of(get(f'leaderboard/{region}/{HERO}'))
+    except Exception:
+        errors.append('leaderboard:'+region);continue
+    for pos,e in enumerate(rows[:PER_REGION],1):
+        if not isinstance(e,dict):continue
+        ids=[i for i in (e.get('possible_account_ids') or [e.get('account_id')]) if isinstance(i,int) and i>0]
+        if not ids:continue
+        rank=e.get('rank') if isinstance(e.get('rank'),int) else pos
+        candidates.append({'region':region,'rank':rank,'name':str(e.get('account_name') or '').strip(),'ids':ids[:3],'badge':badge_of(e)})
+if not candidates:raise RuntimeError('Ranking de Pocket indisponível; snapshot anterior preservado')
+candidates.sort(key=lambda c:(-c['badge'],c['rank'],REGIONS.index(c['region'])))
+
+selected=[];seen=set();checked=0
+for c in candidates[:MAX_CANDIDATES]:
+    if len(selected)>=TOP or time.time()>DEADLINE:break
+    for account in c['ids']:
+        if account in seen:continue
+        seen.add(account);checked+=1
+        try:
+            found=builds(get(f'builds?hero_id={HERO}&author_id={account}&only_latest=true&limit=100'),account)
+        except Exception:
+            continue
+        selected.append({'id':account,'name':c['name'] or old.get(account,{}).get('name') or 'Conta '+str(account),'region':c['region'],'leaderboardRank':c['rank'],'builds':found})
+        break
+    time.sleep(0.2)
+if not selected:raise RuntimeError('Nenhum jogador elegível com build recente; snapshot anterior preservado')
+
+ids=','.join(str(s['id']) for s in selected)
 try:
     raw=get('players/rank?account_ids='+ids)
     if not isinstance(raw,list):raise ValueError('Ranks inválidos')
@@ -88,18 +138,16 @@ try:
 except Exception:ranks={};errors.append('ranks')
 end=int(time.time());start=end-30*86400
 try:
-    raw=get(f'players/hero-stats?account_ids={ids}&hero_ids=50&game_mode=normal&match_mode=ranked&min_unix_timestamp={start}&max_unix_timestamp={end}')
+    raw=get(f'players/hero-stats?account_ids={ids}&hero_ids={HERO}&game_mode=normal&match_mode=ranked&min_unix_timestamp={start}&max_unix_timestamp={end}')
     if not isinstance(raw,list):raise ValueError('Estatísticas inválidas')
-    stats={s['account_id']:s for s in raw if s.get('hero_id')==50}
+    stats={s['account_id']:s for s in raw if s.get('hero_id')==HERO}
 except Exception:stats={};errors.append('stats')
+
 players=[]
-for name,account in PLAYERS:
-    p=dict(old.get(account,{}));p.update(id=account,name=name);p['errors']=[]
-    try:
-        p['builds']=builds(get(f'builds?hero_id=50&author_id={account}&only_latest=true&limit=100'),account);p['buildsAt']=NOW
-    except Exception:
-        if not p.get('builds'):raise RuntimeError('Primeira coleta sem builds válidas: '+name)
-        p['errors'].append('builds')
+for position,s in enumerate(selected,1):
+    account=s['id']
+    p=dict(old.get(account,{}))
+    p.update(id=account,name=s['name'],position=position,region=s['region'],leaderboardRank=s['leaderboardRank'],builds=s['builds'],buildsAt=NOW,errors=[])
     rank=ranks.get(account)
     if rank and isinstance(rank.get('badge'),int) and 0<=rank['badge']<=116 and (rank['badge']==0 or 1<=rank['badge']%10<=6):
         p['rank']={'badge':rank['badge'],'tier':rank['badge']//10,'subrank':rank['badge']%10};p['rankAt']=NOW
@@ -107,8 +155,10 @@ for name,account in PLAYERS:
     stat=stats.get(account)
     if stat and isinstance(stat.get('matches_played'),int) and isinstance(stat.get('wins'),int) and 0<=stat['wins']<=stat['matches_played']:
         p['stats']={'matches':stat['matches_played'],'wins':stat['wins'],'from':start,'to':end};p['statsAt']=NOW
-    else:p['errors'].append('stats')
+    else:
+        p.pop('stats',None);p['errors'].append('stats')
     players.append(p)
+
 rank_names={str(i):n for i,n in enumerate(['Obscurus','Initiate','Seeker','Acolyte','Sentinel','Mystic','Ritualist','Emissary','Oracle','Phantom','Ascendant','Eternus'])}
 try:
     raw=get('assets/ranks?language=english')
@@ -116,13 +166,14 @@ try:
     for r in raw:
         if isinstance(r.get('tier'),int) and isinstance(r.get('name'),str):rank_names[str(r['tier'])]=r['name']
 except Exception:errors.append('rank_names');rank_names=previous.get('rankNames',rank_names)
-# Retain only items reachable from these builds, including all component/upgrade links.
+
 needed={str(i) for p in players for b in p['builds'] for g in b['groups'] for i in g['items']}
 while True:
     expanded=needed|{str(i) for key in needed if key in items for i in items[key]['components']+items[key]['upgrades']}
     if expanded==needed:break
     needed=expanded
-payload={'schema':1,'attemptAt':NOW,'assetsAt':assets_at,'errors':errors,'rankNames':rank_names,'players':players,'items':{k:v for k,v in items.items() if k in needed}}
+selection={'windowDays':WINDOW_DAYS,'cutoff':CUTOFF,'criterion':'Ranking de Pocket das regiões, ordenado por patente e posição; só contas com build de Pocket atualizada na janela.','candidatesChecked':checked,'selectedAt':NOW}
+payload={'schema':1,'attemptAt':NOW,'assetsAt':assets_at,'errors':errors,'rankNames':rank_names,'selection':selection,'players':players,'items':{k:v for k,v in items.items() if k in needed}}
 encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':'))
 if len(encoded)>3000000:raise ValueError('Snapshot acima do limite')
 temp=TARGET.with_suffix('.tmp');temp.write_text(encoded);temp.replace(TARGET)
@@ -130,4 +181,4 @@ index=ROOT/'index.html';html=index.read_text()
 if 'players-pocket.js' not in html:
     html=html.replace('</head>','<link rel="stylesheet" href="players-pocket.css"><script defer src="players-pocket.js"></script></head>')
     index.write_text(html)
-print(json.dumps({'players':len(players),'builds':sum(len(p['builds']) for p in players),'items':len(payload['items']),'preserved_sources':errors,'attemptAt':NOW}))
+print(json.dumps({'players':[(p['position'],p['name'],p['region'],len(p['builds'])) for p in players],'candidates_checked':checked,'items':len(payload['items']),'preserved_sources':errors,'attemptAt':NOW}))

@@ -1,0 +1,53 @@
+name: Aplicar Top 5 global de Pocket
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pocket-top5.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ajustar a página de Pocket
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path('players-pocket.js');s=p.read_text()
+          def rep(old,new):
+              global s
+              if new in s and old not in s:return
+              if s.count(old)!=1:sys.exit('Trecho nao encontrado: '+old[:70])
+              s=s.replace(old,new)
+          rep(r"""if(snapshot.schema!==1||snapshot.players?.length!==5||!snapshot.items||snapshot.players.some(p=>!p.builds?.length))return;data=snapshot;""",r"""if(snapshot.schema!==1||!snapshot.players?.length||!snapshot.items)return;const cutoff=Date.now()/1000-60*86400;snapshot.players=snapshot.players.map(p=>({...p,builds:(p.builds||[]).filter(b=>Number(b.updated)>=cutoff)})).filter(p=>p.builds.length);if(!snapshot.players.length)return;data=snapshot;""")
+          rep(r"""switchPlayer(217021090)}catch""",r"""switchPlayer(data.players[0].id)}catch""")
+          rep(r"""SELEÇÃO KOCMOCLOCK · POCKET</span>""",r"""'+E(player.position?'TOP '+player.position+' GLOBAL · POCKET':'SELEÇÃO DEADLOVE · POCKET')+'</span>""")
+          rep(r"""recomendação do Kocmoclock""",r"""recomendação do Deadlove""")
+          rep(r"""Seleção editorial de cinco contas, sem classificação mundial validada. A autoria""",r"""Top global de Pocket: jogadores dos rankings regionais do herói, ordenados por patente e posição, somente com builds atualizadas nos últimos 60 dias. A autoria""")
+          rep(r"""data.players.map(p=>[p.id,p.name])""",r"""data.players.map(p=>[p.id,(p.position?'#'+p.position+' ':'')+p.name])""")
+          if 'stages,title:optionName(g)' not in s:
+              old=r"""for(let n=0;n<3;n++)if(groups[n].length)choices.push({kind,stage:n,title:optionName(g),subtitle:stageNames[n],items:orderItems(groups[n])})"""
+              new=r"""if(kind==='alternatives'){const stages=[...new Set(g.items.map(id=>phaseOf(g,id)))].sort((a,b)=>a-b);if(stages.length)choices.push({kind,stage:stages[0],stages,title:optionName(g),subtitle:stages.map(n=>stageNames[n]).join(' / '),items:orderItems(g.items)})}else """+old
+              rep(old,new)
+              rep(r"""phaseFilter==='all'||phaseFilter===String(group.stage)||phaseFilter===group.kind""",r"""phaseFilter==='all'||(group.stages||[group.stage]).includes(Number(phaseFilter))||phaseFilter===group.kind""")
+          p.write_text(s)
+          PY
+      - name: Conferir sintaxe
+        run: node --check players-pocket.js
+      - name: Gravar na main
+        run: |
+          git add players-pocket.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: pagina de Pocket com Top 5 global e janela de 60 dias"
+          git push origin HEAD:main
