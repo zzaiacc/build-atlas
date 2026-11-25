@@ -1,0 +1,44 @@
+name: Ajustes de navegacao e guia de Pocket
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pocket-ajustes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Aplicar ajustes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text()
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:60])
+                  s=s.replace(old,new)
+              p.write_text(s)
+          patch('pocket.html',[(r"""<script defer src="hero-portal.js"></script>""",r"""<script defer src="hero-portal.js"></script><script defer src="hero-nav.js"></script>""")])
+          patch('players-pocket.js',[(r"""const editor=player.id===217021090&&build.id===794414?original.get(id):null""",r"""const editor=original.get(id)||null"""),(r"""Análise editorial anterior de SunnyDrive em revisão; não é atualizada automaticamente com as mecânicas. Não é fala do jogador.""",r"""Guia editorial do item para Pocket, em revisão; não é atualizado automaticamente com as mecânicas. Não é fala do jogador.""")])
+          PY
+      - name: Conferir sintaxe
+        run: node --check players-pocket.js
+      - name: Gravar na main
+        run: |
+          git add pocket.html players-pocket.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: seletor unico e guia de itens para todos os jogadores de Pocket"
+          git push origin HEAD:main
