@@ -2,6 +2,11 @@ import json,re
 from pathlib import Path
 ROOT=Path('.')
 perfis=[json.loads(f.read_text(encoding='utf-8')) for f in sorted((ROOT/'scripts'/'perfis').glob('h*.json'))]
+ov=ROOT/'scripts'/'perfis'/'temas.json'
+if ov.exists():
+    for k,v in json.loads(ov.read_text(encoding='utf-8')).items():
+        for p in perfis:
+            if str(p['id'])==str(k):p['tema'].update(v)
 css=ROOT/'hero-theme.css';s=css.read_text(encoding='utf-8')
 s=re.sub(r'/\* temas-heroi:inicio \*/.*?/\* temas-heroi:fim \*/\n','',s,flags=re.S)
 rows=[]
