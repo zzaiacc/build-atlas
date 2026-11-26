@@ -26,10 +26,22 @@ jobs:
           ref: main
       - name: Instalar Pillow
         run: pip install pillow
+      - name: Mover a arte para assets/heroes
+        run: |
+          mkdir -p assets/heroes
+          for f in scripts/novos/h*.json; do
+            id=$(basename "$f" .json); id=${id#h}
+            for e in png webp jpg jpeg; do
+              if [ -f "assets/$id.$e" ] && ! ls assets/heroes/$id.* >/dev/null 2>&1; then
+                git mv "assets/$id.$e" "assets/heroes/$id.$e"
+              fi
+            done
+          done
       - name: Criar os perfis com as cores da arte
         run: |
           for f in scripts/novos/h*.json; do
             id=$(basename "$f" .json); id=${id#h}
+            if [ -f "scripts/perfis/h$id.json" ]; then continue; fi
             python3 scripts/novo_heroi.py "$id" || exit 1
           done
       - name: Montar temas e lista de herois
@@ -40,7 +52,7 @@ jobs:
           python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('scripts/perfis/h*.json')+['scripts/herois-ativos.json']]"
       - name: Gravar na main
         run: |
-          git add -A -- scripts/perfis scripts/herois-ativos.json hero-theme.css hero-theme.js data/auditoria
+          git add -A -- assets/heroes scripts/perfis scripts/herois-ativos.json hero-theme.css hero-theme.js data/auditoria
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
