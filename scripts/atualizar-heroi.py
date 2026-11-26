@@ -73,14 +73,14 @@ def normalize(raw):
             items[str(component)]['upgrades'].append(item['id'])
     return items
 
-def builds(raw,account,hero_id):
+def builds(raw,account,hero_id,days=None):
     if not isinstance(raw,list):raise ValueError('Resposta de builds inválida')
     result=[]
     for entry in raw:
         b=entry.get('hero_build',{})
         if b.get('hero_id')!=hero_id or b.get('author_account_id')!=account or b.get('development_build'):continue
         updated=b.get('last_updated_timestamp')
-        if not isinstance(updated,(int,float)) or updated<int(time.time())-HERO_WINDOW.get(hero_id,WINDOW_DAYS)*86400:continue
+        if not isinstance(updated,(int,float)) or updated<int(time.time())-(days or HERO_WINDOW.get(hero_id,WINDOW_DAYS))*86400:continue
         groups=[{'name':str(g.get('name','Não informado')),'optional':bool(g.get('optional')),'items':[m['ability_id'] for m in g.get('mods',[]) if isinstance(m.get('ability_id'),int)]} for g in b.get('details',{}).get('mod_categories',[])]
         if not any(g['items'] for g in groups):continue
         if not isinstance(b.get('hero_build_id'),int):continue
@@ -198,6 +198,22 @@ def collect(hero,items,assets_at,asset_error,rank_names):
             pool.append({'id':account,'name':c['name'] or old.get(account,{}).get('name') or 'Conta '+str(account),'region':c['region'],'leaderboardRank':c['rank'],'badge':c['badge'],'builds':found})
             break
         time.sleep(0.3)
+    window=HERO_WINDOW.get(hid,WINDOW_DAYS)
+    if len(pool)<TOP:
+        try:
+            raw_c=get(f'builds?hero_id={hid}&sort_by=favorites&only_latest=true&limit=200')
+            have={q['id'] for q in pool}
+            for days in (365,730,3650):
+                if len(pool)>=TOP:break
+                for e in (raw_c if isinstance(raw_c,list) else []):
+                    if len(pool)>=TOP:break
+                    a=(e.get('hero_build') or {}).get('author_account_id')
+                    if not isinstance(a,int) or a<=0 or a in have:continue
+                    try:found=builds(raw_c,a,hid,days)
+                    except Exception:continue
+                    have.add(a);window=max(window,days)
+                    pool.append({'id':a,'name':old.get(a,{}).get('name') or 'Autor '+str(a),'region':'Comunidade','leaderboardRank':PER_REGION+1,'badge':0,'builds':found,'community':True})
+        except Exception as exc:print('Fallback da comunidade falhou:',exc)
     if not pool:raise RuntimeError(f'Nenhum jogador elegível de {hname} com build recente; snapshot anterior preservado')
     ids=','.join(str(s['id']) for s in pool)
     try:
@@ -225,13 +241,15 @@ def collect(hero,items,assets_at,asset_error,rank_names):
         s['badgeUsed']=badge;s['statsOk']=ok;s['matches']=matches;s['wins']=wins
         s['parts']={'rank':round(rank_score,3),'use':round(use_score,3),'win':round(win_score,3)}
         s['score']=round(W_RANK*rank_score+W_USE*use_score+W_WIN*win_score,4)
-    pool.sort(key=lambda s:(-s['score'],-s['badgeUsed'],s['leaderboardRank']))
+    pool.sort(key=lambda s:(bool(s.get('community')),-s['score'],-s['badgeUsed'],s['leaderboardRank']))
     selected=pool[:TOP]
     players=[]
     for position,s in enumerate(selected,1):
         account=s['id']
         p=dict(old.get(account,{}))
         p.update(id=account,name=s['name'],position=position,region=s['region'],leaderboardRank=s['leaderboardRank'],score=s['score'],scoreParts=s['parts'],builds=s['builds'],buildsAt=NOW,errors=[])
+        p['lowConfidence']=bool(s.get('community'))
+        if p['lowConfidence']:p['position']=None
         r=ranks.get(account)
         if r and valid_badge(r.get('badge')):
             p['rank']={'badge':r['badge'],'tier':r['badge']//10,'subrank':r['badge']%10};p['rankAt']=NOW
@@ -246,7 +264,7 @@ def collect(hero,items,assets_at,asset_error,rank_names):
         expanded=needed|{str(i) for key in needed if key in items for i in items[key]['components']+items[key]['upgrades']}
         if expanded==needed:break
         needed=expanded
-    selection={'windowDays':HERO_WINDOW.get(hid,WINDOW_DAYS),'statsDays':STATS_DAYS,'cutoff':CUTOFF,'candidatesChecked':checked,'poolSize':len(pool),'weights':{'rank':W_RANK,'use':W_USE,'win':W_WIN},'selectedAt':NOW}
+    selection={'windowDays':window,'statsDays':STATS_DAYS,'cutoff':CUTOFF,'candidatesChecked':checked,'poolSize':len(pool),'weights':{'rank':W_RANK,'use':W_USE,'win':W_WIN},'selectedAt':NOW,'communityFallback':sum(1 for s in selected if s.get('community'))}
     payload={'schema':1,'heroId':hid,'heroName':hname,'attemptAt':NOW,'assetsAt':assets_at,'errors':errors,'rankNames':rank_names,'selection':selection,'players':players,'items':{k:v for k,v in items.items() if k in needed}}
     encoded=json.dumps(payload,ensure_ascii=False,separators=(',',':'))
     if len(encoded)>3000000:raise ValueError('Snapshot acima do limite')
