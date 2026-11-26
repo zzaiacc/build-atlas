@@ -50,6 +50,7 @@ def fams(it):
                 continue
             if re.search(r'\bamp\b|amplif',lab):
                 out['AMP']=out.get('AMP',0)+1;continue
+            if 'charge' in lab and re.search(r'time|full|\bup\b',lab):continue
             for k,f in KEYS:
                 if k in lab:out[f]=out.get(f,0)+1;break
         for t in s.get('texts',[]):
