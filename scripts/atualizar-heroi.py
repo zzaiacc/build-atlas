@@ -3,6 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from perfis_herois import hero_guides, familias
 from guias_heroes import aplicar_novos
+from guias_manuais import aplicar_manuais
 
 ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
@@ -158,7 +159,7 @@ def write_guides(items):
     out={str(it['id']):{'blocks':guide_for(it,items,by_cat)} for it in items.values() if it.get('category') in CAT}
     if len(out)<50:raise ValueError('Poucos itens para guias')
     GUIDES.parent.mkdir(parents=True,exist_ok=True)
-    GUIDES.write_text(json.dumps({'schema':1,'generatedAt':NOW,'method':'automatico-catalogo','items':out,'heroes':aplicar_novos(hero_guides(items),items,PT)},ensure_ascii=False,separators=(',',':')))
+    GUIDES.write_text(json.dumps({'schema':1,'generatedAt':NOW,'method':'automatico-catalogo','items':out,'heroes':aplicar_manuais(aplicar_novos(hero_guides(items),items,PT))},ensure_ascii=False,separators=(',',':')))
     print('guias gerados:',len(out))
 
 def collect(hero,items,assets_at,asset_error,rank_names):
