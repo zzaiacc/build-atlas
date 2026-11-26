@@ -9,6 +9,9 @@
 .sk-variants button small{opacity:.8}
 @media(hover:hover){.sk-tabs button:hover,.sk-variants button:hover{border-color:var(--p);filter:brightness(1.1)}}
 @media(prefers-reduced-motion:reduce){.sk-tabs button,.sk-variants button{transition:none}}
+.sk-card header{padding-right:0;gap:10px}
+.sk-card header .sk-key{position:static;order:1;flex:none;margin-left:-2px}
+.sk-card header>div{order:2;min-width:0}
 @media(max-width:700px){
 .sk-order{padding:14px}
 .sk-order .sk-scroll,.sk-order .sk-legend{display:none}
