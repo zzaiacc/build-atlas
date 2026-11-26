@@ -39,6 +39,8 @@ jobs:
                 if ! ls assets/typography/$id.* >/dev/null 2>&1; then git mv "$f" "assets/typography/$b"; fi ;;
             esac
           done
+      - name: Corrigir letreiros com formato errado
+        run: python3 scripts/tipografia.py
       - name: Criar os perfis com as cores da arte
         run: |
           for f in scripts/novos/h*.json; do

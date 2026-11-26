@@ -1,6 +1,11 @@
 .hero-catalog{gap:24px 20px}
 .hero-choice{width:100%;min-width:0}
+.hero-choice .hc-chip{position:absolute;top:10px;left:10px;z-index:2;padding:3px 9px;font-size:10px;letter-spacing:.1em}
+.hero-choice .hc-body{gap:8px;padding:12px}
+.hero-choice .hc-cta{padding:7px 12px;font-size:13px}
 .hero-choice.has-face .hc-art{height:68%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.hero-choice.has-face .hc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero-choice.has-face .hc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;animation:face-in .35s ease both}
 .hero-choice.has-face:hover .hc-art img{transform:scale(1.04)}
+@keyframes face-in{from{opacity:0}}
 @media(max-width:480px){.hero-catalog{gap:18px 14px}.hero-choice{min-height:0}}
+@media(prefers-reduced-motion:reduce){.hero-choice.has-face .hc-art img{animation:none}}
