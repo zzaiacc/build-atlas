@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le o feed de noticias da Steam do Deadlock e registra quais herois aparecem em cada patch.
+"""Le o feed de noticias da Steam do Deadlock e registra o que mudou em cada patch (por heroi, geral e itens).
 Nao interpreta nem reescreve guias: so grava data/patches.json e data/auditoria/patches.log.
 """
 import html
@@ -20,8 +20,10 @@ LOG = ROOT / "data" / "auditoria" / "patches.log"
 HEROES = ROOT / "heroes.json"
 KEEP = 30
 MAXLINE = 300
-SECTIONS = {"general", "items", "heroes", "hero", "map", "misc", "bug fixes", "fixes",
+LIMIT = 60
+SECTIONS = {"general", "items", "item", "heroes", "hero", "map", "misc", "bug fixes", "fixes",
             "mid-boss", "midboss", "ranked", "ui", "audio", "neutrals", "troopers"}
+AREAS = {"general": "general", "items": "items", "item": "items"}
 
 
 def norm(s):
@@ -55,14 +57,19 @@ def clean_lines(text):
 
 def parse(lines, heroes):
     found = {}
+    general = []
+    items = []
     current = None
+    area = None
     for s in lines:
         key = norm(s.rstrip(":"))
         if key in heroes and len(s) <= 40:
             current = heroes[key]
+            area = None
             continue
         if (key in SECTIONS) or re.match(r"^\[.*\]$", s):
             current = None
+            area = AREAS.get(key)
             continue
         m = re.match(r"^([^:]{2,30}):\s*(.+)$", s)
         if m and norm(m.group(1)) in heroes:
@@ -70,13 +77,17 @@ def parse(lines, heroes):
             continue
         if current:
             found.setdefault(current, []).append(s[:MAXLINE])
-    return found
+        elif area == "general" and len(general) < LIMIT:
+            general.append(s[:MAXLINE])
+        elif area == "items" and len(items) < LIMIT:
+            items.append(s[:MAXLINE])
+    return found, general, items
 
 
 def main():
     heroes = load_heroes()
     try:
-        items = fetch()
+        news = fetch()
     except Exception as e:
         print(f"Feed indisponivel, nada alterado: {e}")
         return 0
@@ -86,18 +97,24 @@ def main():
         for p in json.loads(OUT.read_text(encoding="utf-8")).get("patches", []):
             old[p["id"]] = p
 
-    for it in items:
+    for it in news:
         title = it.get("title", "")
         if not re.search(r"update|patch|hotfix", title, re.I):
             continue
         pid = str(it["gid"])
-        old[pid] = {
+        found, general, items = parse(clean_lines(it.get("contents", "")), heroes)
+        entry = {
             "id": pid,
             "title": title,
             "date": int(it["date"]),
             "url": it.get("url", ""),
-            "heroes": parse(clean_lines(it.get("contents", "")), heroes),
+            "heroes": found,
         }
+        if general:
+            entry["general"] = general
+        if items:
+            entry["items"] = items
+        old[pid] = entry
 
     patches = sorted(old.values(), key=lambda p: p["date"], reverse=True)[:KEEP]
     last = {}
@@ -115,7 +132,8 @@ def main():
     log = [f"Patches guardados: {len(patches)}"]
     for p in patches:
         names = ", ".join(sorted(p["heroes"])) or "nenhum heroi detectado"
-        log.append(f"{p['id']} | {p['title']} | {names}")
+        extra = f" | geral {len(p.get('general', []))} linhas, itens {len(p.get('items', []))} linhas"
+        log.append(f"{p['id']} | {p['title']} | {names}{extra}")
     LOG.parent.mkdir(parents=True, exist_ok=True)
     LOG.write_text("\n".join(log) + "\n", encoding="utf-8")
     return 0
