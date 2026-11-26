@@ -1,13 +1,13 @@
-11.png: recortada, miniatura 528x520
-15.png: arte com fundo, sem miniatura
-16.png: arte com fundo, sem miniatura
-50.png: arte com fundo, sem miniatura
-6.png: arte com fundo, sem miniatura
-64.png: arte com fundo, sem miniatura
-69.png: arte com fundo, sem miniatura
-72.png: arte com fundo, sem miniatura
-76.png: arte com fundo, sem miniatura
-77.png: arte com fundo, sem miniatura
-78.png: recortada, miniatura 525x520
-81.png: recortada, miniatura 583x520
-88.png: recortada, miniatura 591x520
+11.png: figura recortada, recorte 997px de 1024x997
+15.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+16.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+50.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+6.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+64.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+69.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+72.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+76.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+77.png: FALHA module 'cv2' has no attribute 'CascadeClassifier'
+78.png: figura recortada, recorte 1007px de 1024x1007
+81.png: figura recortada, recorte 1096px de 1280x1096
+88.png: figura recortada, recorte 884px de 1024x884
