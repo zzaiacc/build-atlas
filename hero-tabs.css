@@ -1,6 +1,9 @@
 .tab-hide{display:none!important}
 .hero-tabs{display:none}
-body.has-tabs .hero-tabs{display:flex;gap:8px;position:sticky;top:0;z-index:30;margin:14px -4px 16px;padding:8px 4px;background:#101918f2;border-bottom:1px solid #384845;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.hero-tabs button{flex:1 0 auto;min-height:44px;padding:0 16px;border:1px solid #384845;border-radius:10px;background:#17211c;color:#cfd6c8;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
-.hero-tabs button[aria-selected=true]{background:#22372f;color:#fff;border-color:var(--hp,#e8c589);box-shadow:inset 0 -3px 0 var(--hp,#e8c589)}
+body.has-tabs .hero-tabs{display:flex;gap:8px;position:sticky;top:0;z-index:30;margin:14px 0 16px;padding:10px 0;background:color-mix(in srgb,var(--hbg,#101918) 94%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid color-mix(in srgb,var(--hp,#e8c589) 28%,transparent);overflow-x:auto;scrollbar-width:none}
+.hero-tabs::-webkit-scrollbar{display:none}
+.hero-tabs button{flex:1 0 auto;min-height:46px;padding:0 16px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--hp,#e8c589) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--hp,#e8c589) 22%,var(--hs2,#1f2c26)),color-mix(in srgb,var(--hp,#e8c589) 8%,var(--hbg,#101918)));color:#f3efdc;font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;box-shadow:0 2px 0 #0009;transition:transform .12s,box-shadow .15s,background .15s,border-color .15s}
+.hero-tabs button:active{transform:translateY(1px);box-shadow:none}
+.hero-tabs button[aria-selected=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--hp,#e8c589) 86%,#fff),var(--hp,#e8c589));border-color:var(--hp,#e8c589);color:var(--tab-on,#0b0f0d);box-shadow:0 0 0 3px color-mix(in srgb,var(--hp,#e8c589) 25%,transparent),0 6px 16px color-mix(in srgb,var(--hp,#e8c589) 28%,transparent)}
 .hero-tabs button:focus-visible{outline:3px solid var(--ha,#e8c589);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.hero-tabs button{transition:none}}

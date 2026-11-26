@@ -4,6 +4,12 @@ const EN=!!(window.I18N&&window.I18N.lang==='en');
 const L=EN?{bd:'Builds',sk:'Abilities',up:'Upgrade order',nav:'Page sections'}:{bd:'Builds',sk:'Habilidades',up:'Ordem de upgrade',nav:'Seções da página'};
 const mq=matchMedia('(max-width:700px)');
 let cur='bd',bar=null,key='',timer=0;
+function onColor(){
+  const v=getComputedStyle(document.documentElement).getPropertyValue('--hp').trim(),m=/^#([0-9a-f]{6})$/i.exec(v);
+  if(!m)return '#0b0f0d';
+  const n=parseInt(m[1],16),f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)},l=.2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255);
+  return 1.05/(l+.05)>(l+.05)/.055?'#ffffff':'#0b0f0d';
+}
 function panels(){
   const sk=document.querySelector('.hero-skills'),bd=document.querySelector('.multi-pocket'),list=[];
   if(bd)list.push({id:'bd',label:L.bd,els:[bd]});
@@ -26,7 +32,7 @@ function apply(){
   list.forEach(p=>p.els.forEach(e=>e.classList.toggle('tab-hide',p.id!==cur)));
   if(sk)sk.classList.toggle('tab-hide',cur==='bd');
   const first=sk&&bd?(sk.compareDocumentPosition(bd)&Node.DOCUMENT_POSITION_FOLLOWING?sk:bd):(sk||bd);
-  if(!bar){bar=document.createElement('div');bar.className='hero-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',L.nav)}
+  if(!bar){bar=document.createElement('div');bar.className='hero-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',L.nav);bar.style.setProperty('--tab-on',onColor())}
   if(bar.nextElementSibling!==first)first.before(bar);
   const k=list.map(p=>p.id).join()+'|'+cur;
   if(k!==key){

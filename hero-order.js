@@ -3,9 +3,11 @@ if(document.body.dataset.portal!=='hero')return;
 const EN=!!(window.I18N&&window.I18N.lang==='en');
 const S=EN?{unlock:'Unlock',up:'Upgrade',aria:'Upgrade order, step by step'}:{unlock:'Desbloqueio',up:'Upgrade',aria:'Ordem de upgrade, passo a passo'};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function centre(box){const b=box.querySelector('[aria-pressed=true]');if(b&&box.clientWidth)box.scrollLeft=b.offsetLeft-(box.clientWidth-b.offsetWidth)/2}
 function build(order){
   if(order.querySelector('.sk-steps'))return;
   const grid=order.querySelector('.sk-grid');if(!grid)return;
+  order.querySelectorAll('.sk-tabs,.sk-variants').forEach(centre);
   const cols=Number(grid.style.getPropertyValue('--cols'))||16;
   const k=[...grid.children];let i=1+cols;const rows=[];
   while(i<k.length&&k[i].classList.contains('sk-rowname')){rows.push({n:k[i],c:k.slice(i+1,i+1+cols)});i+=1+cols}
