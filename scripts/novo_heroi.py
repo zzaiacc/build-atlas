@@ -1,11 +1,14 @@
-# Cria scripts/perfis/h<ID>.json de um heroi novo: cores do tema tiradas da arte (assets/heroes/<ID>.png) e pesos/textos de scripts/novos/h<ID>.json.
+# Cria scripts/perfis/h<ID>.json de um heroi novo: cores do tema tiradas da arte (assets/heroes/<ID>.*) e pesos/textos de scripts/novos/h<ID>.json.
 import colorsys, json, sys
 from pathlib import Path
 from PIL import Image
 
 hid = sys.argv[1]
 spec = json.loads(Path('scripts/novos/h%s.json' % hid).read_text(encoding='utf-8'))
-im = Image.open('assets/heroes/%s.png' % hid).convert('RGBA'); im.thumbnail((128, 128))
+art = next((p for e in ('png', 'webp', 'jpg', 'jpeg') for p in [Path('assets/heroes/%s.%s' % (hid, e))] if p.exists()), None)
+if art is None:
+    raise SystemExit('Arte nao encontrada em assets/heroes/%s.*' % hid)
+im = Image.open(art).convert('RGBA'); im.thumbnail((128, 128))
 
 def hexa(h, s, v):
     r, g, b = colorsys.hsv_to_rgb(h % 1.0, max(0, min(1, s)), max(0, min(1, v)))
