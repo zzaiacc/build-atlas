@@ -1,5 +1,3 @@
-Abrams: FALHA analytics/ability-order-stats?hero_id=6&min_matches=30&min_unix_timestamp=1787896825: HTTP Error 504: Gateway Timeout
-Apollo: FALHA analytics/ability-order-stats?hero_id=77&min_matches=30&min_unix_timestamp=1787896825: HTTP Error 504: Gateway Timeout
 Baba: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Bebop: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Billy: 4 habilidades, padrao sim, jogadores com ordem 0/0
@@ -42,3 +40,5 @@ Vyper: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Warden: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Wraith: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Yamato: 4 habilidades, padrao sim, jogadores com ordem 0/0
+Abrams: 4 habilidades, padrao sim (90 dias), jogadores com ordem 5/5
+Apollo: 4 habilidades, padrao sim (90 dias), jogadores com ordem 5/5
