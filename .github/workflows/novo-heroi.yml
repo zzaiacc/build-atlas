@@ -64,5 +64,7 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Gerar miniaturas das artes
+        run: gh workflow run heroi-miniaturas.yml --ref main
       - name: Coletar Top 5 e builds
         run: gh workflow run herois-diario.yml --ref main
