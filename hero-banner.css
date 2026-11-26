@@ -1,16 +1,14 @@
-.dl-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(300px,40vw,500px);background:radial-gradient(70% 120% at 85% 20%,var(--hwash,#4ade8026),transparent 60%),var(--hbg,#101918);border-bottom:1px solid var(--hl2,#59695e)}
-.dl-banner__bg{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:70% 28%;opacity:0;transition:opacity .6s}
+.dl-banner{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(300px,38vw,480px);margin-top:14px;background:var(--hbg,#101918);border-bottom:1px solid var(--hl2,#2a4a37)}
+.dl-banner__bg{position:absolute;z-index:-2;top:0;right:0;width:68%;height:100%;object-fit:cover;object-position:60% 30%;opacity:0;transition:opacity .6s;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28%);mask-image:linear-gradient(90deg,transparent 0,#000 28%)}
 .dl-banner.has-art .dl-banner__bg{opacity:1}
-.dl-banner:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,var(--hbg,#101918) 2%,transparent 68%)}
-.dl-banner:after{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;z-index:-1;background:linear-gradient(0deg,var(--hbg,#101918),transparent)}
-.dl-banner__inner{width:100%;max-width:1240px;margin:0 auto;padding:56px 24px 64px}
-.dl-eyebrow{display:block;color:var(--ha,#e8c589);font-size:11px;letter-spacing:.3em}
-.dl-mark{display:inline-flex;flex-direction:column;align-items:center;margin:14px 0 10px;color:var(--hp,#e8c589)}
-.dl-emblem{width:clamp(34px,5vw,54px);height:auto;margin-bottom:8px;filter:drop-shadow(0 0 10px var(--hl2,#e8c58985))}
-.dl-banner h1{margin:0;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;font-weight:800;font-size:clamp(44px,9vw,112px);line-height:1;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;background:linear-gradient(180deg,#fffaf0 0%,#f2e4bd 52%,#b8a06a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px #000b)}
-.dl-rule{display:block;position:relative;width:100%;height:2px;margin-top:12px;background:linear-gradient(90deg,transparent,var(--ha,#e8c589) 20%,var(--ha,#e8c589) 80%,transparent)}
-.dl-rule:after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;background:var(--ha,#e8c589);transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 4px var(--hbg,#101918)}
-.dl-banner p{margin:12px 0;color:#e7e3d3;font-size:15px;max-width:520px;text-shadow:0 1px 8px #000}
+.dl-banner:after{content:'';position:absolute;left:0;right:0;bottom:0;height:30%;z-index:-1;background:linear-gradient(0deg,var(--hbg,#101918),transparent)}
+.dl-banner__inner{width:100%;max-width:1240px;margin:0 auto;padding:44px 24px 48px}
+.dl-text{max-width:min(440px,42%)}
+.dl-eyebrow{display:block;color:var(--ha,#e8c589);font-size:10px;letter-spacing:.18em}
+.dl-banner h1{margin:10px 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(52px,9vw,120px);line-height:.95;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 18px #000a}
+.dl-banner h1.has-typo{font-size:0;line-height:0;text-shadow:none}
+.dl-name-img{display:block;height:clamp(70px,15vw,190px);width:auto;max-width:100%;filter:drop-shadow(0 4px 14px #000a)}
+.dl-banner p{margin:10px 0 12px;color:#ece8da;font-size:13px;text-shadow:0 1px 8px #000}
 .dl-badge{display:inline-block;border:1px solid var(--ha,#85724e);color:var(--ha,#e8c589);padding:4px 9px;border-radius:5px;font-size:12px;background:#0006}
-@media(max-width:600px){.dl-banner{min-height:300px;align-items:flex-end}.dl-banner__inner{padding:40px 14px 30px}.dl-banner:before{background:linear-gradient(0deg,var(--hbg,#101918) 12%,transparent 85%)}.dl-banner h1{letter-spacing:.12em;padding-left:.12em}.dl-banner__bg{object-position:72% 20%}}
+@media(max-width:700px){.dl-banner{min-height:340px;align-items:flex-end}.dl-banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--hbg,#101918) 12%,transparent 90%)}.dl-banner__bg{width:100%;object-position:70% 15%;-webkit-mask-image:none;mask-image:none}.dl-banner__inner{padding:40px 14px 28px}.dl-text{max-width:none}}
 @media(prefers-reduced-motion:reduce){.dl-banner__bg{transition:none}}
