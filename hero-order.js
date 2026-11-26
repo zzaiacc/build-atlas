@@ -32,6 +32,12 @@ function build(order){
   (order.querySelector('.sk-scroll')||grid).after(ol);
 }
 const run=()=>document.querySelectorAll('.sk-order').forEach(build);
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.sk-tabs button,.sk-variants button');if(!b)return;
+  const o=b.closest('.sk-order');if(!o)return;
+  o.style.minHeight=o.offsetHeight+'px';
+  setTimeout(()=>{o.style.minHeight=''},500);
+},true);
 let timer=0;
 new MutationObserver(()=>{clearTimeout(timer);timer=setTimeout(run,60)}).observe(document.querySelector('.portal-main')||document.body,{childList:true,subtree:true});
 run();
