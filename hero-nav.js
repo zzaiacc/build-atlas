@@ -3,7 +3,7 @@
 const page=document.body.dataset.portal;
 if(page!=='hero'&&page!=='pocket')return;
 const READY=new Set(window.__readyHeroes||[50,81]);
-const route=id=>Number(id)===50?'pocket.html':'hero.html?hero='+encodeURIComponent(id);
+const route=id=>'hero.html?hero='+encodeURIComponent(id);
 const raw=new URLSearchParams(location.search).get('hero');
 const current=page==='pocket'?50:(raw&&/^[0-9]+$/.test(raw)?Number(raw):null);
 const key=x=>String(x).normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'');
