@@ -89,3 +89,11 @@ html body .multi-pocket .tile:hover,html body .multi-pocket .tile:focus-visible{
 .multi-pocket .tile .tile-foot .souls{font-size:13px}
 @media(max-width:480px){.multi-pocket .tile .tile-art{height:108px}.multi-pocket .tile .tile-art::before{width:88px;height:88px}.multi-pocket .tile .tile-art img{width:70px;height:70px}.multi-pocket .tile strong{font-size:11px;margin:8px 10px 10px}.multi-pocket .tile .tile-foot{margin:auto 10px 0}}
 /* itens-valor-2:fim */
+/* head-stats:inicio */
+.multi-pocket .head-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.multi-pocket .head-stat{min-width:96px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--hbg,#101614) 55%,transparent);border:1px solid var(--hl,#ffffff22)}
+.multi-pocket .head-stat b{display:block;font-size:20px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.multi-pocket .head-stat span{display:block;margin-top:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ha,#d6bf81)}
+.multi-pocket .head-stats-empty{margin:14px 0 0;font-size:12px;color:var(--muted,#aeb9a6)}
+@media(max-width:480px){.multi-pocket .head-stat{flex:1 1 0;min-width:0;padding:9px 10px}.multi-pocket .head-stat b{font-size:17px}}
+/* head-stats:fim */
