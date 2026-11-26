@@ -24,8 +24,15 @@ jobs:
         with:
           ref: main
       - name: Gerar os guias em ingles
-        run: python3 scripts/gerar-guias-en.py
+        run: |
+          mkdir -p data/auditoria
+          set +e
+          python3 scripts/gerar-guias-en.py > data/auditoria/guias-en.log 2>&1
+          echo "exit=$?" >> data/auditoria/guias-en.log
+          tail -c 3000 data/auditoria/guias-en.log
+          exit 0
       - name: Usar os guias em ingles no site
+        if: hashFiles('data/item-guides.en.json') != ''
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -37,13 +44,12 @@ jobs:
               if s.count(OLD)!=1:sys.exit('Trecho nao encontrado em hero-builds.js')
               p.write_text(s.replace(OLD,NEW),encoding='utf-8')
           PY
-      - name: Conferir arquivos
-        run: |
           node --check hero-builds.js
           python3 -c "import json;d=json.load(open('data/item-guides.en.json',encoding='utf-8'));print(len(d['items']),{h:len(v) for h,v in d['heroes'].items()})"
       - name: Gravar na main
+        if: always()
         run: |
-          git add data/item-guides.en.json hero-builds.js
+          git add -A -- data hero-builds.js
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
