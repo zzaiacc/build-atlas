@@ -1,9 +1,5 @@
 .hero-catalog{gap:24px 20px}
-.hero-choice.has-pop{overflow:visible}
-.hero-choice.has-pop:before,.hero-choice.has-pop:after{border-radius:inherit}
-.hero-choice.has-pop .hc-art{display:none}
-.hero-choice.has-pop .hc-body{position:relative;z-index:2}
-.hc-pop{position:absolute;left:50%;bottom:28%;height:78%;width:auto;max-width:120%;object-fit:contain;transform:translateX(-50%);transform-origin:50% 100%;z-index:1;pointer-events:none;filter:drop-shadow(0 12px 14px #000a);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.hero-choice:hover .hc-pop,.hero-choice:focus-visible .hc-pop{transform:translateX(-50%) translateY(-6px) scale(1.05)}
+.hero-choice.has-face .hc-art{height:68%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.hero-choice.has-face .hc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.hero-choice.has-face:hover .hc-art img{transform:scale(1.04)}
 @media(max-width:480px){.hero-catalog{gap:16px 12px}}
-@media(prefers-reduced-motion:reduce){.hc-pop{transition:none}.hero-choice:hover .hc-pop,.hero-choice:focus-visible .hc-pop{transform:translateX(-50%)}}
