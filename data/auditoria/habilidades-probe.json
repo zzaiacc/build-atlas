@@ -1,0 +1,195 @@
+{
+ "generatedAt": 1795671938,
+ "hero": {
+  "keys": [
+   "assigned_players_only",
+   "class_name",
+   "colors",
+   "complexity",
+   "cost_bonuses",
+   "description",
+   "development_state",
+   "disabled",
+   "gender",
+   "gun_tag",
+   "hero_stats_ui",
+   "hero_type",
+   "hideout_rich_presence",
+   "id",
+   "images",
+   "in_development",
+   "item_draft_bucketing",
+   "item_slot_info",
+   "items",
+   "level_info",
+   "limited_testing",
+   "models",
+   "name",
+   "needs_testing",
+   "physics",
+   "player_selectable",
+   "popular_items",
+   "prerelease_only",
+   "purchase_bonuses",
+   "scaling_stats",
+   "search_name",
+   "shop_stat_display",
+   "skin",
+   "standard_level_up_upgrades",
+   "starting_stats",
+   "stats_display",
+   "tags"
+  ],
+  "items": {
+   "weapon_primary": "citadel_weapon_bebop_set",
+   "weapon_melee": "citadel_ability_melee_bebop",
+   "ability_mantle": "citadel_ability_mantle",
+   "ability_jump": "citadel_ability_jump",
+   "ability_slide": "citadel_ability_slide",
+   "ability_zip_line": "citadel_ability_zip_line",
+   "ability_zip_line_boost": "citadel_ability_zipline_boost",
+   "ability_climb_rope": "citadel_ability_climb_rope",
+   "ability_innate1": "citadel_ability_dash",
+   "ability_innate2": "citadel_ability_sprint",
+   "ability_innate3": "citadel_ability_melee_parry",
+   "signature1": "citadel_ability_uppercut",
+   "signature2": "citadel_ability_sticky_bomb",
+   "signature3": "citadel_ability_hook",
+   "signature4": "citadel_ability_bebop_laser_beam"
+  },
+  "recommended_ability_order": null,
+  "status": 200
+ },
+ "types_seen": [
+  "ability",
+  "upgrade",
+  "weapon"
+ ],
+ "abilities": [
+  {
+   "class_name": "citadel_ability_uppercut",
+   "found": true,
+   "keys": [
+    "ability_type",
+    "behaviours",
+    "boss_damage_scale",
+    "class_name",
+    "description",
+    "hero",
+    "heroes",
+    "id",
+    "image",
+    "image_webp",
+    "name",
+    "properties",
+    "start_trained",
+    "tooltip_details",
+    "type",
+    "update_time",
+    "upgrades",
+    "weapon_info"
+   ],
+   "sample": "{\"type\": \"ability\", \"id\": 3089858203, \"class_name\": \"citadel_ability_uppercut\", \"name\": \"Exploding Uppercut\", \"start_trained\": false, \"image\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_uppercut.png\", \"image_webp\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_uppercut.webp\", \"hero\": 15, \"heroes\": [15], \"update_time\": 1693505809, \"properties\": {\"MeleeHalfAngle\": {\"value\": \"60\"}, \"MeleeAttackLength\": {\"value\": \"6m\", \"css_class\": \"distance\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"MeleeAttackLength_scale_function\", \"specific_stat_scale_type\": \"EMeleeRange\"}, \"postfix\": \"m\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/range.svg\"}, \"AbilityCooldown\": {\"value\": 22.0, \"can_set_token_override\": true, \"css_class\": \"cooldown\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCooldown_scale_function\", \"specific_stat_scale_type\": \"ETechCooldown\"}, \"label\": \"Cooldown\", \"postfix\": \"s\", \"postvalue_label\": \"Cooldown\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg\"}, \"AbilityDuration\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"duration\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityDuration_scale_function\", \"specific_stat_scale_type\": \"ETechDuration\"}, \"label\": \"Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Duration\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg\"}, \"AbilityCastRange\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"range\", \"display_units\": \"EDisplayUnit_Meters\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCastRange_scale_function\", \"specific_stat_scale_type\": \"ETechRange\"}, \"label\": \"Cast Range\", \"postfix\": \"m\", \"postvalue_label\": \"Cast Range\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg\"}, \"AbilityUnitTargetLimit\": {\"value\": \"1\", \"can_set_token_override\": true}, \"AbilityCastDelay\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"label\": \"Cast Delay\", \"postfix\": \"s\", \"postvalue_label\": \"Cast Delay\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png\"}, ...[cortado]"
+  },
+  {
+   "class_name": "citadel_ability_sticky_bomb",
+   "found": true,
+   "keys": [
+    "ability_type",
+    "behaviours",
+    "boss_damage_scale",
+    "class_name",
+    "description",
+    "hero",
+    "heroes",
+    "id",
+    "image",
+    "image_webp",
+    "name",
+    "properties",
+    "start_trained",
+    "tooltip_details",
+    "type",
+    "update_time",
+    "upgrades",
+    "weapon_info"
+   ],
+   "sample": "{\"type\": \"ability\", \"id\": 2521902222, \"class_name\": \"citadel_ability_sticky_bomb\", \"name\": \"Sticky Bomb\", \"start_trained\": false, \"image\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_sticky_bomb.png\", \"image_webp\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_sticky_bomb.webp\", \"hero\": 15, \"heroes\": [15], \"update_time\": 1693505809, \"properties\": {\"AbilityCooldown\": {\"value\": 18.0, \"can_set_token_override\": true, \"css_class\": \"cooldown\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCooldown_scale_function\", \"specific_stat_scale_type\": \"ETechCooldown\"}, \"label\": \"Cooldown\", \"postfix\": \"s\", \"postvalue_label\": \"Cooldown\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg\"}, \"AbilityDuration\": {\"value\": \"3.5\", \"can_set_token_override\": true, \"css_class\": \"duration\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityDuration_scale_function\", \"specific_stat_scale_type\": \"ETechDuration\"}, \"label\": \"Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Duration\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg\"}, \"AbilityCastRange\": {\"value\": \"6m\", \"can_set_token_override\": true, \"css_class\": \"range\", \"display_units\": \"EDisplayUnit_Meters\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCastRange_scale_function\", \"specific_stat_scale_type\": \"ETechRange\"}, \"label\": \"Cast Range\", \"postfix\": \"m\", \"postvalue_label\": \"Cast Range\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg\"}, \"AbilityUnitTargetLimit\": {\"value\": \"1\", \"can_set_token_override\": true}, \"AbilityCastDelay\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"label\": \"Cast Delay\", \"postfix\": \"s\", \"postvalue_label\": \"Cast Delay\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png\"}, \"AbilityChannelTime\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_multi_stats\", \"subclass_name\": \"scale_duration\", \"scaling_stats\": [\"EChannelDuration\", \"ETechDuration\"]}, \"label\": \"Channel Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Channel Duration\", \"icon\": \"https:/...[cortado]"
+  },
+  {
+   "class_name": "citadel_ability_hook",
+   "found": true,
+   "keys": [
+    "ability_type",
+    "behaviours",
+    "boss_damage_scale",
+    "class_name",
+    "description",
+    "hero",
+    "heroes",
+    "id",
+    "image",
+    "image_webp",
+    "name",
+    "properties",
+    "start_trained",
+    "tooltip_details",
+    "type",
+    "update_time",
+    "upgrades",
+    "weapon_info"
+   ],
+   "sample": "{\"type\": \"ability\", \"id\": 1928108461, \"class_name\": \"citadel_ability_hook\", \"name\": \"Grapple Arm\", \"start_trained\": false, \"image\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hook.png\", \"image_webp\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hook.webp\", \"hero\": 15, \"heroes\": [15], \"update_time\": 1693505809, \"properties\": {\"AbilityCooldown\": {\"value\": 23.0, \"can_set_token_override\": true, \"css_class\": \"cooldown\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCooldown_scale_function\", \"specific_stat_scale_type\": \"ETechCooldown\"}, \"label\": \"Cooldown\", \"postfix\": \"s\", \"postvalue_label\": \"Cooldown\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg\"}, \"AbilityDuration\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"duration\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityDuration_scale_function\", \"specific_stat_scale_type\": \"ETechDuration\"}, \"label\": \"Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Duration\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg\"}, \"AbilityCastRange\": {\"value\": \"30m\", \"can_set_token_override\": true, \"css_class\": \"range\", \"display_units\": \"EDisplayUnit_Meters\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCastRange_scale_function\", \"specific_stat_scale_type\": \"ETechRange\"}, \"label\": \"Cast Range\", \"postfix\": \"m\", \"postvalue_label\": \"Cast Range\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg\"}, \"AbilityUnitTargetLimit\": {\"value\": \"1\", \"can_set_token_override\": true}, \"AbilityCastDelay\": {\"value\": \"0.1\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"label\": \"Cast Delay\", \"postfix\": \"s\", \"postvalue_label\": \"Cast Delay\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png\"}, \"AbilityChannelTime\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_multi_stats\", \"subclass_name\": \"scale_duration\", \"scaling_stats\": [\"EChannelDuration\", \"ETechDuration\"]}, \"label\": \"Channel Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Channel Duration\", \"icon\": \"https://assets-bucket.deadl...[cortado]"
+  },
+  {
+   "class_name": "citadel_ability_bebop_laser_beam",
+   "found": true,
+   "keys": [
+    "ability_type",
+    "behaviours",
+    "boss_damage_scale",
+    "class_name",
+    "description",
+    "hero",
+    "heroes",
+    "id",
+    "image",
+    "image_webp",
+    "name",
+    "properties",
+    "start_trained",
+    "tooltip_details",
+    "type",
+    "update_time",
+    "upgrades",
+    "weapon_info"
+   ],
+   "sample": "{\"type\": \"ability\", \"id\": 3832675871, \"class_name\": \"citadel_ability_bebop_laser_beam\", \"name\": \"Hyper Beam\", \"start_trained\": false, \"image\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hyper_beam.png\", \"image_webp\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/abilities/bebop/bebop_hyper_beam.webp\", \"hero\": 15, \"heroes\": [15], \"update_time\": 1693505809, \"properties\": {\"AbilityCooldown\": {\"value\": 120.0, \"can_set_token_override\": true, \"css_class\": \"cooldown\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCooldown_scale_function\", \"specific_stat_scale_type\": \"ETechCooldown\"}, \"label\": \"Cooldown\", \"postfix\": \"s\", \"postvalue_label\": \"Cooldown\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/cooldown.svg\"}, \"AbilityDuration\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"duration\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityDuration_scale_function\", \"specific_stat_scale_type\": \"ETechDuration\"}, \"label\": \"Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Duration\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/icons/properties/duration.svg\"}, \"AbilityCastRange\": {\"value\": \"0\", \"can_set_token_override\": true, \"css_class\": \"range\", \"display_units\": \"EDisplayUnit_Meters\", \"scale_function\": {\"class_name\": \"scale_function_single_stat\", \"subclass_name\": \"AbilityCastRange_scale_function\", \"specific_stat_scale_type\": \"ETechRange\"}, \"label\": \"Cast Range\", \"postfix\": \"m\", \"postvalue_label\": \"Cast Range\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/icons/upgrades/property_range.svg\"}, \"AbilityUnitTargetLimit\": {\"value\": \"1\", \"can_set_token_override\": true}, \"AbilityCastDelay\": {\"value\": \"1.0\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"label\": \"Cast Delay\", \"postfix\": \"s\", \"postvalue_label\": \"Cast Delay\", \"icon\": \"https://assets-bucket.deadlock-api.com/assets-api-res/images/upgrades/property_cast.png\"}, \"AbilityChannelTime\": {\"value\": \"11\", \"street_brawl_value\": \"6\", \"can_set_token_override\": true, \"css_class\": \"cast\", \"disable_value\": \"0\", \"scale_function\": {\"class_name\": \"scale_function_multi_stats\", \"subclass_name\": \"scale_duration\", \"scaling_stats\": [\"EChannelDuration\", \"ETechDuration\"]}, \"label\": \"Channel Duration\", \"postfix\": \"s\", \"postvalue_label\": \"Chann...[cortado]"
+  }
+ ],
+ "default_order": {
+  "status": 200,
+  "count": 14977,
+  "sample": "[{\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 1928108461, 1928108461, 1928108461, 3832675871, 3832675871, 3832675871, 2521902222, 3089858203], \"avg_upgrade_times_s\": [13.272993087066812, 61.83797530449825, 108.02274619659582, 207.97192226016125, 269.714026606079, 332.1544469330717, 381.8104333008449, 442.89280112569145, 541.720616806625, 776.3743569552112, 836.1694410916109, 940.456595687001, 1225.4777992215688, 1657.724128137768, 1872.9374866872786], \"wins\": 80036, \"losses\": 74891, \"matches\": 154927, \"players\": 58507, \"total_kills\": 1145591, \"total_deaths\": 1198181, \"total_assists\": 2156901}, {\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 1928108461, 1928108461, 3089858203, 3089858203, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [13.854624472573839, 63.19466666666667, 108.88343459915612, 210.41332489451477, 272.95935021097046, 336.2557130801688, 383.6265400843882, 446.4341687763713, 546.231282700422, 650.1798227848101, 890.2077130801688, 1172.3591392405062, 1578.2086835443038, 1679.5281603375527, 1898.9004050632911], \"wins\": 60669, \"losses\": 57831, \"matches\": 118500, \"players\": 54705, \"total_kills\": 899818, \"total_deaths\": 961134, \"total_assists\": 1679802}, {\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 1928108461, 1928108461, 1928108461, 3832675871, 3832675871, 3832675871, 2521902222, 3089858203, 3089858203], \"avg_upgrade_times_s\": [13.044963576990705, 61.75731841632369, 107.62321024868123, 206.53232662840801, 267.4065754642243, 328.85364133480186, 378.0305489536838, 438.73330048499605, 536.9744266032887, 766.4497420439395, 825.1711881436825, 926.7346917086932, 1205.8501053079049, 1626...[cortado]"
+ },
+ "player_orders": [
+  {
+   "account": 289323388,
+   "status": 200,
+   "count": 92,
+   "sample": "[{\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 3089858203, 1928108461, 1928108461, 3089858203, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [12.763636363636364, 52.2, 102.32727272727273, 185.85454545454544, 238.94545454545454, 290.8363636363636, 329.3454545454546, 440.09090909090907, 480.2181818181818, 578.0, 821.9272727272727, 1080.1272727272728, 1448.1272727272728, 1543.7818181818182, 1745.418181818182], \"wins\": 39, \"losses\": 16, \"matches\": 55, \"players\": 1, \"total_kills\": 646, \"total_deaths\": 434, \"total_assists\": 1272}, {\"abilities\": [3089858203, 3089858203, 1928108461, 2521902222, 2521902222, 2521902222, 3832675871, 3089858203, 1928108461, 1928108461, 3089858203, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [13.342857142857143, 49.31428571428572, 101.08571428571429, 186.5142857142857, 194.57142857142858, 288.9142857142857, 346.0857142857143, 436.85714285714283, 479.22857142857146, 579.2, 812.2571428571429, 1080.9714285714285, 1445.9142857142858, 1547.142857142857, 1767.6571428571428], \"wins\": 26, \"losses\": 9, \"matches\": 35, \"players\": 1, \"total_kills\": 422, \"total_deaths\": 298, \"total_assists\": 776}, {\"abilities\": [3089858203, 3089858203, 1928108461, 2521902222, 3089858203, 2521902222, 3832675871, 2521902222, 1928108461, 1928108461, 3089858203, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [18.956521739130434, 47.17391304347826, 102.73913043478261, 191.3913043478261, 245.2173913043478, 293.4347826086956, 341.04347826086956, 449.0, 495.0869565217391, 602.304347826087, 816.8260869565217, 1062.6521739130435, 1437.304347826087, 1542.0869565217392, 1710.608695652174], \"wins\": 20, \"losses\": 3, \"matches\": 23, \"players\": 1, \"total_kills\": 265...[cortado]"
+  },
+  {
+   "account": 1118069185,
+   "status": 200,
+   "count": 58,
+   "sample": "[{\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 3089858203, 1928108461, 1928108461, 3089858203, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [11.2, 57.05, 97.7, 193.65, 246.25, 304.1, 354.4, 453.05, 496.85, 585.25, 826.4, 1127.0, 1492.3, 1587.8, 1792.45], \"wins\": 17, \"losses\": 3, \"matches\": 20, \"players\": 1, \"total_kills\": 176, \"total_deaths\": 169, \"total_assists\": 431}, {\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 3089858203, 1928108461, 1928108461, 3089858203, 1928108461, 2521902222, 3832675871], \"avg_upgrade_times_s\": [17.363636363636363, 56.18181818181818, 103.0, 202.8181818181818, 258.8181818181818, 308.72727272727275, 355.09090909090907, 446.8181818181818, 501.0, 594.3636363636364, 860.5454545454545, 1123.5454545454545, 1554.1818181818182, 1662.6363636363637], \"wins\": 6, \"losses\": 5, \"matches\": 11, \"players\": 1, \"total_kills\": 85, \"total_deaths\": 97, \"total_assists\": 186}, {\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 3089858203, 1928108461, 3089858203, 1928108461, 1928108461, 2521902222, 3832675871, 3832675871], \"avg_upgrade_times_s\": [15.7, 56.3, 102.7, 194.9, 241.7, 297.6, 346.8, 427.2, 477.4, 681.9, 801.3, 1072.1, 1520.2, 1580.4, 1800.4], \"wins\": 8, \"losses\": 2, \"matches\": 10, \"players\": 1, \"total_kills\": 108, \"total_deaths\": 90, \"total_assists\": 263}]"
+  },
+  {
+   "account": 1130169492,
+   "status": 200,
+   "count": 415,
+   "sample": "[{\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3832675871, 3089858203, 3832675871, 3832675871, 3832675871, 1928108461, 1928108461, 2521902222], \"avg_upgrade_times_s\": [19.428571428571427, 80.04761904761905, 111.19047619047619, 198.57142857142858, 266.0952380952381, 332.4761904761905, 394.6666666666667, 455.6190476190476, 553.6190476190476, 831.952380952381, 888.0952380952381, 1083.8095238095239, 1575.952380952381], \"wins\": 10, \"losses\": 11, \"matches\": 21, \"players\": 1, \"total_kills\": 182, \"total_deaths\": 173, \"total_assists\": 315}, {\"abilities\": [2521902222, 2521902222, 1928108461, 3089858203, 2521902222, 3089858203, 3832675871, 3832675871, 3832675871, 3089858203, 3089858203, 1928108461, 1928108461, 2521902222], \"avg_upgrade_times_s\": [15.19047619047619, 56.57142857142857, 98.71428571428571, 201.66666666666666, 261.2857142857143, 310.5238095238095, 363.7142857142857, 418.95238095238096, 514.0952380952381, 607.3809523809524, 847.5238095238095, 904.047619047619, 1002.4761904761905, 1346.6666666666667], \"wins\": 10, \"losses\": 11, \"matches\": 21, \"players\": 1, \"total_kills\": 142, \"total_deaths\": 168, \"total_assists\": 355}, {\"abilities\": [3089858203, 3089858203, 2521902222, 2521902222, 1928108461, 3832675871, 2521902222, 3832675871, 3832675871, 3832675871, 1928108461, 1928108461, 2521902222], \"avg_upgrade_times_s\": [21.42105263157895, 71.47368421052632, 101.52631578947368, 132.26315789473685, 175.94736842105263, 306.4736842105263, 376.2631578947368, 434.94736842105266, 540.8947368421053, 852.1052631578947, 979.6842105263158, 1127.3157894736842, 1522.2631578947369], \"wins\": 9, \"losses\": 10, \"matches\": 19, \"players\": 1, \"total_kills\": 117, \"total_deaths\": 137, \"total_assists\": 257}]"
+  }
+ ]
+}
