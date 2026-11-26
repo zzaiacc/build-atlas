@@ -1,0 +1,59 @@
+name: Typography do nome dos herois
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tipografia.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  tipografia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Baixar a typography da Pocket do wiki
+        run: |
+          mkdir -p assets/typography
+          UA="Mozilla/5.0 (compatible; DeadloveBuild/1.0; +https://github.com/zzaiacc/build-atlas)"
+          ok=0
+          for url in "https://deadlock.wiki/Special:FilePath/Pocket_name.svg" "https://deadlock.wiki/index.php?title=Special:Redirect/file/Pocket_name.svg"; do
+            if curl -fsSL --max-time 40 -A "$UA" -o /tmp/pocket.svg "$url" && grep -q '<svg' /tmp/pocket.svg && ! grep -qi '<script' /tmp/pocket.svg && [ "$(wc -c < /tmp/pocket.svg)" -lt 400000 ]; then ok=1; break; fi
+          done
+          if [ "$ok" != "1" ]; then echo "Nao foi possivel baixar um SVG valido do wiki"; exit 1; fi
+          cp /tmp/pocket.svg assets/typography/50.svg
+          head -c 300 assets/typography/50.svg; echo
+          wc -c assets/typography/50.svg
+      - name: Usar a typography no banner
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,old,new):
+              p=Path(path);s=p.read_text(encoding='utf-8')
+              if new in s:return
+              if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:80])
+              p.write_text(s.replace(old,new),encoding='utf-8')
+          patch('hero-banner.js',"const tries=['assets/typography/'+heroId+'-'+lang+'.png','assets/typography/'+heroId+'.png'];","const tries=['assets/typography/'+heroId+'-'+lang+'.svg','assets/typography/'+heroId+'-'+lang+'.png','assets/typography/'+heroId+'.svg','assets/typography/'+heroId+'.png'];")
+          patch('hero-banner.js',"hero-banner.css?v=2","hero-banner.css?v=3")
+          patch('hero-banner.css',"filter:drop-shadow(0 4px 14px #000a)","filter:brightness(0) invert(1) drop-shadow(0 4px 14px #000a)")
+          PY
+      - name: Conferir arquivos
+        run: node --check hero-banner.js
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: typography do nome da Pocket no banner"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
