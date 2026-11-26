@@ -39,7 +39,7 @@ try{const r=await fetch('heroes.json',{cache:'no-cache'});const j=await r.json()
 if(!name)return;
 const main=document.querySelector('main');if(!main)return;
 const sec=document.createElement('section');sec.className='dl-banner';sec.setAttribute('aria-labelledby','hero-banner-title');
-sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text"><span class="dl-eyebrow">ESCOLHA A COMPRA. MUDE A FIGHT.</span><h1 id="hero-banner-title">'+E(name)+'</h1><p>Builds públicas · entenda o item, adapte a build.</p><span class="dl-badge">Beta · Guia em revisão</span></div></div>';
+sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text"><span class="dl-eyebrow">ESCOLHA A COMPRA. MUDE A FIGHT.</span><h1 id="hero-banner-title">'+E(name)+'</h1><span class="dl-badge">Beta · Guia em revisão</span></div></div>';
 main.before(sec);
 const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}';document.head.append(style);
 setName(sec.querySelector('h1'),name);

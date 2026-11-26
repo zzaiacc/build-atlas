@@ -72,7 +72,7 @@ const d=await r.json();if(d.schema!==1||!Array.isArray(d.abilities)||!d.abilitie
 d.players=Array.isArray(d.players)?d.players:[];data=d;abil=d.abilities;
 sec=document.createElement('section');sec.className='hero-skills';sec.setAttribute('aria-labelledby','sk-title');
 sec.innerHTML='<div class="sk-head"><span class="sk-eyebrow">'+S.eyebrow+' · '+E(d.heroName.toUpperCase())+'</span><h2 id="sk-title">'+S.title+'</h2><p>'+S.lead+'</p></div><div class="sk-cards">'+abil.map(card).join('')+'</div><div class="sk-order"></div>';
-const host=document.querySelector('.portal-main')||document.body,foot=host.querySelector('footer');foot?foot.before(sec):host.append(sec);
+const host=document.querySelector('.portal-main')||document.body,foot=host.querySelector('footer');const bld=host.querySelector('.multi-pocket');if(bld)bld.before(sec);else if(foot)foot.before(sec);else host.append(sec);
 await palette();pickInitial();drawOrder();bind();
 document.addEventListener('deadlove:player',e=>{const id=String(e.detail&&e.detail.player);if(data.players.some(p=>String(p.id)===id)){sel=id;variant=0;drawOrder()}})
 }catch(e){console.warn('Habilidades indisponíveis.',e)}}
