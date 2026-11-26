@@ -1,0 +1,39 @@
+name: Remover blocos do guia
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/remover-blocos-guia.yml'
+      - 'scripts/remover_blocos_guia.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  remover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tirar Segura se e Pensa em trocar se
+        run: python3 scripts/remover_blocos_guia.py
+      - name: Conferir sintaxe
+        run: node --check hero-builds.js
+      - name: Gravar na main
+        run: |
+          git add hero-builds.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: sem Segura se e Pensa em trocar se na ficha dos itens"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
