@@ -1,0 +1,85 @@
+Heroi Abrams | jogadores: 5
+id | nome | preco | categoria | nucleo | opcional | notas dos autores
+2566692615 | Healing Booster | 1600 | vitality | 5/5 | 1/5 | L-R; Mid Game
+2717651715 | Superior Duration | 3200 | spirit | 5/5 | 0/5 | L-R; Late Game
+1371725689 | Phantom Strike | 6400 | vitality | 4/5 | 1/5 | L-R; Late Game; OP
+26002154 | Melee Charge | 1600 | weapon | 4/5 | 0/5 | L-R; Mid Gama
+2951612397 | Duration Extender | 1600 | spirit | 4/5 | 0/5 | Mid Game
+2971868509 | Bullet Resist Shredder | 1600 | spirit | 4/5 | 0/5 | L-R
+2481177645 | Hunter's Aura | 3200 | weapon | 4/5 | 0/5 | L-R
+3731635960 | Dispel Magic | 3200 | vitality | 3/5 | 2/5 | Counter Items; OPTIONAL; if decay; u can buy counterspell always never mistake
+1252627263 | Lifestrike | 3200 | vitality | 3/5 | 1/5 | L-R; can
+3190916303 | Spirit Snatch | 3200 | spirit | 3/5 | 1/5 | Counter Items; Mid Game
+2417568017 | Scourge | 6400 | spirit | 3/5 | 1/5 | Category 5; OPTIONAL
+800008313 | Crushing Fists | 6400 | weapon | 3/5 | 1/5 | OPTIONAL; for team; slot locked
+1009965641 | Monster Rounds | 800 | weapon | 3/5 | 0/5 | Early Game; L-R; firs or second item
+1342610602 | Close Quarters | 800 | weapon | 3/5 | 0/5 | L-R
+1437614329 | Melee Lifesteal | 800 | vitality | 3/5 | 0/5 | 
+3633614685 | Extra Health | 800 | vitality | 3/5 | 0/5 | L-R
+1150006784 | Arcane Surge | 1600 | spirit | 3/5 | 0/5 | Early Game
+2059712766 | Restorative Locket | 1600 | vitality | 3/5 | 0/5 | 1600 green; Mid Game
+2603935618 | Healbane | 1600 | vitality | 3/5 | 0/5 | 1600 green; Mid Game
+2163598980 | Spirit Resilience | 3200 | vitality | 2/5 | 3/5 | Counter Items; L-R; u can buy counterspell always never mistake
+3491236900 | Plated Armor | 6400 | vitality | 2/5 | 3/5 | OPTIONAL; for team
+1414025773 | Counterspell | 3200 | vitality | 2/5 | 2/5 | Counter Items; if decay; u can buy counterspell always never mistake
+3005970438 | Escalating Exposure | 6400 | spirit | 2/5 | 2/5 | 1x11; Category 5
+1672893796 | Grit | 800 | vitality | 2/5 | 1/5 | Early Game; tough lane?
+465043967 | Spirit Strike | 800 | spirit | 2/5 | 1/5 | Early Game; tough lane?
+3361075077 | Return Fire | 1600 | vitality | 2/5 | 1/5 | 1600 green; other green spike options
+3970837787 | Enchanter's Emblem | 1600 | vitality | 2/5 | 1/5 | 1600 green
+2829638276 | Extra Regen | 800 | vitality | 2/5 | 0/5 | Early Game
+754480263 | Mystic Expansion | 800 | spirit | 2/5 | 0/5 | Mid Game
+1235347618 | Battle Vest | 1600 | vitality | 2/5 | 0/5 | Mid Gama
+380806748 | Compress Cooldown | 1600 | spirit | 2/5 | 0/5 | Late Game
+1414319208 | Berserker | 3200 | weapon | 2/5 | 0/5 | 
+2095565695 | Point Blank | 3200 | weapon | 2/5 | 0/5 | 
+3261353684 | Superior Cooldown | 3200 | spirit | 2/5 | 0/5 | Late Game
+3791587546 | Weighted Shots | 3200 | weapon | 2/5 | 0/5 | L-R
+1378931225 | Metal Skin | 3200 | vitality | 1/5 | 3/5 | Counter Items; OPTIONAL
+3140772621 | Bullet Resilience | 3200 | vitality | 1/5 | 3/5 | Counter Items; u can buy counterspell always never mistake
+1955841979 | Spellbreaker | 6400 | vitality | 1/5 | 3/5 | for team
+3028234315 | Witchmail | 6400 | vitality | 1/5 | 3/5 | OPTIONAL
+4204808176 | Rebuttal | 800 | vitality | 1/5 | 2/5 | Late Game; tough lane?
+1047818222 | Debuff Reducer | 1600 | vitality | 1/5 | 2/5 | 1600 green; other green spike options
+112198670 | Spirit Shielding | 1600 | vitality | 1/5 | 2/5 | 1600 green; tough lane?
+1644605047 | Reactive Barrier | 1600 | vitality | 1/5 | 2/5 | 1600 green; tough lane?
+805079544 | Weapon Shielding | 1600 | vitality | 1/5 | 2/5 | 1600 green; tough lane?
+2519598785 | Boundless Spirit | 6400 | spirit | 1/5 | 2/5 | 1x11; Category 5
+1193964439 | Greater Expansion | 3200 | spirit | 1/5 | 1/5 | Category 5
+3270001687 | Warp Stone | 3200 | vitality | 1/5 | 1/5 | OPTIONAL; warpy :D
+1250307611 | Juggernaut | 6400 | vitality | 1/5 | 1/5 | Counter Items; OPTIONAL
+2407781327 | Colossus | 6400 | vitality | 1/5 | 1/5 | 
+677738769 | Refresher | 6400 | spirit | 1/5 | 1/5 | 
+915014646 | Transcendent Cooldown | 6400 | spirit | 1/5 | 1/5 | Category 5
+1710079648 | Healing Rite | 800 | vitality | 1/5 | 0/5 | 
+3862866912 | Restorative Shot | 800 | weapon | 1/5 | 0/5 | 
+4139877411 | Extra Stamina | 800 | vitality | 1/5 | 0/5 | Early Game
+2081037738 | Mystic Vulnerability | 1600 | spirit | 1/5 | 0/5 | 
+98582110 | Stalker | 1600 | weapon | 1/5 | 0/5 | L-R
+1798666702 | Shadow Weave | 3200 | weapon | 1/5 | 0/5 | 
+2678489038 | Hollow Point | 3200 | weapon | 1/5 | 0/5 | 
+709540378 | Cultist Sacrifice | 3200 | weapon | 1/5 | 0/5 | L-R
+2800629741 | Magic Carpet | 6400 | spirit | 1/5 | 0/5 | 
+339443430 | Frenzy | 6400 | weapon | 1/5 | 0/5 | OPTIONAL
+365620721 | Glass Cannon | 6400 | weapon | 1/5 | 0/5 | 
+630839635 | Echo Shard | 6400 | spirit | 1/5 | 0/5 | 
+1662311306 | Divine Barrier | 6400 | vitality | 0/5 | 3/5 | 
+1925087134 | Suppressor | 1600 | spirit | 0/5 | 2/5 | Category 5
+395944548 | Torment Pulse | 3200 | spirit | 0/5 | 2/5 | Category 5
+1152158042 | Vortex Web | 6400 | spirit | 0/5 | 2/5 | Category 5
+1797283378 | Infuser | 6400 | vitality | 0/5 | 2/5 | 
+2533252781 | Ethereal Shift | 6400 | spirit | 0/5 | 2/5 | Category 5
+343572757 | Spirit Burn | 6400 | spirit | 0/5 | 2/5 | Category 5
+2462046703 | Golden Goose Egg | 800 | spirit | 0/5 | 1/5 | tough lane?
+2922054143 | Rusted Barrel | 800 | spirit | 0/5 | 1/5 | tough lane?
+1144549437 | Spirit Shredder | 1600 | weapon | 0/5 | 1/5 | test
+1813726886 | Slowing Hex | 1600 | spirit | 0/5 | 1/5 | Counter Items
+2447176615 | Enduring Speed | 1600 | vitality | 0/5 | 1/5 | other green spike options
+2061878743 | Disarming Hex | 3200 | spirit | 0/5 | 1/5 | Counter Items
+4053935515 | Headhunter | 3200 | weapon | 0/5 | 1/5 | test
+619484391 | Silence Wave | 3200 | spirit | 0/5 | 1/5 | Counter Items
+1427630806 | Healing Tempo | 6400 | vitality | 0/5 | 1/5 | slot locked
+2617435668 | Cursed Relic | 6400 | spirit | 0/5 | 1/5 | Counter Items
+2820116164 | Diviner's Kevlar | 6400 | vitality | 0/5 | 1/5 | 
+3357231760 | Unstoppable | 6400 | vitality | 0/5 | 1/5 | 
+3884003354 | Crippling Headshot | 6400 | weapon | 0/5 | 1/5 | 
