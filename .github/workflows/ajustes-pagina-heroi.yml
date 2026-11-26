@@ -1,0 +1,53 @@
+name: Ajustes da pagina do heroi
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ajustes-pagina-heroi.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  ajustar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tirar as frases e subir as habilidades
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text(encoding='utf-8')
+              for old,new in pairs:
+                  if new and new in s:
+                      print('Ja aplicado em',path);continue
+                  if old not in s and not new:
+                      print('Ja removido em',path);continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:70])
+                  s=s.replace(old,new)
+              p.write_text(s,encoding='utf-8')
+          patch('hero-banner.js',[('<p>Builds públicas · entenda o item, adapte a build.</p>','')])
+          patch('hero-portal.js',[("status.textContent='Página de '+h.name;","status.textContent='';status.hidden=true;")])
+          patch('hero-skills.js',[("foot?foot.before(sec):host.append(sec);","const bld=host.querySelector('.multi-pocket');if(bld)bld.before(sec);else if(foot)foot.before(sec);else host.append(sec);")])
+          PY
+          node --check hero-banner.js
+          node --check hero-portal.js
+          node --check hero-skills.js
+      - name: Gravar na main
+        run: |
+          git add -A -- hero-banner.js hero-portal.js hero-skills.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix: tira frases da pagina do heroi e coloca habilidades acima dos itens"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
