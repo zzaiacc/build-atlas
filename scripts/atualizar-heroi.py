@@ -2,7 +2,7 @@ import json, re, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from perfis_herois import hero_guides, familias
-from guias_novos import aplicar_novos
+from guias_heroes import aplicar_novos
 
 ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
