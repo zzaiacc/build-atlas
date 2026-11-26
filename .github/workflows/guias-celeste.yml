@@ -1,0 +1,76 @@
+name: Guias da Celeste
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/guias-celeste.yml','scripts/guias_novos.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ligar os guias novos ao gerador e a tela
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text(encoding='utf-8')
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:80])
+                  s=s.replace(old,new)
+              p.write_text(s,encoding='utf-8')
+          patch('scripts/atualizar-heroi.py',[
+          ("from perfis_herois import hero_guides, familias","from perfis_herois import hero_guides, familias\nfrom guias_novos import aplicar_novos"),
+          ("'heroes':hero_guides(items)}","'heroes':aplicar_novos(hero_guides(items),items,PT)}"),
+          ("if items:\n    try:write_guides(items)","PT=None\nif items:\n    try:PT=normalize(get('assets/items?language=brazilian'))\n    except Exception as exc:print('Catalogo em portugues indisponivel',exc)\n    try:write_guides(items)")])
+          BL="const GT={what:'O QUE FAZ',why:'POR QUE PEGAR',when:'QUANDO PEGAR',keep:'SEGURA SE...',swap:'PENSA EM TROCAR SE...',options:'OUTRAS OPÇÕES'};function BLOCKS(g,h){const base={};for(const b of g.blocks)base[b.kind]=b;return ['what','why','when','keep','swap','options'].map(k=>{const t=h&&h[k]?h[k]:base[k]?.text;return t?{kind:k,title:base[k]?.title||GT[k],text:t}:null}).filter(Boolean)}\n"
+          patch('hero-builds.js',[
+          ("function guideHtml(id){",BL+"function guideHtml(id){"),
+          ("return g.blocks.map(b=>h&&h[b.kind]?{...b,text:h[b.kind]}:b).filter(","return BLOCKS(g,h).filter("),
+          ("Por que pegar e quando pegar levam em conta o kit do herói (arma, habilidades e cooldowns); os demais blocos são gerais.","Quando o herói tem perfil no Deadlove, os textos levam em conta o kit dele; nos demais, os blocos são gerais.")])
+          PY
+      - name: Gerar guias e dados
+        run: python3 scripts/atualizar-heroi.py
+      - name: Conferir sintaxe
+        run: |
+          python3 -m py_compile scripts/atualizar-heroi.py scripts/guias_novos.py
+          node --check hero-builds.js
+      - name: Resumo da Celeste
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          G=json.loads(Path('data/item-guides.json').read_text(encoding='utf-8'))
+          H=G.get('heroes',{}).get('81',{})
+          D=json.loads(Path('data/heroes/81.json').read_text(encoding='utf-8')).get('items',{})
+          por_nome={v['name']:k for k,v in D.items()}
+          out={'itensComGuiaNaCeleste':len(H),'comOQueFaz':sum(1 for v in H.values() if v.get('what')),'whyDistintos':len({v['why'] for v in H.values()}),'whenDistintos':len({v['when'] for v in H.values()})}
+          ruins=[k for k,v in H.items() if any(('_' in str(x)) or ('undefined' in str(x)) for x in v.values())]
+          out['comVazamento']=ruins[:10]
+          out['amostra']={n:H.get(por_nome.get(n,''),None) for n in ['Mystic Burst','Torment Pulse','Witchmail','Spirit Lifesteal','High-Velocity Rounds','Extra Regen','Mystic Expansion','Escalating Exposure']}
+          Path('data/auditoria').mkdir(parents=True,exist_ok=True)
+          Path('data/auditoria/celeste.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          print(json.dumps({k:v for k,v in out.items() if k!='amostra'},ensure_ascii=False))
+          PY
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: guias da Celeste em formato simples (o que faz, por que, quando)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
