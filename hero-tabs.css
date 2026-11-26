@@ -1,0 +1,6 @@
+.tab-hide{display:none!important}
+.hero-tabs{display:none}
+body.has-tabs .hero-tabs{display:flex;gap:8px;position:sticky;top:0;z-index:30;margin:14px -4px 16px;padding:8px 4px;background:#101918f2;border-bottom:1px solid #384845;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hero-tabs button{flex:1 0 auto;min-height:44px;padding:0 16px;border:1px solid #384845;border-radius:10px;background:#17211c;color:#cfd6c8;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer}
+.hero-tabs button[aria-selected=true]{background:#22372f;color:#fff;border-color:var(--hp,#e8c589);box-shadow:inset 0 -3px 0 var(--hp,#e8c589)}
+.hero-tabs button:focus-visible{outline:3px solid var(--ha,#e8c589);outline-offset:2px}
