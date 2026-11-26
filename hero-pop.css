@@ -1,5 +1,6 @@
 .hero-catalog{gap:24px 20px}
+.hero-choice{width:100%;min-width:0}
 .hero-choice.has-face .hc-art{height:68%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .hero-choice.has-face .hc-art img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .hero-choice.has-face:hover .hc-art img{transform:scale(1.04)}
-@media(max-width:480px){.hero-catalog{gap:16px 12px}}
+@media(max-width:480px){.hero-catalog{gap:18px 14px}.hero-choice{min-height:0}}
