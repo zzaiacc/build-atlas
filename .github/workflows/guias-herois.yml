@@ -1,0 +1,65 @@
+name: Guias dos herois
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/guias-herois.yml','scripts/guias_heroes.py','scripts/guias/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ligar os guias de todos os herois ao gerador
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          p=Path('scripts/atualizar-heroi.py');s=p.read_text(encoding='utf-8')
+          old='from guias_novos import aplicar_novos';new='from guias_heroes import aplicar_novos'
+          if new not in s:
+              if s.count(old)!=1:sys.exit('Trecho nao encontrado')
+              p.write_text(s.replace(old,new),encoding='utf-8')
+          PY
+      - name: Gerar guias e dados
+        run: python3 scripts/atualizar-heroi.py
+      - name: Conferir sintaxe
+        run: python3 -m py_compile scripts/atualizar-heroi.py scripts/guias_heroes.py
+      - name: Resumo dos herois
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          G=json.loads(Path('data/item-guides.json').read_text(encoding='utf-8'))
+          JAR=['poke','weave','kitar','castar','burst','all-in','last hit','proc','stacks','dps','pellets','spread','hitbox','fight','engage','stun','slow','dash','hex']
+          saida={}
+          for hid in ['81','50','6','77','88']:
+              H=G.get('heroes',{}).get(hid,{})
+              arq=Path('pocket-daily.json') if hid=='50' else Path('data/heroes/'+hid+'.json')
+              D=json.loads(arq.read_text(encoding='utf-8')).get('items',{}) if arq.exists() else {}
+              nome={v['name']:k for k,v in D.items()}
+              txt=' '.join(' '.join(str(x) for x in v.values()) for v in H.values()).lower()
+              saida[hid]={'itens':len(H),'comOQueFaz':sum(1 for v in H.values() if v.get('what')),'whyDistintos':len({v['why'] for v in H.values()}),'vazamentos':[k for k,v in H.items() if any('_' in str(x) or 'undefined' in str(x) for x in v.values())][:5],'jargao':{j:len(re.findall(r'\b'+re.escape(j)+r'\b',txt)) for j in JAR if re.search(r'\b'+re.escape(j)+r'\b',txt)},'amostra':{n:H.get(nome.get(n,''),None) for n in ['Escalating Exposure','Extra Regen','Spirit Lifesteal','Mystic Burst']}}
+          Path('data/auditoria').mkdir(parents=True,exist_ok=True)
+          Path('data/auditoria/guias.json').write_text(json.dumps(saida,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+          print(json.dumps({k:{a:b for a,b in v.items() if a!='amostra'} for k,v in saida.items()},ensure_ascii=False))
+          PY
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: guias em formato simples dos herois (Pocket e correcoes da Celeste)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
