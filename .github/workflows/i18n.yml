@@ -1,0 +1,54 @@
+name: Idiomas do site
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/i18n.yml','i18n.js','i18n/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  idiomas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ligar o seletor de idioma nas paginas
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text(encoding='utf-8')
+              for old,new in pairs:
+                  if new in s:continue
+                  if s.count(old)!=1:sys.exit('Trecho nao encontrado em '+path+': '+old[:80])
+                  s=s.replace(old,new)
+              p.write_text(s,encoding='utf-8')
+          VP='<meta name="viewport" content="width=device-width,initial-scale=1">'
+          for f in ['index.html','hero.html']:
+              patch(f,[(VP,VP+'<script src="i18n.js"></script>')])
+          LOC="((window.I18N&&window.I18N.locale)||'pt-BR')"
+          patch('hero-builds.js',[("toLocaleDateString('pt-BR')","toLocaleDateString("+LOC+")"),("toLocaleString('pt-BR')","toLocaleString("+LOC+")"),(".toFixed(2).replace('.',',')",".toFixed(2).replace('.',"+LOC+".startsWith('pt')?',':'.')")])
+          PY
+      - name: Conferir arquivos
+        run: |
+          node --check i18n.js
+          node --check hero-builds.js
+          python3 -c "import json;json.load(open('i18n/en.json',encoding='utf-8'));json.load(open('i18n/languages.json',encoding='utf-8'));print('ok')"
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: seletor de idioma e traducao da interface (ingles)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
