@@ -1,0 +1,179 @@
+## Healing Booster (1600, vitality, nucleo 5/5, opcional 2/5)
+componentes: - | evolui para: Healing Tempo | ativo: False
+- innate: Out of Combat Regen=+2 | 
+- passive: Outgoing Healing=+20% | Increases the effectiveness of your healing .
+## Phantom Strike (6400, vitality, nucleo 5/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Weapon Damage=+15%; Spirit Power=+8 | 
+- active: Move Speed=-40%; Impact Damage=75; Cast Range=25m; Cooldown=35.0s; Debuff Duration=3s | Teleport to an enemy target and pull them to the ground. Dealing damage , Move speed reduction and Disarm .
+## Superior Duration (3200, spirit, nucleo 5/5, opcional 0/5)
+componentes: Duration Extender | evolui para: - | ativo: False
+- innate: Bullet Resist=+8% | 
+- passive: Ability Duration=+28% | Increases the duration of your abilities and items.
+## Spirit Snatch (3200, spirit, nucleo 4/5, opcional 1/5)
+componentes: Spirit Strike | evolui para: - | ativo: False
+- innate: Melee Damage=+7%; Bonus Health=+75 | 
+- passive: Spirit Damage=50; Spirit Resist Steal=12%; Spirit Power Steal=25; Duration=10s; Cooldown=6.0s | When you perform a Light or Heavy Melee attack against a hero, the attack deals extra spirit damage and steals Spirit Resist and Spirit Power . Effects are reduced by 30% for Light Melee hits.
+## Scourge (6400, spirit, nucleo 4/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Bonus Health=+100 | 
+- active: Max Health per second=2.3%; Spirit Resist=+40%; Debuff Resist=+20%; Duration=10s; Cast Range=35m; Cooldown=35.0s; Radius=10m | Apply Spirit Resist , Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health. Existing debuffs on the target are reduced. Can be self cast.
+## Crushing Fists (6400, weapon, nucleo 4/5, opcional 1/5)
+componentes: Melee Charge | evolui para: - | ativo: False
+- innate: Heavy Melee Distance=+60%; Melee Damage=+22%; Bullet Resist=+12% | 
+- passive: Bonus Heavy Damage=+25%; Cooldown=5s | Your next Heavy Melee attack against an enemy deals increased damage .
+- passive: Ammo=+15%; Bullet Resist=-5%; Max Stacks=6; Stun Duration=0.75s; Debuff Duration=8s | Your melee damage will restore ammo and apply a stacking bullet resist debuff on enemies. Heavy melee applies 2 stacks. If the target reaches max stacks, they will be stunned .
+## Monster Rounds (800, weapon, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: Cultist Sacrifice | ativo: False
+- innate: Weapon Damage vs. NPCs=+25%; Bullet Resist vs. NPCs=+25%; Out of Combat Regen=+1 | 
+## Extra Health (800, vitality, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: Fortitude, Colossus | ativo: False
+- innate: Bonus Health=+210 | 
+## Duration Extender (1600, spirit, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: Superior Duration | ativo: False
+- passive: Ability Duration=+22% | Imbue an ability to increase its Duration .
+## Hunter's Aura (3200, weapon, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bonus Health=+100; Sprint Speed=+0.75m | 
+- passive: Bullet Resist=-10%; Fire Rate=-15%; Radius=15m | Reduces nearby enemies' Bullet Resist and Fire Rate . If there is only one enemy hero nearby, this effect is doubled .
+## Melee Charge (1600, weapon, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: Crushing Fists | ativo: False
+- innate: Heavy Melee Distance=+50%; Melee Damage=+10%; Bullet Resist=+6% | 
+- passive: Bonus Heavy Damage=+25%; Cooldown=5s | Your next Heavy Melee attack against an enemy deals increased damage .
+## Bullet Resist Shredder (1600, spirit, nucleo 4/5, opcional 0/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bullet Resist=+9%; Weapon Damage=+9% | 
+- passive: Bullet Resist=-10%; Duration=8s | Reduces Bullet Resist on enemies when you deal spirit damage .
+## Spirit Resilience (3200, vitality, nucleo 3/5, opcional 3/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Spirit Resist=+30%; Out of Combat Regen=+3 | 
+- passive: Spirit Resist=+15% | When below 50% health , gain additional Spirit Resist.
+## Plated Armor (6400, vitality, nucleo 3/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bonus Health=+130 | 
+- passive: Deflection Percent=30%; On-Hit Prevention Percent=50% | Gain a chance to either deflect incoming bullets, preventing all weapon damage or prevent all on-hit effects from bullets.
+## Spirit Strike (800, spirit, nucleo 3/5, opcional 1/5)
+componentes: - | evolui para: Spirit Snatch | ativo: False
+- passive: Spirit Damage=40; Spirit Resist=-6%; Duration=6s; Cooldown=8.0s | When you perform a Light or Heavy Melee attack against a hero, deal extra spirit damage with the attack and reduce the target's Spirit Resist . Cooldown is 2x longer for Light Melee hits.
+## Healbane (1600, vitality, nucleo 3/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Spirit Power=+7 | 
+- passive: Incoming Healing=-35%; Heal On Hero Kill=170; Duration=8s | Your spirit damage reduces the enemy's Incoming Healing . If an enemy hero dies under this effect, you receive a large heal.
+## Restorative Locket (1600, vitality, nucleo 3/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Spirit Resist=+8% | 
+- active: Heal Per Stack=16; Cooldown=20.0s; Max Stacks=25; Max Stamina Restore=3 | When an enemy uses an ability within 32mm range from you, store one Restoration Stack . Consume all stacks to heal yourself and replenish up to 3 stamina based on how many stacks you have.
+## Melee Lifesteal (800, vitality, nucleo 3/5, opcional 1/5)
+componentes: - | evolui para: Lifestrike | ativo: False
+- innate: Melee Damage=+12% | 
+- passive: Heal on Melee Hit=100; Cooldown=8s | Your next Melee attack heals you . This heal is 30% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.
+## Arcane Surge (1600, spirit, nucleo 3/5, opcional 0/5)
+componentes: Extra Stamina | evolui para: - | ativo: False
+- innate: Stamina=+1; Stamina Recovery=+12% | 
+- passive: Ability Range=+12%; Ability Duration=+15%; Spirit Power=+20; Cast Window=7s | After you Dash-Jump , the next ability you use within 7s will have bonus Range, Duration, and Spirit Power .
+## Compress Cooldown (1600, spirit, nucleo 3/5, opcional 0/5)
+componentes: - | evolui para: Superior Cooldown | ativo: False
+- passive: Ability Cooldown Reduction=+18% | Imbue an ability to reduce its Cooldown .
+## Mystic Expansion (800, spirit, nucleo 3/5, opcional 0/5)
+componentes: - | evolui para: Greater Expansion, Ballistic Enchantment | ativo: False
+- passive: Ability Range=+20% | Imbue an ability to increase its range and effect radius .
+## Superior Cooldown (3200, spirit, nucleo 3/5, opcional 0/5)
+componentes: Compress Cooldown | evolui para: Transcendent Cooldown | ativo: False
+- innate: Out of Combat Regen=+4 | 
+- passive: Ability Cooldown Reduction=+20% | Reduces the Cooldown of your abilities.
+## Extra Regen (800, vitality, nucleo 3/5, opcional 0/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Health Regen=+2.5; Out of Combat Regen=+1.5 | 
+## Close Quarters (800, weapon, nucleo 3/5, opcional 0/5)
+componentes: - | evolui para: Point Blank | ativo: False
+- innate: Melee Resist=+20% | 
+- passive: Weapon Damage=+20%; Close Range=15m | Deal additional Weapon Damage when in close range to your target.
+## Point Blank (3200, weapon, nucleo 3/5, opcional 0/5)
+componentes: Close Quarters | evolui para: - | ativo: False
+- innate: Bonus Health=+75; Melee Resist=+30% | 
+- passive: Weapon Damage=+50%; Move Speed=-20%; Slow Duration=2.5s; Close Range=15m | When in close range to your target, gain Weapon Damage and your bullets apply a Movement Slow .
+## Weighted Shots (3200, weapon, nucleo 3/5, opcional 0/5)
+componentes: Slowing Bullets | evolui para: - | ativo: False
+- innate: Weapon Damage=+30%; Debuff Resist=+22%; Stamina Recovery=-14%; Move Speed=-0.5m m | 
+- passive: Move Speed=-24%; Dash Distance=-20%; Slow Duration=3.5s; Buildup Per Shot=0.7% | Your bullets build up a Movement Slow on enemies.
+## Rebuttal (800, vitality, nucleo 2/5, opcional 3/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Parry Cooldown=-1.25s; Melee Resist=+18%; Bonus Health=+75 | 
+- passive: Bonus Damage=+30%; Damage Parried as Heal=100%; Buff Duration=6s | On a successful Parry against an enemy Hero, Heal yourself for the damage parried and returns that damage to the target, and temporarily gain increased damage.
+## Dispel Magic (3200, vitality, nucleo 2/5, opcional 3/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Spirit Resist=+10% | 
+- active: Heal Amount=250; Cooldown=52.0s; Move Speed=+2m; Buff Duration=3s | Purge all non-ultimate negative effects currently applied to you. If any effects were removed, heal yourself and gain a move speed bonus . Cannot be used while Stunned or Slept.
+## Spellbreaker (6400, vitality, nucleo 2/5, opcional 3/5)
+componentes: Debuff Reducer | evolui para: - | ativo: False
+- innate: Spirit Resist=+18%; Debuff Resist=+25%; Bonus Health=+90 | 
+- passive: Spirit Damage Reduction=65%; Damage Threshold=175; Cooldown=9s | The next instance of high spirit damage you take is significantly reduced.
+## Return Fire (1600, vitality, nucleo 2/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Bullet Resist=+10% | 
+- active: Bullet Damage Returned=65%; Spirit Damage Returned=25%; Duration=6.5s; Cooldown=23.0s | Automatically fire a bullet towards any attacker who damages you with their abilities or weapon.
+## Witchmail (6400, vitality, nucleo 2/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Spirit Resist=+22%; Spirit Power=+14 | 
+- passive: Cooldown Reduction per Hit=4s; Cooldown=1s; Damage Threshold=75 | Taking heavy hits of spirit damage from an enemy reduces a random ability cooldown .
+## Metal Skin (3200, vitality, nucleo 2/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: True
+- innate: Bullet Resist=+12% | 
+- active: Active Movespeed Penalty=-1.5m; Gravity Scale=+20%; Dash Distance=-20%; Duration=5.0s; Cooldown=24.0s | Become immune to bullets .
+## Bullet Resilience (3200, vitality, nucleo 2/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bullet Resist=+35%; Out of Combat Regen=+5 | 
+- passive: Bullet Resist=+15% | When below 50% health , gain additional Bullet Resist .
+## Grit (800, vitality, nucleo 2/5, opcional 1/5)
+componentes: - | evolui para: Weapon Shielding, Spirit Shielding, Guardian Ward, Reactive Barrier | ativo: True
+- innate: Out of Combat Regen=+1.0 | 
+- active: Barrier=200; Barrier Duration=4s; Cooldown=60s | Gain a Barrier for a short duration.
+## Escalating Exposure (6400, spirit, nucleo 2/5, opcional 1/5)
+componentes: Mystic Vulnerability | evolui para: - | ativo: False
+- innate: Spirit Resist On Spirit Damage=-8%; Spirit Resist=+17% | 
+- passive: Spirit Amp per Stack=+4.5%; Max Stacks=12; Duration=12s; Max Frequency Per Target=0.7s | Dealing spirit damage applies a stacking Spirit Amp that increases your spirit damage to the target.
+## Refresher (6400, spirit, nucleo 2/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: True
+- active: Cooldown=300s | Reset the cooldown of all your abilities and restore all your charges .
+## Colossus (6400, vitality, nucleo 2/5, opcional 1/5)
+componentes: Extra Health | evolui para: - | ativo: True
+- innate: Base Health=+25%; Weapon Damage=+15% | 
+- active: Bullet Resist=35%; Spirit Resist=35%; Melee Damage=+30%; Move Speed=-24%; Radius=14m; Duration=7s; Cooldown=37.0s; Model Scale=20% | Grow larger in size , gaining bullet resist , spirit resist , and melee damage . Nearby enemies suffer from slow and have reduced dash speed .
+## Warp Stone (3200, vitality, nucleo 2/5, opcional 1/5)
+componentes: - | evolui para: - | ativo: True
+- active: Teleport Range=11m; Bullet Resist=+30%; Buff Duration=6s; Cooldown=16.0s | Teleport straight ahead, gaining Bullet Resist .
+## Lifestrike (3200, vitality, nucleo 2/5, opcional 1/5)
+componentes: Melee Lifesteal | evolui para: - | ativo: False
+- innate: Melee Damage=+16%; Bonus Health=+125 | 
+- passive: Move Speed=-48%; Heal on Melee Hit=120; Melee Hit Heal=35%; Slow Duration=2.5s; Cooldown=4.0s | Your Melee Attack applies Movement Slow and heals you for a percentage of the Melee Damage dealt plus a fixed amount. This heal is 40% effective vs non-heroes. Cooldown is 1.5x as long for Light Melee hits.
+## Transcendent Cooldown (6400, spirit, nucleo 2/5, opcional 0/5)
+componentes: Superior Cooldown | evolui para: Timeless Emblem | ativo: False
+- innate: Out of Combat Regen=+4 | 
+- passive: Ability Cooldown Reduction=+25%; Item Cooldown Reduction=+25% | Reduces the Cooldown of your abilities and items.
+## Greater Expansion (3200, spirit, nucleo 2/5, opcional 0/5)
+componentes: Mystic Expansion | evolui para: - | ativo: False
+- innate: Spirit Resist=+10% | 
+- passive: Ability Range=+30% | Increases the range and effect radius of your abilities and items.
+## Extra Stamina (800, vitality, nucleo 2/5, opcional 0/5)
+componentes: - | evolui para: Stamina Mastery, Kinetic Dash, Arcane Surge | ativo: False
+- innate: Stamina=+1; Stamina Recovery=+12% | 
+## Stalker (1600, weapon, nucleo 2/5, opcional 0/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Footstep Sound Distance=-50%; Bonus Health=+50 | 
+- passive: Damage Per Second=17; Bullet Resist=-6%; Move Speed=+1.5m m; Cooldown=6s; Debuff Duration=5s; Close Range=8m | Dealing weapon damage at close range opens a wound and grants you bonus move speed . Wounded enemies take spirit damage over time , have reduced bullet resist , and are revealed through walls .
+## Battle Vest (1600, vitality, nucleo 2/5, opcional 0/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bullet Resist=+18%; Out of Combat Regen=+3 | 
+- passive: Weapon Damage=+22%; Fire Rate=+7% | While you are above 65% health , gain weapon damage and bonus fire rate .
+## Counterspell (3200, vitality, nucleo 1/5, opcional 3/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Bonus Health=+50; Spirit Power=+5 | 
+- passive: Healing=150; Spirit Power=+20; Move Speed=+1.75m m; Buff Duration=6s; Cooldown=23.0s; Spell Parry Duration=0.8s | Your next parry protects you from the damage and effects of enemy abilities and items . On a successful spell parry heal and gain move speed and Spirit .
+## Debuff Reducer (1600, vitality, nucleo 1/5, opcional 3/5)
+componentes: - | evolui para: Unstoppable, Spellbreaker | ativo: False
+- innate: Bonus Health=+90 | 
+- passive: Debuff Resist=+25% | Reduces the duration of all negative effects applied to you.
+## Enchanter's Emblem (1600, vitality, nucleo 1/5, opcional 2/5)
+componentes: - | evolui para: - | ativo: False
+- innate: Spirit Resist=+18%; Out of Combat Regen=+2 | 
+- passive: Spirit Power=+15; Ability Cooldown Reduction=+5% | While you are above 65% health , gain bonus Spirit and Cooldown Reduction .
