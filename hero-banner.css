@@ -7,7 +7,7 @@
 .dl-eyebrow{display:block;color:var(--ha,#e8c589);font-size:10px;letter-spacing:.18em}
 .dl-banner h1{margin:10px 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(52px,9vw,120px);line-height:.95;letter-spacing:-.01em;color:#fff;text-shadow:0 4px 18px #000a}
 .dl-banner h1.has-typo{font-size:0;line-height:0;text-shadow:none}
-.dl-name-img{display:block;height:clamp(70px,15vw,190px);width:auto;max-width:100%;filter:drop-shadow(0 4px 14px #000a)}
+.dl-name-img{display:block;height:clamp(70px,15vw,190px);width:auto;max-width:100%;filter:brightness(0) invert(1) drop-shadow(0 4px 14px #000a)}
 .dl-banner p{margin:10px 0 12px;color:#ece8da;font-size:13px;text-shadow:0 1px 8px #000}
 .dl-badge{display:inline-block;border:1px solid var(--ha,#85724e);color:var(--ha,#e8c589);padding:4px 9px;border-radius:5px;font-size:12px;background:#0006}
 @media(max-width:700px){.dl-banner{min-height:340px;align-items:flex-end}.dl-banner:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--hbg,#101918) 12%,transparent 90%)}.dl-banner__bg{width:100%;object-position:70% 15%;-webkit-mask-image:none;mask-image:none}.dl-banner__inner{padding:40px 14px 28px}.dl-text{max-width:none}}
