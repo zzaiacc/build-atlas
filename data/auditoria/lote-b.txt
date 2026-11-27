@@ -1,0 +1,592 @@
+## ARQUIVOS DA RAIZ E DE SCRIPTS: QUEM OS CITA (busca textual, fora de data/)
+LEIA-ME.txt: .github/workflows/kocmoclock-marca.yml 
+README.md: .github/workflows/kocmoclock-marca.yml 
+app.js: NENHUMA
+data.js: NENHUMA
+deadlove-brand.css: hero.html index.html patches.html 
+editorial.js: NENHUMA
+favicon.svg: .github/workflows/kocmoclock-marca.yml 
+fichas.css: app.js hero.html 
+hero-banner.css: .github/workflows/banner.yml hero-banner.js 
+hero-banner.js: .github/workflows/ajustes-pagina-heroi.yml .github/workflows/aplicar-perfis.yml .github/workflows/banner.yml hero.html 
+hero-builds.css: hero.html 
+hero-builds.js: .github/workflows/ajustar-builds.yml .github/workflows/ajustes-comunidade.yml .github/workflows/ajustes-site.yml .github/workflows/cabecalho-stats.yml .github/workflows/guias-celeste.yml .github/workflows/guias-do-heroi.yml 
+hero-nav.js: .github/workflows/aplicar-perfis.yml hero.html 
+hero-order.css: hero.html 
+hero-order.js: hero.html 
+hero-palettes.json: .github/workflows/cards-herois.yml hero-portal.js hero-skills.js patch-notes-page.js scripts/cards/draw.js scripts/gerar-paletas.py 
+hero-pop.css: index.html 
+hero-pop.js: index.html 
+hero-portal.css: .github/workflows/cards-herois.yml .github/workflows/portal-herois.yml hero.html index.html patches.html scripts/ajustes_cards.py 
+hero-portal.js: .github/workflows/ajustes-pagina-heroi.yml .github/workflows/aplicar-perfis.yml .github/workflows/cards-herois.yml .github/workflows/corrige-lista-herois.yml .github/workflows/corrige-travamento.yml .github/workflows/herois-pagina.yml 
+hero-skills.css: hero.html 
+hero-skills.js: .github/workflows/ajustes-pagina-heroi.yml .github/workflows/habilidades.yml hero.html 
+hero-tabs.css: hero.html 
+hero-tabs.js: hero.html 
+hero-theme.css: .github/workflows/cabecalho-stats.yml .github/workflows/novo-heroi.yml .github/workflows/seletor-horizontal.yml .github/workflows/tema-por-heroi.yml .github/workflows/visual-itens-2.yml .github/workflows/visual-itens.yml 
+hero-theme.js: .github/workflows/aplicar-perfis.yml .github/workflows/novo-heroi.yml .github/workflows/tema-por-heroi.yml hero.html index.html scripts/montar-temas.py 
+hero.html: .github/workflows/i18n.yml .github/workflows/portal-herois.yml .github/workflows/tema-por-heroi.yml README.md hero-nav.js hero-portal.js 
+heroes.json: .github/workflows/portal-herois.yml README.md hero-banner.js hero-nav.js hero-portal.js patch-notes-page.js 
+i18n.js: .github/workflows/ajustes-site.yml .github/workflows/i18n.yml .github/workflows/idioma-alinhado.yml .github/workflows/idioma-cabecalho.yml hero.html index.html 
+identidade.css: NENHUMA
+identidade.js: NENHUMA
+index.html: .github/workflows/aplicar-perfis.yml .github/workflows/i18n.yml .github/workflows/kocmoclock-marca.yml .github/workflows/portal-herois.yml hero-portal.js hero.html 
+patch-banner.js: index.html 
+patch-notes-page.js: patches.html 
+patch-notes.css: index.html patches.html 
+patches.html: README.md patch-banner.js 
+smooth.css: hero.html index.html patches.html 
+styles.css: .github/workflows/portal-herois.yml hero.html index.html patches.html 
+scripts/ajustar_builds.py: .github/workflows/ajustar-builds.yml 
+scripts/ajustes_cards.py: .github/workflows/cards-herois.yml 
+scripts/ajustes_comunidade.py: .github/workflows/ajustes-comunidade.yml 
+scripts/ajustes_site.py: .github/workflows/ajustes-site.yml 
+scripts/atualizar-heroi.py: .github/workflows/ajustes-comunidade.yml .github/workflows/ajustes-site.yml .github/workflows/aplicar-perfis.yml .github/workflows/guias-celeste.yml .github/workflows/guias-do-heroi.yml .github/workflows/guias-herois.yml 
+scripts/auditar-guias.py: .github/workflows/auditar-guias.yml scripts/__pycache__/auditar-guias.cpython-314.pyc 
+scripts/cabecalho_stats.py: .github/workflows/cabecalho-stats.yml 
+scripts/cards/cards.css: scripts/ajustes_cards.py 
+scripts/cards/draw.js: scripts/ajustes_cards.py 
+scripts/coletar_habilidades.py: .github/workflows/habilidades.yml scripts/__pycache__/coletar_habilidades.cpython-314.pyc 
+scripts/coletar_habilidades_extra.py: .github/workflows/habilidades-extra.yml 
+scripts/detalhar_itens_heroi.py: .github/workflows/detalhar-itens-heroi.yml 
+scripts/gerar-guias-en.py: .github/workflows/guias-en.yml .github/workflows/ligar-guias-manuais-en.yml scripts/ligar_guias_manuais_en.py 
+scripts/gerar-paletas.py: .github/workflows/cards-herois.yml 
+scripts/guias/en/_default.json: scripts/guias_en.py 
+scripts/guias/en/h11.json: NENHUMA
+scripts/guias/en/h15.json: NENHUMA
+scripts/guias/en/h16.json: NENHUMA
+scripts/guias/en/h50.json: NENHUMA
+scripts/guias/en/h72.json: NENHUMA
+scripts/guias/en/h78.json: NENHUMA
+scripts/guias/en/h81.json: NENHUMA
+scripts/guias/h11.json: NENHUMA
+scripts/guias/h15.json: NENHUMA
+scripts/guias/h16.json: NENHUMA
+scripts/guias/h50.json: NENHUMA
+scripts/guias/h6.json: NENHUMA
+scripts/guias/h72.json: NENHUMA
+scripts/guias/h77.json: NENHUMA
+scripts/guias/h78.json: NENHUMA
+scripts/guias/h88.json: NENHUMA
+scripts/guias_en.py: .github/workflows/guias-en.yml 
+scripts/guias_heroes.py: .github/workflows/guias-herois.yml scripts/__pycache__/guias_heroes.cpython-314.pyc scripts/guias_en.py 
+scripts/guias_manuais.py: .github/workflows/ligar-guias-manuais.yml 
+scripts/guias_manuais_en.py: .github/workflows/ligar-guias-manuais-en.yml 
+scripts/guias_novos.py: .github/workflows/guias-celeste.yml scripts/__pycache__/guias_novos.cpython-314.pyc 
+scripts/herois-ativos.json: .github/workflows/herois-diario.yml .github/workflows/novo-heroi.yml scripts/atualizar-heroi.py scripts/montar-temas.py 
+scripts/itens_por_valor.py: .github/workflows/itens-por-valor.yml 
+scripts/ligar_guias_manuais.py: .github/workflows/ligar-guias-manuais.yml 
+scripts/ligar_guias_manuais_en.py: .github/workflows/ligar-guias-manuais-en.yml 
+scripts/listar_itens_heroi.py: .github/workflows/listar-itens-heroi.yml 
+scripts/miniaturas.py: .github/workflows/heroi-miniaturas.yml 
+scripts/montar-temas.py: .github/workflows/aplicar-perfis.yml .github/workflows/novo-heroi.yml 
+scripts/novo_heroi.py: .github/workflows/novo-heroi.yml 
+scripts/novos/h11.json: NENHUMA
+scripts/novos/h15.json: NENHUMA
+scripts/novos/h16.json: NENHUMA
+scripts/novos/h64.json: NENHUMA
+scripts/novos/h69.json: NENHUMA
+scripts/novos/h72.json: NENHUMA
+scripts/novos/h76.json: NENHUMA
+scripts/novos/h78.json: NENHUMA
+scripts/patch-notes.py: .github/workflows/patch-notes.yml 
+scripts/patch_atual.py: .github/workflows/patch-atual.yml 
+scripts/perfis/h11.json: NENHUMA
+scripts/perfis/h15.json: NENHUMA
+scripts/perfis/h16.json: NENHUMA
+scripts/perfis/h6.json: NENHUMA
+scripts/perfis/h64.json: NENHUMA
+scripts/perfis/h69.json: NENHUMA
+scripts/perfis/h72.json: NENHUMA
+scripts/perfis/h76.json: NENHUMA
+scripts/perfis/h77.json: NENHUMA
+scripts/perfis/h78.json: NENHUMA
+scripts/perfis/h88.json: NENHUMA
+scripts/perfis/temas.json: scripts/montar-temas.py 
+scripts/perfis_herois.py: .github/workflows/aplicar-perfis.yml scripts/__pycache__/perfis_herois.cpython-314.pyc 
+scripts/remover_blocos_guia.py: .github/workflows/remover-blocos-guia.yml 
+scripts/rostos.json: .github/workflows/heroi-miniaturas.yml scripts/miniaturas.py 
+scripts/seletor-idioma.js: .github/workflows/ajustes-site.yml scripts/ajustes_site.py 
+scripts/sonda_habilidades.py: .github/workflows/sonda-habilidades.yml 
+scripts/textos_itens/h6.json: NENHUMA
+scripts/textos_itens/h6_lote2.json: NENHUMA
+scripts/textos_itens/h6_lote3.json: NENHUMA
+scripts/textos_itens/h6_lote3b.json: NENHUMA
+scripts/textos_itens/h6_z_ajustes.json: NENHUMA
+scripts/textos_itens_en/h6.json: NENHUMA
+scripts/textos_itens_en/h6_lote3.json: NENHUMA
+scripts/textos_itens_en/h6_lote3b.json: NENHUMA
+scripts/tipografia.py: .github/workflows/novo-heroi.yml .github/workflows/tipografia.yml 
+scripts/visual_itens.py: .github/workflows/visual-itens.yml 
+scripts/visual_itens_2.py: .github/workflows/visual-itens-2.yml 
+
+## WORKFLOWS: NOME, AGENDAMENTO, GATILHOS E O QUE GRAVAM
+### .github/workflows/ajustar-builds.yml
+1:name: Ajustar bloco de builds
+5:    paths:
+6:      - '.github/workflows/ajustar-builds.yml'
+7:      - 'scripts/ajustar_builds.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/ajustar_builds.py
+27:        run: node --check hero-builds.js
+30:          git add hero-builds.js
+### .github/workflows/ajustes-comunidade.yml
+1:name: Ajustes da comunidade
+5:    paths:
+6:      - '.github/workflows/ajustes-comunidade.yml'
+7:      - 'scripts/ajustes_comunidade.py'
+8:  workflow_dispatch:
+27:        run: python3 scripts/ajustes_comunidade.py
+30:          node --check hero-builds.js
+31:          python3 -c "import ast,json;ast.parse(open('scripts/atualizar-heroi.py',encoding='utf-8').read());json.load(open('i18n/en.json',encoding='utf-8'))"
+34:          git add -A -- hero-builds.js i18n/en.json scripts/atualizar-heroi.py
+### .github/workflows/ajustes-pagina-heroi.yml
+1:name: Ajustes da pagina do heroi
+5:    paths: ['.github/workflows/ajustes-pagina-heroi.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+39:          node --check hero-banner.js
+40:          node --check hero-portal.js
+41:          node --check hero-skills.js
+44:          git add -A -- hero-banner.js hero-portal.js hero-skills.js
+### .github/workflows/ajustes-site.yml
+1:name: Ajustes do site
+5:    paths:
+6:      - '.github/workflows/ajustes-site.yml'
+7:      - 'scripts/ajustes_site.py'
+8:      - 'scripts/seletor-idioma.js'
+9:  workflow_dispatch:
+28:        run: python3 scripts/ajustes_site.py
+31:          node --check i18n.js
+32:          node --check hero-builds.js
+33:          python3 -c "import ast;ast.parse(open('scripts/atualizar-heroi.py',encoding='utf-8').read())"
+36:          git add -A -- assets i18n.js hero-builds.js scripts/atualizar-heroi.py
+### .github/workflows/aplicar-perfis.yml
+1:name: Aplicar perfis de heroi
+5:    paths: ['.github/workflows/aplicar-perfis.yml','scripts/perfis/**','scripts/montar-temas.py']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+58:        run: python3 scripts/montar-temas.py
+60:        run: python3 scripts/atualizar-heroi.py
+63:          python3 -m py_compile scripts/atualizar-heroi.py scripts/perfis_herois.py
+64:          node --check hero-theme.js
+65:          node --check hero-nav.js
+66:          node --check hero-portal.js
+67:          node --check hero-banner.js
+70:          git add -A
+### .github/workflows/auditar-guias.yml
+1:name: Auditoria dos guias
+5:    paths: ['.github/workflows/auditar-guias.yml','scripts/auditar-guias.py']
+6:  workflow_dispatch:
+23:          python3 scripts/auditar-guias.py > data/auditoria/log.txt 2>&1 || echo "saiu com erro $?" >> data/auditoria/log.txt
+26:          git add data/auditoria
+### .github/workflows/auditoria-lote-b.yml
+1:name: Auditoria lote B (temporario)
+5:    paths: ['.github/workflows/auditoria-lote-b.yml']
+6:  workflow_dispatch:
+35:              grep -nE "^name:|cron:|paths|workflow_dispatch|^ +- '|git add|python3 |node " "$f" | cut -c1-170
+51:          git add data/auditoria/lote-b.txt
+### .github/workflows/banner.yml
+1:name: Banner dos herois
+5:    paths: ['.github/workflows/banner.yml','hero-banner.js','hero-banner.css']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+31:          node --check hero-banner.js
+32:          python3 -c "import json;json.load(open('i18n/en.json',encoding='utf-8'));print('ok')"
+35:          git add -A
+### .github/workflows/cabecalho-stats.yml
+1:name: Cabecalho da build
+5:    paths:
+6:      - '.github/workflows/cabecalho-stats.yml'
+7:      - 'scripts/cabecalho_stats.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/cabecalho_stats.py
+27:        run: node --check hero-builds.js
+30:          git add hero-builds.js hero-theme.css
+### .github/workflows/cards-herois.yml
+1:name: Cards dos herois
+5:    paths:
+6:      - '.github/workflows/cards-herois.yml'
+7:      - 'scripts/ajustes_cards.py'
+8:      - 'scripts/gerar-paletas.py'
+9:      - 'scripts/cards/**'
+10:  workflow_dispatch:
+30:        run: python3 scripts/gerar-paletas.py
+32:        run: python3 scripts/ajustes_cards.py
+35:          node --check hero-portal.js
+36:          python3 -c "import json;json.load(open('i18n/en.json',encoding='utf-8'))"
+39:          git add -A -- hero-portal.js hero-portal.css i18n/en.json hero-palettes.json data/auditoria/paletas.log
+### .github/workflows/corrige-guia.yml
+1:name: Corrige guia de itens de Pocket
+5:    paths: ['.github/workflows/corrige-guia.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+34:        run: node --check players-pocket.js
+37:          git add players-pocket.js
+### .github/workflows/corrige-lista-herois.yml
+1:name: Corrige lista de herois da home
+5:    paths: ['.github/workflows/corrige-lista-herois.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+33:        run: node --check hero-portal.js
+36:          git add hero-portal.js
+### .github/workflows/corrige-travamento.yml
+1:name: Corrige travamento do script de marca
+5:    paths: ['.github/workflows/corrige-travamento.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+34:        run: node --check hero-portal.js
+37:          git add hero-portal.js
+### .github/workflows/detalhar-itens-heroi.yml
+1:name: Detalhar itens do heroi
+5:    paths:
+6:      - '.github/workflows/detalhar-itens-heroi.yml'
+7:      - 'scripts/detalhar_itens_heroi.py'
+8:  workflow_dispatch:
+26:          python3 scripts/detalhar_itens_heroi.py 6
+27:          python3 scripts/detalhar_itens_heroi.py 6 resto
+30:          git add data/auditoria/itens-h6-detalhe.txt data/auditoria/itens-h6-resto.txt
+### .github/workflows/guias-celeste.yml
+1:name: Guias da Celeste
+5:    paths: ['.github/workflows/guias-celeste.yml','scripts/guias_novos.py']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+43:        run: python3 scripts/atualizar-heroi.py
+46:          python3 -m py_compile scripts/atualizar-heroi.py scripts/guias_novos.py
+47:          node --check hero-builds.js
+50:          python3 - <<'PY'
+67:          git add -A
+### .github/workflows/guias-do-heroi.yml
+1:name: Guias especificos por heroi
+5:    paths: ['.github/workflows/guias-do-heroi.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+43:        run: python3 scripts/atualizar-heroi.py
+46:          node --check players-pocket.js
+47:          node --check hero-builds.js
+50:          git add scripts data pocket-daily.json players-pocket.js hero-builds.js
+### .github/workflows/guias-en.yml
+1:name: Guias em ingles
+4:    - cron: '20 10 * * *'
+5:  workflow_dispatch:
+8:    paths:
+9:      - '.github/workflows/guias-en.yml'
+10:      - 'scripts/gerar-guias-en.py'
+11:      - 'scripts/guias_en.py'
+12:      - 'scripts/guias/en/**'
+32:          python3 scripts/gerar-guias-en.py > data/auditoria/guias-en.log 2>&1
+39:          python3 - <<'PY'
+49:          node --check hero-builds.js
+50:          python3 -c "import json;d=json.load(open('data/item-guides.en.json',encoding='utf-8'));print(len(d['items']),{h:len(v) for h,v in d['heroes'].items()})"
+54:          git add -A -- data hero-builds.js
+### .github/workflows/guias-herois.yml
+1:name: Guias dos herois
+5:    paths: ['.github/workflows/guias-herois.yml','scripts/guias_heroes.py','scripts/guias/**']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+38:        run: python3 scripts/atualizar-heroi.py
+40:        run: python3 -m py_compile scripts/atualizar-heroi.py scripts/guias_heroes.py
+43:          python3 - <<'PY'
+62:          git add -A
+### .github/workflows/habilidades-extra.yml
+1:name: Habilidades Abrams e Apollo
+5:    paths:
+6:      - '.github/workflows/habilidades-extra.yml'
+7:      - 'scripts/coletar_habilidades_extra.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/coletar_habilidades_extra.py
+27:        run: python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('data/skills/*.json')]"
+30:          git add -A -- data/skills data/auditoria/habilidades.log
+### .github/workflows/habilidades.yml
+1:name: Habilidades dos herois
+5:    paths:
+6:      - '.github/workflows/habilidades.yml'
+7:      - 'scripts/coletar_habilidades.py'
+9:    - cron: '45 8 * * *'
+10:  workflow_dispatch:
+28:          python3 - <<'PY'
+38:          node --check hero-builds.js
+40:        run: python3 scripts/coletar_habilidades.py
+43:          node --check hero-skills.js
+44:          python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('data/skills/*.json')]"
+47:          git add -A -- data/skills data/auditoria/habilidades.log hero-builds.js
+### .github/workflows/heroi-miniaturas.yml
+1:name: Miniaturas dos herois
+5:    paths:
+6:      - 'assets/heroes/*.png'
+7:      - 'assets/heroes/*.webp'
+8:      - 'assets/heroes/*.jpg'
+9:      - 'assets/heroes/*.jpeg'
+10:      - 'scripts/miniaturas.py'
+11:      - 'scripts/rostos.json'
+12:      - '.github/workflows/heroi-miniaturas.yml'
+13:  workflow_dispatch:
+32:        run: python3 scripts/miniaturas.py
+35:          git add -A -- assets/heroes/faces assets/heroes/faces.json assets/heroes/thumbs assets/heroes/cutouts.json data/auditoria/miniaturas.log
+### .github/workflows/herois-diario.yml
+1:name: Atualizar herois diariamente
+4:    - cron: '47 9 * * *'
+5:  workflow_dispatch:
+8:    paths:
+9:      - '.github/workflows/herois-diario.yml'
+10:      - 'scripts/atualizar-heroi.py'
+11:      - 'scripts/herois-ativos.json'
+26:        run: python3 scripts/atualizar-heroi.py
+29:          git add data
+### .github/workflows/herois-pagina.yml
+1:name: Liberar herois com builds
+5:    paths: ['.github/workflows/herois-pagina.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+34:        run: node --check hero-portal.js
+37:          git add hero-portal.js
+### .github/workflows/i18n.yml
+1:name: Idiomas do site
+5:    paths: ['.github/workflows/i18n.yml','i18n.js','i18n/**']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+40:          node --check i18n.js
+41:          node --check hero-builds.js
+42:          python3 -c "import json;json.load(open('i18n/en.json',encoding='utf-8'));json.load(open('i18n/languages.json',encoding='utf-8'));print('ok')"
+45:          git add -A
+### .github/workflows/idioma-alinhado.yml
+1:name: Idioma alinhado ao seletor de heroi
+5:    paths: ['.github/workflows/idioma-alinhado.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+34:        run: node --check i18n.js
+37:          git add -A
+### .github/workflows/idioma-cabecalho.yml
+1:name: Idioma na linha da logo
+5:    paths: ['.github/workflows/idioma-cabecalho.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+34:        run: node --check i18n.js
+37:          git add -A
+### .github/workflows/itens-por-valor.yml
+1:name: Itens por valor
+5:    paths:
+6:      - '.github/workflows/itens-por-valor.yml'
+7:      - 'scripts/itens_por_valor.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/itens_por_valor.py
+27:        run: node --check hero-builds.js
+30:          git add hero-builds.js
+### .github/workflows/kocmoclock-marca.yml
+1:name: Aplicar marca Kocmoclock
+5:    paths: ['.github/workflows/kocmoclock-marca.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+57:          git add assets/logo-kocmoclock.webp assets/favicon-kocmoclock.png favicon.svg kocmoclock-brand.css index.html coleta-pocket.html README.md LEIA-ME.txt
+### .github/workflows/ligar-guias-manuais-en.yml
+1:name: Ligar textos a mao dos itens (EN)
+5:    paths:
+6:      - '.github/workflows/ligar-guias-manuais-en.yml'
+7:      - 'scripts/ligar_guias_manuais_en.py'
+8:      - 'scripts/guias_manuais_en.py'
+9:      - 'scripts/textos_itens_en/**'
+10:  workflow_dispatch:
+27:        run: python3 scripts/ligar_guias_manuais_en.py
+29:        run: python3 -m py_compile scripts/gerar-guias-en.py scripts/guias_manuais_en.py
+32:          git add scripts/gerar-guias-en.py data/item-guides.en.json
+### .github/workflows/ligar-guias-manuais.yml
+1:name: Ligar textos a mao dos itens
+5:    paths:
+6:      - '.github/workflows/ligar-guias-manuais.yml'
+7:      - 'scripts/ligar_guias_manuais.py'
+8:      - 'scripts/guias_manuais.py'
+9:      - 'scripts/textos_itens/**'
+10:  workflow_dispatch:
+27:        run: python3 scripts/ligar_guias_manuais.py
+30:          python3 -m py_compile scripts/atualizar-heroi.py scripts/guias_manuais.py
+31:          node --check hero-builds.js
+34:          git add hero-builds.js scripts/atualizar-heroi.py data/item-guides.json
+### .github/workflows/limpar-guia.yml
+1:name: Limpar textos do guia
+5:    paths: ['.github/workflows/limpar-guia.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+61:        run: python3 scripts/atualizar-heroi.py
+64:          python3 -m py_compile scripts/atualizar-heroi.py
+65:          node --check players-pocket.js
+66:          node --check hero-builds.js
+69:          git add scripts data pocket-daily.json players-pocket.js hero-builds.js
+### .github/workflows/listar-itens-heroi.yml
+1:name: Listar itens do heroi
+5:    paths:
+6:      - '.github/workflows/listar-itens-heroi.yml'
+7:      - 'scripts/listar_itens_heroi.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/listar_itens_heroi.py 6
+28:          git add data/auditoria/itens-h6.txt
+### .github/workflows/novo-heroi.yml
+1:name: Novos herois
+5:    paths:
+6:      - '.github/workflows/novo-heroi.yml'
+7:      - 'scripts/novo_heroi.py'
+8:      - 'scripts/novos/**'
+9:  workflow_dispatch:
+43:        run: python3 scripts/tipografia.py
+49:            python3 scripts/novo_heroi.py "$id" || exit 1
+52:        run: python3 scripts/montar-temas.py
+55:          node --check hero-theme.js
+56:          python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('scripts/perfis/h*.json')+['scripts/herois-ativos.json']]"
+59:          git add -A -- assets/heroes assets/typography scripts/perfis scripts/herois-ativos.json hero-theme.css hero-theme.js data/auditoria
+### .github/workflows/organizar-assets.yml
+1:name: Organizar assets dos herois
+5:    paths: ['.github/workflows/organizar-assets.yml']
+6:  workflow_dispatch:
+37:          git add -A
+### .github/workflows/organizar-imagens.yml
+1:name: Organizar imagens da Pocket
+5:    paths: ['.github/workflows/organizar-imagens.yml']
+6:  workflow_dispatch:
+29:          git add -A
+### .github/workflows/patch-atual.yml
+1:name: Patch atual
+5:    paths:
+6:      - '.github/workflows/patch-atual.yml'
+7:      - 'scripts/patch_atual.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/patch_atual.py
+28:          git add data/auditoria/patch-atual.txt
+### .github/workflows/patch-notes.yml
+1:name: Patch notes
+4:    - cron: '23 */6 * * *'
+7:    paths:
+8:      - 'scripts/patch-notes.py'
+9:      - '.github/workflows/patch-notes.yml'
+10:  workflow_dispatch:
+27:        run: python3 scripts/patch-notes.py
+30:          git add -A -- data/patches.json data/auditoria/patches.log
+### .github/workflows/portal-herois.yml
+1:name: Criar portal de heróis Kocmoclock
+5:    paths: ['.github/workflows/portal-herois.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+71:              - cron: '27 9 * * *'
+72:            workflow_dispatch:
+86:                - run: python3 scripts/atualizar-herois.py
+89:                    git add heroes.json
+120:          node --check hero-portal.js
+121:          python3 -m py_compile scripts/atualizar-herois.py scripts/atualizar-pocket.py
+124:          git add index.html pocket.html hero.html hero-portal.js hero-portal.css heroes.json scripts/atualizar-herois.py scripts/atualizar-pocket.py .github/workflow
+### .github/workflows/ranking-guias.yml
+1:name: Ranking por pontuacao e guias de itens
+5:    paths: ['.github/workflows/ranking-guias.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+54:          node --check players-pocket.js
+55:          node --check hero-builds.js
+58:          git add players-pocket.js hero-builds.js
+### .github/workflows/remover-blocos-guia.yml
+1:name: Remover blocos do guia
+5:    paths:
+6:      - '.github/workflows/remover-blocos-guia.yml'
+7:      - 'scripts/remover_blocos_guia.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/remover_blocos_guia.py
+27:        run: node --check hero-builds.js
+30:          git add hero-builds.js
+### .github/workflows/renomear-deadlove.yml
+1:name: Renomear Kocmoclock para Deadlove
+5:    paths: ['.github/workflows/renomear-deadlove.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+50:          for f in *.js; do node --check "$f"; done
+53:          git add -A
+### .github/workflows/seletor-horizontal.yml
+1:name: Seletor de heroi na horizontal
+5:    paths: ['.github/workflows/seletor-horizontal.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+40:          git add hero-theme.css
+### .github/workflows/sonda-habilidades.yml
+1:name: Sonda de habilidades
+5:    paths:
+6:      - '.github/workflows/sonda-habilidades.yml'
+7:      - 'scripts/sonda_habilidades.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/sonda_habilidades.py
+28:          git add -A -- data/auditoria/habilidades-probe.json
+### .github/workflows/tema-por-heroi.yml
+1:name: Aplicar tema por heroi
+5:    paths: ['.github/workflows/tema-por-heroi.yml']
+6:  workflow_dispatch:
+22:          python3 - <<'PY'
+33:        run: node --check hero-theme.js
+36:          git add hero.html pocket.html
+### .github/workflows/tipografia.yml
+1:name: Corrigir letreiros
+5:    paths:
+6:      - 'assets/typography/**'
+7:      - 'scripts/tipografia.py'
+8:      - '.github/workflows/tipografia.yml'
+9:  workflow_dispatch:
+28:        run: python3 scripts/tipografia.py
+31:          git add -A -- assets/typography data/auditoria/tipografia.log
+### .github/workflows/visual-itens-2.yml
+1:name: Visual dos itens 2
+5:    paths:
+6:      - '.github/workflows/visual-itens-2.yml'
+7:      - 'scripts/visual_itens_2.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/visual_itens_2.py
+28:          git add hero-theme.css
+### .github/workflows/visual-itens.yml
+1:name: Visual dos itens
+5:    paths:
+6:      - '.github/workflows/visual-itens.yml'
+7:      - 'scripts/visual_itens.py'
+8:  workflow_dispatch:
+25:        run: python3 scripts/visual_itens.py
+27:        run: node --check hero-builds.js
+30:          git add hero-builds.js hero-theme.css
+
+## DATA
+auditoria
+heroes
+item-guides.en.json
+item-guides.json
+patches-pt.json
+patches-tags.json
+patches.json
+skills
+-- auditoria
+celeste.json
+guias-en.log
+guias.json
+habilidades-probe.json
+habilidades.log
+itens-h6-detalhe.txt
+itens-h6.txt
+limpeza-pocket.txt
+lote-b.txt
+miniaturas.log
+novo-heroi-11.log
+novo-heroi-15.log
+novo-heroi-16.log
+novo-heroi-64.log
+novo-heroi-69.log
+novo-heroi-72.log
+novo-heroi-76.log
+novo-heroi-78.log
+organizar-assets.log
+paletas.log
+patch-atual.txt
+patches.log
+tipografia.log
+-- tamanhos
+8.0K	data/patches-tags.json
+24K	data/patches-pt.json
+220K	data/patches.json
+264K	data/auditoria
+408K	data/skills
+1.1M	data/heroes
+1.1M	data/item-guides.en.json
+1.6M	data/item-guides.json
+-- i18n
+i18n/en.json
+i18n/languages.json
+-- assets (quantidade)
+51
