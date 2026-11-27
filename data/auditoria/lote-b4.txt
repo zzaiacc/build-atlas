@@ -1,0 +1,28 @@
+## ajustar-builds (esperado >=1)
+hero-builds.js | build-copy => 1
+## ajustes-comunidade (esperado >=1 em cada)
+scripts/atualizar-heroi.py | def builds(raw,account,hero_id,days=None): => 1
+hero-builds.js | lowConfidence => 3
+i18n/en.json | LESS RELIABLE => 1
+## ajustes-site (esperado >=1; lang-btn esperado 0 = risco de sobrescrever o seletor)
+scripts/atualizar-heroi.py | HERO_WINDOW={88:365} => 1
+hero-builds.js | snapshot.selection&&snapshot.selection.windowDays => 1
+i18n.js | lang-btn => 8
+(fim da checagem de PNG com extensao svg)
+## cabecalho-stats (esperado >=1)
+hero-builds.js | statsMarkup => 2
+hero-theme.css | head-stats:inicio => 1
+## itens-por-valor (esperado >=1)
+hero-builds.js | Depende do jogo => 2
+## remover-blocos-guia (esperado 1, 0)
+hero-builds.js | ['what','why','when','options'].map(k=> => 1
+hero-builds.js | ['what','why','when','keep','swap','options'].map(k=> => 0
+## visual-itens (esperado >=1)
+hero-builds.js | tile-foot => 1
+hero-theme.css | itens-valor:inicio => 1
+## visual-itens-2 (esperado >=1)
+hero-theme.css | itens-valor-2:inicio => 1
+## quem usa scripts/seletor-idioma.js fora de ajustes-site
+.github/workflows/ajustes-site.yml
+.github/workflows/verificar-lote-b4.yml
+scripts/ajustes_site.py
