@@ -13,10 +13,9 @@ body.has-steps .hero-steps{display:block;margin:6px 0 18px}
 @media(min-width:701px){.hero-steps button{flex-direction:row;min-height:54px;font-size:15px;gap:10px}}
 body[data-step='1'] .multi-pocket .route-panel:not(.core),body[data-step='2'] .multi-pocket .route-panel.core,body[data-step='3'] .multi-pocket .route-panel,body[data-step='4'] .multi-pocket .route-panel{display:none}
 body[data-step='3'] .multi-pocket :is(.build-foot,.build-id,.build-id-hint,.search,.step-empty),body[data-step='4'] .multi-pocket :is(.build-foot,.build-id,.build-id-hint,.search,.step-empty){display:none}
-body[data-step='3'] .multi-pocket .tools details:not(:first-of-type),body[data-step='4'] .multi-pocket .tools details:not(:first-of-type){display:none}
 body[data-step='1'] .hero-skills,body[data-step='2'] .hero-skills{display:none}
 body[data-step='3'] .hero-skills .sk-order{display:none}
-body[data-step='4'] .hero-skills :is(.sk-head,.sk-cards){display:none}
+body[data-step='4'] .hero-skills .sk-cards{display:none}
 body.has-steps .step-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(14px,calc((100vw - 1100px)/2)) calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--hbg,#101918) 95%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid color-mix(in srgb,var(--hp,#e8c589) 28%,transparent)}
 .step-prog{position:absolute;left:0;right:0;top:-1px;height:3px}
 .step-prog i{display:block;height:100%;width:0;background:var(--hp,#e8c589);transition:width .25s}

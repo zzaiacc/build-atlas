@@ -1,7 +1,7 @@
 (()=>{'use strict';
 if(document.body.dataset.portal!=='hero')return;
 const EN=!!(window.I18N&&window.I18N.lang==='en');
-const T=EN?{steps:['Core items','Alternatives','Abilities','Upgrade order'],nav:'Build steps',ctl:'Step navigation',back:'Back',next:'Next',pos:(n,t)=>'Step '+n+' of '+t,empty:'No items in this step.'}:{steps:['Itens essenciais','Alternativas','Habilidades','Ordem de upgrade'],nav:'Passos da build',ctl:'Navegação entre passos',back:'Voltar',next:'Próximo',pos:(n,t)=>'Passo '+n+' de '+t,empty:'Nenhum item neste passo.'};
+const T=EN?{steps:['Core items','Alternative items','Abilities','Upgrade order'],nav:'Build steps',ctl:'Step navigation',back:'Back',next:'Next',pos:(n,t)=>'Step '+n+' of '+t,empty:'No items in this step.'}:{steps:['Itens essenciais','Itens alternativos','Habilidades','Ordem de upgrade'],nav:'Passos da build',ctl:'Navegação entre passos',back:'Voltar',next:'Próximo',pos:(n,t)=>'Passo '+n+' de '+t,empty:'Nenhum item neste passo.'};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=1,bar=null,nav=null,timer=0,list=[];
 const fromHash=()=>{const m=/passo=([1-4])/.exec(location.hash);if(m)cur=Number(m[1])};
