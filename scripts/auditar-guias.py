@@ -10,7 +10,7 @@ OUT=R/'data'/'auditoria';OUT.mkdir(parents=True,exist_ok=True)
 JARGAO=['poke','weave','kitar','kite','proc','stack','burst','engage','all-in','fight','lane','farm','buff','dps','combo','sustain','scaling','last hit','trocação','mergulho','bench','brew','spread','pellet','heal','lifesteal','slow','stun','silence','hex','cooldown','spell','dash','ult']
 GRAM=[(r'\bpra a\b','pra a'),(r'\bpra o\b','pra o'),(r'\bpro o\b','pro o'),(r'\bde a\b','de a'),(r'\bde o\b','de o'),(r'\bpor o\b','por o'),(r'\bem o\b','em o'),(r'\bem a\b','em a'),(r'\bpega pega\b','pega pega'),(r'\s{2,}','espaco duplo'),(r',\s*,','virgula dupla'),(r'\.\.','ponto duplo'),(r'\bdo a\b','do a'),(r'\bda o\b','da o')]
 def load(hid):
-    p=R/'pocket-daily.json' if hid==50 else R/'data'/'heroes'/(str(hid)+'.json')
+    p=R/'data'/'heroes'/(str(hid)+'.json')
     return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
 unm=collections.Counter();unm_ex={}
 summary={'geradoEm':G.get('generatedAt'),'herois':{}}

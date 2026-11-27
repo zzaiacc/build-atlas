@@ -9,7 +9,6 @@ ROOT=Path('.')
 OUT=ROOT/'data'/'heroes'
 LISTA=ROOT/'scripts'/'herois-ativos.json'
 GUIDES=ROOT/'data'/'item-guides.json'
-OVERRIDE={50:ROOT/'pocket-daily.json'}
 TOP=5
 POOL=25
 WINDOW_DAYS=60
@@ -163,7 +162,7 @@ def write_guides(items):
     print('guias gerados:',len(out))
 
 def collect(hero,items,assets_at,asset_error,rank_names):
-    hid=hero['id'];hname=hero['name'];target=OVERRIDE.get(hid,OUT/f'{hid}.json')
+    hid=hero['id'];hname=hero['name'];target=OUT/f'{hid}.json'
     previous=json.loads(target.read_text()) if target.exists() else {}
     old={p['id']:p for p in previous.get('players',[])}
     errors=['assets'] if asset_error else []

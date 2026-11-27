@@ -117,7 +117,7 @@ def order_stats(hid, since, min_matches, account=None):
     return rows if isinstance(rows, list) else []
 
 def players_of(hid):
-    p = Path('pocket-daily.json') if hid == 50 else Path('data/heroes/%d.json' % hid)
+    p = Path('data/heroes/%d.json' % hid)
     try:
         snap = json.loads(p.read_text(encoding='utf-8'))
     except Exception:
