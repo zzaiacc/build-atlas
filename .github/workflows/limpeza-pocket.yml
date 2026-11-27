@@ -24,6 +24,8 @@ jobs:
           specs={
           'hero-builds.js':[("fetch((heroId===50?'pocket-daily.json':'data/heroes/'+heroId+'.json'),{cache:'no-cache'})","fetch('data/heroes/'+heroId+'.json',{cache:'no-cache'})")],
           'scripts/atualizar-heroi.py':[("OVERRIDE={50:ROOT/'pocket-daily.json'}\n",""),("target=OVERRIDE.get(hid,OUT/f'{hid}.json')","target=OUT/f'{hid}.json'")],
+          'scripts/auditar-guias.py':[("R/'pocket-daily.json' if hid==50 else R/'data'/'heroes'/(str(hid)+'.json')","R/'data'/'heroes'/(str(hid)+'.json')")],
+          'scripts/coletar_habilidades.py':[("Path('pocket-daily.json') if hid == 50 else Path('data/heroes/%d.json' % hid)","Path('data/heroes/%d.json' % hid)")],
           'hero-portal.js':[("const pocket=el('a','Pocket');pocket.href='pocket.html';nav.append(pocket);",""),("if(page==='pocket')menu.value='50';",""),("Não foi possível carregar os heróis. Pocket continua acessível pelo menu.","Não foi possível carregar os heróis.")],
           'hero-nav.js':[("if(page!=='hero'&&page!=='pocket')return;","if(page!=='hero')return;"),("const current=page==='pocket'?50:(raw&&/^[0-9]+$/.test(raw)?Number(raw):null);","const current=raw&&/^[0-9]+$/.test(raw)?Number(raw):null;")],
           'hero.html':[('Ative o JavaScript para carregar os heróis. <a href="pocket.html">Abrir Pocket</a>.','Ative o JavaScript para carregar os heróis.')],
@@ -53,7 +55,7 @@ jobs:
           RESULT="nada aplicado"
           if [ "$OK" = "ok" ] && [ "$N" = "0" ]; then
             mkdir -p data/heroes
-            if git mv pocket-daily.json data/heroes/50.json && git rm -q -f pocket.html players-pocket.js coleta-pocket.html scripts/atualizar-pocket.py && node --check hero-builds.js && node --check hero-portal.js && node --check hero-nav.js && python3 -m py_compile scripts/atualizar-heroi.py && python3 -c "import json;json.load(open('data/heroes/50.json'))"; then
+            if git mv pocket-daily.json data/heroes/50.json && git rm -q -f pocket.html players-pocket.js coleta-pocket.html scripts/atualizar-pocket.py && node --check hero-builds.js && node --check hero-portal.js && node --check hero-nav.js && python3 -m py_compile scripts/atualizar-heroi.py scripts/auditar-guias.py scripts/coletar_habilidades.py && python3 -c "import json;json.load(open('data/heroes/50.json'))"; then
               RESULT="aplicado"
             else
               git reset -q --hard HEAD
