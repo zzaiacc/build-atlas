@@ -6,7 +6,8 @@
 .sk-tabs button[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--p) 86%,#fff),var(--p));border-color:var(--p);color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent),0 6px 16px color-mix(in srgb,var(--p) 28%,transparent)}
 .sk-variants button{min-height:40px;padding:0 14px;font-size:13px;border-color:color-mix(in srgb,var(--a) 50%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 16%,var(--s2)),color-mix(in srgb,var(--a) 6%,var(--bg)))}
 .sk-variants button[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 86%,#fff),var(--a));border-color:var(--a);color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent)}
-.sk-variants button small{opacity:.8}
+.hero-skills .sk-variants button small{color:inherit;opacity:.85}
+.hero-skills .sk-variants button[aria-pressed=true] small{color:var(--bg);opacity:1}
 @media(hover:hover){.sk-tabs button:hover,.sk-variants button:hover{border-color:var(--p);filter:brightness(1.1)}}
 @media(prefers-reduced-motion:reduce){.sk-tabs button,.sk-variants button{transition:none}}
 .sk-card header{padding-right:0;gap:10px}
