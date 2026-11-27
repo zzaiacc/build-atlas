@@ -24,6 +24,49 @@
     {"t": "The Deadlock Wiki: Monster Rounds", "u": "https://deadlock.wiki/Monster_Rounds"},
     {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
    ]
+  },
+  "2717651715": {
+   "nome": "Superior Duration",
+   "dados": [
+    "Os 5 jogadores do Top 5 têm o item em grupos essenciais da build. Dois o põem no grupo Mid Game, dois no Late Game e um no segundo bloco da build, sem nome de fase.",
+    "O item custa 3.200 almas, vem do Duration Extender (que responde por 1.600 desse custo) e dá +28% de duração nas habilidades e nos itens, segundo o catálogo do jogo coletado pelo Deadlove.",
+    "O Siphon Life dura 4 s, tem recarga de 42 s, drena vida dos inimigos próximos, causa dano espiritual ao longo do tempo e cura o Abrams por parte do dano causado."
+   ],
+   "inferencia": "Mais duração dá mais tempo de dano e cura enquanto o Siphon Life está ligado, desde que você consiga ficar perto dos inimigos. Com +28%, a duração passa de 4 s para cerca de 5,1 s; essa conta é do Deadlove, e nenhuma fonte que li mede o ganho real de cura. Em lutas que acabam em segundos, ou quando o alvo sai do alcance logo no começo, o ganho cai.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Superior Duration", "u": "https://deadlock.wiki/Superior_Duration"},
+    {"t": "unDeadlock: Siphon Life (Abrams)", "u": "https://undeadlock.com/heroes/abrams/siphon_life"},
+    {"t": "Deadlock JP DB: Siphon Life", "u": "https://deadlock-jpdb.com/en/abilities/citadel_ability_bull_heal/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "1371725689": {
+   "nome": "Phantom Strike",
+   "dados": [
+    "4 dos 5 jogadores do Top 5 têm o item em grupos essenciais: w3aky (num grupo à parte, chamado OP), IRBI (grupo de fim de partida), SOME BORED GUY (meio da partida) e SSilverDL (segundo bloco da build).",
+    "É um item de vitalidade de 6.400 almas, nível 4. Teleporta até 25 m, derruba o alvo, causa 75 de dano e aplica lentidão e desarme por 3 s. Desarmar não silencia habilidades.",
+    "Segundo o Deadlock Wiki, há uma animação curta e um atraso antes do teleporte, e o Slowing Hex silencia o Phantom Strike."
+   ],
+   "inferencia": "O Abrams luta colado. O Phantom Strike dá uma segunda forma de alcançar o alvo que fugiu, além do Shoulder Charge. Isso é leitura do Deadlove a partir do kit, e nenhuma fonte que li liga o item ao Abrams. Se o problema é morrer logo ao entrar na luta, o item não resolve; vale priorizar defesa.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Phantom Strike", "u": "https://deadlock.wiki/Phantom_Strike"},
+    {"t": "Dramalock: guia do Phantom Strike", "u": "https://dramalock.org/guides/deadlock-phantom-strike-item-guide/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "2481177645": {
+   "nome": "Hunter's Aura",
+   "dados": [
+    "4 dos 5 jogadores do Top 5 têm o item em grupos essenciais: No more fun, IRBI, SOME BORED GUY e SSilverDL. O w3aky não usa o item.",
+    "É um item de arma de 3.200 almas, nível 3. Segundo o catálogo do jogo coletado pelo Deadlove, reduz em 10% a resistência a bala e em 15% a cadência de tiro dos inimigos a 15 m, e dobra o efeito quando só um herói inimigo está perto. Dá também +100 de vida e +0,75 m de velocidade.",
+    "Os sites divergem sobre o desempenho no Abrams. O Deadfrag mostra 45% de vitórias e 80% de escolha, mas em só 129 builds. O Blitz lista o item no topo da tabela de itens do Abrams com 52,7% e 83,2%, na ordem das colunas da página (vitória e escolha)."
+   ],
+   "inferencia": "Como o Abrams luta colado, os inimigos ficam dentro dos 15 m. O efeito dobrado ajuda quando ele pega um alvo isolado. Nenhuma fonte que li liga isso ao Abrams: é leitura do Deadlove a partir do kit.",
+   "fontes": [
+    {"t": "Deadfrag: Hunter's Aura", "u": "https://www.deadfrag.com/items/hunters-aura"},
+    {"t": "Blitz: itens do Abrams", "u": "https://blitz.gg/deadlock/heroes/abrams/items"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
   }
  }
 }
