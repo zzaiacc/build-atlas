@@ -1,0 +1,6 @@
+ok: hero-builds.js | seletor CATEGORIA removido
+referencias a has-tabs: ./smooth.css
+referencias a tab-hide: nenhuma
+referencias a hero-tabs: ./hero.html
+referencias a hashchange: ./hero-tabs.js
+referencias a location.hash: ./hero-tabs.js
