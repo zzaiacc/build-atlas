@@ -1,0 +1,19 @@
+.pr-main{max-width:880px;margin:0 auto;padding:16px}
+.pr-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.pr-head h1{margin:0;font-size:1.4rem}
+#pr-band{font:inherit;padding:10px 12px;border-radius:10px;min-height:44px}
+#pr-meta,#pr-status,.pr-note{opacity:.8;font-size:.9rem}
+.pr-tier h2{font-size:1rem;margin:20px 0 8px}
+.pr-items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pr-item{display:grid;grid-template-columns:40px minmax(0,1fr) 90px 64px 64px;gap:10px;align-items:center;padding:6px 10px;border-radius:10px;border-left:4px solid #888;background:rgba(255,255,255,.04)}
+.pr-weapon{border-left-color:#e8a23a}
+.pr-vitality{border-left-color:#6cc46a}
+.pr-spirit{border-left-color:#b07cf0}
+.pr-name{display:flex;flex-direction:column;min-width:0;font-weight:600}
+.pr-name small{opacity:.7;font-weight:400}
+.pr-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.pr-bar i{display:block;height:100%;background:#7fd1ae}
+.pr-num{text-align:right;display:flex;flex-direction:column}
+.pr-num small{opacity:.7;font-size:.7rem}
+.pr-low{font-size:.7rem;color:#e8a23a;font-weight:400}
+@media(max-width:560px){.pr-item{grid-template-columns:40px minmax(0,1fr) 56px 56px}.pr-bar{display:none}}
