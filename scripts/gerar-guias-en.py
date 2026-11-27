@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 sys.path.insert(0,str(Path(__file__).parent))
 from perfis_herois import familias
 import guias_en
+from guias_manuais_en import aplicar_manuais
 
 ROOT=Path('.')
 OUT=ROOT/'data'/'item-guides.en.json'
@@ -110,7 +111,7 @@ def main():
     by_cat={c:[i for i in items.values() if i.get('category')==c] for c in CAT}
     out={str(it['id']):{'blocks':guide_for(it,items,by_cat)} for it in items.values() if it.get('category') in CAT}
     if len(out)<50:raise ValueError('Too few items')
-    heroes=guias_en.aplicar(items)
+    heroes=aplicar_manuais(guias_en.aplicar(items))
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps({'schema':1,'lang':'en','generatedAt':NOW,'method':'automatic-catalog','items':out,'heroes':heroes},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print('English guides:',len(out),'items; heroes:',{h:len(v) for h,v in heroes.items()})
