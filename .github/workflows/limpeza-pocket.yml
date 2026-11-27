@@ -1,0 +1,74 @@
+name: Limpeza do Pocket (temporario)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/limpeza-pocket.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ajustar trechos do Pocket
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          def patch(path,pairs):
+              p=Path(path);s=p.read_text(encoding='utf-8')
+              for old,new in pairs:
+                  if old not in s:
+                      if new and new in s:continue
+                      sys.exit('Trecho nao encontrado em '+path+': '+old[:80])
+                  if s.count(old)!=1:sys.exit('Trecho repetido em '+path+': '+old[:80])
+                  s=s.replace(old,new)
+              p.write_text(s,encoding='utf-8')
+          patch('hero-builds.js',[("fetch((heroId===50?'pocket-daily.json':'data/heroes/'+heroId+'.json'),{cache:'no-cache'})","fetch('data/heroes/'+heroId+'.json',{cache:'no-cache'})")])
+          patch('scripts/atualizar-heroi.py',[("OVERRIDE={50:ROOT/'pocket-daily.json'}\n",""),("target=OVERRIDE.get(hid,OUT/f'{hid}.json')","target=OUT/f'{hid}.json'")])
+          patch('hero-portal.js',[("const pocket=el('a','Pocket');pocket.href='pocket.html';nav.append(pocket);",""),("if(page==='pocket')menu.value='50';",""),("Não foi possível carregar os heróis. Pocket continua acessível pelo menu.","Não foi possível carregar os heróis.")])
+          patch('hero-nav.js',[("if(page!=='hero'&&page!=='pocket')return;","if(page!=='hero')return;"),("const current=page==='pocket'?50:(raw&&/^[0-9]+$/.test(raw)?Number(raw):null);","const current=raw&&/^[0-9]+$/.test(raw)?Number(raw):null;")])
+          patch('hero.html',[('Ative o JavaScript para carregar os heróis. <a href="pocket.html">Abrir Pocket</a>.','Ative o JavaScript para carregar os heróis.')])
+          patch('index.html',[('Ative o JavaScript para carregar os heróis. <a href="pocket.html">Abrir Pocket</a>.','Ative o JavaScript para carregar os heróis.'),('<!-- Compatibilidade com a coleta existente: players-pocket.js é carregado apenas em pocket.html. -->','')])
+          PY
+      - name: Mover dados do Pocket
+        run: |
+          if [ -f pocket-daily.json ] && [ ! -f data/heroes/50.json ]; then
+            mkdir -p data/heroes
+            git mv pocket-daily.json data/heroes/50.json
+          fi
+          test -f data/heroes/50.json
+      - name: Conferir referencias restantes
+        run: |
+          if grep -rlE "pocket-daily|pocket\.html|players-pocket\.js|coleta-pocket|atualizar-pocket" --include=*.html --include=*.js --include=*.py --include=*.json --exclude-dir=.git --exclude-dir=data . | grep -vE "^./(pocket\.html|players-pocket\.js|coleta-pocket\.html|scripts/atualizar-pocket\.py)$"; then
+            echo "Ainda ha referencias nos arquivos acima. Nada foi gravado."
+            exit 1
+          fi
+      - name: Remover arquivos antigos
+        run: git rm -f pocket.html players-pocket.js coleta-pocket.html scripts/atualizar-pocket.py
+      - name: Conferir sintaxe
+        run: |
+          node --check hero-builds.js
+          node --check hero-portal.js
+          node --check hero-nav.js
+          python3 -m py_compile scripts/atualizar-heroi.py
+          python3 -c "import json;json.load(open('data/heroes/50.json'))"
+      - name: Gravar na main
+        run: |
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "refactor: Pocket usa data/heroes/50.json e remove arquivos antigos"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
