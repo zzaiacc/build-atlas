@@ -1,0 +1,60 @@
+name: Auditoria lote B (temporario)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/auditoria-lote-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Auditar
+        run: |
+          mkdir -p data/auditoria
+          OUT=data/auditoria/lote-b.txt
+          {
+            echo "## ARQUIVOS DA RAIZ E DE SCRIPTS: QUEM OS CITA (busca textual, fora de data/)"
+            for f in $(git ls-files | grep -v '/'; git ls-files scripts | grep -v __pycache__); do
+              b=$(basename "$f")
+              refs=$(git grep -lwF "$b" -- . ':(exclude)data' ":(exclude)$f" | head -6 | tr '\n' ' ')
+              echo "$f: ${refs:-NENHUMA}"
+            done
+            echo
+            echo "## WORKFLOWS: NOME, AGENDAMENTO, GATILHOS E O QUE GRAVAM"
+            for f in .github/workflows/*.yml; do
+              echo "### $f"
+              grep -nE "^name:|cron:|paths|workflow_dispatch|^ +- '|git add|python3 |node " "$f" | cut -c1-170
+            done
+            echo
+            echo "## DATA"
+            ls data
+            echo "-- auditoria"
+            ls data/auditoria
+            echo "-- tamanhos"
+            du -sh data/* | sort -h | tail -15
+            echo "-- i18n"
+            git ls-files i18n
+            echo "-- assets (quantidade)"
+            git ls-files assets | wc -l
+          } > "$OUT"
+      - name: Gravar relatorio
+        run: |
+          git add data/auditoria/lote-b.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: relatorio da auditoria do lote B"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
