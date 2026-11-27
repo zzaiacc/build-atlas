@@ -1,0 +1,18 @@
+trechos: ok
+referencias restantes: 2
+resultado: nada aplicado
+--- trechos
+ok hero-builds.js: fetch((heroId===50?'pocket-daily.json':'data/heroes/'+heroId
+ok scripts/atualizar-heroi.py: OVERRIDE={50:ROOT/'pocket-daily.json'} 
+ok scripts/atualizar-heroi.py: target=OVERRIDE.get(hid,OUT/f'{hid}.json')
+ok hero-portal.js: const pocket=el('a','Pocket');pocket.href='pocket.html';nav.
+ok hero-portal.js: if(page==='pocket')menu.value='50';
+ok hero-portal.js: Não foi possível carregar os heróis. Pocket continua acessív
+ok hero-nav.js: if(page!=='hero'&&page!=='pocket')return;
+ok hero-nav.js: const current=page==='pocket'?50:(raw&&/^[0-9]+$/.test(raw)?
+ok hero.html: Ative o JavaScript para carregar os heróis. <a href="pocket.
+ok index.html: Ative o JavaScript para carregar os heróis. <a href="pocket.
+ok index.html: <!-- Compatibilidade com a coleta existente: players-pocket.
+--- referencias
+./scripts/auditar-guias.py:13:    p=R/'pocket-daily.json' if hid==50 else R/'data'/'heroes'/(str(hid)+'.json')
+./scripts/coletar_habilidades.py:120:    p = Path('pocket-daily.json') if hid == 50 else Path('data/heroes/%d.json' % hid)
