@@ -7,7 +7,7 @@ const isEN=()=>!!(window.I18N&&window.I18N.lang==='en');
 const pickBuild=p=>(p.builds||[]).find(b=>!/^Copy of|test|cosmetic/i.test(b.name))||(p.builds||[])[0];
 const hint=n=>{n=String(n||'').toLowerCase();if(/late|luxury|endgame/.test(n))return 2;if(/early|lane|opening|start/.test(n))return 0;if(/mid/.test(n))return 1;return null};
 const lowMed=a=>{const s=[...a].sort((x,y)=>x-y);return s[(s.length-1)>>1]};
-let ready=false,total=0,req={},cnt={},phase={},byName={},tags=null,obs=null,queued=false;
+let ready=false,total=0,req={},cnt={},phase={},byName={},obs=null,queued=false;
 function analyze(s){
 const cutoff=Date.now()/1000-(Number(s.selection&&s.selection.windowDays)||60)*86400;
 const players=(s.players||[]).map(p=>({...p,builds:(p.builds||[]).filter(b=>Number(b.updated)>=cutoff)})).filter(p=>p.builds.length&&!p.lowConfidence);
@@ -68,7 +68,6 @@ return new Response(JSON.stringify(out),{status:200,headers:{'Content-Type':'app
 }catch(e){return res}
 });
 };
-nativeFetch('data/item-tags.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{tags=(j&&j.heroes&&j.heroes[raw])||null;schedule()}).catch(()=>{});
 const FREQ={pt:['Sempre','Quase sempre','Frequente','Às vezes','Opcional'],en:['Always','Almost always','Often','Sometimes','Optional']};
 function freq(r,n,en){
 const L=FREQ[en?'en':'pt'];
@@ -78,40 +77,11 @@ if(r>=Math.ceil(n*0.6))return {k:'mid',t:L[2]};
 if(r>0)return {k:'low',t:L[3]};
 return {k:'opt',t:L[4]};
 }
-const TAGS=[['controle','Contra controle (stun, silêncio, lentidão)','Against crowd control'],['cura','Contra cura','Against healing'],['arma','Contra dano de arma','Against weapon damage'],['espirito','Contra dano de habilidade','Against spirit damage'],['mobilidade','Contra quem corre ou pula em você','Against mobile enemies'],['vida','Contra times de muita vida','Against high-health teams'],['reforco','Reforço da build','Build boost'],['outros','Outros','Other']];
 function firstSentence(t){
 const m=/^.*?[.!?](?=\s|$)/.exec(t||'');
 let s=(m?m[0]:String(t||'')).trim();
 if(s.length>90)s=s.slice(0,87).trimEnd()+'…';
 return s;
-}
-function groupGrid(grid,keyOf,defs){
-if(!grid||grid.dataset.consGrouped)return;
-const tiles=[...grid.querySelectorAll(':scope > .tile')];
-if(tiles.length<2)return;
-const keys=defs.map(d=>d.key),buckets={};
-keys.forEach(k=>{buckets[k]=[]});
-for(const t of tiles){
-let k=keyOf(t);
-if(!keys.includes(k))k=keys[keys.length-1];
-buckets[k].push(t);
-}
-const wrap=document.createElement('div');
-wrap.className='cons-groups';
-for(const d of defs){
-if(!buckets[d.key].length)continue;
-const sec=document.createElement('div'),h=document.createElement('h4'),g=document.createElement('div');
-sec.className='cons-group';
-h.textContent=d.label;
-g.className='grid';
-g.dataset.consGrouped='1';
-buckets[d.key].forEach(t=>g.append(t));
-sec.append(h,g);
-wrap.append(sec);
-}
-grid.dataset.consGrouped='1';
-grid.style.display='none';
-grid.after(wrap);
 }
 function decorate(){
 if(!ready)return;
@@ -157,7 +127,7 @@ const legend=root.querySelector('.cons-legend');
 if(cons&&legend&&!root.querySelector('.cons-note')){
 const p=document.createElement('p');
 p.className='cons-note';
-p.textContent=en?('Core: the 8 items most players mark as essential, grouped by the phase when they are usually bought. Can be good: essential for '+hi+' or more. Depends on the game: grouped by the situation where it helps (tags written by hand).'):('Core: os 8 itens que mais jogadores marcam como essenciais, agrupados pela fase em que costumam ser comprados. Pode ser bom: essencial para '+hi+' ou mais. Depende do jogo: agrupado pela situação em que ajuda (marcações feitas à mão).');
+p.textContent=en?('Core: the 8 items most players mark as essential. Can be good: essential for '+hi+' or more. Depends on the game: situational picks.'):('Core: os 8 itens que mais jogadores marcam como essenciais. Pode ser bom: essencial para '+hi+' ou mais. Depende do jogo: itens situacionais.');
 legend.after(p);
 }
 const lock=root.querySelector('.multi-rank-lockup');
@@ -169,14 +139,6 @@ st.textContent=en?'World ranking':'Ranking mundial';
 sm.textContent=en?'Main builds of the players':'Builds principais dos jogadores';
 sp.append(st,sm);
 lock.append(sp);
-}
-if(cons){
-const coreGrid=root.querySelector('.route-panel.core .grid');
-groupGrid(coreGrid,t=>{const p=phase[t.dataset.consId];return p===undefined?1:p},[{key:0,label:en?'Early (lane)':'Começo (lane)'},{key:1,label:en?'Mid':'Meio'},{key:2,label:en?'Late':'Fim'}]);
-if(tags){
-const sitGrid=root.querySelector('.route-panel.situational .grid');
-groupGrid(sitGrid,t=>tags[t.dataset.consId]||'outros',TAGS.map(x=>({key:x[0],label:en?x[2]:x[1]})));
-}
 }
 if(obs)obs.observe(document.body,{childList:true,subtree:true});
 }

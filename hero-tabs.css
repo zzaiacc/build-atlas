@@ -2,7 +2,7 @@
 body.has-steps{padding-bottom:92px}
 body.has-steps .hero-steps{display:block;margin:6px 0 18px}
 .hero-steps ol{list-style:none;margin:0;padding:0;display:flex;gap:6px}
-.hero-steps li{flex:1 1 0;min-width:0}
+.hero-steps li{flex:1 1 0;min-width:0;display:flex}
 .hero-steps button{width:100%;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px 12px;border:0;border-top:4px solid color-mix(in srgb,var(--hp,#e8c589) 22%,transparent);border-radius:0 0 12px 12px;background:color-mix(in srgb,var(--hp,#e8c589) 6%,var(--hbg,#101918));color:#cfc9b3;font:inherit;font-size:13px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 .hero-steps .n{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--hp,#e8c589) 55%,transparent);font-size:13px;font-weight:800}
 .hero-steps button.done{border-top-color:color-mix(in srgb,var(--hp,#e8c589) 60%,transparent);color:#f3efdc}
