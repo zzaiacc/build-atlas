@@ -132,6 +132,51 @@
     {"t": "Games.gg: guia do Abrams", "u": "https://games.gg/deadlock/guides/deadlock-abrams-guide/"},
     {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
    ]
+  },
+  "3633614685": {
+   "nome": "Extra Health",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais na build mais recente: w3aky (grupo inicial), SOME BORED GUY (grupo de lane) e SSilverDL (primeiro bloco).",
+    "É um item de vitalidade de 800 almas, nível 1, que dá +210 de vida e mais nada (Deadlock Wiki, Deadlock Handbook). Segundo o catálogo coletado pelo Deadlove, é componente do Fortitude (3.200 almas, +375 de vida) e de outro item de vitalidade.",
+    "O Deadlocked mostra o item com 50,3% de vitórias em ranqueadas neste patch, contando todos os heróis, não só o Abrams.",
+    "O Deadlock Handbook indica o item para qualquer herói que continua morrendo na lane."
+   ],
+   "inferencia": "O Abrams troca golpes de perto desde a lane, então vida imediata cobre o risco do começo. Isso é leitura do Deadlove a partir do kit: não achei número do item especificamente no Abrams.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Extra Health", "u": "https://deadlock.wiki/Extra_Health"},
+    {"t": "Deadlock Handbook: Extra Health", "u": "https://deadlockhandbook.com/items/extra-health/"},
+    {"t": "Deadlocked: Extra Health", "u": "https://deadlocked.gg/items/extra-health/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "1437614329": {
+   "nome": "Melee Lifesteal",
+   "dados": [
+    "Na build mais recente de cada jogador, só o SOME BORED GUY tem o item em grupo essencial (grupo de lane). Ele também aparece em builds alternativas de No more fun e IRBI.",
+    "É um item de vitalidade de 800 almas, nível 1, com +12% de dano corpo a corpo (Deadlock Wiki). Segundo o catálogo coletado pelo Deadlove, o próximo golpe corpo a corpo cura 100, com recarga de 8 s (1,5x maior em golpes leves), e a cura vale 30% contra não heróis.",
+    "O Gamer Guides, de 21/11/2026, põe Melee Charge e Melee Lifesteal no começo da build, Hunter's Aura no meio e Crushing Fists e Phantom Strike depois."
+   ],
+   "inferencia": "Como a cura cai para 30% contra tropas, o ganho vem de acertar heróis. Isso é leitura do Deadlove a partir dos números do item: não achei taxa de vitória do item no Abrams que eu conseguisse ver por inteiro.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Melee Lifesteal", "u": "https://deadlock.wiki/Melee_Lifesteal"},
+    {"t": "Gamer Guides: build do Abrams", "u": "https://gamer-guides.com/deadlock/abrams-build/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "2095565695": {
+   "nome": "Point Blank",
+   "dados": [
+    "Na build mais recente de cada jogador, só o SOME BORED GUY tem o item em grupo essencial (meio da partida). Ele também aparece em builds alternativas de No more fun (meio) e IRBI (fim).",
+    "É um item de arma de 3.200 almas, vindo do Close Quarters. Dano de arma +50% a curta distância, com lentidão de 2,5 s e -20% de velocidade de movimento (Deadlock Coach). Segundo o catálogo coletado pelo Deadlove, dá também +75 de vida e +30% de resistência corpo a corpo, e o alcance curto é de 15 m.",
+    "O Close Quarters custa 800 almas, nivel 1, e dá +20% de resistência corpo a corpo e +20% de dano de arma a até 15 m (catálogo). O Blitz, de 04/11/2026, diz que Melee Charge, Close Quarters e Stalker são os itens mais comprados do Abrams."
+   ],
+   "inferencia": "O Point Blank é uma rota de arma e de curta distância, não um consenso do Top 5. Isso é leitura do Deadlove: não achei taxa de vitória do Point Blank no Abrams que eu conseguisse ver por inteiro.",
+   "fontes": [
+    {"t": "Deadlock Coach: Point Blank", "u": "https://deadlock.coach/en/items/point-blank"},
+    {"t": "The Deadlock Wiki: Close Quarters", "u": "https://deadlock.wiki/Close_Quarters"},
+    {"t": "Blitz: itens do Abrams", "u": "https://blitz.gg/deadlock/heroes/abrams/items"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
   }
  }
 }
