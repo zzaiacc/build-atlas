@@ -1,0 +1,13 @@
+removido: app.js
+removido: data.js
+removido: editorial.js
+removido: identidade.css
+removido: identidade.js
+removido: favicon.svg
+scripts/__pycache__/atualizar-heroi.cpython-314.pyc
+scripts/__pycache__/auditar-guias.cpython-314.pyc
+scripts/__pycache__/coletar_habilidades.cpython-314.pyc
+scripts/__pycache__/guias_heroes.cpython-314.pyc
+scripts/__pycache__/guias_novos.cpython-314.pyc
+scripts/__pycache__/perfis_herois.cpython-314.pyc
+removido: scripts/__pycache__
