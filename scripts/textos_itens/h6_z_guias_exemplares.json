@@ -67,6 +67,71 @@
     {"t": "Blitz: itens do Abrams", "u": "https://blitz.gg/deadlock/heroes/abrams/items"},
     {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
    ]
+  },
+  "2417568017": {
+   "nome": "Scourge",
+   "dados": [
+    "4 dos 5 jogadores do Top 5 têm o item em grupos essenciais: w3aky (grupo de fim de partida), SOME BORED GUY (meio da partida), No more fun e SSilverDL (blocos sem nome de fase). O IRBI não usa o item.",
+    "É um item de espírito de 6.400 almas, nível 4, com +100 de vida. Aplica resistência espiritual e a debuffs e uma aura em um alvo amigo, que causa dano proporcional à vida máxima dos inimigos: 2,3% da vida máxima por segundo.",
+    "Segundo o catálogo do jogo coletado pelo Deadlove, o efeito dura 10 s, dá +40% de resistência espiritual e +20% de resistência a debuffs, a aura tem 10 m e a recarga é de 35 s. O item pode ser usado em você mesmo.",
+    "A página do Abrams no Deadlocked lista o Scourge entre os itens do herói, com a nota de uso em si mesmo (o texto da página veio cortado)."
+   ],
+   "inferencia": "O Abrams luta no meio dos inimigos, então a aura de 10 m pega vários ao mesmo tempo. Isso é leitura do Deadlove a partir do kit: não achei fonte com taxa de vitória do Scourge no Abrams que eu conseguisse ver por inteiro.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Scourge", "u": "https://deadlock.wiki/Scourge"},
+    {"t": "Deadlock API: Scourge", "u": "https://deadlock-api.com/analytics/items/scourge"},
+    {"t": "Deadlock Coach: Scourge", "u": "https://deadlock.coach/en/items/scourge"},
+    {"t": "deadlock.one: Scourge", "u": "https://deadlock.one/en/items/spiritizm/scourge"},
+    {"t": "Deadlocked: Abrams", "u": "https://deadlocked.gg/heroes/abrams/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "2566692615": {
+   "nome": "Healing Booster",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais: No more fun (grupo inicial), SOME BORED GUY (meio da partida) e SSilverDL (primeiro bloco). O w3aky o lista só em um grupo opcional.",
+    "É um item de vitalidade de 1.600 almas, nível 2. Segundo o Deadlock Wiki, dá +2 de regeneração fora de combate. Segundo o catálogo coletado pelo Deadlove, também aumenta em 20% a cura que você causa.",
+    "O Games.gg diz que o Siphon Life cura 70% do dano causado a heróis e uma taxa menor (35%, texto cortado) contra outros alvos.",
+    "O Blitz mostra o Healing Booster na página do Abrams com 52,5% de vitórias e 10,8% de escolha.",
+    "Em abril de 2025, no Reddit, um jogador respondeu que o item vale 100% a pena no Abrams, porque funciona para a passiva e para o Siphon Life, e o herói monta Melee Lifesteal na lane. O item pode ter mudado desde então."
+   ],
+   "inferencia": "Como o Siphon Life cura por parte do dano e o Abrams luta de perto, mais cura causada rende mais quanto mais tempo ele fica dentro da luta. Isso é leitura do Deadlove; não conferi na página se o item amplifica o Siphon Life.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Healing Booster", "u": "https://deadlock.wiki/Healing_Booster"},
+    {"t": "Games.gg: guia do Abrams", "u": "https://games.gg/deadlock/guides/deadlock-abrams-guide/"},
+    {"t": "Blitz: Abrams", "u": "https://blitz.gg/deadlock/heroes/abrams"},
+    {"t": "Reddit: Healing Booster no Abrams (abril de 2025)", "u": "https://www.reddit.com/r/DeadlockTheGame/comments/1jopkoa/is_healing_booster_worth_it_specifically_on_abrams/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "2163598980": {
+   "nome": "Spirit Resilience",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais: No more fun (Mid Game), IRBI (grupo de contra-compras) e SSilverDL (segundo bloco). SOME BORED GUY e w3aky o têm só em grupos opcionais.",
+    "É um item de vitalidade de 3.200 almas, nível 3, passivo. Segundo o catálogo coletado pelo Deadlove: +30% de resistência espiritual, +3 de regeneração fora de combate e mais 15% de resistência espiritual abaixo de 50% de vida.",
+    "Em geral, o item vence 50,5% das partidas Phantom 1+ desta temporada (nº 94 de 156 itens) e aparece em 25,7% das builds (Deadlock API). O Deadlock Meta dá 50,3% e 17,9 milhões de compras em 30 dias. Não achei número específico do Abrams.",
+    "O Deadlock Item Builder trata o item como resposta a dano espiritual recorrente e sugere comparar com o Spellbreaker."
+   ],
+   "inferencia": "O Abrams luta no meio dos inimigos e leva dano de todos eles. Contra um time com muito dano espiritual, a resistência pesa mais, e o bônus abaixo de 50% de vida entra justamente quando a luta aperta. Isso é leitura do Deadlove a partir do kit.",
+   "fontes": [
+    {"t": "Deadlock API: Spirit Resilience", "u": "https://deadlock-api.com/analytics/items/spirit-resilience"},
+    {"t": "Deadlock Meta: Spirit Resilience", "u": "https://www.deadlockmeta.dev/en/items/spirit-resilience"},
+    {"t": "Deadlock Item Builder: Spirit Resilience", "u": "https://deadlockitembuilder.com/counter-items/spirit-resilience"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "754480263": {
+   "nome": "Mystic Expansion",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais: w3aky e No more fun no grupo inicial, e IRBI no grupo de fim de partida.",
+    "Segundo o catálogo do jogo coletado pelo Deadlove, o item encaixa em uma habilidade e dá +20% de alcance e de raio de efeito. Evolui para Greater Expansion e Ballistic Enchantment.",
+    "O Games.gg descreve o Siphon Life como um dreno de todos os inimigos a até 8 m durante 4 s."
+   ],
+   "inferencia": "Com +20%, os 8 m do Siphon Life viriam a cerca de 9,6 m. Essa conta é do Deadlove, e eu não achei fonte que confirme se o item vale para o raio do Siphon Life nem como o patch atual trata isso.",
+   "fontes": [
+    {"t": "Games.gg: guia do Abrams", "u": "https://games.gg/deadlock/guides/deadlock-abrams-guide/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
   }
  }
 }
