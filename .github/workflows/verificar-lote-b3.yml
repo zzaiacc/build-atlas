@@ -19,9 +19,10 @@ jobs:
           ref: main
       - name: Conferir marcadores
         run: |
+          set +e
           mkdir -p data/auditoria
           OUT=data/auditoria/lote-b3.txt
-          c(){ n=$(grep -cF -- "$2" "$1" 2>/dev/null); echo "$1 | $2 => ${n:-ARQUIVO AUSENTE}"; }
+          c(){ n=$(grep -cF -- "$2" "$1" 2>/dev/null); echo "$1 | $2 => ${n:-ARQUIVO AUSENTE}"; return 0; }
           {
             echo "## 1 ajustes-pagina-heroi (esperado: 0, 1, 1)"
             c hero-banner.js "entenda o item, adapte a build"
@@ -53,7 +54,7 @@ jobs:
             ls assets/typography | head -40
             echo "## 9 organizar-imagens: png e svg na raiz"
             ls -1 *.png *.svg 2>/dev/null || echo "nenhum png/svg na raiz"
-          } > "$OUT"
+          } > "$OUT" 2>&1
       - name: Gravar relatorio
         run: |
           git add data/auditoria/lote-b3.txt
