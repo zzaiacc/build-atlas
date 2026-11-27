@@ -1,7 +1,0 @@
-ok: hero-builds.js | etapa 1: builds antes das habilidades
-ok: hero-builds.js | etapa 2: tag logo abaixo do nome (abre)
-ok: hero-builds.js | etapa 2: preco sozinho no rodape
-ok: hero-skills.js | etapa 1: habilidades depois das builds
-ok: hero-skills.js | etapa 3: abas com os mesmos jogadores da build
-ok: hero-theme.css | etapa 2: css
-RESULTADO: arquivos gravados.
