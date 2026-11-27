@@ -1,8 +1,12 @@
 .multi-pocket .tile{position:relative}
-.cons-badge{position:absolute;top:6px;right:6px;z-index:2;font:600 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:4px 7px;border-radius:999px;border:1px solid transparent;background:rgba(9,13,24,.78);color:#dfe6ff;pointer-events:none}
-.cons-badge[data-level="all"]{background:var(--accent,#7a5ffa);color:#fff;border-color:rgba(255,255,255,.35)}
-.cons-badge[data-level="high"]{border-color:var(--accent,#7a5ffa);color:#fff}
-.cons-badge[data-level="low"]{color:#9aa4c7;opacity:.85}
+.cons-meta{display:block;margin-top:.4rem;font-size:.72rem;line-height:1.3;text-align:center}
+.cons-freq{display:inline-block;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;border:1px solid transparent;background:rgba(9,13,24,.78);color:#dfe6ff}
+.cons-freq[data-level="all"]{background:var(--accent,#7a5ffa);color:#fff;border-color:rgba(255,255,255,.35)}
+.cons-freq[data-level="high"]{border-color:var(--accent,#7a5ffa);color:#fff}
+.cons-freq[data-level="low"],.cons-freq[data-level="opt"]{color:#9aa4c7;opacity:.85}
+.cons-when{display:block;margin-top:.25rem;font-weight:400;opacity:.75}
+.cons-groups{display:grid;gap:1.1rem}
+.cons-group h4{margin:.2rem 0 .5rem;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
 .cons-legend{margin:.6rem 0 .2rem;font-size:.85rem;opacity:.75}
 .cons-note{margin:.2rem 0 .6rem;font-size:.85rem;opacity:.85}
 body[data-consensus] .build-id,body[data-consensus] .build-id-hint{display:none}
