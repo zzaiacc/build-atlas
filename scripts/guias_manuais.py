@@ -21,8 +21,11 @@ def aplicar_manuais(heroes):
         for item_id, t in dados.get("itens", {}).items():
             k = _chave(alvo, item_id)
             atual = dict(alvo.get(k, {}))
-            for campo in ("what", "why", "when"):
+            for campo in ("what", "why", "when", "inferencia"):
                 if t.get(campo):
+                    atual[campo] = t[campo]
+            for campo in ("dados", "fontes"):
+                if isinstance(t.get(campo), list) and t[campo]:
                     atual[campo] = t[campo]
             for campo in ("keep", "swap", "options"):
                 atual.pop(campo, None)

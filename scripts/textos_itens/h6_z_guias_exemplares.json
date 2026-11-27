@@ -1,0 +1,29 @@
+{
+ "hero": 6,
+ "nome": "Abrams",
+ "itens": {
+  "1009965641": {
+   "nome": "Monster Rounds",
+   "what": "Mais dano de arma e resistência a bala contra NPCs (tropas, camps e bosses) e um pouco de regeneração fora de combate. Contra herói, nada.",
+   "why": "Custa 800 almas e dá +25% de dano de arma e +25% de resistência a bala contra NPCs, mais +1 de regeneração fora de combate. Você limpa tropas e camps mais rápido e perde menos vida neles. É um item de farm e de tempo, não de poder em luta. Evolui para o Cultist Sacrifice.",
+   "when": "Cedo, como primeiro ou segundo item, quando a lane promete farm. Em média, quem compra o faz entre 3:26 e 3:54 de partida. Antes dos 10 minutos ele vai bem; depois dos 30 rende bem menos. Se a lane virar troca de tiro contra herói, ele não ajuda e você pode adiar.",
+   "dados": [
+    "4 dos 5 jogadores do Top 5 têm o item nos grupos essenciais da build: w3aky, No more fun, IRBI e SSilverDL.",
+    "w3aky e No more fun o colocam como primeiro item do grupo inicial, e o SSilverDL como segundo. O IRBI rotulou o item na própria build como \"primeiro ou segundo item\".",
+    "O SOME BORED GUY, o quinto jogador, não usa o item. A lane dele começa com Melee Lifesteal, Extra Health e Melee Charge.",
+    "Nas partidas ranqueadas do patch 11-04-2026, o Abrams é o 4º herói da lista de melhor taxa de vitória com o item: 51,8% em 21.583 partidas. O item no geral tem 49,9%, contra 50,1% da média dos itens de 800 almas.",
+    "A compra média acontece aos 3:26 de partida (Deadlocked) ou aos 3:54 (Deadlock Labs). Metade dos jogadores já o tem no minuto 2 (Deadlock Handbook).",
+    "Comprado depois dos 30 minutos, o item fica 7 pontos de taxa de vitória abaixo de itens do mesmo nível comprados na mesma hora (Deadlock Handbook).",
+    "O Deadlock Handbook classifica o item como tier C, levemente abaixo da média do nível, e aponta boa combinação com o Superior Duration (+1,5), item essencial para os 5 jogadores do Abrams."
+   ],
+   "inferencia": "O Abrams luta colado e vive de vida e cura. Farmar mais rápido e perder menos vida nas tropas e nos camps deve levá-lo às primeiras lutas com mais almas e mais vida. Nenhuma fonte que li afirma isso do Abrams: é leitura do Deadlove a partir do efeito do item e do kit dele.",
+   "fontes": [
+    {"t": "Deadlocked: Monster Rounds", "u": "https://deadlocked.gg/items/monster-rounds/"},
+    {"t": "Deadlock Handbook: Monster Rounds", "u": "https://deadlockhandbook.com/items/monster-rounds/"},
+    {"t": "Deadlock Labs: Monster Rounds", "u": "https://deadlocklabs.gg/items/monster-rounds/"},
+    {"t": "The Deadlock Wiki: Monster Rounds", "u": "https://deadlock.wiki/Monster_Rounds"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  }
+ }
+}
