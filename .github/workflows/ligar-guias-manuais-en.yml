@@ -1,0 +1,41 @@
+name: Ligar textos a mao dos itens (EN)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/ligar-guias-manuais-en.yml'
+      - 'scripts/ligar_guias_manuais_en.py'
+      - 'scripts/guias_manuais_en.py'
+      - 'scripts/textos_itens_en/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  ligar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ligar textos EN
+        run: python3 scripts/ligar_guias_manuais_en.py
+      - name: Conferir sintaxe
+        run: python3 -m py_compile scripts/gerar-guias-en.py scripts/guias_manuais_en.py
+      - name: Gravar na main
+        run: |
+          git add scripts/gerar-guias-en.py data/item-guides.en.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "feat: textos a mao dos itens do Abrams no guia em ingles"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
