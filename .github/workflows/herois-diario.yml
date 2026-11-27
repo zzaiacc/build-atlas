@@ -21,7 +21,7 @@ concurrency:
 jobs:
   atualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +29,12 @@ jobs:
       - name: Coletar Top 5, builds e guias
         env:
           SO_HEROIS: ${{ github.event.inputs.herois }}
+          PYTHONUNBUFFERED: '1'
         run: |
           if [ -n "$SO_HEROIS" ]; then
             python3 -c "import json,os,re;ids={int(x) for x in re.findall(r'\d+',os.environ['SO_HEROIS'])};p='scripts/herois-ativos.json';L=json.load(open(p));json.dump([h for h in L if h['id'] in ids],open(p,'w'),ensure_ascii=False,separators=(',',':'))"
           fi
-          python3 scripts/atualizar-heroi.py
+          python3 -u scripts/atualizar-heroi.py
           git checkout -- scripts/herois-ativos.json
       - name: Publicar na main
         run: |
