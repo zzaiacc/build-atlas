@@ -1,13 +1,16 @@
-DEADLOVE — BETA
+DEADLOVE
 
 PUBLICAÇÃO
-Site estático. Raiz pública: pasta do repositório. Preservar arquivos JS, CSS e assets/. Sem credenciais no navegador.
+Site estático publicado no Cloudflare Pages. Raiz pública: pasta do repositório. Preservar arquivos JS, CSS e assets/. Sem credenciais no navegador.
 
 ATUALIZAÇÃO DIÁRIA
-.github/workflows/pocket-diario.yml consulta builds, ranks, estatísticas de Pocket e catálogo às 09h17 UTC. Datas de coleta e falhas aparecem na interface. Agendamento sujeito à disponibilidade do GitHub Actions.
+.github/workflows/herois-diario.yml consulta builds, ranks, estatísticas e catálogo de todos os heróis às 09h47 UTC e grava em data/heroes/ID.json. Também pode ser rodado à mão. Datas de coleta e falhas aparecem na interface. Agendamento sujeito à disponibilidade do GitHub Actions.
+
+GUIAS DE ITENS
+Textos escritos à mão: scripts/textos_itens/ (português) e scripts/textos_itens_en/ (inglês). Workflows ligar-guias-manuais e ligar-guias-manuais-en os levam para data/item-guides.json e data/item-guides.en.json.
 
 IDENTIDADE
 Logo cósmico derivado da imagem enviada pelo usuário. assets/logo-deadlove.svg e assets/favicon-deadlove.svg. Sem cadeado. Não alterar os símbolos oficiais de itens, almas, heróis e ranks.
 
 LIMITAÇÕES
-Builds públicas não comprovam uso nas partidas nem identidade pessoal. Não há top 5 global validado. Builds antigas e de teste precisam de revisão. Tradução do catálogo diário e análise editorial ainda em revisão. Publicação no Netlify e teste em navegador precisam ser conferidos.
+Builds públicas não comprovam uso nas partidas nem identidade pessoal. Builds antigas e de teste precisam de revisão. Nomes e efeitos dos itens vêm em inglês do catálogo da API; a tradução está pendente. Itens sem texto à mão mostram aviso de análise ainda não escrita.
