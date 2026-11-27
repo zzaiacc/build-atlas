@@ -97,3 +97,8 @@ html body .multi-pocket .tile:hover,html body .multi-pocket .tile:focus-visible{
 .multi-pocket .head-stats-empty{margin:14px 0 0;font-size:12px;color:var(--muted,#aeb9a6)}
 @media(max-width:480px){.multi-pocket .head-stat{flex:1 1 0;min-width:0;padding:9px 10px}.multi-pocket .head-stat b{font-size:17px}}
 /* head-stats:fim */
+/* tile-tag:inicio */
+.multi-pocket .tile .tile-cat{align-self:center;margin:-2px 14px 10px}
+.multi-pocket .tile .tile-foot{justify-content:center}
+@media(max-width:480px){.multi-pocket .tile .tile-cat{margin:-2px 10px 8px}}
+/* tile-tag:fim */

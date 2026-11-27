@@ -69,10 +69,10 @@ for(const [k,v] of [['hp',p.hp],['ha',p.ha],['hbg',p.bg],['hs1',p.s1],['hs2',p.s
 async function init(){
 try{const r=await fetch('data/skills/'+heroId+'.json',{cache:'no-cache'});if(!r.ok)return;
 const d=await r.json();if(d.schema!==1||!Array.isArray(d.abilities)||!d.abilities.length)return;
-d.players=Array.isArray(d.players)?d.players:[];data=d;abil=d.abilities;
+d.players=Array.isArray(d.players)?d.players:[];try{const rs=await fetch('data/heroes/'+heroId+'.json',{cache:'no-cache'});if(rs.ok){const snap=await rs.json();const cut=Date.now()/1000-(Number(snap.selection&&snap.selection.windowDays)||60)*86400;const have=new Map(d.players.map(p=>[p.id,p]));const sync=(snap.players||[]).map(p=>({...p,builds:(p.builds||[]).filter(b=>Number(b.updated)>=cut)})).filter(p=>p.builds.length).map(p=>{const k=have.get(p.id);return Object.assign({orders:[]},k||{},{id:p.id,name:p.name,position:p.position,lowConfidence:!!p.lowConfidence})});if(sync.length)d.players=sync}}catch(e){}data=d;abil=d.abilities;
 sec=document.createElement('section');sec.className='hero-skills';sec.setAttribute('aria-labelledby','sk-title');
 sec.innerHTML='<div class="sk-head"><span class="sk-eyebrow">'+S.eyebrow+' · '+E(d.heroName.toUpperCase())+'</span><h2 id="sk-title">'+S.title+'</h2><p>'+S.lead+'</p></div><div class="sk-cards">'+abil.map(card).join('')+'</div><div class="sk-order"></div>';
-const host=document.querySelector('.portal-main')||document.body,foot=host.querySelector('footer');const bld=host.querySelector('.multi-pocket');if(bld)bld.before(sec);else if(foot)foot.before(sec);else host.append(sec);
+const host=document.querySelector('.portal-main')||document.body,foot=host.querySelector('footer');const bld=host.querySelector('.multi-pocket');if(bld)bld.after(sec);else if(foot)foot.before(sec);else host.append(sec);
 await palette();pickInitial();drawOrder();bind();
 document.addEventListener('deadlove:player',e=>{const id=String(e.detail&&e.detail.player);if(data.players.some(p=>String(p.id)===id)){sel=id;variant=0;drawOrder()}})
 }catch(e){console.warn('Habilidades indisponíveis.',e)}}
