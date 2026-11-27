@@ -3,10 +3,14 @@ on:
   schedule:
     - cron: '47 9 * * *'
   workflow_dispatch:
+    inputs:
+      herois:
+        description: 'IDs dos herois, separados por virgula (vazio = todos)'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths:
-      - '.github/workflows/herois-diario.yml'
       - 'scripts/atualizar-heroi.py'
       - 'scripts/herois-ativos.json'
 permissions:
@@ -23,7 +27,14 @@ jobs:
         with:
           ref: main
       - name: Coletar Top 5, builds e guias
-        run: python3 scripts/atualizar-heroi.py
+        env:
+          SO_HEROIS: ${{ github.event.inputs.herois }}
+        run: |
+          if [ -n "$SO_HEROIS" ]; then
+            python3 -c "import json,os,re;ids={int(x) for x in re.findall(r'\d+',os.environ['SO_HEROIS'])};p='scripts/herois-ativos.json';L=json.load(open(p));json.dump([h for h in L if h['id'] in ids],open(p,'w'),ensure_ascii=False,separators=(',',':'))"
+          fi
+          python3 scripts/atualizar-heroi.py
+          git checkout -- scripts/herois-ativos.json
       - name: Publicar na main
         run: |
           git add data
