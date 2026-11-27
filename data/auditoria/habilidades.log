@@ -7,23 +7,23 @@ Calico: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Celeste: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Deadman Danny: 4 habilidades, padrao sim, jogadores com ordem 5/5
 The Doorman: 4 habilidades, padrao sim, jogadores com ordem 5/5
-Drifter: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Drifter: FALHA analytics/ability-order-stats?hero_id=64&min_matches=30&min_unix_timestamp=1788028101: HTTP Error 504: Gateway Timeout
 Dynamo: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Graves: 4 habilidades, padrao sim, jogadores com ordem 5/5
-Grey Talon: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Haze: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Holliday: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Infernus: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Ivy: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Kelvin: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Lady Geist: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Lash: 4 habilidades, padrao sim, jogadores com ordem 0/0
-McGinnis: 4 habilidades, padrao sim, jogadores com ordem 0/0
+Grey Talon: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Haze: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Holliday: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Infernus: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Ivy: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Kelvin: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Lady Geist: 4 habilidades, padrao sim, jogadores com ordem 5/5
+Lash: 4 habilidades, padrao sim, jogadores com ordem 5/5
+McGinnis: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Mina: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Mirage: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Mo & Krill: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Nurse Harrow: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Paige: 4 habilidades, padrao sim, jogadores com ordem 0/0
+Paige: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Paradox: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Pocket: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Rat King: 4 habilidades, padrao sim, jogadores com ordem 0/0
@@ -31,7 +31,7 @@ Rem: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Seven: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Shiv: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Silver: 4 habilidades, padrao sim, jogadores com ordem 0/0
-Sinclair: 4 habilidades, padrao sim, jogadores com ordem 0/0
+Sinclair: 4 habilidades, padrao sim, jogadores com ordem 5/5
 Solomon: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Venator: 4 habilidades, padrao sim, jogadores com ordem 0/0
 Victor: 4 habilidades, padrao sim, jogadores com ordem 0/0
