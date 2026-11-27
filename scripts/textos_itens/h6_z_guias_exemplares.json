@@ -177,6 +177,65 @@
     {"t": "Blitz: itens do Abrams", "u": "https://blitz.gg/deadlock/heroes/abrams/items"},
     {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
    ]
+  },
+  "2951612397": {
+   "nome": "Duration Extender",
+   "dados": [
+    "4 dos 5 jogadores do Top 5 têm o item em grupos essenciais na build mais recente: w3aky e No more fun (grupo inicial), IRBI (meio da partida) e SOME BORED GUY (grupo de lane).",
+    "É um item de espírito de 1.600 almas, nível 2, que encaixa em uma habilidade e aumenta a duração dela (Deadlock Wiki, deadlock.gs, Deadlock Coach). Segundo o catálogo coletado pelo Deadlove, o aumento é de 22%.",
+    "É o componente do Superior Duration, que também tem guia aqui."
+   ],
+   "inferencia": "Com +22%, o Siphon Life iria de 4 s para cerca de 4,9 s (conta do Deadlove). Nenhuma fonte que li mede o ganho real, e não consegui ler taxa de vitória do item no Abrams.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Duration Extender", "u": "https://deadlock.wiki/Duration_Extender"},
+    {"t": "deadlock.gs: Duration Extender", "u": "https://deadlock.gs/items/duration-extender/"},
+    {"t": "Deadlock Coach: Duration Extender", "u": "https://deadlock.coach/en/items/duration-extender"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "1150006784": {
+   "nome": "Arcane Surge",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais na build mais recente: w3aky, No more fun e IRBI, todos no grupo inicial.",
+    "É um item de espírito de 1.600 almas, nível 2, que vem do Extra Stamina (800 desse custo) e dá +1 de stamina. Depois de um dash-jump, a próxima habilidade em até 7 s ganha +12% de alcance, +15% de duração e +20 de poder espiritual (Deadlock Wiki, Dramalock).",
+    "O Deadlocked diz para comprar o Extra Stamina primeiro e pagar mais 800 almas para evoluir.",
+    "O Liquipedia descreve o item com mais efeitos: o próximo dash-jump não gasta stamina extra, e você ganha cadência de tiro e munição extra até a próxima recarga. A Wiki não traz isso, e as páginas podem refletir versões diferentes."
+   ],
+   "inferencia": "O item só rende se você der um dash-jump antes da habilidade. Não achei fonte que diga se o Shoulder Charge conta como dash-jump, nem taxa de vitória do item no Abrams. Essas duas lacunas ficam abertas.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Arcane Surge", "u": "https://deadlock.wiki/Arcane_Surge"},
+    {"t": "Dramalock: guia do Arcane Surge", "u": "https://dramalock.org/guides/arcane-surge-deadlock-item-guide/"},
+    {"t": "Deadlocked: Arcane Surge", "u": "https://deadlocked.gg/items/arcane-surge/"},
+    {"t": "Liquipedia: Arcane Surge", "u": "https://liquipedia.net/deadlock/Arcane_Surge"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "380806748": {
+   "nome": "Compress Cooldown",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais na build mais recente: w3aky (grupo inicial), No more fun (Mid Game) e IRBI (fim da partida).",
+    "É um item de espírito de 1.600 almas, nível 2, componente do Superior Cooldown (Deadlock Wiki). O Deadlock Handbook o descreve como: escolha uma habilidade para ganhar 18% de redução de recarga.",
+    "As recargas atuais, segundo o catálogo coletado pelo Deadlove: Shoulder Charge 33 s, Siphon Life 42 s e Seismic Impact 215 s."
+   ],
+   "inferencia": "Com 18%, o Seismic Impact iria de 215 s para cerca de 176 s, o Siphon Life de 42 s para cerca de 34 s e o Shoulder Charge de 33 s para cerca de 27 s (contas do Deadlove). Qual habilidade encaixar é escolha sua, e nenhuma fonte que li diz qual o Top 5 prefere.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Compress Cooldown", "u": "https://deadlock.wiki/Compress_Cooldown"},
+    {"t": "Deadlock Handbook: Compress Cooldown", "u": "https://deadlockhandbook.com/items/compress-cooldown/"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
+  },
+  "3261353684": {
+   "nome": "Superior Cooldown",
+   "dados": [
+    "3 dos 5 jogadores do Top 5 têm o item em grupos essenciais na build mais recente: w3aky e IRBI (fim da partida) e No more fun (Mid Game).",
+    "É um item de espírito de 3.200 almas (Deadlock Wiki) que vem do Compress Cooldown. Segundo o catálogo coletado pelo Deadlove, reduz em 20% a recarga de todas as habilidades, dá +4 de regeneração fora de combate e evolui para o Transcendent Cooldown."
+   ],
+   "inferencia": "Com 20%, o Seismic Impact iria de 215 s para cerca de 172 s (conta do Deadlove). Não achei taxa de vitória do item no Abrams.",
+   "fontes": [
+    {"t": "The Deadlock Wiki: Superior Cooldown", "u": "https://deadlock.wiki/Superior_Cooldown"},
+    {"t": "The Deadlock Wiki: Compress Cooldown", "u": "https://deadlock.wiki/Compress_Cooldown"},
+    {"t": "Builds do Top 5 do Abrams, coleta do Deadlove de 27/11/2026"}
+   ]
   }
  }
 }
