@@ -1,0 +1,76 @@
+## 1 ajustes-pagina-heroi (esperado: 0, 1, 1)
+hero-banner.js | entenda o item, adapte a build => 0
+hero-portal.js | status.textContent='';status.hidden=true; => 1
+hero-skills.js | const bld=host.querySelector('.multi-pocket') => 1
+## 2 corrige-lista-herois (esperado: 1, 0)
+hero-portal.js | const by=new Map(rows.map(r=>[r.id,r])) => 0
+hero-portal.js | rows.some(h=>h.id===50) => 0
+## 3 corrige-travamento (esperado: 0, 0)
+hero-portal.js | MutationObserver => 0
+hero-portal.js | rename(document => 0
+## 4 herois-pagina
+hero-portal.js | [50,81].includes(h.id) => 0
+hero-portal.js | h.id===50?'Ver builds' => 0
+## 5 idioma (qual seletor esta no ar)
+i18n.js | const dock= => 0
+i18n.js | /*hdr*/ => 1
+## 6 seletor-horizontal (esperado: 1)
+hero-theme.css | seletor-horizontal:inicio => 1
+## 7 renomear-deadlove: arquivos que ainda citam kocmoclock
+nenhum
+nomes com kocmoclock:
+## 8 organizar-assets
+1.png
+1.svg
+12.png
+12.svg
+13.png
+13.svg
+14.png
+17.png
+17.svg
+20.png
+20.svg
+31.png
+31.svg
+4.png
+4.svg
+67.png
+67.svg
+8.png
+favicon-deadlove.svg
+heroes
+logo-deadlove.svg
+typography
+-- heroes
+11.png
+15.png
+16.png
+50.png
+6.png
+64.png
+69.png
+72.png
+76.png
+77.png
+78.png
+81.png
+88.png
+faces
+faces.json
+-- typography
+11.png
+15.svg
+16.svg
+50.svg
+6.png
+64.png
+69.svg
+72.png
+76.svg
+77.svg
+78.svg
+81.svg
+88.svg
+## 9 organizar-imagens: png e svg na raiz
+nenhum png/svg na raiz
