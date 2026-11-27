@@ -1,0 +1,62 @@
+name: Limpeza lote B (temporario)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/limpeza-lote-b.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Conferir e apagar
+        run: |
+          set -e
+          mkdir -p data/auditoria
+          LOG=data/auditoria/limpeza-lote-b.txt
+          : > "$LOG"
+          SELF=.github/workflows/limpeza-lote-b.yml
+          for f in app.js data.js editorial.js identidade.css identidade.js; do
+            [ -f "$f" ] || continue
+            if git grep -qwF "$f" -- . ":(exclude)$f" ":(exclude)$SELF" ':(exclude)data/auditoria'; then
+              echo "ABORTA: $f ainda e citado" | tee -a "$LOG"
+              git grep -nwF "$f" -- . ":(exclude)$f" ":(exclude)$SELF" ':(exclude)data/auditoria' | tee -a "$LOG"
+              exit 1
+            fi
+          done
+          if git grep -qwF favicon.svg -- . ':(exclude).github/workflows/kocmoclock-marca.yml' ":(exclude)$SELF" ':(exclude)data/auditoria'; then
+            echo "ABORTA: favicon.svg ainda e citado" | tee -a "$LOG"
+            git grep -nwF favicon.svg -- . ':(exclude).github/workflows/kocmoclock-marca.yml' ":(exclude)$SELF" ':(exclude)data/auditoria' | tee -a "$LOG"
+            exit 1
+          fi
+          for f in app.js data.js editorial.js identidade.css identidade.js favicon.svg; do
+            if [ -f "$f" ]; then git rm -q "$f"; echo "removido: $f" >> "$LOG"; fi
+          done
+          if git ls-files scripts/__pycache__ | grep -q .; then
+            git ls-files scripts/__pycache__ >> "$LOG"
+            git rm -rq scripts/__pycache__
+            echo "removido: scripts/__pycache__" >> "$LOG"
+          fi
+          touch .gitignore
+          grep -qxF '__pycache__/' .gitignore || echo '__pycache__/' >> .gitignore
+          grep -qxF '*.pyc' .gitignore || echo '*.pyc' >> .gitignore
+          git add .gitignore "$LOG"
+      - name: Gravar
+        run: |
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: remove arquivos mortos da raiz e __pycache__"
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
