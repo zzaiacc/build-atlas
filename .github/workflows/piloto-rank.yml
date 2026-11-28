@@ -1,7 +1,9 @@
-name: Piloto de itens por rank
+name: Itens por rank
 on:
+  schedule:
+    - cron: '0 6 * * *'
   push:
-    branches: [piloto-rank-abrams]
+    branches: [main]
     paths:
       - '.github/workflows/piloto-rank.yml'
       - 'scripts/coletar_rank_itens.py'
@@ -20,22 +22,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: piloto-rank-abrams
+          ref: main
       - name: Coletar itens por rank
         run: python3 scripts/coletar_rank_itens.py
       - name: Conferir arquivos
         run: |
           node --check piloto-rank.js
           python3 -c "import json;json.load(open('data/rank-items/6.json',encoding='utf-8'))"
-      - name: Gravar na branch do piloto
+      - name: Gravar na main
         run: |
           git add -A -- data/rank-items
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: itens por rank do Abrams (piloto)"
+          git commit -m "data: itens por rank do Abrams"
           for i in 1 2 3 4; do
-            git pull --rebase --autostash origin piloto-rank-abrams && git push origin HEAD:piloto-rank-abrams && exit 0
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep 10
           done
           exit 1
