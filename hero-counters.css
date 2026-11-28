@@ -1,0 +1,7 @@
+/* Secao: itens que se saem bem contra o heroi */
+.pr-counters{margin-top:28px;padding-top:6px;border-top:1px solid var(--hl,rgba(255,255,255,.12))}
+.pr-counters[hidden]{display:none}
+.pr-counters-title{margin:18px 0 6px;font-size:1.15rem}
+.pr-counters-tier{margin:16px 0 8px;font-size:.95rem;opacity:.85}
+.pr-counter{grid-template-areas:"img name" "stats stats"}
+.pr-counter .pr-stats{flex-direction:column;gap:2px}
