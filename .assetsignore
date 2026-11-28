@@ -1,0 +1,9 @@
+.git
+.github
+scripts
+node_modules
+wrangler.jsonc
+.assetsignore
+.gitignore
+README.md
+LEIA-ME.txt
