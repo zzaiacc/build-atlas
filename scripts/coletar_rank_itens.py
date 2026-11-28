@@ -1,4 +1,4 @@
-import json, sys, time, urllib.request
+import json, sys, time, re, html, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -11,8 +11,10 @@ PER_TIER=12
 BANDS=[('all','Todos os ranks',None,None),('low','Baixo: Obscurus a Sentinel',0,49),('mid','Médio: Mystic a Emissary',50,79),('high','Alto: Oracle a Eternus',80,116)]
 TIERS={800:1,1600:2,3200:3,6400:4}
 OUT=Path('data/rank-items')/(str(HERO_ID)+'.json')
+DESC_OUT=Path('data/rank-items')/(str(HERO_ID)+'-descricoes.json')
 NOW=datetime.now(timezone.utc).isoformat()
 SINCE=int(time.time())-DAYS*86400
+DESCS={}
 
 def get(path):
     error=None
@@ -27,6 +29,25 @@ def get(path):
             error=exc;time.sleep(3*(attempt+1))
     raise RuntimeError('Consulta falhou: '+path+' ('+str(error)+')') from error
 
+def clean(h):
+    if not isinstance(h,str):return ''
+    h=re.sub(r'<br\s*/?>','\n',h)
+    h=re.sub(r'<[^>]+>','',h)
+    h=re.sub(r'\{[^}]*\}','',html.unescape(h))
+    lines=[re.sub(r'[ \t]+',' ',l).strip() for l in h.split('\n')]
+    return '\n'.join(l for l in lines if l)
+
+def desc_parts(d):
+    out=[]
+    if isinstance(d,str):
+        t=clean(d)
+        if t:out.append(['',t])
+    elif isinstance(d,dict):
+        for k,label in (('desc',''),('passive','Passivo'),('active','Ativo')):
+            t=clean(d.get(k))
+            if t:out.append([label,t])
+    return out
+
 def catalog():
     raw=get('assets/items?language=english')
     if not isinstance(raw,list):raise ValueError('Catálogo inválido')
@@ -38,6 +59,7 @@ def catalog():
         if not tier or r.get('disabled') or not isinstance(name,str) or not name.strip():continue
         image=r.get('shop_image_webp') or r.get('shop_image') or r.get('image_webp')
         cat[r['id']]={'id':r['id'],'name':name.strip(),'cost':r['cost'],'tier':tier,'category':r.get('item_slot_type'),'image':image}
+        DESCS[r['id']]=desc_parts(r.get('description'))
     if len(cat)<100:raise ValueError('Catálogo incompleto')
     return cat
 
@@ -80,3 +102,5 @@ for key,label,lo,hi in BANDS:
 if not any('items' in b for b in bands.values()):sys.exit('Nenhuma faixa coletada')
 OUT.parent.mkdir(parents=True,exist_ok=True)
 OUT.write_text(json.dumps({'schema':1,'heroId':HERO_ID,'heroName':HERO_NAME,'generatedAt':NOW,'since':SINCE,'days':DAYS,'lowSample':LOW_SAMPLE,'minMatches':MIN_MATCHES,'bandOrder':[b[0] for b in BANDS],'bands':bands},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+used={i['id'] for b in bands.values() for i in b.get('items',[])}
+DESC_OUT.write_text(json.dumps({'schema':1,'heroId':HERO_ID,'generatedAt':NOW,'items':{str(i):DESCS.get(i,[]) for i in sorted(used)}},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
