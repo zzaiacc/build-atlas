@@ -1,4 +1,4 @@
-import json, sys, time, re, html, math, urllib.request
+import json, sys, time, math, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
@@ -56,21 +56,27 @@ def stats_map(rows):
     return out
 
 def build_items(cat,base,vs):
-    items=[]
+    rows=[]
     for i,(m,w) in vs.items():
         c=cat.get(i)
         b=base.get(i)
         if not c or not b or m<MIN_MATCHES or b[0]<MIN_MATCHES:continue
         p0=b[1]/b[0]
-        p=w/m
         if not 0<p0<1:continue
-        z=(p-p0)/math.sqrt(p0*(1-p0)/m)
-        items.append(dict(c,matches=m,wins=w,win=round(p,4),baseMatches=b[0],baseWin=round(p0,4),lift=round(p-p0,4),z=round(z,2),low=m<LOW_SAMPLE))
+        rows.append((c,m,w,b[0],p0))
+    if not rows:return [],0,0.0
+    shift=sum(m*(w/m-p0) for c,m,w,bm,p0 in rows)/sum(r[1] for r in rows)
+    items=[]
+    for c,m,w,bm,p0 in rows:
+        p=w/m
+        adj=p-p0-shift
+        z=adj/math.sqrt(p0*(1-p0)/m)
+        items.append(dict(c,matches=m,wins=w,win=round(p,4),baseMatches=bm,baseWin=round(p0,4),rawLift=round(p-p0,4),lift=round(adj,4),z=round(z,2),low=m<LOW_SAMPLE))
     out=[]
     for t in (1,2,3,4):
         tier=[x for x in items if x['tier']==t and x['lift']>0]
         out+=sorted(tier,key=lambda x:-x['z'])[:PER_TIER]
-    return out,len(items)
+    return out,len(items),shift
 
 def band(cat,lo,hi):
     p='min_unix_timestamp='+str(SINCE)
@@ -80,9 +86,9 @@ def band(cat,lo,hi):
     time.sleep(1)
     vs=stats_map(rows_of(get('analytics/item-stats?enemy_hero_ids='+str(HERO_ID)+'&min_matches='+str(MIN_MATCHES)+'&'+p)))
     if not vs:raise ValueError('item-stats com enemy_hero_ids sem itens')
-    items,n=build_items(cat,base,vs)
-    if not items:raise ValueError('nenhum item com ganho positivo ('+str(n)+' comparaveis)')
-    return {'comparable':n,'items':items}
+    items,n,shift=build_items(cat,base,vs)
+    if not items:raise ValueError('nenhum item acima da media contra o heroi ('+str(n)+' comparaveis, deslocamento '+str(round(shift,4))+')')
+    return {'comparable':n,'shift':round(shift,4),'items':items}
 
 def main():
     cat=catalog()
@@ -90,7 +96,7 @@ def main():
     for key,label,lo,hi in BANDS:
         try:
             bands[key]=dict(label=label,badge=[lo,hi],**band(cat,lo,hi))
-            print(key,'itens:',len(bands[key]['items']),'comparaveis:',bands[key]['comparable'])
+            print(key,'itens:',len(bands[key]['items']),'comparaveis:',bands[key]['comparable'],'deslocamento:',bands[key]['shift'])
         except Exception as exc:
             print('FALHA',key,exc)
             bands[key]={'label':label,'badge':[lo,hi],'error':str(exc)[:300]}
