@@ -13,6 +13,14 @@ const pct=x=>dec(x*100)+'%';
 const pp=x=>dec(x*100)+' p.p.';
 let data=null,itemsP=null,resumosP=null,countersP=null,idlg=null,ibody=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function cost(n){
+  const w=el('span','pr-cost');
+  const sr=el('span','pr-sr',nf.format(n)+' almas');
+  const vis=el('span','pr-cost-vis');vis.setAttribute('aria-hidden','true');
+  const i=document.createElement('img');i.className='pr-soul';i.src='assets/soul.svg';i.alt='';i.width=18;i.height=18;
+  vis.append(i,document.createTextNode(nf.format(n)));
+  w.append(sr,vis);return w;
+}
 function statsRow(it){
   const stats=el('div','pr-stats');
   if(typeof it.lift==='number'){
@@ -116,7 +124,8 @@ async function openItem(it){
   const info=el('div','pr-item-info');
   const title=el('h2','pr-item-title',it.name);title.id='pr-item-title';
   const meta2=el('div','pr-item-meta');
-  meta2.append(el('span','pr-chip',CAT[it.category]||'Item'),el('span','pr-item-cost',nf.format(COST[it.tier]||it.cost||0)+' almas'));
+  const price=el('span','pr-item-cost');price.append(cost(COST[it.tier]||it.cost||0));
+  meta2.append(el('span','pr-chip',CAT[it.category]||'Item'),price);
   info.append(title,meta2);
   head.append(itemImg(it,64),info);
   const nums=el('section','pr-item-nums');nums.hidden=true;
@@ -153,7 +162,7 @@ async function openItem(it){
 }
 function sorted(items){return items.slice().sort((x,y)=>y.pick-x.pick)}
 function openAll(t,items){
-  mTitle.textContent='Itens de '+nf.format(COST[t])+' almas ('+items.length+')';
+  mTitle.replaceChildren('Itens de ',cost(COST[t]),' ('+items.length+')');
   mList.replaceChildren(...sorted(items).map(card));
   document.body.classList.add('pr-lock');
   if(typeof modal.showModal==='function')modal.showModal();else modal.setAttribute('open','');
@@ -175,7 +184,8 @@ function renderCounters(key){
     sec.append(el('h2','pr-counters-title','Itens que se saem bem contra '+who));
     sec.append(el('p','pr-note','Estatística da comunidade nos últimos '+(d.days||30)+' dias: itens com taxa de vitória acima do esperado contra '+who+'. É uma tendência, não uma garantia.'));
     groups.forEach(g=>{
-      sec.append(el('h3','pr-counters-tier',nf.format(COST[g[0]])+' almas'));
+      const h=el('h3','pr-counters-tier');h.append(cost(COST[g[0]]));
+      sec.append(h);
       const ul=el('ul','pr-grid');
       g[1].forEach(i=>ul.append(card(i)));
       sec.append(ul);
@@ -193,7 +203,7 @@ function render(){
     if(!items.length)return;
     const sec=el('section','pr-tier');
     const head=el('div','pr-tier-head');
-    head.append(el('h2','',nf.format(COST[t])+' almas'));
+    const h2=el('h2');h2.append(cost(COST[t]));head.append(h2);
     if(items.length>TOP){const btn=el('button','pr-all','Ver todos ('+items.length+')');btn.type='button';btn.onclick=()=>openAll(t,items);head.append(btn)}
     sec.append(head);
     const ul=el('ul','pr-grid');
