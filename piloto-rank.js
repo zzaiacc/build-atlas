@@ -44,6 +44,23 @@ function descParts(x){
   else if(d&&typeof d==='object'){[['desc',''],['passive','Passivo'],['active','Ativo']].forEach(p=>{const t=plain(d[p[0]]);if(t.length)out.push([p[1],t])})}
   return out;
 }
+function numTiles(x){
+  const p=x&&x.properties,out=[],seen=new Set();
+  if(!p||typeof p!=='object')return out;
+  Object.keys(p).forEach(k=>{
+    const v=p[k];
+    if(!v||typeof v!=='object'||out.length>=6)return;
+    if(v.disable_value===true||v.disable_value==='true'||v.disable_value==='1')return;
+    const label=plain(String(v.label||'')).join(' ');
+    let val=String(v.value==null?'':v.value).replace(/\{[^}]*\}/g,'').trim();
+    if(!label||!val||/^[-+]?0+(\.0+)?$/.test(val))return;
+    const pre=typeof v.prefix==='string'?v.prefix:'',post=typeof v.postfix==='string'?v.postfix:'';
+    const text=pre+val+post,key=label+'|'+text;
+    if(seen.has(key)||text.length>14)return;
+    seen.add(key);out.push([text,label]);
+  });
+  return out;
+}
 function loadItems(){
   if(itemsP)return itemsP;
   itemsP=(async()=>{
@@ -67,12 +84,10 @@ function loadResumos(){
 function ensureItemDialog(){
   if(idlg)return;
   idlg=el('dialog');idlg.id='pr-item';idlg.setAttribute('aria-labelledby','pr-item-title');
-  const sheet=el('div','pr-sheet'),head=el('div','pr-sheet-head');
-  const h=el('h2');h.id='pr-item-title';
+  const sheet=el('div','pr-sheet');
   const x=el('button','','×');x.type='button';x.id='pr-item-close';x.setAttribute('aria-label','Fechar');
-  head.append(h,x);
   ibody=el('div','pr-item-body');
-  sheet.append(head,ibody);idlg.append(sheet);document.body.append(idlg);
+  sheet.append(x,ibody);idlg.append(sheet);document.body.append(idlg);
   x.onclick=closeItem;
   idlg.addEventListener('click',e=>{if(e.target===idlg)closeItem()});
   idlg.addEventListener('close',()=>{if(!modal.open)document.body.classList.remove('pr-lock')});
@@ -81,16 +96,19 @@ function closeItem(){if(idlg&&idlg.open)idlg.close()}
 async function openItem(it){
   ensureItemDialog();
   idlg.className=it.category||'';
-  $('pr-item-title').textContent=it.name;
-  const top=el('div','pr-item-top');
+  const head=el('header','pr-item-head');
+  const info=el('div','pr-item-info');
+  const title=el('h2','pr-item-title',it.name);title.id='pr-item-title';
   const meta2=el('div','pr-item-meta');
   meta2.append(el('span','pr-chip',CAT[it.category]||'Item'),el('span','pr-item-cost',nf.format(COST[it.tier]||it.cost||0)+' almas'));
-  top.append(itemImg(it,72),meta2);
-  const resumo=el('section','pr-item-resumo');resumo.hidden=true;
+  info.append(title,meta2);
+  head.append(itemImg(it,64),info);
+  const nums=el('section','pr-item-nums');nums.hidden=true;
   const what=el('section','pr-item-what');
   const body=el('div','pr-item-text','Carregando…');
   what.append(el('h3','','O que faz'),body);
-  ibody.replaceChildren(top,statsRow(it),resumo,what);
+  const resumo=el('section','pr-item-resumo');resumo.hidden=true;
+  ibody.replaceChildren(head,statsRow(it),nums,what,resumo);
   document.body.classList.add('pr-lock');
   if(!idlg.open){if(typeof idlg.showModal==='function')idlg.showModal();else idlg.setAttribute('open','')}
   ibody.scrollTop=0;
@@ -100,10 +118,21 @@ async function openItem(it){
   });
   try{
     const m=await loadItems();
-    const parts=descParts(m.get(it.id));
+    const x=m.get(it.id);
+    const tiles=numTiles(x);
+    if(tiles.length){
+      tiles.forEach(t=>{const d=el('div','pr-num');d.append(el('b','',t[0]),el('span','',t[1]));nums.append(d)});
+      nums.hidden=false;
+    }
+    const parts=descParts(x);
     body.replaceChildren();
     if(!parts.length){body.textContent='Este item não tem descrição disponível.';return}
-    parts.forEach(p=>{if(p[0])body.append(el('h4','',p[0]));p[1].forEach(s=>body.append(el('p','',s)))});
+    parts.forEach(p=>{
+      const box=el('div','pr-part'+(p[0]==='Ativo'?' act':p[0]==='Passivo'?' pas':''));
+      if(p[0])box.append(el('h4','',p[0]));
+      p[1].forEach(s=>box.append(el('p','',s)));
+      body.append(box);
+    });
   }catch(e){body.textContent='Não foi possível carregar a descrição agora. Tente de novo mais tarde.'}
 }
 function sorted(items){return items.slice().sort((x,y)=>y.pick-x.pick)}
