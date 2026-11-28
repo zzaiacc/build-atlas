@@ -2,6 +2,7 @@
 const COST={1:800,2:1600,3:3200,4:6400};
 const CAT={weapon:'Arma',vitality:'Vitalidade',spirit:'Espírito'};
 const TOP=4;
+const HERO=(()=>{const r=new URLSearchParams(location.search).get('hero');return r&&/^[0-9]+$/.test(r)?r:'6'})();
 const $=id=>document.getElementById(id);
 const status=$('pr-status'),sel=$('pr-band'),meta=$('pr-meta'),list=$('pr-list'),modal=$('pr-modal'),mTitle=$('pr-modal-title'),mList=$('pr-modal-list'),heroEl=$('pr-hero');
 const nf=new Intl.NumberFormat('pt-BR');
@@ -64,5 +65,5 @@ function init(d){
   sel.onchange=render;
   render();
 }
-fetch('data/rank-items/6.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(init).catch(()=>{status.textContent='Dados ainda não coletados. Eles são gerados na branch do piloto pelo workflow, e esta página atualiza depois.'});
+fetch('data/rank-items/'+HERO+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(init).catch(()=>{status.textContent='Dados ainda não coletados para este herói. Eles são gerados pelo workflow, e esta página atualiza depois.'});
 })();
