@@ -1,4 +1,5 @@
 .pr-main{max-width:960px;margin:0 auto;padding:16px}
+#hero-empty{display:none!important}
 .pr-summary{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
 .pr-who{display:flex;flex-direction:column;min-width:0}
 .pr-who b{font-size:1.15rem}
