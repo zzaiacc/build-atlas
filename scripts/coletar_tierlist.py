@@ -2,7 +2,7 @@ import json, sys, time, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
-DAYS=30
+DAYS=7
 BANDS=[('all','Todos os ranks',None,None),('low','Baixo: Obscurus a Sentinel',0,49),('mid','Médio: Mystic a Emissary',50,79),('high','Alto: Oracle a Eternus',80,116)]
 OUT=Path('data/tierlist.json')
 SINCE=int(time.time())-DAYS*86400
