@@ -16,17 +16,18 @@ concurrency:
 jobs:
   melhor:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       PYTHONDONTWRITEBYTECODE: '1'
+      HEROIS: '6 77 88 15 72 16 81 78 50 76 11 64 69 13 20 1 12 14 17 31 4 67 8 60'
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Escolher a melhor build de cada jogador (Abrams, Apollo, Baba, Bebop, Billy, Calico, Celeste e Danny)
-        run: python3 -u scripts/melhor_build.py 6 77 88 15 72 16 81 78
+      - name: Escolher a melhor build de cada jogador (24 herois ativos)
+        run: python3 -u scripts/melhor_build.py $HEROIS
       - name: Conferir arquivos
-        run: python3 -c "import json;[json.load(open('data/heroes/%d.json'%i,encoding='utf-8')) for i in (6,77,88,15,72,16,81,78)]"
+        run: python3 -c "import json,os;[json.load(open('data/heroes/%s.json'%i,encoding='utf-8')) for i in os.environ['HEROIS'].split()]"
       - name: Gravar na main
         run: |
           git add -A -- data/heroes
