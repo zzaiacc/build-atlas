@@ -8,7 +8,8 @@ function chosen(){return [asked,stored()].find(v=>v&&manifest[v])||DEFAULT}
 let lang=chosen();
 if(asked&&manifest[asked]){try{localStorage.setItem(KEY,asked)}catch{}}
 const I18N=window.I18N={lang,locale:manifest[lang].locale,languages:()=>manifest,
-  set(next){if(!manifest[next])return;try{localStorage.setItem(KEY,next)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');location.href=u.href}};
+  set(next){if(!manifest[next])return;try{localStorage.setItem(KEY,next)}catch{}const u=new URL(location.href);u.searchParams.delete('lang');if(u.href===location.href)location.reload();else location.replace(u.href)}};
+addEventListener('pageshow',e=>{const s=stored();if(e.persisted&&s&&manifest[s]&&s!==lang)location.reload()});
 root.lang=I18N.locale;
 let ex={},pats=[],active=false;
 const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|CODE|TEXTAREA)$/;
