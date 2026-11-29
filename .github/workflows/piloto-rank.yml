@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Coletar itens por rank de cada heroi (24 herois ativos)
+      - name: Coletar itens por rank de cada heroi ativo
         run: |
           python3 -c "import json;[print(h['id'],h['name']) for h in json.load(open('scripts/herois-ativos.json',encoding='utf-8'))]" > herois.txt
           ok=0
