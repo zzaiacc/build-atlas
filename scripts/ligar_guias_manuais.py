@@ -27,7 +27,7 @@ s = trocar(s, "aplicar_novos(hero_guides(items),items,PT)",
            "aplicar_manuais(aplicar_novos(hero_guides(items),items,PT))",
            "chamada do gerador", "aplicar_manuais(aplicar_novos(")
 
-jsf = ROOT / "hero-builds.js"
+jsf = ROOT / "js/hero-builds.js"
 j = jsf.read_text(encoding="utf-8")
 j = trocar(j,
     "const h=window.__itemGuides?.heroes?.[String(heroId)]?.[String(id)];return BLOCKS(g,h)",

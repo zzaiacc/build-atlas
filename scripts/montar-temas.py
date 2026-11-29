@@ -7,7 +7,7 @@ if ov.exists():
     for k,v in json.loads(ov.read_text(encoding='utf-8')).items():
         for p in perfis:
             if str(p['id'])==str(k):p['tema'].update(v)
-css=ROOT/'hero-theme.css';s=css.read_text(encoding='utf-8')
+css=ROOT/'css/hero-theme.css';s=css.read_text(encoding='utf-8')
 s=re.sub(r'/\* temas-heroi:inicio \*/.*?/\* temas-heroi:fim \*/\n','',s,flags=re.S)
 rows=[]
 for p in perfis:
@@ -17,7 +17,7 @@ block='/* temas-heroi:inicio */\n'+'\n'.join(rows)+'\n/* temas-heroi:fim */\n'
 anchor='html[data-hero]{--gold:var(--hp);color-scheme:dark}'
 if anchor not in s:raise SystemExit('ancora do CSS nao encontrada')
 css.write_text(s.replace(anchor,block+anchor,1),encoding='utf-8')
-js=ROOT/'hero-theme.js';j=js.read_text(encoding='utf-8')
+js=ROOT/'js/hero-theme.js';j=js.read_text(encoding='utf-8')
 m=re.search(r"const T=\{[^}]*\};(window\.__readyHeroes=[^;]*;)?",j)
 if not m:raise SystemExit('mapa de cores do JS nao encontrado')
 cores=dict((int(a),b) for a,b in re.findall(r"(\d+):'(#[0-9a-fA-F]{6})'",m.group(0)))

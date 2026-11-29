@@ -5,28 +5,28 @@ from pathlib import Path
 draw = Path('scripts/cards/draw.js').read_text(encoding='utf-8').strip()
 css = Path('scripts/cards/cards.css').read_text(encoding='utf-8').strip()
 
-# 1) hero-portal.js
-p = Path('hero-portal.js'); s = p.read_text(encoding='utf-8')
+# 1) js/hero-portal.js
+p = Path('js/hero-portal.js'); s = p.read_text(encoding='utf-8')
 if 'function heroCard' not in s:
     a = s.index('function draw(){'); b = s.index('\nfunction use(rows){')
     s = s[:a] + draw + s[b:]
     old = 'use(data.heroes);enrich()'
     if s.count(old) != 1:
-        sys.exit('Trecho nao encontrado em hero-portal.js: ' + old)
+        sys.exit('Trecho nao encontrado em js/hero-portal.js: ' + old)
     s = s.replace(old, 'await loadPalettes();use(data.heroes);enrich()')
-    p.write_text(s, encoding='utf-8'); print('hero-portal.js ajustado')
+    p.write_text(s, encoding='utf-8'); print('js/hero-portal.js ajustado')
 else:
-    print('hero-portal.js ja ajustado')
+    print('js/hero-portal.js ja ajustado')
 
-# 2) hero-portal.css (bloco entre marcadores, pode ser reaplicado)
-p = Path('hero-portal.css'); s = p.read_text(encoding='utf-8')
+# 2) css/hero-portal.css (bloco entre marcadores, pode ser reaplicado)
+p = Path('css/hero-portal.css'); s = p.read_text(encoding='utf-8')
 ini, fim = '/* cards:inicio */', '/* cards:fim */'
 if ini in s and fim in s:
     a = s.index(ini); b = s.index(fim) + len(fim)
     s = s[:a] + css + s[b:]
 else:
     s = s.rstrip('\n') + '\n' + css + '\n'
-p.write_text(s, encoding='utf-8'); print('hero-portal.css ajustado')
+p.write_text(s, encoding='utf-8'); print('css/hero-portal.css ajustado')
 
 # 3) traducoes
 p = Path('i18n/en.json'); d = json.loads(p.read_text(encoding='utf-8'))
