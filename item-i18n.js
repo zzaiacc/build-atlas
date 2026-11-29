@@ -23,7 +23,7 @@ const PATS=[
   [/^Ver todos \((\d+)\)$/,'See all ($1)'],
   [/^Ver o que faz: (.+)$/,'See what it does: $1'],
   [/^([\d.,]+) almas$/,'$1 souls'],
-  [/^Itens que se saem bem contra (.+)$/,'Items that do well against $1'],
+  [/^Para counterar (.+)$/,'To counter $1'],
   [/^Estatística da comunidade nos últimos (\d+) dias: itens com taxa de vitória acima do esperado contra (.+)\. É uma tendência, não uma garantia\.$/,'Community stats from the last $1 days: items with a win rate above expected against $2. It is a trend, not a guarantee.'],
   [/^([\d.,]+) partidas nesta faixa, desde (.+)$/,'$1 matches in this range, since $2']
 ];
