@@ -1,0 +1,23 @@
+.pb-banner{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:18px 28px;margin:10px 0 6px;padding:18px 22px;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;border:1px solid #a78bfa99;background:radial-gradient(120% 160% at 0% 0%,#7c3aed 0%,#4c1d95 45%,#1a0d38 100%);box-shadow:0 14px 40px #7c3aed55,inset 0 1px 0 #ffffff2e;transition:transform .2s,box-shadow .2s,border-color .2s}
+.pb-banner:before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff1f 50%,transparent 65%);transform:translateX(-120%);animation:pb-shine 5s ease-in-out 1s infinite;pointer-events:none}
+@keyframes pb-shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.pb-banner:hover,.pb-banner:focus-visible{transform:translateY(-3px);border-color:#ddd6fe;box-shadow:0 20px 48px #7c3aed88,inset 0 1px 0 #ffffff44}
+.pb-banner:focus-visible{outline:3px solid #ddd6fe;outline-offset:3px}
+.pb-main{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1 1 220px;min-width:0}
+.pb-pill{padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:#fff;color:#4c1d95}
+.pb-title{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.pb-sub{color:#ddd6fe;font-size:14px}
+.pb-heroes{position:relative;display:flex;flex-direction:column;gap:8px}
+.pb-heroes[hidden]{display:none}
+.pb-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#c4b5fd}
+.pb-row{display:flex;gap:12px}
+.pb-hero{display:flex;flex-direction:column;align-items:center;gap:5px;width:66px}
+.pb-av{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid #ddd6fe;background:#32205f;box-shadow:0 6px 16px #0006;transition:transform .2s}
+.pb-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.pb-mono{font-weight:800;color:#c4b5fd}
+.pb-banner:hover .pb-av{transform:translateY(-3px)}
+.pb-name{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:11.5px;font-weight:600;color:#f3efff}
+.pb-go{position:relative;width:26px;height:26px;flex:none;color:#fff;transition:transform .2s}
+.pb-banner:hover .pb-go{transform:translateX(4px)}
+@media(max-width:600px){.pb-banner{padding:16px}.pb-heroes{width:100%}.pb-row{justify-content:space-between;gap:6px}.pb-hero{flex:1;width:auto;min-width:0}.pb-av{width:48px;height:48px}.pb-go{display:none}}
+@media(prefers-reduced-motion:reduce){.pb-banner:before{display:none;animation:none}.pb-banner,.pb-av,.pb-go{transition:none}.pb-banner:hover,.pb-banner:hover .pb-av,.pb-banner:hover .pb-go{transform:none}}
