@@ -25,6 +25,24 @@ for(const [href,pt,en,hot] of LINKS){
   if(here===seg(href))a.setAttribute('aria-current','page');
   list.append(a);
 }
+const I=window.I18N;
+const langs=I&&typeof I.languages==='function'?Object.entries(I.languages()):[];
+if(I&&langs.length>1){
+  const box=document.createElement('div');
+  box.className='site-nav-lang';
+  box.setAttribute('role','group');
+  box.setAttribute('aria-label',EN?'Language':'Idioma');
+  box.append(Object.assign(document.createElement('span'),{className:'site-nav-lang-label',textContent:EN?'Language':'Idioma'}));
+  for(const [code,info] of langs){
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=(info&&info.name)||code;
+    if(code===I.lang)b.setAttribute('aria-current','true');
+    b.addEventListener('click',()=>{if(code!==I.lang)I.set(code)});
+    box.append(b);
+  }
+  list.append(box);
+}
 nav.append(btn,list);
 header.append(nav);
 const label=open=>btn.setAttribute('aria-label',EN?(open?'Close menu':'Open menu'):(open?'Fechar menu':'Abrir menu'));
