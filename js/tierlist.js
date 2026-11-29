@@ -1,7 +1,8 @@
 (()=>{'use strict';
 const API='https://api.deadlock-api.com/v1/',DAYS=30,MIN=300,TOPN=5;
 const CUTS=[['S',53.5],['A',51.5],['B',49.5],['C',47.5],['D',-100]];
-const LIVE=[['all','Todos os ranks',null,null],['low','Baixo: Obscurus a Sentinel',0,49],['mid','Médio: Mystic a Emissary',50,79],['high','Alto: Oracle a Eternus',80,116]];
+const LIVE=[['all',null,null],['low',0,49],['mid',50,79],['high',80,116]];
+const NAMES={all:'Todos',low:'Obscurus a Sentinel',mid:'Mystic a Emissary',high:'Oracle a Eternus'};
 const TABS=[['tier','Tier list'],['top','Mais vitórias'],['bottom','Menos vitórias']];
 const $=id=>document.getElementById(id);
 const root=$('tl-root'),meta=$('tl-meta'),bandsEl=$('tl-bands'),tabsEl=$('tl-tabs');
@@ -15,9 +16,9 @@ const rowsOf=j=>Array.isArray(j)?j:(j&&(j.data||j.results))||[];
 function clean(rows){return rows.filter(r=>r&&Number.isInteger(r.hero_id)&&Number.isInteger(r.matches)&&Number.isInteger(r.wins)&&r.matches>0&&r.wins<=r.matches).map(r=>({id:r.hero_id,matches:r.matches,wins:r.wins}))}
 async function live(){
   const since=Math.floor(Date.now()/1000)-DAYS*86400,bands={},order=[];
-  for(const [k,label,lo,hi] of LIVE){
+  for(const [k,lo,hi] of LIVE){
     let q='min_unix_timestamp='+since;if(lo!==null)q+='&min_average_badge='+lo+'&max_average_badge='+hi;
-    try{const hs=clean(rowsOf(await getJson(API+'analytics/hero-stats?'+q,25000)));if(hs.length>=10){bands[k]={label,heroes:hs};order.push(k)}}catch(e){}
+    try{const hs=clean(rowsOf(await getJson(API+'analytics/hero-stats?'+q,25000)));if(hs.length>=10){bands[k]={heroes:hs};order.push(k)}}catch(e){}
   }
   if(!order.length)throw new Error('sem dados');
   return {schema:1,since,days:DAYS,bandOrder:order,bands,live:true};
@@ -38,8 +39,7 @@ function face(id,name){
 }
 function rows(){
   const b=data.bands[band];if(!b||!Array.isArray(b.heroes))return null;
-  const tot=b.heroes.reduce((s,h)=>s+h.matches,0)||1;
-  return b.heroes.filter(h=>names.has(h.id)).map(h=>({id:h.id,name:names.get(h.id),m:h.matches,wr:h.wins/h.matches*100,pick:h.matches/tot*100}));
+  return b.heroes.filter(h=>names.has(h.id)).map(h=>({id:h.id,name:names.get(h.id),m:h.matches,wr:h.wins/h.matches*100}));
 }
 const href=r=>'hero.html?hero='+r.id;
 function chip(r){
@@ -54,18 +54,16 @@ function row(cls,label,list,empty){
 }
 function renderTier(rs){
   const ok=rs.filter(r=>r.m>=MIN),few=rs.filter(r=>r.m<MIN).sort((a,b)=>b.m-a.m);
-  CUTS.forEach(([t])=>row('t-'+t,t,ok.filter(r=>tierOf(r.wr)===t).sort((a,b)=>b.wr-a.wr),'Nenhum herói'));
+  CUTS.forEach(([t])=>row('t-'+t,t,ok.filter(r=>tierOf(r.wr)===t).sort((a,b)=>b.wr-a.wr),'—'));
   if(few.length)row('t-few','?',few,'');
-  const n=el('p','tl-note','Tiers pela taxa de vitórias: S a partir de 53,5%, A de 51,5%, B de 49,5%, C de 47,5% e D abaixo disso. A linha com "?" tem menos de '+MIN+' partidas e não entra no cálculo.');
-  root.append(n);
 }
 function renderTop(rs,asc){
   const ok=rs.filter(r=>r.m>=MIN).sort((a,b)=>asc?a.wr-b.wr:b.wr-a.wr).slice(0,TOPN);
-  if(!ok.length){root.append(el('p','tl-msg','Sem heróis com amostra suficiente nesta faixa.'));return}
+  if(!ok.length){root.append(el('p','tl-msg','Sem dados nesta faixa.'));return}
   const ol=el('ol','tl-top');
   ok.forEach((r,i)=>{
     const li=el('li','tl-top-item'),a=el('a','tl-top-link');a.href=href(r);
-    const who=el('span','tl-who');who.append(el('b','',r.name),el('small','',nf.format(r.m)+' partidas · '+pc(r.pick)+' das escolhas'));
+    const who=el('span','tl-who');who.append(el('b','',r.name),el('small','',nf.format(r.m)+' partidas'));
     const bar=el('span','tl-bar'),f=document.createElement('i');f.style.width=Math.max(2,Math.min(100,(r.wr-40)/20*100))+'%';bar.append(f);
     a.append(el('span','tl-pos',String(i+1)),face(r.id,r.name),who,el('span','tl-wr'+(asc?' low':''),pc(r.wr)),bar);
     li.append(a);ol.append(li);
@@ -76,7 +74,7 @@ function render(){
   root.replaceChildren();
   const rs=rows();
   if(!rs||!rs.length){meta.textContent='Sem dados para esta faixa.';return}
-  meta.textContent='Últimos '+(data.days||DAYS)+' dias'+(data.since?', desde '+new Date(data.since*1000).toLocaleDateString('pt-BR'):'')+' · '+rs.length+' heróis · mínimo de '+MIN+' partidas por herói';
+  meta.textContent='Últimos '+(data.days||DAYS)+' dias';
   if(tab==='tier')renderTier(rs);else renderTop(rs,tab==='bottom');
 }
 function sync(){
@@ -85,9 +83,8 @@ function sync(){
 }
 function controls(){
   data.bandOrder.forEach(k=>{
-    const b=data.bands[k];if(!b)return;
-    const i=b.label.indexOf(': '),x=el('button','tl-band');x.type='button';x.dataset.k=k;
-    x.append(el('b','',i>0?b.label.slice(0,i):b.label));if(i>0)x.append(el('small','',b.label.slice(i+2)));
+    if(!data.bands[k]||!NAMES[k])return;
+    const x=el('button','tl-band',NAMES[k]);x.type='button';x.dataset.k=k;
     x.onclick=()=>{band=k;sync();render()};bandsEl.append(x);
   });
   TABS.forEach(([k,l])=>{const x=el('button','tl-tab',l);x.type='button';x.setAttribute('role','tab');x.dataset.k=k;x.onclick=()=>{tab=k;sync();render()};tabsEl.append(x)});
@@ -99,6 +96,6 @@ function controls(){
     const r=await Promise.all([loadData(),loadNames()]);data=r[0];
     if(!data.bands[band])band=data.bandOrder[0];
     controls();render();
-  }catch(e){meta.textContent='Não foi possível carregar os dados agora. Tente de novo mais tarde.'}
+  }catch(e){meta.textContent='Não foi possível carregar os dados agora.'}
 })();
 })();
