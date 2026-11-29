@@ -1,9 +1,9 @@
 (()=>{'use strict';
 const API='https://api.deadlock-api.com/v1/',DAYS=7,MIN=300,TOPN=5;
 const CUTS=[['S',53.5],['A',51.5],['B',49.5],['C',47.5],['D',-100]];
-const LIVE=[['all',null,null],['obs',0,116],['emi',70,116],['ete',110,116]];
-const NAMES={all:'Todos',obs:'Obscurus +',emi:'Emissary +',ete:'Eternus'};
-const RK={obs:'obscurus',emi:'emissary',ete:'eternus'};
+const LIVE=[['all',null,null],['emi',70,116],['ete',110,116]];
+const NAMES={all:'Todos',emi:'Emissary +',ete:'Eternus'};
+const RK={emi:'emissary',ete:'eternus'};
 const TABS=[['tier','Tier list'],['top','Mais vitórias'],['bottom','Menos vitórias']];
 const $=id=>document.getElementById(id);
 const root=$('tl-root'),meta=$('tl-meta'),bandsEl=$('tl-bands'),tabsEl=$('tl-tabs');
@@ -25,7 +25,7 @@ async function live(){
   return {schema:1,since,days:DAYS,bandOrder:order,bands,live:true};
 }
 async function loadData(){
-  try{const d=await getJson('data/tierlist.json');if(d&&d.schema===1&&d.bands&&d.bands.obs&&Array.isArray(d.bandOrder)&&d.bandOrder.length)return d}catch(e){}
+  try{const d=await getJson('data/tierlist.json');if(d&&d.schema===1&&d.bands&&d.bands.emi&&Array.isArray(d.bandOrder)&&d.bandOrder.length)return d}catch(e){}
   return live();
 }
 async function loadNames(){
