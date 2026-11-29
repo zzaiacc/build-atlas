@@ -1,7 +1,8 @@
 (()=>{'use strict';
 if(document.body.dataset.portal!=='hero')return;
 const main=document.querySelector('.portal-main');if(!main)return;
-const TABS=[['itens','Itens'],['builds','Builds'],['habilidades','Habilidades'],['ordem','Ordem de upgrade']];
+const EN=!!(window.I18N&&window.I18N.lang==='en');
+const TABS=EN?[['itens','Items'],['builds','Builds'],['habilidades','Abilities'],['ordem','Upgrade order']]:[['itens','Itens'],['builds','Builds'],['habilidades','Habilidades'],['ordem','Ordem de upgrade']];
 const fromHash=()=>{const m=/aba=(itens|builds|habilidades|ordem)/.exec(location.hash);return m?m[1]:'itens'};
 let cur=fromHash(),have=false,haveB=false;
 function onColor(){
@@ -11,7 +12,7 @@ function onColor(){
   return 1.05/(l+.05)>(l+.05)/.055?'#ffffff':'#0b0f0d';
 }
 const bar=document.createElement('div');
-bar.className='hh-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label','Seções do herói');
+bar.className='hh-tabs';bar.setAttribute('role','tablist');bar.setAttribute('aria-label',EN?'Hero sections':'Seções do herói');
 const btns={};
 TABS.forEach(([id,label])=>{
   const b=document.createElement('button');
