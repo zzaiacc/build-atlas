@@ -23,3 +23,5 @@ body[data-portal="home"] footer{color:#8b80b0;text-align:center;border-top:1px s
 body[data-portal="home"] .hero-choice:focus-visible,body[data-portal="home"] #hero-search:focus-visible{outline-color:var(--pu-3)}
 @media(max-width:600px){body[data-portal="home"]::before{filter:blur(4px);opacity:.42}body[data-portal="home"] .portal-intro{padding-top:24px}}
 @media(prefers-reduced-motion:reduce){body[data-portal="home"] *{transition:none!important}}
+body[data-portal="home"] .home-tier{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:999px;border:1px solid #6d4fc2;background:#7c3aed26;color:#ddd6fe;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s,border-color .2s}
+body[data-portal="home"] .home-tier:hover,body[data-portal="home"] .home-tier:focus-visible{background:#7c3aed55;border-color:#a78bfa;outline:0}
