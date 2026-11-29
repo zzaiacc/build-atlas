@@ -2,8 +2,8 @@ import json, sys, time, re, html, urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 
-HERO_ID=6
-HERO_NAME='Abrams'
+HERO_ID=int(sys.argv[1]) if len(sys.argv)>1 else 6
+HERO_NAME=sys.argv[2] if len(sys.argv)>2 else 'Abrams'
 DAYS=30
 LOW_SAMPLE=100
 MIN_MATCHES=20
