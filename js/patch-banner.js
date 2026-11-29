@@ -6,12 +6,12 @@ async function getJson(u,ms){const c=new AbortController(),t=setTimeout(()=>c.ab
 const norm=s=>String(s||'').toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 function portrait(h,url){
   const w=el('span','pb-av');
-  const mono=()=>w.replaceChildren(el('span','pb-mono',h.name.slice(0,2).toUpperCase()));
+  const mono=()=>w.replaceChildren(el('span','pb-mono',h.name.slice(0,1).toUpperCase()));
   if(!url){mono();return w}
   const i=document.createElement('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.src=url;i.onerror=mono;
   w.append(i);return w;
 }
-async function fillHeroes(p,box,row){
+async function fillHeroes(p,box){
   const cat=await getJson('heroes.json');
   const byKey=new Map();
   for(const h of cat.heroes||[])if(h&&Number.isInteger(h.id)&&h.name)byKey.set(norm(h.name),h);
@@ -31,8 +31,8 @@ async function fillHeroes(p,box,row){
     const c=el('span','pb-hero');
     c.title=r.h.name+' \u00b7 '+r.n+' '+(EN?(r.n===1?'change':'changes'):(r.n===1?'mudan\u00e7a':'mudan\u00e7as'));
     const fallback=typeof r.h.image==='string'&&r.h.image.startsWith('https://')?r.h.image:'';
-    c.append(portrait(r.h,imgs.get(r.h.id)||fallback),el('span','pb-name',r.h.name));
-    row.append(c);
+    c.append(portrait(r.h,imgs.get(r.h.id)||fallback));
+    box.append(c);
   }
   box.hidden=false;
 }
@@ -49,14 +49,14 @@ async function run(){
   a.href='patches.html?p='+encodeURIComponent(p.id);
   const text=el('span','pb-main');
   const date=new Date(p.date*1000).toLocaleDateString(EN?'en-US':'pt-BR',{day:'numeric',month:'long'});
-  text.append(el('span','pb-pill',EN?'New':'Novo'),el('strong','pb-title',EN?'New patch is out':'Saiu patch novo'),el('span','pb-sub',p.title+' \u00b7 '+date));
+  const head=el('span','pb-head');
+  head.append(el('span','pb-pill',EN?'New':'Novo'),el('strong','pb-title',EN?'New patch is out':'Saiu patch novo'));
+  text.append(head,el('span','pb-sub',p.title+' \u00b7 '+date));
   const box=el('span','pb-heroes');box.hidden=true;
-  const row=el('span','pb-row');
-  box.append(el('span','pb-label',EN?'Most changed':'Mais mexidos'),row);
   a.append(text,box);
   a.insertAdjacentHTML('beforeend','<svg class="pb-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>');
   main.prepend(a);
-  fillHeroes(p,box,row).catch(()=>{});
+  fillHeroes(p,box).catch(()=>{});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
