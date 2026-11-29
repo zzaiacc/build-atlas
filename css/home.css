@@ -1,0 +1,25 @@
+body[data-portal="home"]{--pu-1:#ddd6fe;--pu-2:#c4b5fd;--pu-3:#a78bfa;--pu-4:#7c3aed;--pu-bg:#0a0614;background:#0a0614;color:#ece8f8;min-height:100vh}
+body[data-portal="home"]::before{content:'';position:fixed;inset:-24px;z-index:-2;background:url(../assets/fundo-cidade.svg) center bottom/cover no-repeat;filter:blur(5px) saturate(1.1);opacity:.5}
+body[data-portal="home"]::after{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 50% at 50% 0%,#7c3aed33,transparent 70%),linear-gradient(180deg,#0a0614cc 0%,#0a061499 40%,#0a0614e6 100%)}
+body[data-portal="home"] .portal-intro{padding:40px 0 12px;text-align:center}
+body[data-portal="home"] .portal-intro .eyebrow{color:var(--pu-2);letter-spacing:.28em}
+body[data-portal="home"] .portal-intro .eyebrow:before{background:linear-gradient(90deg,transparent,var(--pu-3))}
+body[data-portal="home"] .portal-intro .eyebrow:after{content:'';width:28px;height:2px;background:linear-gradient(90deg,var(--pu-3),transparent)}
+body[data-portal="home"] .portal-intro h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-.03em;background:linear-gradient(90deg,#fff 10%,var(--pu-2) 55%,var(--pu-3));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+body[data-portal="home"] .portal-intro p{margin-inline:auto;color:#b8aed6}
+body[data-portal="home"] .portal-intro label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body[data-portal="home"] #hero-search{display:block;margin:22px auto 0;width:min(100%,440px);background-color:#150c2acc;border:1px solid #4b3787;color:#f3efff;backdrop-filter:blur(8px);box-shadow:0 8px 30px #0006}
+body[data-portal="home"] #hero-search::placeholder{color:#9a8fc0}
+body[data-portal="home"] #hero-search:focus{border-color:var(--pu-3);box-shadow:0 0 0 3px #a78bfa40,0 8px 30px #0006}
+body[data-portal="home"] .hero-group{color:var(--pu-2)}
+body[data-portal="home"] .hero-group:after{background:linear-gradient(90deg,#6d4fc2,transparent)}
+body[data-portal="home"] .hero-group span{color:#9a8fc0}
+body[data-portal="home"] .hero-choice{border-color:color-mix(in srgb,var(--hp) 24%,#6d4fc2);box-shadow:0 1px 0 #ffffff12 inset,0 12px 28px #0008}
+body[data-portal="home"] .hero-choice.is-soon{border-color:#6d4fc240}
+body[data-portal="home"] .hero-choice.is-soon .hc-cta{color:#b8aed6;border-color:#a78bfa55}
+body[data-portal="home"] #portal-status{text-align:center;color:#9a8fc0}
+body[data-portal="home"] #portal-retry{background:var(--pu-4);color:#fff;border:0;border-radius:10px;padding:10px 16px}
+body[data-portal="home"] footer{color:#8b80b0;text-align:center;border-top:1px solid #4b378740;padding-top:18px}
+body[data-portal="home"] .hero-choice:focus-visible,body[data-portal="home"] #hero-search:focus-visible{outline-color:var(--pu-3)}
+@media(max-width:600px){body[data-portal="home"]::before{filter:blur(4px);opacity:.42}body[data-portal="home"] .portal-intro{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){body[data-portal="home"] *{transition:none!important}}
