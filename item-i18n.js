@@ -3,12 +3,13 @@ const lang=(window.I18N&&window.I18N.lang)||'pt-BR';
 const API='https://api.deadlock-api.com/v1/assets/items';
 const API_LANG={'pt-BR':'brazilian'}[lang]||'';
 const rawFetch=window.fetch.bind(window);
-if(API_LANG){
-  window.fetch=function(input,init){
-    if(typeof input==='string'&&input.startsWith(API)&&input.includes('language=english'))input=input.replace('language=english','language='+API_LANG);
-    return rawFetch(input,init);
-  };
-}
+window.fetch=function(input,init){
+  if(typeof input==='string'){
+    if(API_LANG&&input.startsWith(API)&&input.includes('language=english'))input=input.replace('language=english','language='+API_LANG);
+    else if(lang==='en'&&input.indexOf('data/item-resumos.json')===0)input='data/item-resumos.en.json';
+  }
+  return rawFetch(input,init);
+};
 const EXACT={
   'Amostra pequena':'Small sample','vitórias contra ele':'win rate against it','acima do item médio':'above the average item',
   'das partidas':'of matches','vitórias':'win rate','O que faz':'What it does','Resumo rápido':'Quick summary','Passivo':'Passive','Ativo':'Active',
@@ -77,7 +78,6 @@ function translateEn(){
 let queued=0;
 function schedule(){if(queued)return;queued=requestAnimationFrame(()=>{queued=0;fixTokens(document.body);renameItems();if(lang==='en')translateEn()})}
 function start(){
-  if(lang==='en'){const st=document.createElement('style');st.textContent='.pr-item-resumo{display:none!important}';document.head.append(st)}
   new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
   schedule();loadNames();
 }
