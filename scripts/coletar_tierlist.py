@@ -3,7 +3,12 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 DAYS=7
-BANDS=[('all','Todos os ranks',None,None),('obs','Obscurus +',0,116),('emi','Emissary +',70,116),('ete','Eternus',110,116)]
+RANKS=['Initiate','Seeker','Acolyte','Sentinel','Mystic','Ritualist','Emissary','Oracle','Phantom','Ascendant','Eternus']
+BANDS=[('all','Todos os ranks',None,None)]
+for t in range(11,0,-1):
+    n=RANKS[t-1]
+    if 1<t<11:BANDS.append(('t'+str(t)+'p',n+' +',t*10,116))
+    BANDS.append(('t'+str(t),n,t*10,t*10+9))
 OUT=Path('data/tierlist.json')
 SINCE=int(time.time())-DAYS*86400
 NOW=datetime.now(timezone.utc).isoformat()
@@ -34,7 +39,7 @@ def band(lo,hi):
         hid,m,w=r.get('hero_id'),r.get('matches'),r.get('wins')
         if not isinstance(hid,int) or not isinstance(m,int) or not isinstance(w,int) or m<=0 or w>m:continue
         heroes.append({'id':hid,'matches':m,'wins':w})
-    if len(heroes)<10:raise ValueError('hero-stats com poucos heróis ('+str(len(heroes))+')')
+    if len(heroes)<5:raise ValueError('hero-stats com poucos heróis ('+str(len(heroes))+')')
     return sorted(heroes,key=lambda h:h['id'])
 
 bands={}
@@ -48,6 +53,6 @@ for key,label,lo,hi in BANDS:
         bands[key]={'label':label,'badge':[lo,hi],'error':str(exc)[:300]}
     time.sleep(1)
 ok=[b[0] for b in BANDS if 'heroes' in bands[b[0]]]
-if not ok:sys.exit('Nenhuma faixa coletada')
+if 'all' not in ok:sys.exit('Faixa "all" nao coletada')
 OUT.parent.mkdir(parents=True,exist_ok=True)
 OUT.write_text(json.dumps({'schema':1,'generatedAt':NOW,'since':SINCE,'days':DAYS,'bandOrder':ok,'bands':{k:bands[k] for k in ok}},ensure_ascii=False,separators=(',',':')),encoding='utf-8')
