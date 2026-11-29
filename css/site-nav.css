@@ -1,8 +1,8 @@
 html,body{max-width:100%;overflow-x:clip}
 body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}
+.lang-switch{display:none!important}
 .site-nav{position:relative;display:flex;align-items:center;margin-left:auto}
 .site-nav-toggle{display:none}
-.site-nav-lang{display:none}
 .site-nav-list{display:flex;align-items:center;gap:4px}
 .site-nav-list a{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:#ddd6fe;text-decoration:none;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
 .site-nav-list a:hover,.site-nav-list a:focus-visible{background:#ffffff1a;color:#fff}
@@ -11,6 +11,11 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}
 .site-nav-list a.is-hot{margin-left:4px;padding:9px 20px;font-weight:800;color:#fff;background:linear-gradient(180deg,#8b5cf6,#5b21b6);border:1px solid #c4b5fd99;box-shadow:0 6px 18px #7c3aed55,inset 0 1px 0 #ffffff33}
 .site-nav-list a.is-hot:hover,.site-nav-list a.is-hot:focus-visible{transform:translateY(-1px);filter:brightness(1.12);box-shadow:0 10px 24px #7c3aed88,inset 0 1px 0 #ffffff33}
 .site-nav-list a.is-hot[aria-current="page"]{background:#241547;border-color:#6d4fc2;box-shadow:none}
+.site-nav-lang{display:flex;align-items:center;gap:4px;margin-left:8px;padding-left:12px;border-left:1px solid #4b3787}
+.site-nav-lang-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site-nav-lang button{padding:7px 12px;border-radius:999px;border:1px solid transparent;background:none;color:#ddd6fe;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.site-nav-lang button:hover{background:#ffffff1a;color:#fff}
+.site-nav-lang button[aria-current="true"]{background:#ffffff24;border-color:#a78bfa;color:#fff}
 @media(max-width:640px){
   body>header{flex-wrap:nowrap}
   .site-nav-toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid #6d4fc2;background:#241547cc;cursor:pointer}
@@ -23,9 +28,9 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px}
   .site-nav-list a,.site-nav-list a.is-hot{margin:0;padding:12px 14px;border-radius:10px;border:0;background:none;box-shadow:none;filter:none;transform:none;justify-content:flex-start;font-size:15px;font-weight:700;color:#ddd6fe}
   .site-nav-list a:hover,.site-nav-list a.is-hot:hover,.site-nav-list a:focus-visible,.site-nav-list a.is-hot:focus-visible{background:#ffffff1a;color:#fff;box-shadow:none;filter:none;transform:none}
   .site-nav-list a[aria-current="page"],.site-nav-list a.is-hot[aria-current="page"]{background:#ffffff24;color:#fff;border:0;box-shadow:none}
-  .site-nav-lang{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:4px;padding:10px 6px 2px;border-top:1px solid #4b3787}
-  .site-nav-lang-label{flex:0 0 100%;padding:0 8px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a78bfa}
-  .site-nav-lang button{flex:1 1 auto;padding:10px 12px;border-radius:10px;border:1px solid #4b3787;background:none;color:#ddd6fe;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-  .site-nav-lang button[aria-current="true"]{background:#ffffff24;border-color:#a78bfa;color:#fff}
+  .site-nav-lang{flex-wrap:wrap;margin:4px 0 0;padding:10px 6px 2px;border-left:0;border-top:1px solid #4b3787}
+  .site-nav-lang-label{position:static;width:auto;height:auto;overflow:visible;clip:auto;flex:0 0 100%;padding:0 8px 4px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a78bfa}
+  .site-nav-lang button{flex:1 1 auto;padding:10px 12px;border-radius:10px;border-color:#4b3787;font-size:14px}
+  .site-nav-lang button[aria-current="true"]{border-color:#a78bfa}
 }
-@media(prefers-reduced-motion:reduce){.site-nav-list a,.site-nav-toggle span{transition:none}.site-nav-list a.is-hot:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.site-nav-list a,.site-nav-toggle span,.site-nav-lang button{transition:none}.site-nav-list a.is-hot:hover{transform:none}}
