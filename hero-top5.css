@@ -21,8 +21,8 @@ body[data-aba="builds"] .hero-skills{display:none}
 .bt-who small{font-size:.72rem;opacity:.7}
 .bt-wr{flex:none;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
 .bt-detail{min-width:0;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
-.bt-head h3{margin:0;font-size:1.05rem;overflow-wrap:anywhere}
-.bt-head p{margin:2px 0 0;font-size:.8rem;opacity:.75}
+.bt-head h3{margin:0;font-size:clamp(1.6rem,7vw,2.4rem);line-height:1.1;font-weight:800;color:#4da3ff;overflow-wrap:anywhere}
+.bt-head p{margin:6px 0 0;font-size:.8rem;opacity:.75}
 .bt-stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0}
 .bt-stat b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .bt-stat span{font-size:.72rem;opacity:.7}
