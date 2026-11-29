@@ -16,28 +16,35 @@ concurrency:
 jobs:
   coletar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Coletar itens por rank do Abrams
-        run: python3 scripts/coletar_rank_itens.py 6 Abrams
-      - name: Coletar itens por rank do Apollo
-        run: python3 scripts/coletar_rank_itens.py 77 Apollo
+      - name: Coletar itens por rank de cada heroi (24 herois ativos)
+        run: |
+          python3 -c "import json;[print(h['id'],h['name']) for h in json.load(open('scripts/herois-ativos.json',encoding='utf-8'))]" > herois.txt
+          ok=0
+          while read -r id name; do
+            if python3 scripts/coletar_rank_itens.py "$id" "$name"; then ok=$((ok+1)); else echo "FALHA $id $name"; fi
+            sleep 2
+          done < herois.txt
+          rm -f herois.txt
+          echo "herois coletados: $ok"
+          [ "$ok" -gt 0 ] || exit 1
       - name: Conferir arquivos
         run: |
           node --check piloto-rank.js
-          python3 -c "import json;json.load(open('data/rank-items/6.json',encoding='utf-8'));json.load(open('data/rank-items/77.json',encoding='utf-8'))"
+          python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('data/rank-items/*.json')]"
       - name: Gravar na main
         run: |
           git add -A -- data/rank-items
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: itens por rank do Abrams e do Apollo"
+          git commit -m "data: itens por rank dos herois ativos"
           for i in 1 2 3 4; do
             git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep 10
