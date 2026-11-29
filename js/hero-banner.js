@@ -9,7 +9,7 @@ const CDN={50:'https://assets-bucket.deadlock-api.com/assets-api-res/images/hero
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
-const css=document.createElement('link');css.rel='stylesheet';css.href='hero-banner.css?v=4';document.head.append(css);
+const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=4';document.head.append(css);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
 sec.dataset.art='1';

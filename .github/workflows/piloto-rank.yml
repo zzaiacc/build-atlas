@@ -36,7 +36,7 @@ jobs:
           [ "$ok" -gt 0 ] || exit 1
       - name: Conferir arquivos
         run: |
-          node --check piloto-rank.js
+          node --check js/piloto-rank.js
           python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('data/rank-items/*.json')]"
       - name: Gravar na main
         run: |
