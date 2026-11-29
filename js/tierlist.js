@@ -1,15 +1,16 @@
 (()=>{'use strict';
 const API='https://api.deadlock-api.com/v1/',DAYS=7,MIN=300,TOPN=5;
 const CUTS=[['S',53.5],['A',51.5],['B',49.5],['C',47.5],['D',-100]];
-const LIVE=[['all',null,null],['low',0,49],['mid',50,79],['high',80,116]];
-const NAMES={all:'Todos',low:'Obscurus a Sentinel',mid:'Mystic a Emissary',high:'Oracle a Eternus'};
+const LIVE=[['all',null,null],['obs',0,116],['emi',70,116],['ete',110,116]];
+const NAMES={all:'Todos',obs:'Obscurus +',emi:'Emissary +',ete:'Eternus'};
+const RK={obs:'obscurus',emi:'emissary',ete:'eternus'};
 const TABS=[['tier','Tier list'],['top','Mais vitórias'],['bottom','Menos vitórias']];
 const $=id=>document.getElementById(id);
 const root=$('tl-root'),meta=$('tl-meta'),bandsEl=$('tl-bands'),tabsEl=$('tl-tabs');
 const nf=new Intl.NumberFormat('pt-BR');
 const pc=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const tierOf=wr=>CUTS.find(c=>wr>=c[1])[0];
-let data=null,band='all',tab='tier';const names=new Map(),images=new Map();
+let data=null,band='all',tab='tier';const names=new Map(),images=new Map(),rankImg=new Map();
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 async function getJson(url,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||15000);try{const r=await fetch(url,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
 const rowsOf=j=>Array.isArray(j)?j:(j&&(j.data||j.results))||[];
@@ -24,12 +25,13 @@ async function live(){
   return {schema:1,since,days:DAYS,bandOrder:order,bands,live:true};
 }
 async function loadData(){
-  try{const d=await getJson('data/tierlist.json');if(d&&d.schema===1&&d.bands&&Array.isArray(d.bandOrder)&&d.bandOrder.length)return d}catch(e){}
+  try{const d=await getJson('data/tierlist.json');if(d&&d.schema===1&&d.bands&&d.bands.obs&&Array.isArray(d.bandOrder)&&d.bandOrder.length)return d}catch(e){}
   return live();
 }
 async function loadNames(){
   try{const j=await getJson('heroes.json');(j.heroes||[]).forEach(h=>{if(Number.isInteger(h.id)&&h.name)names.set(h.id,h.name);if(typeof h.image==='string'&&h.image.startsWith('https://'))images.set(h.id,h.image)})}catch(e){}
   try{const j=await getJson(API+'assets/heroes?language=english',8000);if(Array.isArray(j))j.forEach(h=>{if(!h||!Number.isInteger(h.id)||h.disabled||h.in_development||h.player_selectable!==true)return;const im=h.images||{};const u=['icon_hero_card_webp','selection_image_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));if(u)images.set(h.id,u);if(!names.has(h.id)&&h.name)names.set(h.id,h.name)})}catch(e){}
+  try{const j=await getJson(API+'assets/ranks',8000);if(Array.isArray(j))j.forEach(r=>{if(!r||typeof r.name!=='string')return;const im=r.images||{};const u=['small_webp','small','large_webp','large'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));if(u)rankImg.set(r.name.toLowerCase(),u)})}catch(e){}
 }
 function face(id,name){
   const w=el('span','tl-face');
@@ -84,7 +86,10 @@ function sync(){
 function controls(){
   data.bandOrder.forEach(k=>{
     if(!data.bands[k]||!NAMES[k])return;
-    const x=el('button','tl-band',NAMES[k]);x.type='button';x.dataset.k=k;
+    const x=el('button','tl-band');x.type='button';x.dataset.k=k;
+    const u=RK[k]&&rankImg.get(RK[k]);
+    if(u){const i=document.createElement('img');i.className='tl-band-icon';i.src=u;i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>i.remove();x.append(i)}
+    x.append(el('span','',NAMES[k]));
     x.onclick=()=>{band=k;sync();render()};bandsEl.append(x);
   });
   TABS.forEach(([k,l])=>{const x=el('button','tl-tab',l);x.type='button';x.setAttribute('role','tab');x.dataset.k=k;x.onclick=()=>{tab=k;sync();render()};tabsEl.append(x)});

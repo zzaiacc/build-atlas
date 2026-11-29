@@ -3,7 +3,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 DAYS=7
-BANDS=[('all','Todos os ranks',None,None),('low','Baixo: Obscurus a Sentinel',0,49),('mid','Médio: Mystic a Emissary',50,79),('high','Alto: Oracle a Eternus',80,116)]
+BANDS=[('all','Todos os ranks',None,None),('obs','Obscurus +',0,116),('emi','Emissary +',70,116),('ete','Eternus',110,116)]
 OUT=Path('data/tierlist.json')
 SINCE=int(time.time())-DAYS*86400
 NOW=datetime.now(timezone.utc).isoformat()
