@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const API='https://api.deadlock-api.com/v1/',DAYS=30,MIN=300,TOPN=5;
+const API='https://api.deadlock-api.com/v1/',DAYS=7,MIN=300,TOPN=5;
 const CUTS=[['S',53.5],['A',51.5],['B',49.5],['C',47.5],['D',-100]];
 const LIVE=[['all',null,null],['low',0,49],['mid',50,79],['high',80,116]];
 const NAMES={all:'Todos',low:'Obscurus a Sentinel',mid:'Mystic a Emissary',high:'Oracle a Eternus'};
