@@ -181,11 +181,11 @@ function renderCounters(key){
     const groups=[1,2,3,4].map(t=>[t,good.filter(i=>i.tier===t).sort((x,y)=>y.z-x.z).slice(0,C_TOP)]).filter(g=>g[1].length);
     if(!groups.length)return;
     const who=d.heroName||'este herói';
-    sec.append(el('h2','pr-counters-title','Itens que se saem bem contra '+who));
+    sec.append(el('h2','pr-counters-title','Para counterar '+who));
     sec.append(el('p','pr-note','Estatística da comunidade nos últimos '+(d.days||30)+' dias: itens com taxa de vitória acima do esperado contra '+who+'. É uma tendência, não uma garantia.'));
     groups.forEach(g=>{
-      const h=el('h3','pr-counters-tier');h.append(cost(COST[g[0]]));
-      sec.append(h);
+      const head=el('div','pr-tier-head');const h2=el('h2');h2.append(cost(COST[g[0]]));head.append(h2);
+      sec.append(head);
       const ul=el('ul','pr-grid');
       g[1].forEach(i=>ul.append(card(i)));
       sec.append(ul);
