@@ -2,7 +2,7 @@ name: Banner dos herois
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/banner.yml','hero-banner.js','hero-banner.css']
+    paths: ['.github/workflows/banner.yml','js/hero-banner.js','css/hero-banner.css']
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           PY
       - name: Conferir arquivos
         run: |
-          node --check hero-banner.js
+          node --check js/hero-banner.js
           python3 -c "import json;json.load(open('i18n/en.json',encoding='utf-8'));print('ok')"
       - name: Gravar na main
         run: |
