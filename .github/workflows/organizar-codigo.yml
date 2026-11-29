@@ -1,0 +1,94 @@
+name: Organizar codigo (temporario)
+on:
+  push:
+    branches: [organizar-codigo]
+    paths:
+      - '.github/workflows/organizar-codigo.yml'
+permissions:
+  contents: write
+jobs:
+  mover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mover, reescrever e validar
+        run: |
+          python3 - <<'PY'
+          import re,os,subprocess,pathlib
+          def sh(*a,check=True):
+              return subprocess.run(a,check=check,capture_output=True,text=True)
+          root=pathlib.Path('.')
+          js=sorted(p.name for p in root.glob('*.js'))
+          css=sorted(p.name for p in root.glob('*.css'))
+          dest={n:'js/'+n for n in js}
+          dest.update({n:'css/'+n for n in css})
+          os.makedirs('js',exist_ok=True)
+          os.makedirs('css',exist_ok=True)
+          for n,d in dest.items():
+              sh('git','mv',n,d)
+          names=sorted(dest,key=len,reverse=True)
+          pat=re.compile(r'(?<![\w/.\-])('+'|'.join(re.escape(n) for n in names)+r')(?![\w\-])')
+          urlpat=re.compile(r'url\(\s*(["\']?)(?!https?:|data:|/|#|\.\./)([^)"\']+)\1\s*\)')
+          exts=('.html','.js','.css','.md','.txt','.jsonc','.py','.json')
+          files=sh('git','ls-files').stdout.split('\n')
+          changed=[]
+          for f in files:
+              if not f or f.startswith(('data/','.github/')):
+                  continue
+              if not (f.endswith(exts) or f=='.assetsignore'):
+                  continue
+              try:
+                  t=pathlib.Path(f).read_text(encoding='utf-8')
+              except Exception:
+                  continue
+              if f.startswith('css/'):
+                  n=urlpat.sub(lambda m:'url('+m.group(1)+'../'+m.group(2)+m.group(1)+')',t)
+              else:
+                  n=pat.sub(lambda m:dest[m.group(1)],t)
+              if n!=t:
+                  pathlib.Path(f).write_text(n,encoding='utf-8')
+                  changed.append(f)
+          hard=[]
+          review=[]
+          for h in sorted(root.glob('*.html')):
+              for m in re.finditer(r'(?:href|src)=["\']([^"\'#?]+)',h.read_text(encoding='utf-8')):
+                  u=m.group(1)
+                  if re.match(r'(https?:|mailto:|data:|/|javascript:)',u):
+                      continue
+                  if not os.path.exists(u):
+                      (hard if u.startswith(('js/','css/')) else review).append('html ausente: '+h.name+' -> '+u)
+          for j in sorted(root.glob('js/*.js')):
+              r=sh('node','--check',str(j),check=False)
+              if r.returncode:
+                  hard.append('node --check falhou: '+str(j)+' '+r.stderr[:200])
+          rx=re.compile(r'\*\.(js|css)|hero-\*|@import|\+\s*["\']\.(js|css)|["\']\.(js|css)["\']')
+          nm=re.compile(r'(?<![\w/.\-])('+'|'.join(re.escape(n) for n in names)+r')(?![\w\-])')
+          for f in files:
+              if not f or f.startswith('data/'):
+                  continue
+              if not f.startswith(('.github/','scripts/','js/','css/')):
+                  continue
+              try:
+                  lines=pathlib.Path(f).read_text(encoding='utf-8').split('\n')
+              except Exception:
+                  continue
+              if f.startswith('.github/workflows/organizar-codigo'):
+                  continue
+              for i,l in enumerate(lines,1):
+                  if rx.search(l) or (f.startswith(('.github/','scripts/')) and nm.search(l)):
+                      review.append('revisar: '+f+':'+str(i)+': '+l.strip()[:160])
+          rep=['movidos: js='+str(len(js))+' css='+str(len(css)),'reescritos: '+str(len(changed))]+changed+['','ERROS GRAVES:']+hard+['','REVISAR:']+review
+          if hard:
+              sh('git','reset','--hard','HEAD',check=False)
+              sh('git','clean','-fd',check=False)
+              rep.insert(0,'RESULTADO: FALHOU, nada foi movido')
+          else:
+              rep.insert(0,'RESULTADO: OK')
+          pathlib.Path('organizar-relatorio.txt').write_text('\n'.join(rep),encoding='utf-8')
+          PY
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Mover js e css para pastas (automatico)" || exit 0
+          git push origin "HEAD:${{ github.ref_name }}"
