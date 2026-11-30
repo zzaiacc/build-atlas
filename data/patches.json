@@ -6,14 +6,14 @@
    "title": "Minor Update - 11-26-2026"
   },
   "Apollo": {
-   "date": 1795833226,
-   "patchId": "1850460852992007",
-   "title": "Minor Update - 11-27-2026"
+   "date": 1796004268,
+   "patchId": "1850460852997301",
+   "title": "Minor Update - 11-29-2026"
   },
   "Baba": {
-   "date": 1795833226,
-   "patchId": "1850460852992007",
-   "title": "Minor Update - 11-27-2026"
+   "date": 1796004268,
+   "patchId": "1850460852997301",
+   "title": "Minor Update - 11-29-2026"
   },
   "Bebop": {
    "date": 1795713708,
@@ -81,9 +81,9 @@
    "title": "Minor Update - 11-26-2026"
   },
   "Kelvin": {
-   "date": 1795713708,
-   "patchId": "1850460852986472",
-   "title": "Minor Update - 11-26-2026"
+   "date": 1796004268,
+   "patchId": "1850460852997301",
+   "title": "Minor Update - 11-29-2026"
   },
   "Lady Geist": {
    "date": 1795713708,
@@ -206,14 +206,14 @@
    "title": "Minor Update - 09-16-2026"
   },
   "Warden": {
-   "date": 1795713708,
-   "patchId": "1850460852986472",
-   "title": "Minor Update - 11-26-2026"
+   "date": 1796004268,
+   "patchId": "1850460852997301",
+   "title": "Minor Update - 11-29-2026"
   },
   "Wraith": {
-   "date": 1795713708,
-   "patchId": "1850460852986472",
-   "title": "Minor Update - 11-26-2026"
+   "date": 1796004268,
+   "patchId": "1850460852997301",
+   "title": "Minor Update - 11-29-2026"
   },
   "Yamato": {
    "date": 1795713708,
@@ -222,6 +222,37 @@
   }
  },
  "patches": [
+  {
+   "date": 1796004268,
+   "heroes": {
+    "Apollo": [
+     "Apollo: Riposte - Reduced horizontal distance of the knockback (airtime unchanged)"
+    ],
+    "Baba": [
+     "Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)",
+     "Baba: Feed The Birds - Can now melee while casting this"
+    ],
+    "Kelvin": [
+     "Kelvin: Move speed reduced from 6.7m to 6.5m",
+     "Kelvin: Arctic Beam - DPS now also scales up to max after 2.5s (ramps up from 25% to 100% DPS at 2.5s)",
+     "Kelvin: Arctic Beam - Move Speed slow and Fire Rate slow now start at 25% of their full value on first hit and ramp up to 100% over 2.5s of beam contact (previously they were bugged and starting out much higher than tooltip described, especially before getting the T1)"
+    ],
+    "Warden": [
+     "Warden: Stamina cooldown increased from 4.5s to 5.25s",
+     "Warden: Last Stand - Range reduced from 12m to 11m",
+     "Warden: Last Stand - DPS reduced from 70 to 65",
+     "Warden: Last Stand - Hero Lifesteal reduced from 90% to 70%",
+     "Warden: Last Stand - T2 now also provides +20% Hero Lifesteal",
+     "Warden: Last Stand - T2 DPS reduced from +50 to +40"
+    ],
+    "Wraith": [
+     "Wraith: Card Trick - T3 now also increases card generation rate by 8%"
+    ]
+   },
+   "id": "1850460852997301",
+   "title": "Minor Update - 11-29-2026",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460852997301"
+  },
   {
    "date": 1795833226,
    "heroes": {
