@@ -2,7 +2,12 @@
 const header=document.querySelector('body>header');
 if(!header||header.querySelector('.site-nav'))return;
 const EN=!!(window.I18N&&window.I18N.lang==='en');
-const LINKS=[['index.html','Her\u00f3is','Heroes',false],['tierlist.html','Tier list','Tier list',true],['patches.html','Patch notes','Patch notes',false]];
+const ICONS={
+'index.html':'<path d="M12 3C8.7 3 6 5.6 6 9v3l-2 7h5l1 2h4l1-2h5l-2-7V9c0-3.4-2.7-6-6-6z"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/>',
+'tierlist.html':'<circle cx="12" cy="6" r="3"/><path d="M3 21h18M5 21v-5h4v5M9 21v-8h6v8M15 21v-3h4v3"/>',
+'patches.html':'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'
+};
+const LINKS=[['index.html','Her\u00f3is','Heroes'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
 const nav=document.createElement('nav');
@@ -17,11 +22,11 @@ btn.innerHTML='<span></span><span></span><span></span>';
 const list=document.createElement('div');
 list.className='site-nav-list';
 list.id='site-nav-list';
-for(const [href,pt,en,hot] of LINKS){
+for(const [href,pt,en] of LINKS){
   const a=document.createElement('a');
   a.href=href;
-  a.textContent=EN?en:pt;
-  if(hot)a.className='is-hot';
+  a.innerHTML='<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[href]+'</svg><span></span>';
+  a.lastChild.textContent=EN?en:pt;
   if(here===seg(href))a.setAttribute('aria-current','page');
   list.append(a);
 }
