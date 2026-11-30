@@ -58,12 +58,13 @@ function setup(abil){
   M=names.length?{map,names}:null;
 }
 function abEl(a,label){
+  const name=(a.name&&(a.name[LK]||a.name.en))||label;
   const s=el('span','cg-ab');
-  s.tabIndex=0;s.setAttribute('aria-label',label);
+  s.tabIndex=0;s.setAttribute('aria-label',name);
   if(typeof a.image==='string'&&a.image.startsWith('https://')){
     const i=document.createElement('img');i.src=a.image;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{i.hidden=true};s.append(i);
   }
-  s.append(document.createTextNode(label));
+  s.append(document.createTextNode(name));
   AB.set(s,a);
   return s;
 }
