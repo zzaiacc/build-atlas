@@ -5,6 +5,7 @@ const I=window.I18N;
 const EN=!!(I&&I.lang==='en');
 const ICONS={
 'index.html':'<path d="M12 3C8.7 3 6 5.6 6 9v3l-2 7h5l1 2h4l1-2h5l-2-7V9c0-3.4-2.7-6-6-6z"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/>',
+'draft.html':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
 'tierlist.html':'<circle cx="12" cy="6" r="3"/><path d="M3 21h18M5 21v-5h4v5M9 21v-8h6v8M15 21v-3h4v3"/>',
 'patches.html':'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'
 };
@@ -14,7 +15,7 @@ const FLAGS={
 };
 const flag=code=>'<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">'+(FLAGS[code]||'<rect width="24" height="16" rx="2" fill="#4b3787"/>')+'</svg>';
 const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const LINKS=[['index.html','Her\u00f3is','Heroes'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
+const LINKS=[['index.html','Heróis','Heroes'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
 const nav=document.createElement('nav');
@@ -37,7 +38,7 @@ for(const [href,pt,en] of LINKS){
   if(here===seg(href))a.setAttribute('aria-current','page');
   list.append(a);
 }
-const langs=()=>I&&typeof I.languages==='function'?Object.entries(I.languages()):[['pt-BR',{name:'Portugu\u00eas (Brasil)'}],['en',{name:'English'}]];
+const langs=()=>I&&typeof I.languages==='function'?Object.entries(I.languages()):[['pt-BR',{name:'Português (Brasil)'}],['en',{name:'English'}]];
 const cur=(I&&I.lang)||'pt-BR';
 const nameOf=code=>{const f=langs().find(x=>x[0]===code);return(f&&f[1]&&f[1].name)||code};
 const box=document.createElement('div');
