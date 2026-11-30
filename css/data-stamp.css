@@ -1,0 +1,7 @@
+.dl-stamp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;margin:6px auto 14px;color:#9aa0b8;font-size:12.5px;line-height:1.4;text-align:center}
+.dl-stamp b{color:#d5d9e8;font-weight:600}
+.dl-dot{flex:none;width:7px;height:7px;border-radius:50%;background:#5ee08a;box-shadow:0 0 8px #5ee08a88}
+.dl-stamp.is-stale .dl-dot{background:#e4cd94;box-shadow:0 0 8px #e4cd9488}
+.dl-stamp.is-stale span:nth-of-type(2){color:#e4cd94}
+body[data-portal="hero"] .dl-stamp{justify-content:flex-start;margin:4px 0 12px;color:var(--muted,#a7b3c9);text-align:left}
+@media(max-width:560px){.dl-stamp{font-size:12px;gap:4px 10px}}
