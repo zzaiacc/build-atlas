@@ -2,14 +2,25 @@ body[data-portal="home"],body[data-portal="patches"],body[data-portal="tierlist"
 body[data-portal="patches"]{--pg-a:#e8d5a8;--pg-a2:#a78bfa}
 body[data-portal="tierlist"]{--pg-a:#34d399;--pg-a2:#a78bfa}
 body[data-portal="tierlist"].draft-page{--pg-a:#fb923c;--pg-a2:#a78bfa;--pg-base:color-mix(in srgb,#a78bfa 9%,#0c0a14)}
-body[data-portal="home"]:before,body[data-portal="patches"]:before,body[data-portal="tierlist"]:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 50% -8%,color-mix(in srgb,var(--pg-a) 24%,transparent),transparent 72%),radial-gradient(45% 40% at 100% 100%,color-mix(in srgb,var(--pg-a2) 10%,transparent),transparent 70%)}
-body[data-portal="tierlist"].draft-page:before{background:radial-gradient(70% 45% at 50% -8%,color-mix(in srgb,#a78bfa 24%,transparent),transparent 72%),radial-gradient(45% 40% at 100% 100%,color-mix(in srgb,#f59e0b 10%,transparent),transparent 70%)}
+body[data-portal="home"]::after{background:radial-gradient(70% 45% at 50% -8%,color-mix(in srgb,var(--pg-a) 30%,transparent),transparent 72%),radial-gradient(45% 40% at 100% 100%,color-mix(in srgb,var(--pg-a2) 16%,transparent),transparent 70%),linear-gradient(180deg,#0a0614cc 0%,#0a061499 40%,#0a0614e6 100%)}
+body[data-portal="tierlist"]::after{background:radial-gradient(70% 45% at 50% -8%,color-mix(in srgb,var(--pg-a) 30%,transparent),transparent 72%),radial-gradient(45% 40% at 100% 100%,color-mix(in srgb,var(--pg-a2) 16%,transparent),transparent 70%),linear-gradient(180deg,#0a0614cc,#0a0614e6)}
+body[data-portal="tierlist"].draft-page::after{background:radial-gradient(70% 45% at 50% -8%,#a78bfa4d,transparent 72%),radial-gradient(50% 45% at 100% 100%,#fb923c33,transparent 70%),linear-gradient(180deg,#0a0614cc,#0a0614e6)}
 body[data-portal="home"] .site-nav-list a[aria-current="page"],body[data-portal="patches"] .site-nav-list a[aria-current="page"],body[data-portal="tierlist"] .site-nav-list a[aria-current="page"]{border-bottom-color:var(--pg-a);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--pg-a) 20%,transparent))}
 body[data-portal="home"] .site-nav-list a:hover .ni,body[data-portal="patches"] .site-nav-list a:hover .ni,body[data-portal="tierlist"] .site-nav-list a:hover .ni,body[data-portal="home"] .site-nav-list a[aria-current="page"] .ni,body[data-portal="patches"] .site-nav-list a[aria-current="page"] .ni,body[data-portal="tierlist"] .site-nav-list a[aria-current="page"] .ni{color:var(--pg-a)}
 body[data-portal="home"] .eyebrow,body[data-portal="patches"] .eyebrow{color:var(--pg-a)}
 body[data-portal="tierlist"] .tl-intro h1{text-shadow:0 0 28px color-mix(in srgb,var(--pg-a) 45%,transparent)}
 body[data-portal="tierlist"] .tl-intro h1:after{content:'';display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--pg-a),transparent)}
 body[data-portal="patches"] .portal-intro h1:after{content:'';display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--pg-a),transparent)}
-.draft-page .dr-btn:hover,.draft-page .dr-btn:focus-visible{border-color:#fdba74}
+.draft-page .tl-intro h1{background:linear-gradient(90deg,#fff 10%,#e9d5ff 52%,#fdba74 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.draft-page .tl-intro h1:after{width:96px;height:5px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#fb923c,transparent)}
+.draft-page .dr-lab,.draft-page .dr-gh{color:#fdba74}
+.draft-page .dr-gh em{border-color:#fb923c88;background:#fb923c1f;color:#fed7aa}
+.draft-page .dr-btn{border-color:#fb923c80;background:#fb923c1a;color:#fed7aa}
+.draft-page .dr-btn:hover,.draft-page .dr-btn:focus-visible{border-color:#fb923c;background:#fb923c33}
+.draft-page .dr-slot-btn:hover,.draft-page .dr-slot-btn:focus-visible{border-color:#fb923c}
+.draft-page .dr-slot-btn:focus-visible{box-shadow:0 0 0 3px #fb923c55}
 .draft-page .dr-count b{color:#fdba74}
-.draft-page .is-fit .dr-item{border-left:3px solid #fdba74}
+.draft-page .dr-item{background:#1b1136d9;border-color:#5b46a099}
+.draft-page .is-fit .dr-item{border-left:4px solid #fb923c;background:linear-gradient(90deg,#fb923c14,#1b1136d9 40%)}
+.draft-page .dr-item:hover,.draft-page .dr-item.is-open{border-color:#fb923c}
+.draft-page .dr-main:focus-visible{outline-color:#fb923c}
