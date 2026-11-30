@@ -10,6 +10,7 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
 const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=4';document.head.append(css);
+const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=1';document.head.append(css2);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
 sec.dataset.art='1';
@@ -33,13 +34,24 @@ let sraf=0;addEventListener('scroll',()=>{if(sraf)return;sraf=requestAnimationFr
 function loadArt(sec,urls){urls=urls.map(secure).filter(Boolean);(function next(i){if(i>=urls.length||sec.dataset.art)return;const img=new Image();img.decoding='async';if(urls[i].startsWith('https://'))img.referrerPolicy='no-referrer';img.onload=()=>{if(sec.dataset.art)return;build(sec,img,urls[i],urls[i].startsWith('assets/')&&isCutout(img))};img.onerror=()=>next(i+1);img.src=urls[i]})(0)}
 function setName(h1,name){const lang=(window.I18N&&window.I18N.lang)||'pt-BR';const tries=['assets/typography/'+heroId+'-'+lang+'.svg','assets/typography/'+heroId+'-'+lang+'.png','assets/typography/'+heroId+'.svg','assets/typography/'+heroId+'.png'];(function next(i){if(i>=tries.length)return;const im=new Image();im.className='dl-name-img';im.alt=name;im.decoding='async';im.onload=()=>{h1.textContent='';h1.classList.add('has-typo');h1.append(im)};im.onerror=()=>next(i+1);im.src=tries[i]})(0)}
 async function apiArt(){try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:controller.signal});clearTimeout(timer);const list=await r.json();const im=(Array.isArray(list)?list.find(x=>x.id===heroId):null)?.images||{};let bg=im.background_image_webp||im.background_image||'';const small=im.icon_image_small_webp||im.icon_image_small||'';if(!bg&&small.includes('_sm.')){const i=small.lastIndexOf('/');const base=small.slice(i+1).split('_sm.')[0];bg=small.slice(0,i)+'/backgrounds/'+base+'_bg.webp'}return bg}catch(error){return''}}
+const FLAME='<svg class="dl-flame{ON}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 4.6-2.8 6.4C7.6 10.2 6 12 6 14.8 6 18.6 8.7 22 12 22s6-3.4 6-7.2c0-2.2-1-3.9-2.2-5.2-.3 1.3-1 2.2-2 2.7.6-3.6-.2-7.7-1.8-10.3z"/></svg>';
+function traitsHtml(t){
+const en=!!(window.I18N&&window.I18N.lang==='en');
+const c=t&&Number.isInteger(t.c)&&t.c>=1&&t.c<=4?t.c:0;
+const tags=t&&Array.isArray(t.t)?t.t.filter(x=>typeof x==='string'&&x):[];
+let top='',bottom='';
+if(c){const label=en?'Difficulty':'Dificuldade';let f='';for(let i=1;i<=4;i++)f+=FLAME.replace('{ON}',i<=c?' on':'');top='<div class="dl-diff" role="img" aria-label="'+label+' '+c+(en?' of 4':' de 4')+'"><span>'+label+'</span><span class="dl-flames">'+f+'</span><b>'+c+'/4</b></div>'}
+if(tags.length)bottom='<ul class="dl-tags">'+tags.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>';
+return {top,bottom}}
 async function run(){
-let name=null;
+let name=null,traits=null;
 try{const r=await fetch('heroes.json',{cache:'no-cache'});const j=await r.json();name=(j.heroes||[]).find(h=>h.id===heroId)?.name||null}catch(error){}
 if(!name)return;
+try{const r=await fetch('data/hero-traits.json',{cache:'no-cache'});if(r.ok){const j=await r.json();traits=(j.heroes||{})[String(heroId)]||null}}catch(error){}
 const main=document.querySelector('main');if(!main)return;
+const tr=traitsHtml(traits);
 const sec=document.createElement('section');sec.className='dl-banner';sec.setAttribute('aria-labelledby','hero-banner-title');
-sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text"><span class="dl-eyebrow">ESCOLHA A COMPRA. MUDE A FIGHT.</span><h1 id="hero-banner-title">'+E(name)+'</h1><span class="dl-badge">Beta · Guia em revisão</span></div></div>';
+sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text">'+tr.top+'<h1 id="hero-banner-title">'+E(name)+'</h1>'+tr.bottom+'</div></div>';
 main.before(sec);
 const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}';document.head.append(style);
 setName(sec.querySelector('h1'),name);
