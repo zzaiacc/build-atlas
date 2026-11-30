@@ -68,7 +68,19 @@ d.addEventListener('keydown',e=>{
   if(next!==search)next.scrollIntoView({block:'nearest'});
 });
 document.addEventListener('pointerdown',e=>{if(d.open&&!d.contains(e.target))d.open=false});
-nav.append(d);document.querySelector('header')?.after(nav);paint();draw();
+const place=()=>{
+  const b=document.querySelector('.dl-banner');
+  const m=document.querySelector('main');
+  if(b){if(b.nextElementSibling!==nav){b.after(nav);window.dispatchEvent(new Event('resize'))}}
+  else if(m){if(m.previousElementSibling!==nav)m.before(nav)}
+  else document.querySelector('header')?.after(nav);
+};
+nav.append(d);place();paint();draw();
+if(!document.querySelector('.dl-banner')){
+  const mo=new MutationObserver(()=>{if(document.querySelector('.dl-banner')){place();mo.disconnect()}});
+  mo.observe(document.body,{childList:true});
+  setTimeout(()=>mo.disconnect(),8000);
+}
 const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),6000);
 fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:ctl.signal}).then(r=>r.ok?r.json():[]).then(list2=>{
   clearTimeout(timer);

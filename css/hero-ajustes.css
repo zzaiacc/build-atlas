@@ -5,6 +5,7 @@
 .pr-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Seletor de herois */
 .hero-switcher{position:relative;z-index:40;max-width:1240px;margin:0 auto;padding:18px 24px 0}
+.dl-banner+.hero-switcher{padding-top:0;margin-top:-20px}
 .hero-switcher .multi-picker{position:relative;max-width:300px}
 .hero-switcher .multi-picker>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 8px;list-style:none;cursor:pointer;color:#f0eee6;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,16,.32);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:0 4px 18px #0004;transition:border-color .16s,background-color .16s}
 .hero-switcher .multi-picker>summary::-webkit-details-marker{display:none}
@@ -28,5 +29,5 @@
 .hero-opt-name span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero-switcher .multi-picker .hero-option small{flex:none;padding:2px 8px;border-radius:999px;border:1px solid var(--hl2,rgba(255,255,255,.25));color:var(--ha,#7fd1ae);font-size:9px;font-weight:700;letter-spacing:.12em}
 .hero-empty-list{margin:0;padding:12px;color:var(--muted,#a7b3c9)}
-@media(max-width:600px){.hero-switcher{padding:10px 14px 0}.hero-switcher .multi-picker{max-width:200px}.hero-switcher .multi-picker>summary{min-height:36px;padding:0 10px 0 6px;gap:8px;border-radius:999px}.hero-av{width:24px;height:24px}.hero-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}.hero-cur{font-size:13px}.hero-switcher .multi-picker .multi-menu{right:auto;width:min(86vw,320px)}}
+@media(max-width:600px){.hero-switcher{padding:12px 14px 0}.dl-banner+.hero-switcher{padding-top:0;margin-top:-10px}.hero-switcher .multi-picker{max-width:none}}
 @media(prefers-reduced-motion:reduce){.hero-switcher .multi-picker>summary,.hero-switcher .multi-picker>summary::after{transition:none}}
