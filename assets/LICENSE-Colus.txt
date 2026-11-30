@@ -1,0 +1,15 @@
+Colus Regular
+Designer: Stan Partalev | Foundry: Fontfabric (Sofia, Bulgaria)
+License: Fontfabric Free Font EULA (FFF EULA ver. 2.0, June 2015)
+Official text: https://www.fontsquirrel.com/license/colus
+Source: https://www.fontfabric.com/fonts/colus/
+
+Summary (not a substitute for the official text):
+- Free for personal and commercial use.
+- Web use with @font-face is allowed, with unlimited page views.
+- Generating web-font packages (e.g. WOFF2) with third-party tools is allowed.
+- Do NOT modify the font files themselves (no font editors).
+- Do NOT resell or redistribute the font files without the foundry's written consent.
+
+TODO: replace this notice with the full license file that comes with the official download.
+Contact: team@fontfabric.com
