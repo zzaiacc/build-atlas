@@ -10,19 +10,38 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const norm=s=>String(s||'').toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const nf=new Intl.NumberFormat('pt-BR');
 const isW=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
-async function getJson(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
+async function getJson(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
+async function getFresh(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
 function slot(x){const s=String(x.item_slot_type||'').toLowerCase();return s==='armor'?'vitality':(s==='weapon'||s==='vitality'||s==='spirit'?s:'')}
-function pic(x){const u=x&&(x.shop_image_webp||x.shop_image||x.image_webp||x.image);return typeof u==='string'&&u.startsWith('https://')?u:''}
-function tile(name,cost,x){
-  const li=el('li','bt-item'+(x&&slot(x)?' '+slot(x):''));
+function cands(x){return [x.shop_image_webp,x.shop_image,x.image_webp,x.image].filter(u=>typeof u==='string'&&u.startsWith('https://'))}
+function tile(name,cost){
+  const li=el('li','bt-item');
   li.setAttribute('aria-label',name);
-  if(x){li.tabIndex=0;li.dataset.iid=String(x.id);li.dataset.cost=String(cost)}
-  const art=el('span','bt-art'),u=pic(x);
-  if(u){const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.onerror=()=>{i.hidden=true};art.append(i)}
+  const art=el('span','bt-art');
   const c=el('span','bt-cost'),s=document.createElement('img');s.src='assets/soul.svg';s.alt='';s.onerror=()=>{s.hidden=true};
   c.append(s,document.createTextNode(nf.format(cost)));
   li.append(art,el('span','bt-nm',name),c);
+  li._art=art;li._cost=cost;
   return li;
+}
+function fill(li,x){
+  const sl=slot(x);
+  if(sl)li.classList.add(sl);
+  li.tabIndex=0;li.dataset.iid=String(x.id);li.dataset.cost=String(li._cost);
+  const list=cands(x);
+  if(!list.length)return;
+  const i=document.createElement('img');
+  let k=0;
+  i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';
+  i.onerror=()=>{k++;if(k<list.length)i.src=list[k];else i.hidden=true};
+  i.src=list[0];
+  li._art.replaceChildren(i);
+}
+async function loadItems(){
+  for(let n=0;n<2;n++){
+    try{const j=await getJson(API,25000);if(Array.isArray(j))return j}catch(e){}
+  }
+  return null;
 }
 let M=null,pop=null,curEl=null,timer=null;
 const AB=new WeakMap();
@@ -133,24 +152,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop()});
 window.addEventListener('scroll',hidePop,true);
 window.addEventListener('resize',hidePop);
 async function loadAbil(){
-  try{const d=await getJson('data/skills/'+heroId+'.json');return d&&d.schema===1&&Array.isArray(d.abilities)?d.abilities:[]}catch(e){return[]}
+  try{const d=await getFresh('data/skills/'+heroId+'.json');return d&&d.schema===1&&Array.isArray(d.abilities)?d.abilities:[]}catch(e){return[]}
 }
 async function run(){
   const list=document.getElementById('pr-list');
   if(!list)return;
-  const [g,hs,items,abil]=await Promise.all([getJson('data/counter-guide.json'),getJson('heroes.json'),getJson(API,10000).catch(()=>null),loadAbil()]);
+  const [g,hs,abil]=await Promise.all([getFresh('data/counter-guide.json'),getFresh('heroes.json'),loadAbil()]);
   const hero=(hs.heroes||[]).find(h=>h&&h.id===heroId);
   if(!hero||!g||!g.heroes)return;
   const key=Object.keys(g.heroes).find(k=>norm(k)===norm(hero.name));
   if(!key)return;
   const e=g.heroes[key];
   setup(abil);
-  const byName=new Map();
-  if(Array.isArray(items))for(const x of items){
-    if(!x||x.type!=='upgrade'||typeof x.id!=='number'||!x.name||x.disabled)continue;
-    const k=norm(x.name);
-    if(!byName.has(k))byName.set(k,x);
-  }
   const sec=el('section','cg-root');
   sec.setAttribute('aria-labelledby','cg-title');
   const h2=el('h2','cg-title','How to counter');h2.id='cg-title';
@@ -159,10 +172,11 @@ async function run(){
   tp.append(rich(e.m));
   threat.append(el('b','','Cuidado com'),tp);
   sec.append(threat);
-  const rows=el('div','cg-rows');
+  const rows=el('div','cg-rows'),tiles=[];
   (e.i||[]).forEach(r=>{
-    const row=el('div','cg-row'),ul=el('ul','bt-items cg-one'),why=el('p','cg-why');
-    ul.append(tile(r[1],r[0],byName.get(norm(r[1]))));
+    const row=el('div','cg-row'),ul=el('ul','bt-items cg-one'),why=el('p','cg-why'),li=tile(r[1],r[0]);
+    tiles.push([li,r[1]]);
+    ul.append(li);
     why.append(rich(r[2]));
     row.append(ul,why);
     rows.append(row);
@@ -172,6 +186,17 @@ async function run(){
   if(e.tip){const t=el('div','cg-tip'),p=el('p');p.append(rich(e.tip));t.append(el('b','','Dica de jogo'),p);sec.append(t)}
   if(e.note){const n=el('p','cg-note');n.append(rich(e.note));sec.append(n)}
   list.after(sec);
+  if(!tiles.length)return;
+  const items=await loadItems();
+  if(!items)return;
+  const byName=new Map();
+  for(const x of items){
+    if(!x||typeof x.id!=='number'||!x.name||x.disabled)continue;
+    if(x.type&&x.type!=='upgrade')continue;
+    const k=norm(x.name);
+    if(!byName.has(k)||(!cands(byName.get(k)).length&&cands(x).length))byName.set(k,x);
+  }
+  tiles.forEach(([li,name])=>{const x=byName.get(norm(name));if(x)fill(li,x)});
 }
 run().catch(()=>{});
 })();
