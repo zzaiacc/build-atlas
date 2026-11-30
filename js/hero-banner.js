@@ -10,7 +10,7 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
 const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=4';document.head.append(css);
-const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=1';document.head.append(css2);
+const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=2';document.head.append(css2);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
 sec.dataset.art='1';
@@ -38,9 +38,10 @@ const FLAME='<svg class="dl-flame{ON}" viewBox="0 0 24 24" aria-hidden="true"><p
 function traitsHtml(t){
 const en=!!(window.I18N&&window.I18N.lang==='en');
 const c=t&&Number.isInteger(t.c)&&t.c>=1&&t.c<=4?t.c:0;
-const tags=t&&Array.isArray(t.t)?t.t.filter(x=>typeof x==='string'&&x):[];
+const src=t?(en&&Array.isArray(t.e)?t.e:t.t):null;
+const tags=Array.isArray(src)?src.filter(x=>typeof x==='string'&&x):[];
 let top='',bottom='';
-if(c){const label=en?'Difficulty':'Dificuldade';let f='';for(let i=1;i<=4;i++)f+=FLAME.replace('{ON}',i<=c?' on':'');top='<div class="dl-diff" role="img" aria-label="'+label+' '+c+(en?' of 4':' de 4')+'"><span>'+label+'</span><span class="dl-flames">'+f+'</span><b>'+c+'/4</b></div>'}
+if(c){const label=en?'Difficulty':'Dificuldade';let f='';for(let i=1;i<=4;i++)f+=FLAME.replace('{ON}',i<=c?' on':'');top='<div class="dl-diff" role="img" aria-label="'+label+' '+c+(en?' of 4':' de 4')+'"><span>'+label+'</span><span class="dl-flames">'+f+'</span></div>'}
 if(tags.length)bottom='<ul class="dl-tags">'+tags.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>';
 return {top,bottom}}
 async function run(){
