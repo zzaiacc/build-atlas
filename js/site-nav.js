@@ -1,12 +1,19 @@
 (()=>{'use strict';
 const header=document.querySelector('body>header');
 if(!header||header.querySelector('.site-nav'))return;
-const EN=!!(window.I18N&&window.I18N.lang==='en');
+const I=window.I18N;
+const EN=!!(I&&I.lang==='en');
 const ICONS={
 'index.html':'<path d="M12 3C8.7 3 6 5.6 6 9v3l-2 7h5l1 2h4l1-2h5l-2-7V9c0-3.4-2.7-6-6-6z"/><circle cx="12" cy="10" r="1.6" fill="currentColor" stroke="none"/>',
 'tierlist.html':'<circle cx="12" cy="6" r="3"/><path d="M3 21h18M5 21v-5h4v5M9 21v-8h6v8M15 21v-3h4v3"/>',
 'patches.html':'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'
 };
+const FLAGS={
+'pt-BR':'<rect width="24" height="16" rx="2" fill="#009c3b"/><path d="M12 2.2 21.4 8 12 13.8 2.6 8z" fill="#ffdf00"/><circle cx="12" cy="8" r="3.2" fill="#002776"/>',
+'en':'<rect width="24" height="16" rx="2" fill="#b22234"/>'+[1,3,5,7,9,11].map(k=>'<rect y="'+(k*1.23).toFixed(2)+'" width="24" height="1.23" fill="#fff"/>').join('')+'<rect width="10" height="8.6" rx="1" fill="#3c3b6e"/>'
+};
+const flag=code=>'<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">'+(FLAGS[code]||'<rect width="24" height="16" rx="2" fill="#4b3787"/>')+'</svg>';
+const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const LINKS=[['index.html','Her\u00f3is','Heroes'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
@@ -30,31 +37,58 @@ for(const [href,pt,en] of LINKS){
   if(here===seg(href))a.setAttribute('aria-current','page');
   list.append(a);
 }
-const I=window.I18N;
-const langs=I&&typeof I.languages==='function'?Object.entries(I.languages()):[];
-if(I&&langs.length>1){
-  const box=document.createElement('div');
-  box.className='site-nav-lang';
-  box.setAttribute('role','group');
-  box.setAttribute('aria-label',EN?'Language':'Idioma');
-  box.append(Object.assign(document.createElement('span'),{className:'site-nav-lang-label',textContent:EN?'Language':'Idioma'}));
-  for(const [code,info] of langs){
+const langs=()=>I&&typeof I.languages==='function'?Object.entries(I.languages()):[['pt-BR',{name:'Portugu\u00eas (Brasil)'}],['en',{name:'English'}]];
+const cur=(I&&I.lang)||'pt-BR';
+const nameOf=code=>{const f=langs().find(x=>x[0]===code);return(f&&f[1]&&f[1].name)||code};
+const box=document.createElement('div');
+box.className='site-nav-lang';
+const trig=document.createElement('button');
+trig.type='button';
+trig.className='lang-trigger';
+trig.setAttribute('aria-haspopup','listbox');
+trig.setAttribute('aria-expanded','false');
+trig.setAttribute('aria-label',(EN?'Language: ':'Idioma: ')+nameOf(cur));
+trig.innerHTML=flag(cur)+'<span class="lc-short"></span><span class="lc-full"></span>'+CHEV;
+trig.querySelector('.lc-short').textContent=cur.split('-')[0].toUpperCase();
+trig.querySelector('.lc-full').textContent=nameOf(cur);
+const menu=document.createElement('ul');
+menu.className='lang-menu';
+menu.setAttribute('role','listbox');
+menu.setAttribute('aria-label',EN?'Language':'Idioma');
+const fill=()=>{
+  menu.textContent='';
+  for(const [code,info] of langs()){
+    const li=document.createElement('li');
+    li.setAttribute('role','presentation');
     const b=document.createElement('button');
     b.type='button';
-    b.textContent=(info&&info.name)||code;
-    if(code===I.lang)b.setAttribute('aria-current','true');
-    b.addEventListener('click',()=>{if(code!==I.lang)I.set(code)});
-    box.append(b);
+    b.className='lang-opt';
+    b.setAttribute('role','option');
+    b.setAttribute('aria-selected',String(code===cur));
+    b.dataset.code=code;
+    b.innerHTML=flag(code)+'<span></span>';
+    b.lastChild.textContent=(info&&info.name)||code;
+    b.addEventListener('click',()=>{closeLang();if(I&&code!==I.lang)I.set(code)});
+    li.append(b);
+    menu.append(li);
   }
-  list.append(box);
-}
+};
+const opts=()=>[...menu.querySelectorAll('.lang-opt')];
+const openLang=()=>{fill();box.classList.add('open');trig.setAttribute('aria-expanded','true');setTimeout(()=>{const o=opts();(o.find(x=>x.dataset.code===cur)||o[0]).focus()},30)};
+const closeLang=focus=>{box.classList.remove('open');trig.setAttribute('aria-expanded','false');if(focus)trig.focus()};
+trig.addEventListener('click',()=>box.classList.contains('open')?closeLang():openLang());
+trig.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openLang()}});
+menu.addEventListener('keydown',e=>{const o=opts(),i=o.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeLang(true)}else if(e.key==='ArrowDown'){e.preventDefault();o[(i+1)%o.length].focus()}else if(e.key==='ArrowUp'){e.preventDefault();o[(i-1+o.length)%o.length].focus()}else if(e.key==='Tab')closeLang()});
+document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))closeLang()});
+box.append(trig,menu);
+list.append(box);
 nav.append(btn,list);
 header.append(nav);
 const label=open=>btn.setAttribute('aria-label',EN?(open?'Close menu':'Open menu'):(open?'Fechar menu':'Abrir menu'));
-const set=open=>{nav.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',String(open));label(open)};
+const set=open=>{nav.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',String(open));label(open);if(!open)closeLang()};
 label(false);
 btn.addEventListener('click',()=>set(!nav.classList.contains('is-open')));
 document.addEventListener('pointerdown',e=>{if(nav.classList.contains('is-open')&&!nav.contains(e.target))set(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){set(false);btn.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')&&!box.classList.contains('open')){set(false);btn.focus()}});
 list.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 })();
