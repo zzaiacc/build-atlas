@@ -6,7 +6,9 @@ let byName=new Map(),palettes={},patches=[],images=new Map(),cur=null,query='',g
 const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');
 const IC={b:['\u25b2','Buff'],n:['\u25bc','Nerf'],a:['\u25ac',T('Ajuste','Adjustment')],f:['\u2713',T('Correção','Fix')]};
-function kind(l){const n=norm(l),e=tags.find(x=>n.startsWith(x.k));if(e)return e.t;return /(^|[^a-z])fixed([^a-z]|$)/i.test(l)?'f':''}
+const BAD=/(cooldown|cost|cast time|channel time|delay|wind.?up|recharge|reload|charge time|spread|recoil|downtime)/i;
+function auto(l){if(/\bfix(ed|es)?\b/i.test(l))return 'f';let d=0;const m=l.match(/from\s+(-?\d+(?:\.\d+)?)\D{0,12}?\s+to\s+(-?\d+(?:\.\d+)?)/i);if(m){const a=parseFloat(m[1]),b=parseFloat(m[2]);d=b>a?1:b<a?-1:0}else{const u=/\b(increased|improved|extended)\b/i.test(l),w=/\b(reduced|decreased|lowered|shortened)\b/i.test(l);d=u&&!w?1:w&&!u?-1:0}if(!d)return '';if(BAD.test(l))d=-d;return d>0?'b':'n'}
+function kind(l){const n=norm(l),e=tags.find(x=>n.startsWith(x.k));if(e)return e.t;return auto(l)}
 function icon(k){const d=IC[k];if(!d)return null;const s=el('span','pn-ic '+k,d[0]);s.title=d[1];s.setAttribute('role','img');s.setAttribute('aria-label',d[1]);return s}
 function li(text,k){const x=el('li'),i=icon(k);if(i)x.append(i);x.append(document.createTextNode(text));return x}
 function strip(h,l){const names=[h.name];if(h.name.startsWith('The '))names.push(h.name.slice(4));for(const n of names){if(l.startsWith(n+': '))return l.slice(n.length+2)}return l}

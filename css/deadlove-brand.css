@@ -1,1 +1,5 @@
 .deadlove-brand{display:inline-flex;align-items:center;max-width:100%;text-decoration:none}.deadlove-brand img{display:block;width:280px;max-width:100%;height:auto}.deadlove-collection-brand{display:inline-flex;margin-bottom:18px;max-width:100%}.deadlove-collection-brand img{width:320px;max-width:100%;height:auto}@media(max-width:480px){.deadlove-brand img{width:205px}body>header{align-items:center;gap:12px;padding:14px}body>header>span{font-size:9px;white-space:nowrap}}
+html::before{content:'';position:fixed;inset:-24px;z-index:-2;pointer-events:none;background:url(../assets/fundo-plaza.jpg) center bottom/cover no-repeat;filter:blur(5px) saturate(1.1);opacity:.5}
+html::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0a0614cc 0%,#0a061499 40%,#0a0614e6 100%)}
+html:has(body[data-portal="home"])::before,html:has(body[data-portal="home"])::after,html:has(body[data-portal="tierlist"])::before,html:has(body[data-portal="tierlist"])::after{display:none}
+@media(max-width:600px){html::before{filter:blur(4px);opacity:.42}}

@@ -1,5 +1,5 @@
 body[data-portal="home"]{--pu-1:#ddd6fe;--pu-2:#c4b5fd;--pu-3:#a78bfa;--pu-4:#7c3aed;--pu-bg:#0a0614;background:#0a0614;color:#ece8f8;min-height:100vh}
-body[data-portal="home"]::before{content:'';position:fixed;inset:-24px;z-index:-2;background:url(../assets/fundo-cidade.svg) center bottom/cover no-repeat;filter:blur(5px) saturate(1.1);opacity:.5}
+body[data-portal="home"]::before{content:'';position:fixed;inset:-24px;z-index:-2;background:url(../assets/fundo-plaza.jpg) center bottom/cover no-repeat;filter:blur(5px) saturate(1.1);opacity:.5}
 body[data-portal="home"]::after{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 50% at 50% 0%,#7c3aed33,transparent 70%),linear-gradient(180deg,#0a0614cc 0%,#0a061499 40%,#0a0614e6 100%)}
 body[data-portal="home"] .portal-intro{padding:40px 0 12px;text-align:center}
 body[data-portal="home"] .portal-intro .eyebrow{color:var(--pu-2);letter-spacing:.28em}
