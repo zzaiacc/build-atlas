@@ -5,3 +5,4 @@ body{font-size:16px;line-height:1.6}
 h1,h2,#pr-modal-title{font-family:var(--font-title);font-weight:400}
 h1{letter-spacing:0}
 .eyebrow,.badge,.tab,.home-pills a,.hd-head a,.pr-band-label,.tl-tabs button,.tl-bands button{font-family:var(--font-label);letter-spacing:.06em}
+.tl-chip,.tl-chip small,.tl-who b,.tl-who small,.tl-wr,.tl-pos,.hd-name,.hd-wr,.hd-pos{font-family:var(--font-label)}
