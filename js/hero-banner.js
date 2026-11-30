@@ -9,7 +9,7 @@ const CDN={50:'https://assets-bucket.deadlock-api.com/assets-api-res/images/hero
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
-const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=4';document.head.append(css);
+const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=5';document.head.append(css);
 const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=2';document.head.append(css2);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
@@ -56,6 +56,10 @@ const tr=traitsHtml(traits,diff);
 const sec=document.createElement('section');sec.className='dl-banner';sec.setAttribute('aria-labelledby','hero-banner-title');
 sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text">'+tr.top+'<h1 id="hero-banner-title">'+E(name)+'</h1>'+tr.bottom+'</div></div>';
 main.before(sec);
+const hdr=document.querySelector('body>header');
+const fit=()=>{if(!hdr)return;const cur=parseFloat(sec.style.getPropertyValue('--pull'))||0;const next=Math.max(0,Math.round(sec.getBoundingClientRect().top-hdr.getBoundingClientRect().bottom+cur));if(next!==cur)sec.style.setProperty('--pull',next+'px')};
+fit();requestAnimationFrame(fit);addEventListener('resize',fit);addEventListener('load',fit);
+if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);
 const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}';document.head.append(style);
 setName(sec.querySelector('h1'),name);
 loadArt(sec,LOCAL.concat(CDN[heroId]?[CDN[heroId]]:[]));
