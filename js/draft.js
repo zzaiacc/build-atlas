@@ -6,7 +6,7 @@ const SLOTS=6,MIN_PICK=0.08;
 const T=EN?{
 title:'Counter draft',sub:'Pick your hero and the enemy team. See which items answer them.',
 me:'Your hero',foes:'Enemy team',pick:'Choose',foe:'Enemy',remove:'Remove',clear:'Clear',share:'Copy link',copied:'Link copied',
-pickTitle:'Choose a hero',search:'Search hero',none:'No hero found.',
+pickTitle:'Choose a hero',done:'Done',search:'Search hero',none:'No hero found.',
 empty:'Pick your hero and add the enemies to see the items that answer their team.',
 fit:'Fits your hero',other:'Other options',all:'Recommended items',
 use:p=>'Your hero buys it in '+p+' of matches',rare:'Your hero rarely buys it',
@@ -16,7 +16,7 @@ counters:(n,t)=>'Counters '+n+' of '+t+' enemies'
 }:{
 title:'Counter draft',sub:'Escolha seu herói e o time inimigo. Veja quais itens respondem a eles.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
-pickTitle:'Escolher herói',search:'Buscar herói',none:'Nenhum herói encontrado.',
+pickTitle:'Escolher herói',done:'Concluir',search:'Buscar herói',none:'Nenhum herói encontrado.',
 empty:'Escolha seu herói e adicione os inimigos para ver os itens que respondem ao time.',
 fit:'Combinam com seu herói',other:'Outras opções',all:'Itens recomendados',
 use:p=>'Seu herói compra em '+p+' das partidas',rare:'Seu herói raramente compra',
@@ -31,7 +31,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const state={me:null,foes:Array(SLOTS).fill(null)};
 const byId=new Map(),faces=new Map(),usage=new Map(),guide=new Map(),openKeys=new Set();
-let heroes=[],pal={},catalog=null,catalogById=null,focusKey=null,target=null,dlg=null,search=null,grid=null,emptyMsg=null;
+let heroes=[],pal={},catalog=null,catalogById=null,focusKey=null,target=null,dlg=null,search=null,grid=null,emptyMsg=null,ttl=null,strip=null,doneBtn=null;
 async function getJson(u,ms,fresh){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);
   try{const r=await fetch(u,{signal:c.signal,cache:fresh?'no-cache':'default'});if(!r.ok)throw new Error(String(r.status));return await r.json()}
@@ -274,26 +274,55 @@ function fillGrid(){
   });
   emptyMsg.hidden=n>0;
 }
-function choose(id){const t=target;closePicker();set(t.kind,t.i,id)}
+function paintTitle(){
+  ttl.textContent=target.kind==='me'?T.pickTitle:T.foe+' '+(target.i+1)+'/'+SLOTS;
+  doneBtn.hidden=target.kind==='me';
+}
+function paintStrip(){
+  strip.replaceChildren();
+  strip.hidden=target.kind==='me';
+  if(target.kind==='me')return;
+  for(let i=0;i<SLOTS;i++){
+    const id=state.foes[i],h=id?byId.get(id):null;
+    const b=el('button','dr-st'+(id?' is-on':'')+(i===target.i?' is-cur':''));
+    b.type='button';b.setAttribute('aria-label',T.foe+' '+(i+1)+(h?': '+h.name:''));
+    if(h)b.append(faceFill(id,h.name,'dr-face dr-st-face'));else b.append(el('span','dr-st-n',String(i+1)));
+    b.onclick=()=>{target={kind:'foe',i};search.value='';paintTitle();paintStrip();fillGrid();search.focus()};
+    strip.append(b);
+  }
+}
+function choose(id){
+  const t=target;
+  if(t.kind==='me'){closePicker();set('me',0,id);return}
+  state.foes[t.i]=id;
+  writeUrl();render();
+  const next=state.foes.findIndex(x=>!x);
+  if(next<0){closePicker();return}
+  target={kind:'foe',i:next};
+  search.value='';paintTitle();paintStrip();fillGrid();search.focus();
+}
 function closePicker(){if(dlg&&dlg.open)dlg.close()}
 function ensureDlg(){
   if(dlg)return;
   dlg=el('dialog','dr-pick');dlg.setAttribute('aria-labelledby','dr-pick-t');
   const sheet=el('div','dr-sheet'),head=el('header','dr-sheet-head');
-  const h=el('h2','',T.pickTitle);h.id='dr-pick-t';
+  ttl=el('h2','',T.pickTitle);ttl.id='dr-pick-t';
+  const hr=el('span','dr-head-r');
+  doneBtn=el('button','dr-done',T.done);doneBtn.type='button';doneBtn.onclick=closePicker;
   const x=el('button','dr-close','×');x.type='button';x.setAttribute('aria-label',EN?'Close':'Fechar');x.onclick=closePicker;
-  head.append(h,x);
+  hr.append(doneBtn,x);head.append(ttl,hr);
+  strip=el('div','dr-strip');strip.hidden=true;
   search=el('input','dr-search');search.type='search';search.placeholder=T.search;search.setAttribute('aria-label',T.search);search.autocomplete='off';
   grid=el('ul','dr-grid');emptyMsg=el('p','dr-none',T.none);emptyMsg.hidden=true;
   const body=el('div','dr-sheet-body');body.append(grid,emptyMsg);
-  sheet.append(head,search,body);dlg.append(sheet);document.body.append(dlg);
+  sheet.append(head,strip,search,body);dlg.append(sheet);document.body.append(dlg);
   search.addEventListener('input',fillGrid);
   search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=grid.querySelector('button:not(:disabled)');if(f)f.click()}});
   dlg.addEventListener('click',e=>{if(e.target===dlg)closePicker()});
   dlg.addEventListener('close',()=>{if(target&&!focusKey){const f=$('dr-board').querySelector('[data-k="'+target.kind+target.i+'"]');if(f)f.focus()}});
 }
 function openPicker(kind,i){
-  ensureDlg();target={kind,i};search.value='';fillGrid();
+  ensureDlg();target={kind,i};search.value='';paintTitle();paintStrip();fillGrid();
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
   setTimeout(()=>search.focus(),30);
 }
