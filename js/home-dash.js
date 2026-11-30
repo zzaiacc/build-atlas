@@ -84,7 +84,6 @@ async function tierPanel(box){
 if(EN){
   const set=(id,t)=>{const e=$(id);if(e)e.textContent=t};
   set('home-eyebrow','DEADLOCK · BUILDS · TIER LIST · PATCH NOTES');
-  const h1=$('home-title');if(h1){h1.textContent='Every soul counts. ';h1.append(el('span','hl','Build it right.'))}
   set('home-lead','The top players\' builds, this week\'s tier list and the Deadlock patch notes, all in one place.');
   set('pill-heroes','Heroes');set('hd-t-tier','Tier list');set('hd-all-patch','See all →');set('hd-all-tier','See all →');set('home-heroes-t','Heroes');
   const s=$('hero-search');if(s)s.placeholder='Search a hero…';
