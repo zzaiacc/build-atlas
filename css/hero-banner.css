@@ -1,4 +1,4 @@
-.dl-banner{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(300px,38vw,480px);margin:14px 0 40px;background:radial-gradient(60% 120% at 80% 30%,var(--hwash,#4ade8026),transparent 65%),var(--hbg,#101918);border-bottom:1px solid var(--hl2,#2a4a37)}
+.dl-banner{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(300px,38vw,480px);margin:0 0 40px;background:radial-gradient(60% 120% at 80% 30%,var(--hwash,#4ade8026),transparent 65%),var(--hbg,#101918);border-bottom:1px solid var(--hl2,#2a4a37)}
 header{position:relative;z-index:70}
 .hero-switcher{position:relative;z-index:60}
 .dl-stage,.dl-fg{position:absolute;top:0;right:0;width:68%;height:100%;pointer-events:none}
