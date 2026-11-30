@@ -25,6 +25,5 @@
 .pr-part p:last-child{margin-bottom:0}
 #pr-item .pr-item-resumo{padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ha,#7fd1ae) 45%,transparent);background:color-mix(in srgb,var(--ha,#7fd1ae) 14%,transparent)}
 #pr-item .pr-item-resumo[hidden]{display:none}
-#pr-item .pr-item-resumo h3::before{content:'\26A1\00a0'}
 #pr-item .pr-item-resumo p{font-size:1.1rem;line-height:1.5;font-weight:600}
 @media(max-width:560px){#pr-item{width:100vw;max-width:100vw}}
