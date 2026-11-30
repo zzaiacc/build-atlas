@@ -1,0 +1,7 @@
+@font-face{font-family:"Colus";src:url("../assets/Colus-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root{--font-title:"Colus","Josefin Sans",Georgia,serif;--font-body:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--font-label:"Josefin Sans","Source Sans 3",system-ui,sans-serif}
+body,input,select,button,textarea{font-family:var(--font-body)}
+body{font-size:16px;line-height:1.6}
+h1,h2,#pr-modal-title{font-family:var(--font-title);font-weight:400}
+h1{letter-spacing:0}
+.eyebrow,.badge,.tab,.home-pills a,.hd-head a,.pr-band-label,.tl-tabs button,.tl-bands button{font-family:var(--font-label);letter-spacing:.06em}
