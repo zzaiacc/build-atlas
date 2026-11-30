@@ -287,7 +287,7 @@ function paintStrip(){
     const b=el('button','dr-st'+(id?' is-on':'')+(i===target.i?' is-cur':''));
     b.type='button';b.setAttribute('aria-label',T.foe+' '+(i+1)+(h?': '+h.name:''));
     if(h)b.append(faceFill(id,h.name,'dr-face dr-st-face'));else b.append(el('span','dr-st-n',String(i+1)));
-    b.onclick=()=>{target={kind:'foe',i};search.value='';paintTitle();paintStrip();fillGrid();search.focus()};
+    b.onclick=()=>{target={kind:'foe',i};search.value='';paintTitle();paintStrip();fillGrid()};
     strip.append(b);
   }
 }
@@ -299,7 +299,7 @@ function choose(id){
   const next=state.foes.findIndex(x=>!x);
   if(next<0){closePicker();return}
   target={kind:'foe',i:next};
-  search.value='';paintTitle();paintStrip();fillGrid();search.focus();
+  search.value='';paintTitle();paintStrip();fillGrid();
 }
 function closePicker(){if(dlg&&dlg.open)dlg.close()}
 function ensureDlg(){
@@ -324,7 +324,7 @@ function ensureDlg(){
 function openPicker(kind,i){
   ensureDlg();target={kind,i};search.value='';paintTitle();paintStrip();fillGrid();
   if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
-  setTimeout(()=>search.focus(),30);
+  if(document.activeElement===search)search.blur();
 }
 async function init(){
   document.title='Deadlove — '+T.title;
