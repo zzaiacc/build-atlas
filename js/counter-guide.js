@@ -6,8 +6,9 @@ const heroId=Number(raw);
 const EN=!!(window.I18N&&window.I18N.lang==='en'),LK=EN?'en':'pt',LOC=EN?'en-US':'pt-BR';
 const LAB=EN?{cooldown:'Cooldown',range:'Range',duration:'Duration',channel:'Channel',charges:'Charges',damage:'Damage',ult:'ULT',spirit:'spirit'}:{cooldown:'Recarga',range:'Alcance',duration:'Duração',channel:'Canalização',charges:'Cargas',damage:'Dano',ult:'ULT',spirit:'espírito'};
 const API='https://api.deadlock-api.com/v1/assets/items?language=english';
+const TR={'Rebuttal':'Refutação','Healbane':'Maldição Anticura','Reactive Barrier':'Barreira Reativa','Toxic Bullets':'Balas Tóxicas','Decay':'Degeneração','Counterspell':'Contrafeitiço','Warp Stone':'Pedra Errática','Cursed Relic':'Relíquia Amaldiçoada','Slowing Hex':'Feitiço Desacelerador','Dispel Magic':'Dissipador de Magias','Knockdown':'Nocaute','Indomitable':'Indomável','Suppressor':'Supressão','Disarming Hex':'Feitiço Desarmante','Silence Wave':'Onda Silenciadora','Monster Rounds':'Munição Mata-Monstro','Ricochet':'Ricochete','Metal Skin':'Pele de Aço','Debuff Reducer':'Redutor de Maléficios','Enduring Speed':'Velocidade Resiliente','Unstoppable':'Irrefreável','Ethereal Shift':'Troca Etérea','Crippling Headshot':'Tiro Debilitante na Cabeça','Spirit Resilience':'Resiliência Espiritual','Spellbreaker':'Quebra-Magias','Divine Barrier':'Barreira Divina','Tankbuster':'Antitanque','Siphon Bullets':'Balas Absorventes','Cold Front':'Frente Fria','Weakening Headshot':'Tiro Desconcertante','Phantom Strike':'Ataque Fantasma'};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const norm=s=>String(s||'').toLowerCase().replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const nf=new Intl.NumberFormat('pt-BR');
 const isW=c=>!!c&&/[\p{L}\p{N}]/u.test(c);
 async function getJson(u,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||8000);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
@@ -196,7 +197,12 @@ async function run(){
     const k=norm(x.name);
     if(!byName.has(k)||(!cands(byName.get(k)).length&&cands(x).length))byName.set(k,x);
   }
-  tiles.forEach(([li,name])=>{const x=byName.get(norm(name));if(x)fill(li,x)});
+  tiles.forEach(([li,name])=>{
+    let x=byName.get(norm(name));
+    if(!x&&TR[name]){const c=byName.get(norm(TR[name]));if(c&&c.cost===li._cost)x=c}
+    if(x)fill(li,x);
+    else console.warn('Counter guide: item sem correspondência no catálogo:',name);
+  });
 }
 run().catch(()=>{});
 })();
