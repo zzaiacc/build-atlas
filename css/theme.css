@@ -1,0 +1,11 @@
+body[data-portal="home"],body[data-portal="patches"],body[data-portal="tierlist"]{--pg-a:#a78bfa;--pg-a2:#f59e0b;--pg-base:color-mix(in srgb,var(--pg-a) 9%,#0c0a14);background:var(--pg-base)}
+body[data-portal="patches"]{--pg-a:#e8d5a8;--pg-a2:#a78bfa}
+body[data-portal="tierlist"]{--pg-a:#34d399;--pg-a2:#a78bfa}
+body[data-portal="tierlist"].draft-page{--pg-a:#fb923c;--pg-a2:#a78bfa}
+body[data-portal="home"]:before,body[data-portal="patches"]:before,body[data-portal="tierlist"]:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 50% -8%,color-mix(in srgb,var(--pg-a) 24%,transparent),transparent 72%),radial-gradient(45% 40% at 100% 100%,color-mix(in srgb,var(--pg-a2) 10%,transparent),transparent 70%)}
+body[data-portal="home"] .site-nav-list a[aria-current="page"],body[data-portal="patches"] .site-nav-list a[aria-current="page"],body[data-portal="tierlist"] .site-nav-list a[aria-current="page"]{border-bottom-color:var(--pg-a);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--pg-a) 20%,transparent))}
+body[data-portal="home"] .site-nav-list a:hover .ni,body[data-portal="patches"] .site-nav-list a:hover .ni,body[data-portal="tierlist"] .site-nav-list a:hover .ni,body[data-portal="home"] .site-nav-list a[aria-current="page"] .ni,body[data-portal="patches"] .site-nav-list a[aria-current="page"] .ni,body[data-portal="tierlist"] .site-nav-list a[aria-current="page"] .ni{color:var(--pg-a)}
+body[data-portal="home"] .eyebrow,body[data-portal="patches"] .eyebrow{color:var(--pg-a)}
+body[data-portal="tierlist"] .tl-intro h1{text-shadow:0 0 28px color-mix(in srgb,var(--pg-a) 45%,transparent)}
+body[data-portal="tierlist"] .tl-intro h1:after{content:'';display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--pg-a),transparent)}
+body[data-portal="patches"] .portal-intro h1:after{content:'';display:block;width:64px;height:4px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--pg-a),transparent)}
