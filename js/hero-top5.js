@@ -8,7 +8,7 @@ const EN=!!(window.I18N&&window.I18N.lang==='en');
 const T=(pt,en)=>EN?en:pt;
 const LOC=(window.I18N&&window.I18N.locale)||'pt-BR';
 const API='https://api.deadlock-api.com/v1/';
-const SOUL='https://assets-bucket.deadlock-api.com/assets-api-res/icons/hud/icons/icon_soul.svg';
+const SOUL='assets/soul.svg';
 const DIV=['','I','II','III','IV','V','VI'];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data=null,rows=[],sel=0,root=null,names=null;
@@ -24,7 +24,7 @@ function itemsOf(b){
   for(const g of b.groups||[])for(const id of g.items||[]){
     if(seen.has(id))continue;seen.add(id);
     const i=data.items[String(id)];
-    if(i&&i.name)out.push(i);
+    if(i&&i.name)out.push(i.id!=null?i:Object.assign({id:id},i));
   }
   return out.sort((a,c)=>(a.cost??1e9)-(c.cost??1e9));
 }
@@ -43,7 +43,7 @@ function listHtml(){
 function detailHtml(){
   const r=rows[sel],b=r.b,st=r.st,meta=data.bestBuildMeta||{},days=meta.days||30;
   const items=itemsOf(b);
-  const grid=items.map(i=>'<li class="bt-item '+E(i.category||'')+'" title="'+E(nm(i))+'"><span class="bt-art">'+(i.image?'<img src="'+E(i.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'</span><span class="bt-nm">'+E(nm(i))+'</span><span class="bt-cost"><img src="'+SOUL+'" alt="" onerror="this.hidden=true">'+(i.cost==null?'':Number(i.cost).toLocaleString(LOC))+'</span></li>').join('');
+  const grid=items.map(i=>'<li class="bt-item '+E(i.category||'')+'" tabindex="0" data-iid="'+E(i.id)+'" data-cost="'+E(i.cost==null?'':i.cost)+'" aria-label="'+E(nm(i))+'"><span class="bt-art">'+(i.image?'<img src="'+E(i.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">':'')+'</span><span class="bt-nm">'+E(nm(i))+'</span><span class="bt-cost"><img src="'+SOUL+'" alt="" onerror="this.hidden=true">'+(i.cost==null?'':Number(i.cost).toLocaleString(LOC))+'</span></li>').join('');
   return '<div class="bt-head"><h3>'+E(b.name||T('Build','Build'))+'</h3><p>'+E(r.p.name)+' · #'+r.p.position+' '+T('mundial','global')+(rankName(r.p)?' · '+E(rankName(r.p)):'')+'</p></div>'
     +'<div class="bt-stats">'+cell(pct(st.wins,st.matches),T('vitórias','win rate'))+cell(String(st.matches),T('partidas','matches'))+cell(String(st.players||'—'),T('jogadores','players'))+cell(String(days),T('dias','days'))+'</div>'
     +(st.lowSample?'<p class="bt-warn">'+T('Amostra pequena: poucas partidas registradas para esta build.','Small sample: few recorded matches for this build.')+'</p>':'')

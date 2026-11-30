@@ -41,6 +41,7 @@ function card(it){
   const counter=typeof it.lift==='number';
   const li=el('li','pr-card pr-'+(it.category||'x')+(counter?' pr-counter':''));
   li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label','Ver o que faz: '+it.name);
+  li.dataset.iid=String(it.id);li.dataset.cost=String(COST[it.tier]||it.cost||'');
   const name=el('div','pr-name',it.name);
   name.append(el('small','',CAT[it.category]||''));
   if(it.low)name.append(el('span','pr-low','Amostra pequena'));
