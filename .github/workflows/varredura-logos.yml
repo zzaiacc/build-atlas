@@ -1,0 +1,73 @@
+name: Varredura das logos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/varredura-logos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: varredura-logos
+  cancel-in-progress: false
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Medir as cores e aplicar a correcao
+        run: |
+          python3 - <<'PY'
+          import re
+          from collections import Counter
+          from pathlib import Path
+          def lum(h):
+              r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+              return 0.2126 * r + 0.7152 * g + 0.0722 * b
+          def croma(h):
+              v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+              return max(v) - min(v)
+          linhas = ['# Varredura das logos', '', 'Gerado automaticamente. Conta as formas de cada SVG por cor.', '']
+          for nome in ('assets/logo-deadlove.svg', 'assets/logoname-deadlove.svg'):
+              p = Path(nome)
+              s = p.read_text(encoding='utf-8')
+              cores = Counter(f.upper() for f in re.findall(r'fill="(#[0-9A-Fa-f]{6})"', s))
+              total = sum(cores.values())
+              pretos = sum(n for k, n in cores.items() if lum(k) < 0.05)
+              escuros = sum(n for k, n in cores.items() if lum(k) < 0.2)
+              claros = sum(n for k, n in cores.items() if lum(k) >= 0.8)
+              coloridos = sum(n for k, n in cores.items() if croma(k) >= 0.08)
+              linhas += [f'## {nome}', '', f'- Tamanho: {len(s) / 1024:.1f} KB', f'- Formas com cor: {total}',
+                         f'- Pretas (luminosidade abaixo de 5%): {pretos}', f'- Escuras (abaixo de 20%): {escuros}',
+                         f'- Claras (80% ou mais): {claros}', f'- Com cor de verdade (nao cinza): {coloridos}',
+                         f'- Ja tem mascara: {"sim" if "id=\"arte\"" in s else "nao"}', '', '| Cor | Formas |', '|---|---:|']
+              for k, n in cores.most_common(15):
+                  linhas.append(f'| {k} | {n} |')
+              linhas.append('')
+              aplicou = 'nao'
+              if total and coloridos / total <= 0.05 and 'id="arte"' in s and 'mask="url(#lum)"><use' in s:
+                  tag = re.search(r'<svg[^>]*>', s).group(0)
+                  w = re.search(r'width="([0-9.]+)"', tag).group(1)
+                  h = re.search(r'height="([0-9.]+)"', tag).group(1)
+                  novo, n = re.subn(r'<g mask="url\(#lum\)"><use [^>]*/></g>', f'<rect width="{w}" height="{h}" fill="#FEFEFE" mask="url(#lum)"/>', s, count=1)
+                  if n:
+                      p.write_text(novo, encoding='utf-8')
+                      aplicou = 'sim'
+              linhas += [f'- Pintado todo de branco com transparencia: {aplicou}', '']
+              print(nome, 'formas', total, 'pretas', pretos, 'escuras', escuros, 'coloridas', coloridos, 'aplicou', aplicou)
+          Path('data/auditoria').mkdir(parents=True, exist_ok=True)
+          Path('data/auditoria/logo-cores.md').write_text('\n'.join(linhas) + '\n', encoding='utf-8')
+          PY
+      - name: Gravar na main
+        run: |
+          git add assets/logo-deadlove.svg assets/logoname-deadlove.svg data/auditoria/logo-cores.md
+          if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: varredura de cores e logos sem preto"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
