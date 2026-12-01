@@ -3,3 +3,4 @@ html::before{content:'';position:fixed;inset:-24px;z-index:-2;pointer-events:non
 html::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#0a0614cc 0%,#0a061499 40%,#0a0614e6 100%)}
 html:has(body[data-portal="home"])::before,html:has(body[data-portal="home"])::after,html:has(body[data-portal="tierlist"])::before,html:has(body[data-portal="tierlist"])::after{display:none}
 @media(max-width:600px){html::before{filter:blur(4px);opacity:.42}}
+footer a[href$="privacidade.html"],footer a[href$="termos.html"]{color:inherit;text-decoration:underline;text-underline-offset:3px}

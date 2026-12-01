@@ -1,0 +1,50 @@
+name: Links legais no rodape
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/links-legais-rodape.yml'
+permissions:
+  contents: write
+concurrency:
+  group: links-legais
+  cancel-in-progress: false
+jobs:
+  rodape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Inserir os links no rodape das paginas
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          LINKS = " · <a href='privacidade.html'>Privacidade</a> · <a href='termos.html'>Termos</a>"
+          for f in sorted(Path('.').glob('*.html')):
+              if f.name in ('privacidade.html', 'termos.html'):
+                  continue
+              s = f.read_text(encoding='utf-8')
+              if 'privacidade.html' in s:
+                  print(f.name, 'ja tem os links')
+                  continue
+              novo, n = re.subn(r'</footer>', LINKS + '</footer>', s, count=1)
+              if n == 0:
+                  print(f.name, 'sem rodape, pulado')
+                  continue
+              f.write_text(novo, encoding='utf-8')
+              print(f.name, 'links inseridos')
+          PY
+      - name: Gravar na main
+        run: |
+          git add *.html
+          if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "legal: links de privacidade e termos no rodape"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
