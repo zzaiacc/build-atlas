@@ -1,0 +1,55 @@
+name: Gerar favicon da logo
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/gerar-favicon.yml'
+permissions:
+  contents: write
+concurrency:
+  group: gerar-favicon
+  cancel-in-progress: false
+jobs:
+  favicon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libcairo2
+          pip install cairosvg pillow
+      - name: Gerar os icones a partir da logo
+        run: |
+          python3 - <<'PY'
+          import io
+          import cairosvg
+          from PIL import Image
+          png = cairosvg.svg2png(url='assets/logo-deadlove.svg', output_width=1024)
+          logo = Image.open(io.BytesIO(png)).convert('RGBA')
+          lado = max(logo.size)
+          tela = Image.new('RGBA', (lado, lado), (0, 0, 0, 255))
+          tela.alpha_composite(logo, ((lado - logo.width) // 2, (lado - logo.height) // 2))
+          tela.resize((512, 512), Image.LANCZOS).convert('RGB').save('assets/favicon-deadlove.png', optimize=True)
+          tela.resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png', optimize=True)
+          tela.resize((256, 256), Image.LANCZOS).save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (256, 256)])
+          print('icones gerados', logo.size)
+          PY
+      - name: Apontar as paginas para o novo favicon
+        run: |
+          sed -i 's#assets/favicon-deadlove.svg?v=1#assets/favicon-deadlove.png?v=2#g' *.html
+          grep -c 'favicon-deadlove.png' *.html || true
+      - name: Gravar na main
+        run: |
+          git add assets/favicon-deadlove.png apple-touch-icon.png favicon.ico *.html
+          if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: favicon gerado a partir da logo"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
