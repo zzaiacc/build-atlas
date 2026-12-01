@@ -119,6 +119,9 @@ function readUrl(){
     if(byId.has(id)&&!seen.has(id)){state.foes[i]=id;seen.add(id)}
   });
 }
+const KEY_DRAFT='deadlove-draft';
+function saveLocal(){try{const e=state.foes.map(x=>x||0);if(!state.me&&!e.some(Boolean)){localStorage.removeItem(KEY_DRAFT);return}localStorage.setItem(KEY_DRAFT,JSON.stringify({me:state.me||0,foes:e}))}catch(err){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem(KEY_DRAFT)||'null');if(!j||typeof j!=='object')return;const me=Number(j.me);if(byId.has(me))state.me=me;const seen=new Set(state.me?[state.me]:[]);(Array.isArray(j.foes)?j.foes:[]).slice(0,SLOTS).forEach((v,i)=>{const id=Number(v);if(byId.has(id)&&!seen.has(id)){state.foes[i]=id;seen.add(id)}})}catch(err){}}
 function writeUrl(){
   const p=new URLSearchParams();
   if(state.me)p.set('me',String(state.me));
@@ -127,6 +130,7 @@ function writeUrl(){
   if(e.length)p.set('e',e.join(','));
   const q=p.toString().replace(/%2C/g,',');
   try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(err){}
+  saveLocal();
 }
 function guideFor(id){const h=byId.get(id);return h?guide.get(norm(h.name)):null}
 function compute(){
@@ -333,7 +337,9 @@ async function init(){
   try{await Promise.all([loadHeroes(),loadGuide(),loadPalettes()])}
   catch(e){status.textContent=T.fail;return}
   status.hidden=true;
-  readUrl();render();
+  readUrl();
+  if(!state.me&&!state.foes.some(Boolean)){loadLocal();writeUrl()}
+  render();
   if(state.me)ensureUsage(state.me).then(()=>renderResults());
   loadFaces().then(render);
   loadCatalog().then(renderResults);
