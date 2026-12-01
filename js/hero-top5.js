@@ -106,17 +106,23 @@ function applyView(){
   }).filter(Boolean);
   if(sel>=rows.length)sel=0;
 }
+function seg(f,label,opts,cur){
+  if(opts.length<2&&f!=='sort')return '';
+  const id='bt-l-'+f;
+  return '<div class="bt-fg"><span class="bt-fl" id="'+id+'">'+E(label)+'</span><div class="bt-seg" role="group" aria-labelledby="'+id+'">'
+    +opts.map(o=>'<button type="button" data-f="'+f+'" data-v="'+E(o[0])+'" aria-pressed="'+(String(o[0])===String(cur))+'"'+(o[2]?' title="'+E(o[2])+'"':'')+'>'+E(o[1])+'</button>').join('')
+    +'</div></div>';
+}
 function filtersHtml(){
   if(!tv)return '';
   const all=Object.keys(tv.views).map(k=>tv.views[k]);
   const days=[...new Set(all.map(v=>v.days))].sort((a,b)=>a-b);
   const tiers=[...new Map(all.filter(v=>v.days===flt.days).map(v=>[v.badge,v.tier])).entries()].sort((a,b)=>a[0]-b[0]);
-  const opt=(v,l,cur)=>'<option value="'+E(v)+'"'+(String(v)===String(cur)?' selected':'')+'>'+E(l)+'</option>';
-  const sorts=[['score',T('Melhores (ajustado à amostra)','Best (sample-adjusted)')],['matches',T('Mais usadas','Most used')],['wr',T('Maior taxa de vitórias','Highest win rate')]];
+  const sorts=[['score',T('Melhores','Best'),T('Ajustado à amostra: poucas partidas não bastam para subir na lista.','Sample-adjusted: a handful of matches is not enough to rank high.')],['matches',T('Mais usadas','Most used')],['wr',T('Taxa de vitórias','Win rate')]];
   return '<div class="bt-filters">'
-    +'<label><span>Rank</span><select data-f="tier">'+tiers.map(t=>opt(t[0],t[1]+'+',flt.tier)).join('')+'</select></label>'
-    +(days.length>1?'<label><span>'+T('Período','Period')+'</span><select data-f="days">'+days.map(d=>opt(d,T(d+' dias',d+' days'),flt.days)).join('')+'</select></label>':'')
-    +'<label><span>'+T('Ordenar','Sort')+'</span><select data-f="sort">'+sorts.map(s=>opt(s[0],s[1],flt.sort)).join('')+'</select></label>'
+    +seg('tier','Rank',tiers.map(t=>[t[0],t[1]+'+']),flt.tier)
+    +seg('days',T('Período','Period'),days.map(d=>[d,T(d+' dias',d+' days')]),flt.days)
+    +seg('sort',T('Ordenar','Sort'),sorts,flt.sort)
     +'</div>';
 }
 function itemsOf(b){
@@ -178,11 +184,11 @@ function render(){
     +'<div class="bt-layout"><ul class="bt-list">'+listHtml()+'</ul><div class="bt-detail">'+detailHtml()+'</div></div>'
     +'<p class="bt-foot">'+foot+(at?' '+T('Atualizado em ','Updated ')+at+'.':'')+'</p>';
   root.querySelectorAll('.bt-row').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);render()});
-  root.querySelectorAll('.bt-filters select').forEach(s=>s.onchange=()=>{
-    const f=s.dataset.f;
-    if(f==='sort')flt.sort=s.value;else flt[f]=Number(s.value);
+  root.querySelectorAll('.bt-seg button').forEach(b=>b.onclick=()=>{
+    const f=b.dataset.f,v=b.dataset.v;
+    if(f==='sort')flt.sort=v;else flt[f]=Number(v);
     sel=0;applyView();saveFlt();render();
-    const again=root.querySelector('.bt-filters [data-f="'+f+'"]');if(again)again.focus();
+    const again=root.querySelector('.bt-seg button[data-f="'+f+'"][aria-pressed="true"]');if(again)again.focus();
   });
   bindCopy();
 }
