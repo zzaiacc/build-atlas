@@ -1,0 +1,62 @@
+name: PNG para WebP
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  converter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Instalar bibliotecas
+        run: pip install pillow
+      - name: Converter assets/heroes/*.png
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          src = Path('assets/heroes')
+          log = []
+          antes = depois = 0
+          for f in sorted(src.glob('*.png')):
+              out = f.with_suffix('.webp')
+              if out.exists():
+                  log.append('%s: ja existe, pulado' % f.name)
+                  continue
+              im = Image.open(f)
+              tem_alpha = im.mode in ('RGBA', 'LA') or 'transparency' in im.info
+              im = im.convert('RGBA' if tem_alpha else 'RGB')
+              im.save(out, 'WEBP', quality=88, method=6)
+              a, d = f.stat().st_size, out.stat().st_size
+              if d >= a:
+                  out.unlink()
+                  log.append('%s: WebP nao ficou menor, mantido PNG' % f.name)
+                  continue
+              antes += a
+              depois += d
+              log.append('%s: %d KB -> %d KB%s' % (f.name, a // 1024, d // 1024, ' (com transparencia)' if tem_alpha else ''))
+          log.append('Total: %d KB -> %d KB' % (antes // 1024, depois // 1024))
+          Path('data/auditoria').mkdir(parents=True, exist_ok=True)
+          Path('data/auditoria/png-para-webp.log').write_text('\n'.join(log) + '\n', encoding='utf-8')
+          print('\n'.join(log))
+          PY
+      - name: Gravar na main
+        run: |
+          git add -A -- assets/heroes data/auditoria/png-para-webp.log
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: arte dos herois em WebP (PNG mantido como reserva)"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
