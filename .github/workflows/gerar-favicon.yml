@@ -21,25 +21,34 @@ jobs:
           sudo apt-get update -y
           sudo apt-get install -y libcairo2
           pip install cairosvg pillow
-      - name: Gerar os icones a partir da logo
+      - name: Gerar os icones transparentes a partir da logo
         run: |
           python3 - <<'PY'
           import io
+          import re
+          from pathlib import Path
           import cairosvg
           from PIL import Image
-          png = cairosvg.svg2png(url='assets/logo-deadlove.svg', output_width=1024)
+          svg = Path('assets/logo-deadlove.svg').read_text(encoding='utf-8')
+          svg = re.sub(r'<path d="M0,0[^"]*" fill="#000000"/>\s*', '', svg, count=1)
+          png = cairosvg.svg2png(bytestring=svg.encode('utf-8'), output_width=1024)
           logo = Image.open(io.BytesIO(png)).convert('RGBA')
-          lado = max(logo.size)
-          tela = Image.new('RGBA', (lado, lado), (0, 0, 0, 255))
+          box = logo.getbbox()
+          if box:
+              logo = logo.crop(box)
+          lado = int(max(logo.size) * 1.12)
+          tela = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
           tela.alpha_composite(logo, ((lado - logo.width) // 2, (lado - logo.height) // 2))
-          tela.resize((512, 512), Image.LANCZOS).convert('RGB').save('assets/favicon-deadlove.png', optimize=True)
-          tela.resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png', optimize=True)
+          tela.resize((512, 512), Image.LANCZOS).save('assets/favicon-deadlove.png', optimize=True)
           tela.resize((256, 256), Image.LANCZOS).save('favicon.ico', sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (256, 256)])
-          print('icones gerados', logo.size)
+          fundo = Image.new('RGBA', tela.size, (0, 0, 0, 255))
+          fundo.alpha_composite(tela)
+          fundo.resize((180, 180), Image.LANCZOS).convert('RGB').save('apple-touch-icon.png', optimize=True)
+          print('icones gerados', logo.size, 'recorte', box)
           PY
-      - name: Apontar as paginas para o novo favicon
+      - name: Apontar as paginas para o favicon novo
         run: |
-          sed -i 's#assets/favicon-deadlove.svg?v=1#assets/favicon-deadlove.png?v=2#g' *.html
+          sed -i 's#assets/favicon-deadlove.png?v=2#assets/favicon-deadlove.png?v=3#g' *.html
           grep -c 'favicon-deadlove.png' *.html || true
       - name: Gravar na main
         run: |
@@ -47,7 +56,7 @@ jobs:
           if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "assets: favicon gerado a partir da logo"
+          git commit -m "assets: favicon transparente gerado a partir da logo"
           for i in 1 2 3 4; do
             git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep 10

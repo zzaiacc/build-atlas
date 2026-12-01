@@ -3,9 +3,9 @@ const old=/Deadlove/g;
 function rename(root){function text(n){if(n.nodeType===3&&!n.parentElement?.closest('script,style')&&n.data.includes('Deadlove'))n.data=n.data.replace(old,'Deadlove')}if(root.nodeType===3){text(root);return}const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())text(n)}
 
 const logo=document.querySelector('.deadlove-brand img');if(logo){logo.src='assets/logo-deadlove.svg?v=2';logo.alt='Deadlove'}
-const icon=document.querySelector('link[rel="icon"]');if(icon){icon.href='assets/favicon-deadlove.png?v=2';icon.type='image/png'}
+const icon=document.querySelector('link[rel="icon"]');if(icon){icon.href='assets/favicon-deadlove.png?v=3';icon.type='image/png'}
 let meta=document.querySelector('meta[name="application-name"]');if(!meta){meta=document.createElement('meta');meta.name='application-name';document.head.append(meta)}meta.content='Deadlove';
-const style=document.createElement('style');style.textContent='.hc-diff{display:inline-flex;gap:4px;align-items:center;margin:2px 0 4px}.hc-diff i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22)}.hc-diff i.on{background:var(--hp,#e8b04a)}.hero-diff{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 0;font-size:.85rem;opacity:.85}.hero-diff .hc-diff{margin:0}';document.head.append(style);
+const style=document.createElement('style');style.textContent='.hc-diff{display:inline-flex;gap:3px;align-items:center;margin:2px 0 4px}.hc-diff svg{width:17px;height:16px;display:block;overflow:visible}.hc-diff .hb{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.5;stroke-linejoin:round}.hc-diff .he{fill:none;stroke:rgba(255,255,255,.38);stroke-width:1.3}.hc-diff .hp{fill:rgba(255,255,255,.38)}.hc-diff .on{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--hp,#e8b04a) 55%,transparent))}.hc-diff .on .hb{fill:var(--hp,#e8b04a);stroke:var(--hp,#e8b04a)}.hc-diff .on .he{fill:#120a24;stroke:none}.hc-diff .on .hp{fill:var(--hp,#e8b04a)}.hero-diff{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 0;font-size:.85rem;opacity:.85}.hero-diff .hc-diff{margin:0}.hero-diff .hc-diff svg{width:22px;height:21px}';document.head.append(style);
 
 })();
 (()=>{'use strict';
@@ -21,7 +21,8 @@ const D=EN?['Very easy','Easy','Medium','Hard','Very hard']:['Muito fácil','Fá
 const DW=EN?'Difficulty':'Dificuldade';
 let diff={};
 async function loadDifficulty(){try{const r=await fetch('data/hero-difficulty.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(j&&j.heroes)diff=j.heroes}}catch{}}
-function pips(id){const n=Number(diff[String(id)]);if(!Number.isInteger(n)||n<1||n>5)return null;const s=el('span');s.className='hc-diff';s.setAttribute('role','img');const t=DW+': '+D[n-1]+' ('+n+'/5)';s.setAttribute('aria-label',t);s.title=t;for(let i=1;i<=5;i++){const d=el('i');if(i<=n)d.className='on';s.append(d)}return s}
+const HEART=on=>'<svg viewBox="0 0 24 22"'+(on?' class="on"':'')+' aria-hidden="true" focusable="false"><path class="hb" d="M12 20.5C12 20.5 2.2 14.4 2.2 8.3C2.2 5 4.6 2.6 7.5 2.6C9.5 2.6 11.2 3.7 12 5.4C12.8 3.7 14.5 2.6 16.5 2.6C19.4 2.6 21.8 5 21.8 8.3C21.8 14.4 12 20.5 12 20.5Z"/><path class="he" d="M7 10.6C9 8 15 8 17 10.6C15 13.2 9 13.2 7 10.6Z"/><circle class="hp" cx="12" cy="10.6" r="1.7"/></svg>';
+function pips(id){const n=Number(diff[String(id)]);if(!Number.isInteger(n)||n<1||n>5)return null;const s=el('span');s.className='hc-diff';s.setAttribute('role','img');const t=DW+': '+D[n-1]+' ('+n+'/5)';s.setAttribute('aria-label',t);s.title=t;let h='';for(let i=1;i<=5;i++)h+=HEART(i<=n);s.innerHTML=h;return s}
 function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
 function palette(id){const p=palettes[String(id)];if(p&&p.hp)return p;const h=(Math.imul(id,2654435761)>>>0)%360;return {hp:hsl(h,70,62),ha:hsl((h+38)%360,75,68),bg:hsl(h,40,7),s1:hsl(h,36,11),s2:hsl(h,34,16)}}
 function lum(c){const n=parseInt(c.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)}
