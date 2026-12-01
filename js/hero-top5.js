@@ -11,7 +11,14 @@ const API='https://api.deadlock-api.com/v1/';
 const SOUL='assets/soul.svg';
 const DIV=['','I','II','III','IV','V','VI'];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data=null,rows=[],sel=0,root=null,names=null;
+let data=null,rows=[],sel=0,root=null,names=null,tv=null;
+const flt={tier:null,days:null,sort:'score'};
+const KEY='dl-bt-flt';
+const SORTS={
+  score:(a,b)=>b.score-a.score||b.matches-a.matches,
+  matches:(a,b)=>b.matches-a.matches||b.score-a.score,
+  wr:(a,b)=>b.wins/b.matches-a.wins/a.matches||b.matches-a.matches
+};
 const prof=new Map();
 const pct=(w,m)=>m>0?(w/m*100).toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—';
 const nm=i=>(names&&names.get(i.id))||i.name;
@@ -21,6 +28,16 @@ const dn=r=>{const n=prof.get(String(r.p.id))||r.p.name;return gen(n)?'':n};
 const who=r=>dn(r)||T('Autor da comunidade','Community author');
 const minOf=()=>(data.bestBuildMeta||{}).minMatches||10;
 const reliable=r=>ranked(r.p)&&r.st.matches>=minOf();
+function loadFlt(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(!s)return;
+    if(typeof s.sort==='string'&&SORTS[s.sort])flt.sort=s.sort;
+    if(Number.isInteger(s.tier))flt.tier=s.tier;
+    if(Number.isInteger(s.days))flt.days=s.days;
+  }catch(e){}
+}
+function saveFlt(){try{localStorage.setItem(KEY,JSON.stringify(flt))}catch(e){}}
 function pick(p){
   const bb=p.bestBuild||null,list=p.builds||[];
   const b=(bb&&list.find(x=>x.id===bb.id))||null;
@@ -60,9 +77,47 @@ async function topReal(){
     const r=await fetch('data/top-builds/'+heroId+'.json',{cache:'no-cache'});
     if(!r.ok)return null;
     const t=await r.json();
-    if(t.schema!==1||!t.meta||!Array.isArray(t.builds)||!t.builds.length||!t.items)return null;
-    return t;
+    if(!t||!t.items)return null;
+    if(t.schema===2&&t.views&&t.builds&&Object.keys(t.views).length)return t;
+    if(t.schema===1&&t.meta&&Array.isArray(t.builds)&&t.builds.length){
+      const k=t.meta.minAvgBadge+'-'+t.meta.days,b={};
+      t.builds.forEach(x=>{b[String(x.id)]={name:x.name,author:x.author,groups:x.groups}});
+      const v={badge:t.meta.minAvgBadge,tier:t.meta.tier,days:t.meta.days,minMatches:t.meta.minMatches,rows:t.builds.map(x=>({id:x.id,matches:x.matches,wins:x.wins,players:x.players,score:x.score}))};
+      return {schema:2,heroName:t.heroName,items:t.items,builds:b,def:k,at:t.meta.at,views:{[k]:v}};
+    }
+    return null;
   }catch(e){return null}
+}
+function viewKey(){
+  const vs=tv.views,keys=Object.keys(vs);
+  if(flt.tier!=null&&flt.days!=null&&vs[flt.tier+'-'+flt.days])return flt.tier+'-'+flt.days;
+  const d=flt.days!=null?keys.filter(k=>vs[k].days===flt.days):[];
+  const pool=d.length?d:keys;
+  const same=flt.tier!=null?pool.find(k=>vs[k].badge===flt.tier):null;
+  return same||(vs[tv.def]&&pool.includes(tv.def)?tv.def:pool[0]);
+}
+function applyView(){
+  const v=tv.views[viewKey()];
+  flt.tier=v.badge;flt.days=v.days;
+  data.topMeta={days:v.days,tier:v.tier,minMatches:v.minMatches,at:tv.at};
+  rows=v.rows.slice().sort(SORTS[flt.sort]||SORTS.score).map(x=>{
+    const b=tv.builds[String(x.id)];
+    return b?{p:{id:b.author,name:'',position:null,rank:null},b:{id:x.id,name:b.name,groups:b.groups},st:{wins:x.wins,matches:x.matches,players:x.players},pop:true,top:true}:null;
+  }).filter(Boolean);
+  if(sel>=rows.length)sel=0;
+}
+function filtersHtml(){
+  if(!tv)return '';
+  const all=Object.keys(tv.views).map(k=>tv.views[k]);
+  const days=[...new Set(all.map(v=>v.days))].sort((a,b)=>a-b);
+  const tiers=[...new Map(all.filter(v=>v.days===flt.days).map(v=>[v.badge,v.tier])).entries()].sort((a,b)=>a[0]-b[0]);
+  const opt=(v,l,cur)=>'<option value="'+E(v)+'"'+(String(v)===String(cur)?' selected':'')+'>'+E(l)+'</option>';
+  const sorts=[['score',T('Melhores (ajustado à amostra)','Best (sample-adjusted)')],['matches',T('Mais usadas','Most used')],['wr',T('Maior taxa de vitórias','Highest win rate')]];
+  return '<div class="bt-filters">'
+    +'<label><span>Rank</span><select data-f="tier">'+tiers.map(t=>opt(t[0],t[1]+'+',flt.tier)).join('')+'</select></label>'
+    +(days.length>1?'<label><span>'+T('Período','Period')+'</span><select data-f="days">'+days.map(d=>opt(d,T(d+' dias',d+' days'),flt.days)).join('')+'</select></label>':'')
+    +'<label><span>'+T('Ordenar','Sort')+'</span><select data-f="sort">'+sorts.map(s=>opt(s[0],s[1],flt.sort)).join('')+'</select></label>'
+    +'</div>';
 }
 function itemsOf(b){
   const seen=new Set(),out=[];
@@ -116,12 +171,19 @@ function render(){
   const at=meta.at?new Date(meta.at).toLocaleDateString(LOC):'';
   const isPop=rows.some(r=>r.pop);
   const hasFb=rows.some(r=>r.fb&&!ranked(r.p)||r.fb&&r.st.matches<min);
-  const foot=tm?T('Partidas ranqueadas dos últimos '+days+' dias em lobbies '+tm.tier+'+. Ordenadas pela taxa de vitórias ajustada à amostra.','Ranked matches from the last '+days+' days in '+tm.tier+'+ lobbies. Sorted by sample-adjusted win rate.'):(isPop?T('Este herói não tem jogadores do ranking com estatística confiável, então mostramos as builds mais usadas dele, em número de partidas nos últimos '+days+' dias, com o criador de cada build.','This hero has no ranked players with reliable stats, so we show its most used builds by number of matches in the last '+days+' days, with each build\'s creator.'):T('Uma build por jogador: a de melhor taxa de vitórias com amostra confiável (mínimo de '+min+' partidas nos últimos '+days+' dias). A taxa conta todas as partidas de quem usou a build, não só as do autor.','One build per player: the one with the best win rate on a reliable sample (at least '+min+' matches in the last '+days+' days). The rate counts every match played with the build, not only the author\'s.')+(hasFb?' '+T('Este herói tem poucos jogadores no ranking, então a lista é completada com autores de builds da comunidade, marcados com “·”.','This hero has few ranked players, so the list is completed with community build authors, marked with “·”.'):''));
+  const foot=tm?T('Partidas ranqueadas dos últimos '+days+' dias em lobbies '+tm.tier+'+ (mínimo de '+tm.minMatches+' partidas por build).','Ranked matches from the last '+days+' days in '+tm.tier+'+ lobbies (at least '+tm.minMatches+' matches per build).'):(isPop?T('Este herói não tem jogadores do ranking com estatística confiável, então mostramos as builds mais usadas dele, em número de partidas nos últimos '+days+' dias, com o criador de cada build.','This hero has no ranked players with reliable stats, so we show its most used builds by number of matches in the last '+days+' days, with each build\'s creator.'):T('Uma build por jogador: a de melhor taxa de vitórias com amostra confiável (mínimo de '+min+' partidas nos últimos '+days+' dias). A taxa conta todas as partidas de quem usou a build, não só as do autor.','One build per player: the one with the best win rate on a reliable sample (at least '+min+' matches in the last '+days+' days). The rate counts every match played with the build, not only the author\'s.')+(hasFb?' '+T('Este herói tem poucos jogadores no ranking, então a lista é completada com autores de builds da comunidade, marcados com “·”.','This hero has few ranked players, so the list is completed with community build authors, marked with “·”.'):''));
   const title=tm?T('Melhores builds no alto elo','Best high-elo builds'):(isPop?T('Builds mais usadas','Most used builds'):(rows.some(r=>!ranked(r.p))?T('Top jogadores e comunidade','Top players and community'):T('Top jogadores do ranking','Top ranked players')));
   root.innerHTML='<h2 class="bt-title">'+title+' · '+E(data.heroName)+'</h2>'
+    +filtersHtml()
     +'<div class="bt-layout"><ul class="bt-list">'+listHtml()+'</ul><div class="bt-detail">'+detailHtml()+'</div></div>'
     +'<p class="bt-foot">'+foot+(at?' '+T('Atualizado em ','Updated ')+at+'.':'')+'</p>';
   root.querySelectorAll('.bt-row').forEach(b=>b.onclick=()=>{sel=Number(b.dataset.i);render()});
+  root.querySelectorAll('.bt-filters select').forEach(s=>s.onchange=()=>{
+    const f=s.dataset.f;
+    if(f==='sort')flt.sort=s.value;else flt[f]=Number(s.value);
+    sel=0;applyView();saveFlt();render();
+    const again=root.querySelector('.bt-filters [data-f="'+f+'"]');if(again)again.focus();
+  });
   bindCopy();
 }
 async function loadNames(){
@@ -159,9 +221,13 @@ async function init(){
     const tb=await topReal();
     data=d;
     if(tb){
-      data=Object.assign({},d,{items:Object.assign({},d.items,tb.items),topMeta:tb.meta});
-      rows=tb.builds.map(b=>({p:{id:b.author,name:'',position:null,rank:null},b:{id:b.id,name:b.name,groups:b.groups},st:{wins:b.wins,matches:b.matches,players:b.players},pop:true,top:true}));
-    }else{
+      loadFlt();
+      tv=tb;
+      data=Object.assign({},d,{items:Object.assign({},d.items,tb.items)});
+      applyView();
+      if(!rows.length){tv=null;data=d;rows=[]}
+    }
+    if(!tv){
       const top=d.players.filter(ranked).sort((a,b)=>a.position-b.position);
       const com=d.players.filter(p=>!ranked(p)).sort((a,b)=>(b.score||0)-(a.score||0));
       rows=top.concat(com).map(mk).filter(Boolean).slice(0,5);

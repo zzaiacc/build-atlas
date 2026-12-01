@@ -1,0 +1,6 @@
+.bt-filters{display:flex;flex-wrap:wrap;gap:10px 14px;margin:0 0 14px}
+.bt-filters label{display:grid;gap:4px;flex:0 1 auto;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a9b2c7}
+.bt-filters select{min-height:40px;min-width:150px;padding:8px 12px;border-radius:10px;border:1px solid #4b378788;background:#120a24cc;color:#f3efff;font:inherit;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color-scheme:dark;cursor:pointer}
+.bt-filters select:hover{border-color:var(--cy,#86c9d6)}
+.bt-filters select:focus-visible{outline:2px solid var(--cy,#86c9d6);outline-offset:2px}
+@media(max-width:520px){.bt-filters label{flex:1 1 140px}.bt-filters select{width:100%;min-width:0}}
