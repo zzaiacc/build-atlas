@@ -107,7 +107,7 @@ function loadResumos(){
 function ensureTip(){if(tip)return;tip=el('div','it-tip');tip.setAttribute('role','tooltip');document.body.append(tip)}
 function hideTip(){clearTimeout(tipT);tipFor=null;if(tip)tip.classList.remove('on')}
 function showTip(card,it){
-  ensureTip();tipFor=it;
+  ensureTip();tipFor=it;tip.dataset.cat=it.cat;
   const top=el('div','it-tip-top'),info=el('div');
   info.append(el('h4','',it.name),price(it.cost));top.append(pic(it,46),info);
   const parts=[top];
