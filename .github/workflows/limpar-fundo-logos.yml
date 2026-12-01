@@ -1,0 +1,45 @@
+name: Limpar fundo das logos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/limpar-fundo-logos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: limpar-logos
+  cancel-in-progress: false
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Remover o retangulo preto de fundo
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for nome in ('assets/logo-deadlove.svg', 'assets/logoname-deadlove.svg'):
+              p = Path(nome)
+              s = p.read_text(encoding='utf-8')
+              m = re.search(r'<path d="M0,0[^"]*" fill="#000000"/>\s*', s)
+              if not m or m.start() > 400:
+                  print(nome, 'sem fundo para remover')
+                  continue
+              p.write_text(s[:m.start()] + s[m.end():], encoding='utf-8')
+              print(nome, 'fundo removido:', m.end() - m.start(), 'bytes')
+          PY
+      - name: Gravar na main
+        run: |
+          git add assets/logo-deadlove.svg assets/logoname-deadlove.svg
+          if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: remover fundo preto das logos"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
