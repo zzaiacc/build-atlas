@@ -1,0 +1,66 @@
+name: Transparencia dos miolos das logos
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mascara-logos.yml'
+permissions:
+  contents: write
+concurrency:
+  group: mascara-logos
+  cancel-in-progress: false
+jobs:
+  mascara:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Aplicar mascara de luminosidade nos SVGs
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for nome in ('assets/logo-deadlove.svg', 'assets/logoname-deadlove.svg'):
+              p = Path(nome)
+              s = p.read_text(encoding='utf-8')
+              if 'id="arte"' in s:
+                  print(nome, 'ja tem mascara')
+                  continue
+              m = re.search(r'<svg[^>]*>', s)
+              fim = s.rfind('</svg>')
+              if not m or fim < 0:
+                  print(nome, 'formato inesperado, pulado')
+                  continue
+              tag = m.group(0)
+              w = re.search(r'width="([0-9.]+)"', tag)
+              h = re.search(r'height="([0-9.]+)"', tag)
+              if not w or not h:
+                  print(nome, 'sem largura e altura, pulado')
+                  continue
+              w, h = w.group(1), h.group(1)
+              corpo = s[m.end():fim]
+              pretos = len(re.findall(r'fill="#000000"', corpo))
+              novo = (
+                  '<?xml version="1.0" encoding="UTF-8"?>\n'
+                  f'<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n'
+                  '<defs><g id="arte">' + corpo + '</g>'
+                  f'<mask id="lum" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">'
+                  '<use href="#arte" xlink:href="#arte"/></mask></defs>\n'
+                  '<g mask="url(#lum)"><use href="#arte" xlink:href="#arte"/></g>\n</svg>\n'
+              )
+              p.write_text(novo, encoding='utf-8')
+              print(nome, 'mascara aplicada;', pretos, 'formas pretas viram transparentes;', w, 'x', h)
+          PY
+      - name: Gravar na main
+        run: |
+          git add assets/logo-deadlove.svg assets/logoname-deadlove.svg
+          if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets: miolos pretos das logos viram transparencia real"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
