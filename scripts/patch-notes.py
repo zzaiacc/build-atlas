@@ -23,7 +23,16 @@ MAXLINE = 300
 LIMIT = 60
 SECTIONS = {"general", "items", "item", "heroes", "hero", "map", "misc", "bug fixes", "fixes",
             "mid-boss", "midboss", "ranked", "ui", "audio", "neutrals", "troopers"}
-AREAS = {"general": "general", "items": "items", "item": "items"}
+AREAS = {"general": "general", "items": "items", "item": "items",
+         "map": "general", "misc": "general", "bug fixes": "general", "fixes": "general",
+         "mid-boss": "general", "midboss": "general", "ranked": "general", "ui": "general",
+         "audio": "general", "neutrals": "general", "troopers": "general"}
+# Linhas antes de qualquer cabecalho: so entram como gerais se parecem uma mudanca
+# (numero, "Algo: texto" ou verbo de mudanca). Isso deixa de fora texto de abertura/evento.
+CHANGE = re.compile(
+    r"\d|:|\b(reduced|increased|changed|now|no longer|added|removed|fixed|moved|replaced|disabled|enabled)\b",
+    re.I,
+)
 
 
 def norm(s):
@@ -60,7 +69,7 @@ def parse(lines, heroes):
     general = []
     items = []
     current = None
-    area = None
+    area = "implicit"
     for s in lines:
         key = norm(s.rstrip(":"))
         if key in heroes and len(s) <= 40:
@@ -81,6 +90,8 @@ def parse(lines, heroes):
             general.append(s[:MAXLINE])
         elif area == "items" and len(items) < LIMIT:
             items.append(s[:MAXLINE])
+        elif area == "implicit" and CHANGE.search(s) and len(general) < LIMIT:
+            general.append(s[:MAXLINE])
     return found, general, items
 
 
