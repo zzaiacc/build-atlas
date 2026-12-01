@@ -54,15 +54,11 @@ function numTiles(x){
 const slotOf=x=>String(x.item_slot_type||x.slot_type||x.slot||'').toLowerCase();
 const tierOf=x=>{const t=Number(x.item_tier!=null?x.item_tier:x.tier);return t>=1&&t<=4?t:0};
 const isUp=x=>(x.type&&String(x.type).toLowerCase()==='upgrade')||/^upgrade_/.test(String(x.class_name||''));
-const IMG_RE=/^https:\/\/\S+\.(webp|png|svg|jpe?g)(\?\S*)?$/i;
+const IMG_KEYS=['shop_image_webp','shop_image','shop_image_small_webp','shop_image_small'];
 function imgsOf(x){
-  const found=[];
-  const add=(k,v)=>{if(typeof v==='string'&&IMG_RE.test(v))found.push([k,v])};
-  Object.keys(x).forEach(k=>add(k,x[k]));
-  if(x.images&&typeof x.images==='object')Object.keys(x.images).forEach(k=>add(k,x.images[k]));
-  const rank=k=>{k=k.toLowerCase();return k==='image_webp'?0:k==='image'?1:/shop/.test(k)?3:/webp/.test(k)?2:4};
-  found.sort((a,b)=>rank(a[0])-rank(b[0]));
-  return [...new Set(found.map(f=>f[1]))].slice(0,5);
+  const out=[];
+  IMG_KEYS.forEach(k=>{const v=x[k];if(typeof v==='string'&&/^https:\/\//.test(v)&&!out.includes(v))out.push(v)});
+  return out;
 }
 function normalize(list){
   const out=[];
@@ -86,7 +82,7 @@ function pic(it,size){
 }
 function price(n,big){
   const p=el('span','it-price'+(big?' big':''));
-  p.append(el('span','sr-only',nf.format(n)+' '+T('almas','souls')));
+  p.title=nf.format(n)+' '+T('almas','souls');
   const i=document.createElement('img');i.src='assets/soul.svg';i.alt='';i.width=18;i.height=18;i.setAttribute('aria-hidden','true');
   p.append(i,document.createTextNode(nf.format(n)));return p;
 }
