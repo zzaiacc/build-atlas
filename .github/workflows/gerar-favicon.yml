@@ -29,11 +29,21 @@ jobs:
           from pathlib import Path
           import cairosvg
           from PIL import Image
-          svg = Path('assets/logo-deadlove.svg').read_text(encoding='utf-8')
-          svg = re.sub(r'<path d="M0,0[^"]*" fill="#000000"/>\s*', '', svg, count=1)
-          png = cairosvg.svg2png(bytestring=svg.encode('utf-8'), output_width=1024)
-          logo = Image.open(io.BytesIO(png)).convert('RGBA')
-          box = logo.getbbox()
+          def renderizar_alfa(caminho, altura):
+              s = Path(caminho).read_text(encoding='utf-8')
+              m = re.search(r'<svg[^>]*>', s)
+              w = float(re.search(r'width="([0-9.]+)"', m.group(0)).group(1))
+              h = float(re.search(r'height="([0-9.]+)"', m.group(0)).group(1))
+              a = re.search(r'<g id="arte">(.*?)</g><mask', s, re.S)
+              corpo = a.group(1) if a else s[m.end():s.rfind('</svg>')]
+              svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#000000"/>{corpo}</svg>'
+              png = cairosvg.svg2png(bytestring=svg.encode('utf-8'), output_height=altura)
+              lum = Image.open(io.BytesIO(png)).convert('L')
+              im = Image.new('RGBA', lum.size, (254, 254, 254, 255))
+              im.putalpha(lum)
+              return im
+          logo = renderizar_alfa('assets/logo-deadlove.svg', 1024)
+          box = logo.getchannel('A').getbbox()
           if box:
               logo = logo.crop(box)
           lado = int(max(logo.size) * 1.12)
@@ -48,15 +58,15 @@ jobs:
           PY
       - name: Apontar as paginas para o favicon novo
         run: |
-          sed -i 's#assets/favicon-deadlove.png?v=2#assets/favicon-deadlove.png?v=3#g' *.html
+          sed -i 's#assets/favicon-deadlove.png?v=3#assets/favicon-deadlove.png?v=4#g' *.html js/hero-portal.js
           grep -c 'favicon-deadlove.png' *.html || true
       - name: Gravar na main
         run: |
-          git add assets/favicon-deadlove.png apple-touch-icon.png favicon.ico *.html
+          git add assets/favicon-deadlove.png apple-touch-icon.png favicon.ico *.html js/hero-portal.js
           if git diff --cached --quiet; then echo 'sem mudancas'; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "assets: favicon transparente gerado a partir da logo"
+          git commit -m "assets: favicon transparente sem preto"
           for i in 1 2 3 4; do
             git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
             sleep 10

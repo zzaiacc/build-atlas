@@ -32,10 +32,17 @@ jobs:
           W, H = 1200, 630
           def renderizar(caminho, altura):
               s = Path(caminho).read_text(encoding='utf-8')
-              s = re.sub(r'<path d="M0,0[^"]*" fill="#000000"/>\s*', '', s, count=1)
-              png = cairosvg.svg2png(bytestring=s.encode('utf-8'), output_height=altura * 3)
-              im = Image.open(io.BytesIO(png)).convert('RGBA')
-              box = im.getbbox()
+              m = re.search(r'<svg[^>]*>', s)
+              w = float(re.search(r'width="([0-9.]+)"', m.group(0)).group(1))
+              h = float(re.search(r'height="([0-9.]+)"', m.group(0)).group(1))
+              a = re.search(r'<g id="arte">(.*?)</g><mask', s, re.S)
+              corpo = a.group(1) if a else s[m.end():s.rfind('</svg>')]
+              svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="#000000"/>{corpo}</svg>'
+              png = cairosvg.svg2png(bytestring=svg.encode('utf-8'), output_height=altura * 3)
+              lum = Image.open(io.BytesIO(png)).convert('L')
+              im = Image.new('RGBA', lum.size, (254, 254, 254, 255))
+              im.putalpha(lum)
+              box = im.getchannel('A').getbbox()
               if box:
                   im = im.crop(box)
               r = altura / im.height
