@@ -5,7 +5,7 @@ import sys
 import urllib.error
 import urllib.request
 
-CHANNEL = "1577616445955641515"
+CHANNEL = "1577665672509530284"
 SITE = "https://deadlove.app"
 STATE = "data/discord-state.json"
 DRY = os.environ.get("DRY_RUN", "true").lower() == "true"
