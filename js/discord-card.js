@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const URL='https://discord.gg/rJEvxGvmt';
+const URL='https://discord.gg/m7JECUuM2W';
 const EN=!!(window.I18N&&window.I18N.lang==='en');
 const T=EN?{t:'Join the Deadlove Discord',p:'Bugs, ideas, find a team and build alerts.',cta:'Join',foot:'Discord'}:{t:'Entre no Discord do Deadlove',p:'Bugs, sugestões, achar time e avisos de builds.',cta:'Entrar',foot:'Discord'};
 const HEART='<svg viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.5C12 20.5 2.2 14.4 2.2 8.3C2.2 5 4.6 2.6 7.5 2.6C9.5 2.6 11.2 3.7 12 5.4C12.8 3.7 14.5 2.6 16.5 2.6C19.4 2.6 21.8 5 21.8 8.3C21.8 14.4 12 20.5 12 20.5Z" fill="#fff"/><path d="M7 10.6C9 8 15 8 17 10.6C15 13.2 9 13.2 7 10.6Z" fill="#3b3fb8"/><circle cx="12" cy="10.6" r="1.7" fill="#fff"/></svg>';
