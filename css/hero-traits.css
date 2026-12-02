@@ -11,3 +11,12 @@
 .dl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .dl-tags li{border:1px solid var(--ha,#85724e);color:var(--ha,#e8c589);background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px;font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:13px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px #000}
 @media(max-width:700px){.dl-tags li{font-size:14px}}
+@keyframes dl-glow{0%,100%{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ha,#e8c589) 40%,transparent))}50%{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ha,#e8c589) 80%,transparent))}}
+@keyframes dl-glow-hot{0%,100%{filter:drop-shadow(0 0 4px color-mix(in srgb,#ff7a3d 45%,var(--ha,#e8c589)))}50%{filter:drop-shadow(0 0 13px color-mix(in srgb,#ff7a3d 75%,var(--ha,#e8c589)))}}
+@keyframes dl-beat{0%,60%,100%{transform:scale(1)}12%{transform:scale(1.2)}24%{transform:scale(1)}36%{transform:scale(1.12)}}
+.dl-heart.on{animation:dl-glow 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.dl-flames .dl-heart.on:nth-child(2){animation-delay:.25s}
+.dl-flames .dl-heart.on:nth-child(3){animation-delay:.5s}
+.dl-flames .dl-heart.on:nth-child(4){animation-delay:.75s}
+.dl-flames .dl-heart.on:nth-child(5){animation:dl-glow-hot 1.8s ease-in-out infinite 1s,dl-beat 1.8s ease-in-out infinite 1s}
+@media(prefers-reduced-motion:reduce){.dl-heart.on,.dl-flames .dl-heart.on:nth-child(n){animation:none}}
