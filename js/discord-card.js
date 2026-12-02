@@ -17,8 +17,8 @@ function footerLink(){
 }
 function run(){
   if(document.body.dataset.portal==='home'&&!document.querySelector('.dl-discord')){
-    const anchor=document.querySelector('.home-dash')||document.getElementById('heroes');
-    if(anchor){if(anchor.classList.contains('home-dash'))anchor.after(card());else anchor.before(card())}
+    const anchor=document.querySelector('.home-hero')||document.querySelector('.home-dash')||document.getElementById('heroes');
+    if(anchor){if(anchor.id==='heroes')anchor.before(card());else anchor.after(card())}
   }
   footerLink();
 }
