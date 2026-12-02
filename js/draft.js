@@ -48,12 +48,13 @@ async function loadFaces(){
   try{
     const j=await getJson(API+'assets/heroes?language=english',9000);
     if(Array.isArray(j))j.forEach(h=>{
-      if(!h||!Number.isInteger(h.id)||h.disabled||h.in_development||h.player_selectable!==true)return;
+      if(!h||!Number.isInteger(h.id))return;
       const im=h.images||{};
-      const u=['icon_hero_card_webp','selection_image_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));
-      if(u)faces.set(h.id,u);
       const c=[im.hero_card_critical_webp,im.hero_card_critical].find(v=>typeof v==='string'&&v.startsWith('https://'));
       if(c)crit.set(h.id,c);
+      if(h.disabled||h.in_development||h.player_selectable!==true)return;
+      const u=['icon_hero_card_webp','selection_image_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));
+      if(u)faces.set(h.id,u);
     });
   }catch(e){}
 }
