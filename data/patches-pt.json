@@ -163,4 +163,8 @@
 {"k":"Wraith: Card Trick - Fixed cards flying over","pt":"Card Trick - Corrigido: cartas passavam por cima de heróis derrubados em vez de acertá-los (por exemplo, depois de um parry)"},
 {"k":"Wraith: Full Auto - T3 spirit scaling","pt":"Full Auto - Escala de Espírito do T3 reduzida de +0,045 para +0,03"},
 {"k":"Wraith: Telekinesis - The tooltip","pt":"Telekinesis - A dica agora mostra quais habilidades de movimento ela desativa em cada herói inimigo"}
+],
+"1850460852999375":[
+{"k":"Mid-Boss: Rejuvenator crystal drop time no longer depends on the net worth lead of the team that killed the Mid-Boss","pt":"Mid-Boss: o tempo de queda do cristal do Rejuvenator não depende mais do lucro líquido da equipe que matou o Mid-Boss","m":1},
+{"k":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","pt":"Mid-Boss: tempo de queda do cristal do rejuvenador reduzido de 7,5 a 6,5 segundos","m":1}
 ]}}
