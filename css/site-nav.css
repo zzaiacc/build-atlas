@@ -6,7 +6,7 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding
 .site-nav-list{display:flex;align-items:center;gap:6px}
 .site-nav-list a{display:inline-flex;flex-direction:column;align-items:center;gap:5px;min-width:76px;padding:8px 12px 7px;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;font-family:var(--font-label,inherit);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b8aed6;text-decoration:none;transition:color .2s,background .2s,border-color .2s}
 .site-nav-list a .ni{width:26px;height:26px;transition:transform .2s}
-.site-nav-list a .nd-ico{width:26px;height:26px;transition:transform .2s}
+.site-nav-list a .nd-ico{width:31px;height:31px;transition:transform .2s}
 .site-nav-list a:hover,.site-nav-list a:focus-visible{color:#fff;background:#ffffff12}
 .site-nav-list a:hover .ni{transform:translateY(-2px)}
 .site-nav-list a:hover .nd-ico{transform:translateY(-2px)}
@@ -33,7 +33,7 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding
   .site-nav-list{gap:2px}
   .site-nav-list a{min-width:0;padding:8px 10px 7px;font-size:11px;letter-spacing:.06em}
   .site-nav-list a .ni{width:22px;height:22px}
-  .site-nav-list a .nd-ico{width:22px;height:22px}
+  .site-nav-list a .nd-ico{width:26px;height:26px}
   .site-nav-lang{margin-left:4px;padding-left:8px}
   .lang-trigger{padding:0 8px}
 }
@@ -48,7 +48,7 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding
   .site-nav.is-open .site-nav-list{display:flex}
   .site-nav-list a{flex-direction:row;justify-content:flex-start;gap:12px;min-width:0;padding:12px 14px;border-bottom:0;border-radius:10px;font-size:14px}
   .site-nav-list a .ni{width:22px;height:22px}
-  .site-nav-list a .nd-ico{width:22px;height:22px}
+  .site-nav-list a .nd-ico{width:26px;height:26px}
   .site-nav-list a[aria-current="page"]{background:#ffffff24;border-bottom:0}
   .site-nav-lang{margin:4px 0 0;padding:10px 0 2px;border-left:0;border-top:1px solid #4b3787}
   .lang-trigger{width:100%;padding:0 12px;font-size:14px;letter-spacing:0}
