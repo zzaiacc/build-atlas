@@ -4,8 +4,10 @@ const TXT=EN?{tip:'Tip against ',close:'Close'}:{tip:'Dica contra ',close:'Fecha
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const NONE=/^Nenhum counter de item validado[^.]*\.\s*/;
 const of=window.fetch.bind(window);
-let P=null,GM=null;
-const loadExtra=()=>P||(P=of('data/counter-extra.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+let P=null,PE=null,GM=null;
+const loadJson=u=>of(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const loadExtra=()=>P||(P=loadJson('data/counter-extra.json'));
+const loadEn=()=>EN?(PE||(PE=loadJson('data/counter-en.json'))):Promise.resolve(null);
 function merge(g,x){
   const keys=Object.keys(g.heroes);
   Object.keys(x.heroes).forEach(k=>{
@@ -13,7 +15,7 @@ function merge(g,x){
     if(!gk){gk=k;g.heroes[k]={m:'',i:[]}}
     const e=g.heroes[gk],add=x.heroes[k];
     const have=new Set((e.i||[]).map(r=>norm(r[1])));
-    const fresh=(add.i||[]).filter(r=>!have.has(norm(r[1])));
+    const fresh=(add.i||[]).filter(r=>!have.has(norm(r[1]))).map(r=>[r[0],r[1],r[2],1]);
     if(fresh.length){
       e.i=(e.i||[]).concat(fresh).sort((a,b)=>a[0]-b[0]);
       if(e.tip)e.tip=e.tip.replace(NONE,'');
@@ -22,13 +24,31 @@ function merge(g,x){
   });
   return g;
 }
+function localize(g,en){
+  const keys=Object.keys(en.heroes||{});
+  Object.keys(g.heroes).forEach(k=>{
+    const e=g.heroes[k],tk=keys.find(q=>norm(q)===norm(k)),t=tk&&en.heroes[tk];
+    (e.i||[]).forEach(r=>{
+      const own=t&&t.i&&t.i[r[1]];
+      if(own)r[2]=own;
+      else if(r[3]&&en.items&&en.items[r[1]])r[2]=en.items[r[1]];
+    });
+    if(!t)return;
+    if(t.m)e.m=t.m;
+    if(t.note)e.note=t.note;
+    const tip=[t.tip,t.d].filter(Boolean).join(' ');
+    if(tip)e.tip=tip;
+  });
+}
 window.fetch=function(input,init){
   const u=typeof input==='string'?input:((input&&input.url)||'');
   if(!/data\/counter-guide\.json/.test(u))return of(input,init);
-  return Promise.all([of(input,init),loadExtra()]).then(async([r,x])=>{
-    if(!r.ok||!x||!x.heroes)return r;
+  return Promise.all([of(input,init),loadExtra(),loadEn()]).then(async([r,x,en])=>{
+    if(!r.ok)return r;
     try{
-      const g=merge(await r.clone().json(),x);
+      let g=await r.clone().json();
+      if(x&&x.heroes)g=merge(g,x);
+      if(en&&en.heroes)localize(g,en);
       GM=g;
       return new Response(JSON.stringify(g),{status:200,headers:{'Content-Type':'application/json'}});
     }catch(e){return r}
