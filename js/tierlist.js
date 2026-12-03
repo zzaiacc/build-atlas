@@ -1,23 +1,36 @@
 (()=>{'use strict';
+const EN=!!(window.I18N&&window.I18N.lang==='en'),T=(p,e)=>EN?e:p,LOC=EN?'en-US':'pt-BR';
 const API='https://api.deadlock-api.com/v1/',DAYS=7,MIN=300,FLOOR=50,TOPN=5;
 const CUTS=[['S',53.5],['A',51.5],['B',49.5],['C',47.5],['D',-100]];
 const RANKS=['Initiate','Seeker','Acolyte','Sentinel','Mystic','Ritualist','Emissary','Oracle','Phantom','Ascendant','Eternus'];
-const BANDS=[{k:'all',label:'Todos'}];
+const BANDS=[{k:'all',label:T('Todos','All')}];
 for(let t=11;t>=1;t--){
   const n=RANKS[t-1];
   if(t>1&&t<11)BANDS.push({k:'t'+t+'p',label:n+' +',rank:n.toLowerCase(),tier:t,lo:t*10,hi:116});
   BANDS.push({k:'t'+t,label:n,rank:n.toLowerCase(),tier:t,lo:t*10,hi:t*10+9});
 }
 const BYKEY=new Map(BANDS.map(b=>[b.k,b]));
-const TABS=[['tier','Tier list'],['top','Mais vitórias'],['bottom','Menos vitórias']];
+const TABS=[['tier','Tier list'],['top',T('Mais vitórias','Highest win rate')],['bottom',T('Menos vitórias','Lowest win rate')]];
 const $=id=>document.getElementById(id);
 const root=$('tl-root'),meta=$('tl-meta'),bandsEl=$('tl-bands'),tabsEl=$('tl-tabs');
-const nf=new Intl.NumberFormat('pt-BR');
-const pc=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const nf=new Intl.NumberFormat(LOC);
+const pc=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+const MATCHES=T(' partidas',' matches'),NODATA=T('Sem dados para esta faixa.','No data for this rank.'),LOADING=T('Carregando…','Loading…');
 const tierOf=wr=>CUTS.find(c=>wr>=c[1])[0];
 let data=null,band='all',tab='tier',token=0,ddBtn=null,ddList=null;
 const names=new Map(),images=new Map(),rankImg=new Map();
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function localize(){
+  if(!EN)return;
+  document.title='Deadlove — Tier list by rank';
+  const h=document.querySelector('.tl-intro h1');if(h)h.textContent='Tier list by rank';
+  bandsEl.setAttribute('aria-label','Rank');tabsEl.setAttribute('aria-label','View');
+  const f=document.querySelector('footer');
+  if(!f)return;
+  const t=f.firstChild;
+  if(t&&t.nodeType===3)t.textContent='Deadlove · Independent project, not affiliated with Valve · ';
+  f.querySelectorAll('a').forEach(a=>{const m={'index.html':'Home','privacidade.html':'Privacy','termos.html':'Terms'}[a.getAttribute('href')];if(m)a.textContent=m});
+}
 async function getJson(url,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||15000);try{const r=await fetch(url,{signal:c.signal,cache:'no-cache'});if(!r.ok)throw new Error(String(r.status));return await r.json()}finally{clearTimeout(t)}}
 const rowsOf=j=>Array.isArray(j)?j:(j&&(j.data||j.results))||[];
 function clean(rows){return rows.filter(r=>r&&Number.isInteger(r.hero_id)&&Number.isInteger(r.matches)&&Number.isInteger(r.wins)&&r.matches>0&&r.wins<=r.matches).map(r=>({id:r.hero_id,matches:r.matches,wins:r.wins}))}
@@ -62,7 +75,7 @@ function rows(){
 }
 const href=r=>'hero.html?hero='+r.id;
 function chip(r){
-  const a=el('a','tl-chip');a.href=href(r);a.title=r.name+' · '+pc(r.wr)+' · '+nf.format(r.m)+' partidas';
+  const a=el('a','tl-chip');a.href=href(r);a.title=r.name+' · '+pc(r.wr)+' · '+nf.format(r.m)+MATCHES;
   a.append(face(r.id,r.name),el('b','',r.name),el('small','',pc(r.wr)));return a;
 }
 function row(cls,label,list,empty){
@@ -78,11 +91,11 @@ function renderTier(rs,min){
 }
 function renderTop(rs,asc,min){
   const ok=rs.filter(r=>r.m>=min).sort((a,b)=>asc?a.wr-b.wr:b.wr-a.wr).slice(0,TOPN);
-  if(!ok.length){root.append(el('p','tl-msg','Sem dados nesta faixa.'));return}
+  if(!ok.length){root.append(el('p','tl-msg',T('Sem dados nesta faixa.','No data in this rank.')));return}
   const ol=el('ol','tl-top');
   ok.forEach((r,i)=>{
     const li=el('li','tl-top-item'),a=el('a','tl-top-link');a.href=href(r);
-    const who=el('span','tl-who');who.append(el('b','',r.name),el('small','',nf.format(r.m)+' partidas'));
+    const who=el('span','tl-who');who.append(el('b','',r.name),el('small','',nf.format(r.m)+MATCHES));
     const bar=el('span','tl-bar'),f=document.createElement('i');f.style.width=Math.max(2,Math.min(100,(r.wr-40)/20*100))+'%';bar.append(f);
     a.append(el('span','tl-pos',String(i+1)),face(r.id,r.name),who,el('span','tl-wr'+(asc?' low':''),pc(r.wr)),bar);
     li.append(a);ol.append(li);
@@ -92,9 +105,9 @@ function renderTop(rs,asc,min){
 function render(){
   root.replaceChildren();
   const rs=rows();
-  if(!rs||!rs.length){meta.textContent='Sem dados para esta faixa.';return}
-  const min=minFor();
-  meta.textContent='Últimos '+(data.days||DAYS)+' dias · mínimo de '+nf.format(min)+' partidas por herói';
+  if(!rs||!rs.length){meta.textContent=NODATA;return}
+  const min=minFor(),d=data.days||DAYS;
+  meta.textContent=EN?('Last '+d+' days · minimum '+nf.format(min)+' matches per hero'):('Últimos '+d+' dias · mínimo de '+nf.format(min)+' partidas por herói');
   if(tab==='tier')renderTier(rs,min);else renderTop(rs,tab==='bottom',min);
 }
 function iconFor(b){
@@ -117,15 +130,15 @@ function openDd(){
 async function choose(k){
   band=k;paintButton();closeDd(true);
   const my=++token;
-  if(!(data.bands[k]&&data.bands[k].heroes)){root.replaceChildren();meta.textContent='Carregando…'}
+  if(!(data.bands[k]&&data.bands[k].heroes)){root.replaceChildren();meta.textContent=LOADING}
   const ok=await ensureBand(k);
   if(my!==token)return;
-  if(!ok){root.replaceChildren();meta.textContent='Sem dados para esta faixa.';return}
+  if(!ok){root.replaceChildren();meta.textContent=NODATA;return}
   render();
 }
 function buildDropdown(){
   const wrap=el('div','tl-dd');
-  ddBtn=el('button','tl-dd-btn');ddBtn.type='button';ddBtn.setAttribute('aria-haspopup','listbox');ddBtn.setAttribute('aria-expanded','false');ddBtn.setAttribute('aria-label','Elo');
+  ddBtn=el('button','tl-dd-btn');ddBtn.type='button';ddBtn.setAttribute('aria-haspopup','listbox');ddBtn.setAttribute('aria-expanded','false');ddBtn.setAttribute('aria-label',T('Elo','Rank'));
   ddList=el('ul','tl-dd-list');ddList.setAttribute('role','listbox');ddList.hidden=true;
   BANDS.forEach(b=>{
     const li=el('li','tl-dd-opt');li.setAttribute('role','option');li.tabIndex=-1;li.dataset.k=b.k;
@@ -156,10 +169,11 @@ function controls(){
   sync();
 }
 (async()=>{
-  meta.textContent='Carregando…';
+  localize();
+  meta.textContent=LOADING;
   try{
     const r=await Promise.all([loadData(),loadNames()]);data=r[0];
     controls();render();
-  }catch(e){meta.textContent='Não foi possível carregar os dados agora.'}
+  }catch(e){meta.textContent=T('Não foi possível carregar os dados agora.','Could not load the data right now.')}
 })();
 })();
