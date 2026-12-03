@@ -166,5 +166,36 @@
 ],
 "1850460852999375":[
 {"k":"Mid-Boss: Rejuvenator crystal drop time no longer depends on the net worth lead of the team that killed the Mid-Boss","pt":"Mid-Boss: o tempo de queda do cristal do Rejuvenator não depende mais do lucro líquido da equipe que matou o Mid-Boss","m":1},
-{"k":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","pt":"Mid-Boss: tempo de queda do cristal do rejuvenador reduzido de 7,5 a 6,5 segundos","m":1}
+{"k":"Mid-Boss: Rejuvenator crystal drop time reduced from 7.5s to 6.5s","pt":"Mid-Boss: tempo de queda do cristal do rejuvenador reduzido de 7,5 a 6,5 segundos","m":1},
+{"k":"Unstable Rift: The trailing team no longer gains resists","pt":"Instable Rift: a equipe de trailers não mais ganha resistência","m":1}
+],
+"1850460852997301":[
+{"k":"Apollo: Riposte - Reduced horizontal distance of the knockback (airtime unchanged)","pt":"Riposte - Redução da distância horizontal do knockback (tempo de ar inalterado)","m":1},
+{"k":"Baba: Granny Long Legs - Light melee now also does spirit damage (26+0.32 spirit scaling, which is 35% of the value of the heavy melee)","pt":"Granny Long Legs - Melee leve agora também faz dano espiritual (26 + 0,32 escalagem espiritual, que é 35% do valor do melee pesado)","m":1},
+{"k":"Baba: Feed The Birds - Can now melee while casting this","pt":"Feed The Birds - Pode agora melee enquanto lança este","m":1},
+{"k":"Kelvin: Move speed reduced from 6.7m to 6.5m","pt":"Velocidade de movimento reduzida de 6,7m para 6,5m","m":1},
+{"k":"Kelvin: Arctic Beam - DPS now also scales up to max after 2.5s (ramps up from 25% to 100% DPS at 2.5s)","pt":"Arctic Beam - DPS agora também escala até o máximo depois de 2,5s (rampas de 25% a 100% DPS em 2,5s)","m":1},
+{"k":"Kelvin: Arctic Beam - Move Speed slow and Fire Rate slow now start at 25% of their full value on first hit and ramp up to 100% over 2.5s of beam contact (previously they were bugged and starting out much higher than tooltip described, especially before getting the T1)","pt":"Arctic Beam - Move Speed lento e Fire Rate lento agora começam em 25% de seu valor total no primeiro hit e ramp até 100% sobre 2,5s de contato do feixe (anteriormente eles foram bugged e começando muito mais alto do que a dica de ferramenta descrita, especialmente antes de obter o T1)","m":1},
+{"k":"Warden: Stamina cooldown increased from 4.5s to 5.25s","pt":"Cooldown da resistência aumentou de 4,5s para 5,25s","m":1},
+{"k":"Warden: Last Stand - Range reduced from 12m to 11m","pt":"Last Stand - Range reduzido de 12m para 11m","m":1},
+{"k":"Warden: Last Stand - DPS reduced from 70 to 65","pt":"Last Stand - DPS reduzido de 70 para 65","m":1},
+{"k":"Warden: Last Stand - Hero Lifesteal reduced from 90% to 70%","pt":"Last Stand - Hero Lifesteal reduzido de 90% para 70%","m":1},
+{"k":"Warden: Last Stand - T2 now also provides +20% Hero Lifesteal","pt":"Last Stand - T2 agora também fornece +20% Hero Lifesteal","m":1},
+{"k":"Warden: Last Stand - T2 DPS reduced from +50 to +40","pt":"Last Stand - T2 DPS reduzido de +50 para +40","m":1},
+{"k":"Wraith: Card Trick - T3 now also increases card generation rate by 8%","pt":"Card Trick - T3 agora também aumenta a taxa de geração de cartões em 8%","m":1},
+{"k":"Points required to unlock a hero for Ranked reduced from 35 to 30","pt":"Os pontos necessários para desbloquear um herói para Ranked são reduzidos de 35 para 30","m":1},
+{"k":"Base gun damage increased by 4% (except for Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams and Rat King)","pt":"Danos de armas de base aumentaram 4% (exceto para Haze, Holliday, Venator, Vindicta, Warden, Wraith, Vyper, Kelvin, Lady Geist, Abrams e Rat King)","m":1},
+{"k":"Base health increased by 25","pt":"Saúde aumentou em 25","m":1},
+{"k":"Extra respawn time for players richer than the enemy team's average net worth now ramps from 0% to 20% richer (instead of 15% to 30%, reminder that this doesn't kick in until 10m and ramps up fully by 25m)","pt":"O tempo de respawn adicional para jogadores mais ricos do que o valor líquido médio da equipe inimiga agora rampa de 0% a 20% mais rico (em vez de 15% a 30%, lembrando que isso não entra até 10m e rampa completamente por 25m)","m":1},
+{"k":"Objectives nearby bounty split share increased from 25% to 40% (for example a solo player killing a walker gets a bigger share of the bounty now)","pt":"Objetivos perto de compartilhamento de recompensas aumentou de 25% para 40% (por exemplo, um jogador solo matando um caminhante recebe uma parte maior da recompensa agora)","m":1},
+{"k":"Troopers now deal increased damage to objectives after 10m, ramping from +0% at 10m to +25% at 30m (does not apply to the Patron)","pt":"Os soldados agora lidam com danos aumentados aos alvos após 10m, aumentando de +0% a 10m para +25% a 30m (não se aplica ao Patron)","m":1},
+{"k":"Haunts bounty growth per minute increased from 1.08% to 1.5% (~9.5% more souls per haunt when killed at 30 min)","pt":"O crescimento da recompensa por minuto aumentou de 1,08% para 1,5% (~ 9,5% mais almas por assalto quando mortas em 30 min)","m":1},
+{"k":"Medium Haunts bounty increased from 71 to 85","pt":"Bounty do Haunts Médio aumentou de 71 para 85","m":1},
+{"k":"Medium Haunts bounty respawn time reduced from 290s to 280s","pt":"Tempos de recompensa de Haunts médios são reduzidos de 290 para 280","m":1},
+{"k":"Hard Haunts bounty respawn time reduced from 335s to 320s","pt":"Hard Haunts reduz tempo de recuperação de recompensas de 335 para 320","m":1},
+{"k":"Crates: Respawn time reduced from 180s to 165s","pt":"Crates: tempo de resposta reduzido de 180 para 165","m":1},
+{"k":"Haunted Souls secure rate increased by 7%","pt":"Taxa de segurança de Haunted Souls aumentou 7%","m":1},
+{"k":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","pt":"Mid-Boss: O limiar do Roar HP e o temporizador de queda de cristal rejuvenescido agora dependem do valor líquido da equipe, variando de -15% a +15% NW. Quando atrás de 15% o ruído é em 10% e o temporizador em 6s. Quando à frente 15% o ruído é em 60% e o temporizador em 9s. Ainda em 30% e 7,5s quando as equipes são iguais.","m":1},
+{"k":"Note: The different audio tracks authored are 6s, 6.5s, 7s, 7.5s, 8s and 9s. The timer and audio used is based on the closest value to one of those. The timer will always round to one of these values to suit the audio, keeping audio and the time it hits the ground in sync.","pt":"Nota: As diferentes faixas de áudio autorizadas são 6s, 6,5s, 7s, 7,5s, 8s e 9s. O temporizador e o áudio usados são baseados no valor mais próximo de um deles.","m":1},
+{"k":"Mid-Boss: The HUD health bar now has a marker showing the health at which your team will trigger the roar.","pt":"Mid-Boss: A barra de saúde HUD agora tem um marcador mostrando a saúde em que sua equipe irá desencadear o grito.","m":1}
 ]}}
