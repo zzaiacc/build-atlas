@@ -94,3 +94,8 @@ document.addEventListener('pointerdown',e=>{if(nav.classList.contains('is-open')
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')&&!box.classList.contains('open')){set(false);btn.focus()}});
 list.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 })();
+(()=>{
+  if(!document.querySelector('body>header'))return;
+  if(!document.querySelector('link[href*="discord-card.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='css/discord-card.css?v=2';document.head.append(l)}
+  if(!document.querySelector('script[src*="discord-card.js"]')){const s=document.createElement('script');s.src='js/discord-card.js?v=2';s.defer=true;document.head.append(s)}
+})();
