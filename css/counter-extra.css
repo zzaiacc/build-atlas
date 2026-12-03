@@ -1,0 +1,8 @@
+.dr-slot.is-foe{position:relative}
+.dr-i{position:absolute;top:8px;left:8px;z-index:3;width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,14,.75);color:#fff;font:italic 700 16px/1 Georgia,serif;cursor:pointer}
+.dr-i:hover,.dr-i:focus-visible{border-color:#e8c46a;color:#e8c46a;outline:0}
+.dr-tipdlg{max-width:min(92vw,420px);padding:20px;border:1px solid rgba(232,196,106,.45);border-radius:14px;background:#14141a;color:#eee}
+.dr-tipdlg::backdrop{background:rgba(0,0,0,.6)}
+.dr-tipdlg h3{margin:0 0 10px;font-size:1.05rem}
+.dr-tipdlg p{margin:0 0 16px;line-height:1.5}
+.dr-tipclose{padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
