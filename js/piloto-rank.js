@@ -1,4 +1,5 @@
 (()=>{'use strict';
+const EN=!!(window.I18N&&window.I18N.lang==='en'),LOC=EN?'en-US':'pt-BR';
 const COST={1:800,2:1600,3:3200,4:6400};
 const CAT={weapon:'Arma',vitality:'Vitalidade',spirit:'Espírito'};
 const TOP=4;
@@ -6,10 +7,10 @@ const API='https://api.deadlock-api.com/v1/assets/items?language=english';
 const $=id=>document.getElementById(id);
 const status=$('pr-status'),sel=$('pr-band'),meta=$('pr-meta'),list=$('pr-list'),modal=$('pr-modal'),mTitle=$('pr-modal-title'),mList=$('pr-modal-list'),heroEl=$('pr-hero');
 const HERO=(()=>{const r=new URLSearchParams(location.search).get('hero');return r&&/^[0-9]+$/.test(r)?r:'6'})();
-const nf=new Intl.NumberFormat('pt-BR');
-const dec=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf=new Intl.NumberFormat(LOC);
+const dec=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
 const pct=x=>dec(x*100)+'%';
-const pp=x=>dec(x*100)+' p.p.';
+const pp=x=>dec(x*100)+(EN?' pp':' p.p.');
 let data=null,itemsP=null,resumosP=null,idlg=null,ibody=null;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
 function cost(n){
@@ -172,7 +173,7 @@ function render(){
   const b=data.bands[sel.value];
   list.replaceChildren();
   if(!b||b.error||!b.items){meta.textContent='Sem dados para esta faixa.';return}
-  meta.textContent=nf.format(b.heroMatches)+' partidas nesta faixa, desde '+new Date(data.since*1000).toLocaleDateString('pt-BR');
+  meta.textContent=nf.format(b.heroMatches)+' partidas nesta faixa, desde '+new Date(data.since*1000).toLocaleDateString(LOC);
   [1,2,3,4].forEach(t=>{
     const items=sorted(b.items.filter(i=>i.tier===t));
     if(!items.length)return;
