@@ -1,0 +1,22 @@
+(()=>{'use strict';
+const I=window.I18N;
+if(!I||I.lang!=='en')return;
+const page=document.body.dataset.page;
+const main=document.querySelector('main');
+if(!page||!main)return;
+main.style.visibility='hidden';
+const show=()=>{main.style.visibility=''};
+fetch('i18n/legal-en.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{
+  const p=d&&d[page];
+  if(!p)return;
+  const f=main.querySelector('footer');
+  [...main.childNodes].forEach(n=>{if(n!==f)n.remove()});
+  const t=document.createElement('template');
+  t.innerHTML=p.html;
+  main.insertBefore(t.content,f);
+  document.title=p.title;
+  const m=document.querySelector('meta[name="description"]');
+  if(m)m.content=p.desc;
+}).catch(()=>{}).finally(show);
+setTimeout(show,2500);
+})();
