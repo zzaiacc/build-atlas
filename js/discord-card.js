@@ -15,7 +15,8 @@ function menuLink(){
   if(!list)return false;
   if(list.querySelector('.nav-discord'))return true;
   const a=document.createElement('a');a.className='nav-discord';a.href=URL;a.target='_blank';a.rel='noopener noreferrer';
-  a.innerHTML=CHAT+'<span></span>';a.lastChild.textContent=T.foot;
+  a.innerHTML=CHAT;a.setAttribute('aria-label',T.foot);a.title=T.foot;
+  a.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px';
   const lang=list.querySelector('.site-nav-lang');
   if(lang)list.insertBefore(a,lang);else list.append(a);
   return true;
