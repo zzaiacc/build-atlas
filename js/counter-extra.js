@@ -4,10 +4,11 @@ const TXT=EN?{tip:'Tip against ',close:'Close'}:{tip:'Dica contra ',close:'Fecha
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const NONE=/^Nenhum counter de item validado[^.]*\.\s*/;
 const of=window.fetch.bind(window);
-let P=null,PE=null,GM=null;
+let P=null,PE=null,PW=null,GM=null;
 const loadJson=u=>of(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const loadExtra=()=>P||(P=loadJson('data/counter-extra.json'));
 const loadEn=()=>EN?(PE||(PE=loadJson('data/counter-en.json'))):Promise.resolve(null);
+const loadWhy=()=>PW||(PW=loadJson('data/counter-why.json'));
 function merge(g,x){
   const keys=Object.keys(g.heroes);
   Object.keys(x.heroes).forEach(k=>{
@@ -40,15 +41,27 @@ function localize(g,en){
     if(tip)e.tip=tip;
   });
 }
+function applyWhy(g,w){
+  const m=w&&w[EN?'en':'pt'];
+  if(!m)return;
+  const keys=Object.keys(m);
+  Object.keys(g.heroes).forEach(k=>{
+    const hk=keys.find(q=>norm(q)===norm(k));
+    if(!hk)return;
+    const t=m[hk];
+    (g.heroes[k].i||[]).forEach(r=>{if(r[3]&&t[r[1]])r[2]=t[r[1]]});
+  });
+}
 window.fetch=function(input,init){
   const u=typeof input==='string'?input:((input&&input.url)||'');
   if(!/data\/counter-guide\.json/.test(u))return of(input,init);
-  return Promise.all([of(input,init),loadExtra(),loadEn()]).then(async([r,x,en])=>{
+  return Promise.all([of(input,init),loadExtra(),loadEn(),loadWhy()]).then(async([r,x,en,w])=>{
     if(!r.ok)return r;
     try{
       let g=await r.clone().json();
       if(x&&x.heroes)g=merge(g,x);
       if(en&&en.heroes)localize(g,en);
+      applyWhy(g,w);
       GM=g;
       return new Response(JSON.stringify(g),{status:200,headers:{'Content-Type':'application/json'}});
     }catch(e){return r}
