@@ -1,0 +1,37 @@
+name: Discord - postar regras
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel_id:
+        description: "ID do canal #rules (so numeros)"
+        type: string
+        required: true
+      dry_run:
+        description: "Modo teste (nao posta nada)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-postar-regras
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Postar regras
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          CHANNEL_ID: ${{ inputs.channel_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python scripts/post_discord_rules.py
