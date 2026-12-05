@@ -5,3 +5,5 @@ body .dr-why-row{grid-template-columns:34px minmax(0,1fr);align-items:center}
 body .dr-why-row .dr-mini{width:34px;height:34px;margin-left:0}
 body .dr-mini img,body .dr-st-face img,body .dr-mini.is-hurt img,body .dr-st-face.is-hurt img{box-sizing:border-box;padding:1px;object-fit:contain;object-position:50% 50%;transform:none}
 body .dr-st{border-radius:14px}
+body .dr-me .dr-builds{display:flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:168px;margin-top:10px;padding:10px 13px;text-align:center;text-decoration:none;line-height:1.25}
+@media(max-width:760px){body .dr-me .dr-builds{max-width:132px}}

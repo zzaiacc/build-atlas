@@ -12,7 +12,8 @@ fit:'Fits your hero',other:'Other options',all:'Recommended items',
 use:p=>'Your hero buys it in '+p+' of matches',rare:'Your hero rarely buys it',
 noItems:'No validated item counter against this team.',noGuide:'No validated item counter for: ',
 since:d=>'Hero usage: matches since '+d+'.',fail:'Could not load the data right now.',loading:'Loading…',souls:'souls',
-counters:(n,t)=>'Counters '+n+' of '+t+' enemies'
+counters:(n,t)=>'Counters '+n+' of '+t+' enemies',
+builds:n=>n+' builds',unpickTip:'Click to remove this hero'
 }:{
 title:'Counter draft',sub:'Escolha seu herói e o time inimigo. Veja quais itens respondem a eles.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
@@ -22,7 +23,8 @@ fit:'Combinam com seu herói',other:'Outras opções',all:'Itens recomendados',
 use:p=>'Seu herói compra em '+p+' das partidas',rare:'Seu herói raramente compra',
 noItems:'Nenhum item validado contra este time.',noGuide:'Sem counter de item validado: ',
 since:d=>'Uso do herói: partidas desde '+d+'.',fail:'Não foi possível carregar os dados agora.',loading:'Carregando…',souls:'almas',
-counters:(n,t)=>'Responde a '+n+' de '+t+' inimigos'
+counters:(n,t)=>'Responde a '+n+' de '+t+' inimigos',
+builds:n=>'Ver builds de '+n,unpickTip:'Clique para remover este herói'
 };
 const LOC=EN?'en-US':'pt-BR';
 const nf=new Intl.NumberFormat(LOC);
@@ -201,6 +203,11 @@ function renderBoard(){
   const me=el('section','dr-me'),mh=el('div','dr-lab');
   mh.append(el('span','',T.me));me.append(mh);
   const mr=el('div','dr-row');mr.append(slot('me',0));me.append(mr);
+  if(state.me&&byId.has(state.me)){
+    const a=el('a','dr-btn dr-builds',T.builds(byId.get(state.me).name));
+    a.href='hero.html?hero='+state.me+'#aba=builds';
+    me.append(a);
+  }
   const fo=el('section','dr-foes'),fh=el('div','dr-lab');
   fh.append(el('span','',T.foes));
   if(state.me||state.foes.some(Boolean)){
@@ -269,6 +276,12 @@ function renderResults(){
 }
 function render(){renderBoard();renderResults()}
 function used(){return new Set([state.me].concat(state.foes).filter(Boolean))}
+function unpick(){
+  const t=target;
+  if(!t)return;
+  if(t.kind==='me')state.me=null;else state.foes[t.i]=null;
+  writeUrl();render();paintTitle();paintStrip();fillGrid();
+}
 function fillGrid(){
   const q=norm(search.value),u=used(),cur=target.kind==='me'?state.me:state.foes[target.i];
   grid.replaceChildren();let n=0;
@@ -276,10 +289,10 @@ function fillGrid(){
     if(q&&!norm(h.name).includes(q))return;
     const li=el('li'),b=el('button','dr-tile');b.type='button';
     b.disabled=u.has(h.id)&&h.id!==cur;
-    if(h.id===cur)b.classList.add('is-cur');
+    if(h.id===cur){b.classList.add('is-cur');b.title=T.unpickTip}
     const p=pal[String(h.id)];if(p&&p.hp)b.style.setProperty('--hc',p.hp);
     b.append(faceFill(h.id,h.name,'dr-face dr-face-fill',target.kind==='foe'),el('span','dr-tile-name',h.name));
-    b.onclick=()=>choose(h.id);
+    b.onclick=()=>{if(h.id===cur)unpick();else choose(h.id)};
     li.append(b);grid.append(li);n++;
   });
   emptyMsg.hidden=n>0;
