@@ -1,0 +1,18 @@
+{
+  "title": "⚔️ Regras do Deadlove",
+  "url": "https://deadlove.app",
+  "description": "Aqui o único alvo é o **Patron**. Jogue limpo, ajude o time e respeite quem divide a lane com você.",
+  "color": 15249482,
+  "fields": [
+    {"name": "🤝  Respeito", "value": "Sem ofensas, assédio, discriminação ou provocação. Aqui todo mundo joga no mesmo time."},
+    {"name": "📢  Sem spam", "value": "Nada de propaganda ou convites sem avisar a moderação."},
+    {"name": "🌙  Conteúdo adequado", "value": "Nada de conteúdo adulto, ilegal ou perigoso."},
+    {"name": "🎯  Jogo limpo", "value": "Não divulgue cheats, exploits ou bugs abusivos."},
+    {"name": "🧭  Canal certo", "value": "Cada lane tem seu papel: use cada canal para o que ele serve."},
+    {"name": "🐞  Bugs e sugestões", "value": "Diga a página, o aparelho e o que aconteceu."},
+    {"name": "🔒  Privacidade", "value": "Não compartilhe dados pessoais seus nem de outras pessoas."},
+    {"name": "💜  Projeto de fã", "value": "O Deadlove é um projeto de fã e não é afiliado à Valve."},
+    {"name": "⚖️  Moderação", "value": "A moderação pode apagar mensagens e punir quem descumprir as regras."}
+  ],
+  "footer": {"text": "Deadlove · deadlove.app"}
+}

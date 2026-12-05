@@ -7,8 +7,13 @@ on:
         description: "ID do canal #rules (so numeros)"
         type: string
         required: true
+      message_id:
+        description: "ID da mensagem de regras a EDITAR (deixe vazio para postar uma nova)"
+        type: string
+        required: false
+        default: ""
       dry_run:
-        description: "Modo teste (nao posta nada)"
+        description: "Modo teste (nao envia nada)"
         type: boolean
         default: true
 
@@ -33,5 +38,6 @@ jobs:
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           CHANNEL_ID: ${{ inputs.channel_id }}
+          MESSAGE_ID: ${{ inputs.message_id }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: python scripts/post_discord_rules.py
