@@ -1,13 +1,14 @@
 .dl-diff{display:flex;align-items:center;gap:10px;color:var(--ha,#e8c589);font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.dl-tags+.dl-diff{margin-top:14px}
 .dl-flames{display:inline-flex;gap:4px}
-.dl-heart{width:24px;height:22px;display:block;overflow:visible}
-.dl-heart .hb{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.5;stroke-linejoin:round}
-.dl-heart .he{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.3}
-.dl-heart .hp{fill:#fff;fill-opacity:.55}
+.dl-dlvl{color:#fff;letter-spacing:.08em}
+.dl-heart{width:26px;height:26px;display:block;overflow:visible}
+.dl-heart .sa{fill:none;stroke:#fff;stroke-opacity:.38;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dl-heart .sb{fill:#fff;fill-opacity:.32;fill-rule:evenodd}
+.dl-heart .se{fill:#120a24}
 .dl-heart.on{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ha,#e8c589) 80%,transparent))}
-.dl-heart.on .hb{fill:var(--ha,#e8c589);stroke:var(--ha,#e8c589);stroke-opacity:1}
-.dl-heart.on .he{fill:#120a24;stroke:none}
-.dl-heart.on .hp{fill:var(--ha,#e8c589);fill-opacity:1}
+.dl-heart.on .sa{stroke:var(--ha,#e8c589);stroke-opacity:1}
+.dl-heart.on .sb{fill:var(--ha,#e8c589);fill-opacity:1}
 .dl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .dl-tags li{position:relative;overflow:hidden;border:1px solid var(--ha,#85724e);color:var(--ha,#e8c589);background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px;font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:13px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px #000;cursor:default;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;animation:dl-tag-in .5s ease-out both}
 .dl-tags li:nth-child(2){animation-delay:.08s}
@@ -26,8 +27,4 @@
 @keyframes dl-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
 @keyframes dl-pulse-max{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
 .dl-heart.on{animation:dl-glow 3s ease-in-out infinite,dl-pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.dl-flames .dl-heart.on:nth-child(2){animation-delay:.3s}
-.dl-flames .dl-heart.on:nth-child(3){animation-delay:.6s}
-.dl-flames .dl-heart.on:nth-child(4){animation-delay:.9s}
-.dl-flames .dl-heart.on:nth-child(5){animation:dl-glow-hot 3s ease-in-out infinite 1.2s,dl-pulse-max 3s ease-in-out infinite 1.2s}
-@media(prefers-reduced-motion:reduce){.dl-heart.on,.dl-flames .dl-heart.on:nth-child(n){animation:none}.dl-tags li{animation:none}.dl-tags li:hover::after{animation:none}.dl-tags li:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.dl-heart.on{animation:none}.dl-tags li{animation:none}.dl-tags li:hover::after{animation:none}.dl-tags li:hover{transform:none}}

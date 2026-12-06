@@ -16,9 +16,10 @@ const FLAGS={
 };
 const flag=code=>'<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">'+(FLAGS[code]||'<rect width="24" height="16" rx="2" fill="#4b3787"/>')+'</svg>';
 const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const LINKS=[['index.html','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
+const LINKS=[['index.html#heroes','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
+const st=document.createElement('style');st.textContent='#heroes{scroll-margin-top:16px}';document.head.append(st);
 const nav=document.createElement('nav');
 nav.className='site-nav';
 nav.setAttribute('aria-label','Menu');
@@ -32,11 +33,12 @@ const list=document.createElement('div');
 list.className='site-nav-list';
 list.id='site-nav-list';
 for(const [href,pt,en] of LINKS){
+  const path=href.split('#')[0];
   const a=document.createElement('a');
   a.href=href;
-  a.innerHTML='<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[href]+'</svg><span></span>';
+  a.innerHTML='<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[path]+'</svg><span></span>';
   a.lastChild.textContent=EN?en:pt;
-  if(here===seg(href))a.setAttribute('aria-current','page');
+  if(here===seg(path))a.setAttribute('aria-current','page');
   list.append(a);
 }
 const langs=()=>I&&typeof I.languages==='function'?Object.entries(I.languages()):[['pt-BR',{name:'Português (Brasil)'}],['en',{name:'English'}]];

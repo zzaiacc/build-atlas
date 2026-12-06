@@ -8,7 +8,7 @@ const raw=new URLSearchParams(location.search).get('hero');
 const current=raw&&/^[0-9]+$/.test(raw)?Number(raw):null;
 const key=x=>String(x).normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'');
 const style=document.createElement('style');
-style.textContent='.hero-navigation{display:none!important}.hero-switcher{display:flex;align-items:center;gap:10px}.hero-switcher>details{flex:1 1 auto;min-width:0}.hero-step{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,8,18,.6);color:#fff;text-decoration:none}.hero-step:hover,.hero-step:focus-visible{border-color:#e4cd94;color:#e4cd94;outline:0}.hero-step svg{width:20px;height:20px}';
+style.textContent='.hero-navigation{display:none!important}.dl-text .hero-switcher{max-width:none;width:auto;margin:0 0 18px;padding:0}.dl-banner{z-index:5}.hero-step{position:absolute;top:50%;z-index:6;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s}.hero-step--prev{left:clamp(8px,2vw,28px)}.hero-step--next{right:clamp(8px,2vw,28px)}.hero-step:hover,.hero-step:focus-visible{border-color:#e4cd94;color:#e4cd94;background:rgba(10,8,18,.8);outline:0}.hero-step svg{width:22px;height:22px}@media(max-width:700px){.dl-banner{overflow:visible}.hero-step{width:40px;height:40px;margin-top:-20px}}';
 document.head.append(style);
 document.querySelector('.hero-navigation')?.remove();
 const icons=new Map();
@@ -68,22 +68,31 @@ d.addEventListener('keydown',e=>{
   if(next!==search)next.scrollIntoView({block:'nearest'});
 });
 document.addEventListener('pointerdown',e=>{if(d.open&&!d.contains(e.target))d.open=false});
+const arrows=[];
+const at=heroes.findIndex(h=>h.id===current);
+if(at>=0&&heroes.length>1){
+  const mk=(h,dir)=>{
+    const a=document.createElement('a');a.className='hero-step hero-step--'+dir;a.href=route(h.id);
+    const txt=(dir==='prev'?'Herói anterior: ':'Próximo herói: ')+h.name;
+    a.setAttribute('aria-label',txt);a.title=txt;
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(dir==='prev'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
+    return a;
+  };
+  arrows.push(mk(heroes[(at-1+heroes.length)%heroes.length],'prev'),mk(heroes[(at+1)%heroes.length],'next'));
+}
 const place=()=>{
   const b=document.querySelector('.dl-banner');
+  const t=b&&b.querySelector('.dl-text');
+  if(t){
+    if(t.firstElementChild!==nav)t.prepend(nav);
+    arrows.forEach(a=>{if(a.parentElement!==b)b.append(a)});
+    return;
+  }
   const m=document.querySelector('main');
-  if(b){if(b.nextElementSibling!==nav){b.after(nav);window.dispatchEvent(new Event('resize'))}}
-  else if(m){if(m.previousElementSibling!==nav)m.before(nav)}
+  if(m){if(m.previousElementSibling!==nav)m.before(nav)}
   else document.querySelector('header')?.after(nav);
 };
 nav.append(d);place();paint();draw();
-const at=heroes.findIndex(h=>h.id===current);
-if(at>=0&&heroes.length>1){
-  const nx=heroes[(at+1)%heroes.length];
-  const step=document.createElement('a');step.className='hero-step';step.href=route(nx.id);
-  step.setAttribute('aria-label','Próximo herói: '+nx.name);step.title='Próximo: '+nx.name;
-  step.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-  nav.append(step);
-}
 if(!document.querySelector('.dl-banner')){
   const mo=new MutationObserver(()=>{if(document.querySelector('.dl-banner')){place();mo.disconnect()}});
   mo.observe(document.body,{childList:true});

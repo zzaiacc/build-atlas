@@ -10,7 +10,7 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
 const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=5';document.head.append(css);
-const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=3';document.head.append(css2);
+const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=5';document.head.append(css2);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
 sec.dataset.art='1';
@@ -34,15 +34,16 @@ let sraf=0;addEventListener('scroll',()=>{if(sraf)return;sraf=requestAnimationFr
 function loadArt(sec,urls){urls=urls.map(secure).filter(Boolean);(function next(i){if(i>=urls.length||sec.dataset.art)return;const img=new Image();img.decoding='async';if(urls[i].startsWith('https://'))img.referrerPolicy='no-referrer';img.onload=()=>{if(sec.dataset.art)return;build(sec,img,urls[i],urls[i].startsWith('assets/')&&isCutout(img))};img.onerror=()=>next(i+1);img.src=urls[i]})(0)}
 function setName(h1,name){const lang=(window.I18N&&window.I18N.lang)||'pt-BR';const tries=['assets/typography/'+heroId+'-'+lang+'.svg','assets/typography/'+heroId+'-'+lang+'.png','assets/typography/'+heroId+'.svg','assets/typography/'+heroId+'.png'];(function next(i){if(i>=tries.length)return;const im=new Image();im.className='dl-name-img';im.alt=name;im.decoding='async';im.onload=()=>{h1.textContent='';h1.classList.add('has-typo');h1.append(im)};im.onerror=()=>next(i+1);im.src=tries[i]})(0)}
 async function apiArt(){try{const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:controller.signal});clearTimeout(timer);const list=await r.json();const im=(Array.isArray(list)?list.find(x=>x.id===heroId):null)?.images||{};let bg=im.background_image_webp||im.background_image||'';const small=im.icon_image_small_webp||im.icon_image_small||'';if(!bg&&small.includes('_sm.')){const i=small.lastIndexOf('/');const base=small.slice(i+1).split('_sm.')[0];bg=small.slice(0,i)+'/backgrounds/'+base+'_bg.webp'}return bg}catch(error){return''}}
-const HEART='<svg class="dl-heart{ON}" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path class="hb" d="M12 20.5C12 20.5 2.2 14.4 2.2 8.3C2.2 5 4.6 2.6 7.5 2.6C9.5 2.6 11.2 3.7 12 5.4C12.8 3.7 14.5 2.6 16.5 2.6C19.4 2.6 21.8 5 21.8 8.3C21.8 14.4 12 20.5 12 20.5Z"/><path class="he" d="M7 10.6C9 8 15 8 17 10.6C15 13.2 9 13.2 7 10.6Z"/><circle class="hp" cx="12" cy="10.6" r="1.7"/></svg>';
+const SKULL='<svg class="dl-heart{ON}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="sa" d="M9.2 8.4 7.4 5.6 4.6 4.4M7.4 5.6 7 2.6M14.8 8.4 16.6 5.6 19.4 4.4M16.6 5.6 17 2.6"/><path class="sb" d="M12 8C8.2 8 6 10.6 6 13.6c0 2 .9 3.3 2 4.1V20h2v-1.4h1V20h2v-1.4h1V20h2v-2.3c1.1-.8 2-2.1 2-4.1C18 10.6 15.8 8 12 8zM12 15.4l-.9 1.5h1.8z"/><circle class="se" cx="9.6" cy="13.4" r="1.5"/><circle class="se" cx="14.4" cy="13.4" r="1.5"/></svg>';
 const MAXD=5;
+const D_PT=['Muito fácil','Fácil','Média','Difícil','Muito difícil'],D_EN=['Very easy','Easy','Medium','Hard','Very hard'];
 function traitsHtml(t,d){
 const en=!!(window.I18N&&window.I18N.lang==='en');
 const c=Number.isInteger(d)&&d>=1&&d<=MAXD?d:0;
 const src=t?(en&&Array.isArray(t.e)?t.e:t.t):null;
 const tags=Array.isArray(src)?src.filter(x=>typeof x==='string'&&x):[];
 let top='',bottom='';
-if(c){const label=en?'Difficulty':'Dificuldade';let f='';for(let i=1;i<=MAXD;i++)f+=HEART.replace('{ON}',i<=c?' on':'');top='<div class="dl-diff" role="img" aria-label="'+label+' '+c+(en?' of ':' de ')+MAXD+'"><span>'+label+'</span><span class="dl-flames">'+f+'</span></div>'}
+if(c){const label=en?'Difficulty':'Dificuldade';const lv=(en?D_EN:D_PT)[c-1];top='<div class="dl-diff" role="img" aria-label="'+label+': '+lv+' ('+c+(en?' of ':' de ')+MAXD+')"><span>'+label+'</span><span class="dl-flames">'+SKULL.replace('{ON}',' on')+'</span><span class="dl-dlvl">'+lv+'</span></div>'}
 if(tags.length)bottom='<ul class="dl-tags">'+tags.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>';
 return {top,bottom}}
 async function run(){
@@ -54,7 +55,7 @@ try{const r=await fetch('data/hero-difficulty.json',{cache:'no-cache'});if(r.ok)
 const main=document.querySelector('main');if(!main)return;
 const tr=traitsHtml(traits,diff);
 const sec=document.createElement('section');sec.className='dl-banner';sec.setAttribute('aria-labelledby','hero-banner-title');
-sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text">'+tr.top+'<h1 id="hero-banner-title">'+E(name)+'</h1>'+tr.bottom+'</div></div>';
+sec.innerHTML='<div class="dl-banner__inner"><div class="dl-text"><h1 id="hero-banner-title">'+E(name)+'</h1>'+tr.bottom+tr.top+'</div></div>';
 main.before(sec);
 const hdr=document.querySelector('body>header');
 const fit=()=>{if(!hdr)return;const cur=parseFloat(sec.style.getPropertyValue('--pull'))||0;const next=Math.max(0,Math.round(sec.getBoundingClientRect().top-hdr.getBoundingClientRect().bottom+cur));if(next!==cur)sec.style.setProperty('--pull',next+'px')};
