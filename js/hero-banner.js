@@ -52,9 +52,9 @@ function favGet(){try{const a=JSON.parse(localStorage.getItem(FKEY)||'[]');retur
 function favPut(a){try{localStorage.setItem(FKEY,JSON.stringify(a))}catch(error){}}
 function wireFav(btn){
 const en=!!(window.I18N&&window.I18N.lang==='en');
-const T=en?{add:'Favorite',on:'Favorited',full:'Max 3 favorites'}:{add:'Favoritar',on:'Favoritado',full:'Máximo de 3 favoritos'};
-const paint=()=>{const on=favGet().includes(heroId);btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.innerHTML=STAR+'<span>'+(on?T.on:T.add)+'</span>'};
-btn.addEventListener('click',()=>{const a=favGet();if(a.includes(heroId)){favPut(a.filter(x=>x!==heroId));paint();return}if(a.length>=FMAX){btn.querySelector('span').textContent=T.full;setTimeout(paint,2200);return}favPut([...a,heroId]);paint()});
+const T=en?{add:'Add to favorites',on:'Remove from favorites',full:'Max 3 favorites'}:{add:'Favoritar',on:'Remover dos favoritos',full:'Máximo de 3 favoritos'};
+const paint=()=>{const on=favGet().includes(heroId);const l=on?T.on:T.add;btn.classList.remove('full');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',l);btn.title=l;btn.innerHTML=STAR};
+btn.addEventListener('click',()=>{const a=favGet();if(a.includes(heroId)){favPut(a.filter(x=>x!==heroId));paint();return}if(a.length>=FMAX){btn.classList.add('full');btn.title=T.full;btn.setAttribute('aria-label',T.full);setTimeout(paint,1800);return}favPut([...a,heroId]);paint()});
 paint()}
 async function run(){
 let name=null,traits=null,diff=null;
@@ -72,7 +72,7 @@ const hdr=document.querySelector('body>header');
 const fit=()=>{if(!hdr)return;const cur=parseFloat(sec.style.getPropertyValue('--pull'))||0;const next=Math.max(0,Math.round(sec.getBoundingClientRect().top-hdr.getBoundingClientRect().bottom+cur));if(next!==cur)sec.style.setProperty('--pull',next+'px')};
 fit();requestAnimationFrame(fit);addEventListener('resize',fit);addEventListener('load',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);
-const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}';document.head.append(style);
+const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}.dl-favrow .dl-fav{width:42px;height:42px;padding:0;gap:0;justify-content:center}.dl-favrow .dl-fav svg{width:20px;height:20px}.dl-favrow .dl-fav.full{border-color:#ff6b6b;color:#ff6b6b}';document.head.append(style);
 setName(sec.querySelector('h1'),name);
 loadArt(sec,LOCAL.concat(CDN[heroId]?[CDN[heroId]]:[]));
 setTimeout(async()=>{if(sec.dataset.art)return;const bg=await apiArt();if(bg)loadArt(sec,[bg])},2500);
