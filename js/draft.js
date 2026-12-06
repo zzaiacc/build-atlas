@@ -206,6 +206,7 @@ function renderBoard(){
   if(state.me&&byId.has(state.me)){
     const a=el('a','dr-btn dr-builds',T.builds(byId.get(state.me).name));
     a.href='hero.html?hero='+state.me+'#aba=builds';
+    const pc=pal[String(state.me)];if(pc&&pc.hp)a.style.setProperty('--hc',pc.hp);
     me.append(a);
   }
   const fo=el('section','dr-foes'),fh=el('div','dr-lab');
