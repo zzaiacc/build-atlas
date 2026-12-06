@@ -13,7 +13,7 @@ use:p=>'Your hero buys it in '+p+' of matches',rare:'Your hero rarely buys it',
 noItems:'No validated item counter against this team.',noGuide:'No validated item counter for: ',
 since:d=>'Hero usage: matches since '+d+'.',fail:'Could not load the data right now.',loading:'Loading…',souls:'souls',
 counters:(n,t)=>'Counters '+n+' of '+t+' enemies',
-builds:n=>n+' builds',unpickTip:'Click to remove this hero'
+builds:n=>'Builds',unpickTip:'Click to remove this hero'
 }:{
 title:'Counter draft',sub:'Escolha seu herói e o time inimigo. Veja quais itens respondem a eles.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
@@ -24,10 +24,12 @@ use:p=>'Seu herói compra em '+p+' das partidas',rare:'Seu herói raramente comp
 noItems:'Nenhum item validado contra este time.',noGuide:'Sem counter de item validado: ',
 since:d=>'Uso do herói: partidas desde '+d+'.',fail:'Não foi possível carregar os dados agora.',loading:'Carregando…',souls:'almas',
 counters:(n,t)=>'Responde a '+n+' de '+t+' inimigos',
-builds:n=>'Ver builds de '+n,unpickTip:'Clique para remover este herói'
+builds:n=>'Builds',unpickTip:'Clique para remover este herói'
 };
 const LOC=EN?'en-US':'pt-BR';
 const nf=new Intl.NumberFormat(LOC);
+const FKEY='deadlove-favoritos';
+function favIds(){try{const a=JSON.parse(localStorage.getItem(FKEY)||'[]');return Array.isArray(a)?a.filter(Number.isInteger).slice(0,3):[]}catch(e){return[]}}
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
@@ -306,6 +308,8 @@ function fillGrid(){
   grid.replaceChildren();let n=0;
   let list=heroes.filter(h=>!q||norm(h.name).includes(q));
   if(q&&!list.length)list=fuzzy(q);
+  const fv=favIds();
+  if(fv.length)list=list.slice().sort((a,b)=>{const x=fv.indexOf(a.id),y=fv.indexOf(b.id);return (x<0?99:x)-(y<0?99:y)});
   list.forEach(h=>{
     const li=el('li'),b=el('button','dr-tile');b.type='button';
     b.disabled=u.has(h.id)&&h.id!==cur;
