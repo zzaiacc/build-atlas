@@ -8,7 +8,7 @@ const raw=new URLSearchParams(location.search).get('hero');
 const current=raw&&/^[0-9]+$/.test(raw)?Number(raw):null;
 const key=x=>String(x).normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'');
 const style=document.createElement('style');
-style.textContent='.hero-navigation{display:none!important}.dl-text .hero-switcher{max-width:none;width:auto;margin:0 0 18px;padding:0}.dl-banner{z-index:5}.hero-step{position:absolute;top:50%;z-index:6;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s}.hero-step--prev{left:clamp(8px,2vw,28px)}.hero-step--next{right:clamp(8px,2vw,28px)}.hero-step:hover,.hero-step:focus-visible{border-color:#e4cd94;color:#e4cd94;background:rgba(10,8,18,.8);outline:0}.hero-step svg{width:22px;height:22px}@media(max-width:700px){body .dl-banner{overflow:visible;min-height:460px}body .dl-banner .dl-banner__inner{padding-top:calc(100px + var(--pull,0px))}.dl-text .hero-switcher{position:absolute;top:calc(40px + var(--pull,0px));left:62px;right:62px;margin:0}.hero-step{top:calc(40px + var(--pull,0px));margin-top:0;width:44px;height:44px}.hero-step--prev{left:14px}.hero-step--next{right:14px}}';
+style.textContent='.hero-navigation{display:none!important}.dl-text .hero-switcher{max-width:none;width:auto;margin:0 0 18px;padding:0}.dl-banner{z-index:5}.hero-step{position:absolute;top:50%;z-index:6;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(10,8,18,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;transition:border-color .2s,color .2s,background-color .2s}.hero-step--prev{left:clamp(8px,2vw,28px)}.hero-step--next{right:clamp(8px,2vw,28px)}.hero-step:hover,.hero-step:focus-visible{border-color:#e4cd94;color:#e4cd94;background:rgba(10,8,18,.8);outline:0}.hero-step svg{width:22px;height:22px}@media(max-width:700px){.hero-switcher.is-below{display:flex;align-items:center;gap:8px;max-width:none;margin:0 0 18px;padding:0 14px;box-sizing:border-box}.hero-switcher.is-below>details{flex:1 1 auto;min-width:0}.hero-switcher.is-below .hero-step{position:static;margin:0;width:44px;height:44px;flex:none}}';
 document.head.append(style);
 document.querySelector('.hero-navigation')?.remove();
 const icons=new Map();
@@ -80,19 +80,31 @@ if(at>=0&&heroes.length>1){
   };
   arrows.push(mk(heroes[(at-1+heroes.length)%heroes.length],'prev'),mk(heroes[(at+1)%heroes.length],'next'));
 }
+const mq=window.matchMedia('(max-width:700px)');
 const place=()=>{
   const b=document.querySelector('.dl-banner');
   const t=b&&b.querySelector('.dl-text');
-  if(t){
-    if(t.firstElementChild!==nav)t.prepend(nav);
-    arrows.forEach(a=>{if(a.parentElement!==b)b.append(a)});
+  if(!t){
+    const m=document.querySelector('main');
+    if(m){if(m.previousElementSibling!==nav)m.before(nav)}
+    else document.querySelector('header')?.after(nav);
     return;
   }
-  const m=document.querySelector('main');
-  if(m){if(m.previousElementSibling!==nav)m.before(nav)}
-  else document.querySelector('header')?.after(nav);
+  if(mq.matches){
+    nav.classList.add('is-below');
+    if(b.nextElementSibling!==nav)b.after(nav);
+    if(arrows.length){
+      if(nav.firstElementChild!==arrows[0])nav.prepend(arrows[0]);
+      if(nav.lastElementChild!==arrows[1])nav.append(arrows[1]);
+    }
+  }else{
+    nav.classList.remove('is-below');
+    if(t.firstElementChild!==nav)t.prepend(nav);
+    arrows.forEach(a=>{if(a.parentElement!==b)b.append(a)});
+  }
 };
 nav.append(d);place();paint();draw();
+if(mq.addEventListener)mq.addEventListener('change',place);
 if(!document.querySelector('.dl-banner')){
   const mo=new MutationObserver(()=>{if(document.querySelector('.dl-banner')){place();mo.disconnect()}});
   mo.observe(document.body,{childList:true});
