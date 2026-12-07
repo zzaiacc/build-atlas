@@ -10,7 +10,7 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secure=u=>typeof u==='string'&&(u.startsWith('https://')||u.startsWith('assets/'))?u:'';
 const css=document.createElement('link');css.rel='stylesheet';css.href='css/hero-banner.css?v=5';document.head.append(css);
-const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=6';document.head.append(css2);
+const css2=document.createElement('link');css2.rel='stylesheet';css2.href='css/hero-traits.css?v=7';document.head.append(css2);
 function isCutout(img){try{const n=48,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,n,n);const d=x.getImageData(0,0,n,n).data;const a=(i,j)=>d[(j*n+i)*4+3];const corners=[a(1,1),a(n-2,1),a(1,n-2),a(n-2,n-2),a(n>>1,1),a(1,n>>1)];return corners.filter(v=>v<24).length>=4}catch(error){return false}}
 function build(sec,img,url,cut){
 sec.dataset.art='1';
@@ -44,9 +44,10 @@ const src=t?(en&&Array.isArray(t.e)?t.e:t.t):null;
 const tags=Array.isArray(src)?src.filter(x=>typeof x==='string'&&x):[];
 let top='',bottom='';
 if(c){const label=en?'Difficulty':'Dificuldade';let f='';for(let i=1;i<=MAXD;i++)f+=SKULL.replace('{ON}',i<=c?' on':'');top='<div class="dl-diff" role="img" aria-label="'+label+' '+c+(en?' of ':' de ')+MAXD+'"><span>'+label+'</span><span class="dl-flames">'+f+'</span></div>'}
-if(tags.length)bottom='<ul class="dl-tags">'+tags.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>';
-const fav='<div class="dl-favrow"><button type="button" class="dl-fav" aria-pressed="false"></button></div>';
-return {top,bottom,fav}}
+const ul=tags.length?'<ul class="dl-tags">'+tags.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'';
+const fav='<span class="dl-favrow"><button type="button" class="dl-fav" aria-pressed="false"></button></span>';
+bottom='<div class="dl-tagrow">'+ul+fav+'</div>';
+return {top,bottom,fav:''}}
 const FKEY='deadlove-favoritos',FMAX=3;
 function favGet(){try{const a=JSON.parse(localStorage.getItem(FKEY)||'[]');return Array.isArray(a)?a.filter(Number.isInteger).slice(0,FMAX):[]}catch(error){return[]}}
 function favPut(a){try{localStorage.setItem(FKEY,JSON.stringify(a))}catch(error){}}
@@ -72,7 +73,7 @@ const hdr=document.querySelector('body>header');
 const fit=()=>{if(!hdr)return;const cur=parseFloat(sec.style.getPropertyValue('--pull'))||0;const next=Math.max(0,Math.round(sec.getBoundingClientRect().top-hdr.getBoundingClientRect().bottom+cur));if(next!==cur)sec.style.setProperty('--pull',next+'px')};
 fit();requestAnimationFrame(fit);addEventListener('resize',fit);addEventListener('load',fit);
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.body);
-const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}.dl-favrow .dl-fav{width:42px;height:42px;padding:0;gap:0;justify-content:center}.dl-favrow .dl-fav svg{width:20px;height:20px}.dl-favrow .dl-fav.full{border-color:#ff6b6b;color:#ff6b6b}';document.head.append(style);
+const style=document.createElement('style');style.textContent='.portal-intro{display:none!important}.dl-favrow .dl-fav{width:40px;height:40px;padding:0;gap:0;justify-content:center}.dl-favrow .dl-fav svg{width:20px;height:20px}.dl-favrow .dl-fav.full{border-color:#ff6b6b;color:#ff6b6b}';document.head.append(style);
 setName(sec.querySelector('h1'),name);
 loadArt(sec,LOCAL.concat(CDN[heroId]?[CDN[heroId]]:[]));
 setTimeout(async()=>{if(sec.dataset.art)return;const bg=await apiArt();if(bg)loadArt(sec,[bg])},2500);

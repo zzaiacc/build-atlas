@@ -1,27 +1,28 @@
 .dl-diff{display:flex;align-items:center;gap:10px;color:var(--ha,#e8c589);font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-.dl-tags+.dl-diff{margin-top:14px}
+.dl-tagrow+.dl-diff{margin-top:14px}
+.dl-tagrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .dl-flames{display:inline-flex;gap:4px}
 .dl-heart{width:24px;height:24px;display:block;overflow:visible}
 .dl-heart .sb{fill:#fff;fill-opacity:.32;fill-rule:evenodd}
 .dl-heart .se{fill:#120a24}
 .dl-heart.on{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ha,#e8c589) 80%,transparent))}
 .dl-heart.on .sb{fill:var(--ha,#e8c589);fill-opacity:1}
-.dl-favrow{margin-top:14px}
+.dl-favrow{display:inline-flex;margin:0}
 .dl-fav{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--ha,#85724e);background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ha,#e8c589);font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:13px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background-color .2s,box-shadow .2s}
 .dl-fav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 .dl-fav.on svg{fill:currentColor}
 .dl-fav:hover,.dl-fav:focus-visible{background:color-mix(in srgb,var(--ha,#e8c589) 16%,#000c);box-shadow:0 0 14px color-mix(in srgb,var(--ha,#e8c589) 40%,transparent);outline:0}
 .dl-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.dl-tags li{position:relative;overflow:hidden;border:1px solid var(--ha,#85724e);color:var(--ha,#e8c589);background:#000b;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:5px 11px;border-radius:999px;font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:13px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 6px #000;cursor:default;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;animation:dl-tag-in .5s ease-out both}
+.dl-tags li{position:relative;overflow:hidden;border:0;border-left:3px solid var(--ha,#85724e);color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--ha,#e8c589) 24%,#000d),color-mix(in srgb,var(--ha,#e8c589) 6%,#000c));padding:6px 12px 6px 10px;border-radius:4px;font-family:var(--font-label,'Josefin Sans',system-ui,sans-serif);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 6px #000;cursor:default;transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease;animation:dl-tag-in .5s ease-out both}
 .dl-tags li:nth-child(2){animation-delay:.08s}
 .dl-tags li:nth-child(3){animation-delay:.16s}
 .dl-tags li:nth-child(4){animation-delay:.24s}
 .dl-tags li:nth-child(5){animation-delay:.32s}
 .dl-tags li:nth-child(n+6){animation-delay:.4s}
 .dl-tags li::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--ha,#e8c589) 45%,transparent),transparent);transform:skewX(-20deg);pointer-events:none}
-.dl-tags li:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ha,#e8c589) 14%,#000c);box-shadow:0 0 14px color-mix(in srgb,var(--ha,#e8c589) 45%,transparent)}
+.dl-tags li:hover{transform:translateY(-2px);box-shadow:0 0 14px color-mix(in srgb,var(--ha,#e8c589) 45%,transparent)}
 .dl-tags li:hover::after{animation:dl-tag-shine .7s ease-out}
-@media(max-width:700px){.dl-tags li{font-size:14px}}
+@media(max-width:700px){.dl-tags li{font-size:12px}}
 @keyframes dl-tag-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes dl-tag-shine{from{left:-60%}to{left:130%}}
 @keyframes dl-glow{0%,100%{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ha,#e8c589) 55%,transparent))}50%{filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ha,#e8c589) 90%,transparent)) drop-shadow(0 0 16px color-mix(in srgb,var(--ha,#e8c589) 65%,transparent))}}

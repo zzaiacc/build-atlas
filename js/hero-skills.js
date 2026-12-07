@@ -66,6 +66,24 @@ async function palette(){
 const cs=getComputedStyle(document.documentElement);if(cs.getPropertyValue('--hp').trim())return;
 try{const r=await fetch('hero-palettes.json',{cache:'no-cache'});if(!r.ok)return;const p=((await r.json()).heroes||{})[String(heroId)];if(!p)return;
 for(const [k,v] of [['hp',p.hp],['ha',p.ha],['hbg',p.bg],['hs1',p.s1],['hs2',p.s2]])if(v)sec.style.setProperty('--sk-'+k,v)}catch{}}
+let cat=null,pv=null,pvFor=null;
+function catalog(){if(cat)return cat;cat=fetch('https://api.deadlock-api.com/v1/assets/items?language=english').then(r=>r.ok?r.json():[]).then(l=>{const m=new Map();(Array.isArray(l)?l:[]).forEach(x=>{if(x&&x.id!=null)m.set(String(x.id),x)});return m}).catch(()=>new Map());return cat}
+function vidOf(x){const v=x&&(x.video||x.videos);if(!v)return null;const w=typeof v.webm==='string'&&v.webm.startsWith('https://')?v.webm:'',m=typeof v.mp4==='string'&&v.mp4.startsWith('https://')?v.mp4:'';return w||m?{w,m}:null}
+function ensurePv(){if(pv)return pv;pv=document.createElement('div');pv.className='sk-pv';pv.hidden=true;pv.innerHTML='<video muted loop playsinline preload="none"></video>';document.body.append(pv);return pv}
+function pvPlace(c){const r=c.getBoundingClientRect(),w=Math.min(340,innerWidth-16),h=w*9/16;pv.style.width=w+'px';pv.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';pv.style.top=(r.top-h-10>=8?r.top-h-10:Math.max(8,Math.min(r.bottom+10,innerHeight-h-8)))+'px'}
+async function showPv(c,a){pvFor=c;const m=await catalog();if(pvFor!==c)return;const v=vidOf(m.get(String(a.id)));if(!v)return;const p=ensurePv(),vid=p.querySelector('video');vid.replaceChildren();[['video/webm',v.w],['video/mp4',v.m]].forEach(([t,u])=>{if(u){const s=document.createElement('source');s.src=u;s.type=t;vid.append(s)}});vid.load();vid.play().catch(()=>{});p.hidden=false;pvPlace(c)}
+function hidePv(){pvFor=null;if(pv){pv.hidden=true;pv.querySelector('video').pause()}}
+function bindPreview(){
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const st=document.createElement('style');st.textContent='.sk-pv{position:fixed;z-index:90;pointer-events:none;border-radius:12px;overflow:hidden;background:#05030a;border:1px solid var(--sk-ha,#e4cd94);box-shadow:0 16px 40px #000c}.sk-pv[hidden]{display:none}.sk-pv video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#05030a}.sk-card[tabindex]:focus-visible{outline:2px solid var(--sk-ha,#e4cd94);outline-offset:2px}';document.head.append(st);
+const touch=matchMedia('(hover:none)').matches;
+sec.querySelectorAll('.sk-card').forEach((c,i)=>{const a=abil[i];if(!a)return;c.tabIndex=0;let t=0;
+c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(()=>showPv(c,a),180)});
+c.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);hidePv()});
+c.addEventListener('focus',()=>showPv(c,a));c.addEventListener('blur',hidePv);
+const art=c.querySelector('.sk-art');if(art&&touch)art.addEventListener('click',()=>{pvFor===c?hidePv():showPv(c,a)})});
+addEventListener('scroll',hidePv,{passive:true});
+if(touch)document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sk-art'))hidePv()})}
 async function init(){
 try{const r=await fetch('data/skills/'+heroId+'.json',{cache:'no-cache'});if(!r.ok)return;
 const d=await r.json();if(d.schema!==1||!Array.isArray(d.abilities)||!d.abilities.length)return;
@@ -73,7 +91,7 @@ d.players=Array.isArray(d.players)?d.players:[];try{const rs=await fetch('data/h
 sec=document.createElement('section');sec.className='hero-skills';sec.setAttribute('aria-label',S.title);
 sec.innerHTML='<div class="sk-cards">'+abil.map(card).join('')+'</div><div class="sk-order"></div>';
 const host=document.querySelector('.portal-main')||document.body,foot=host.querySelector('footer');const bld=host.querySelector('.multi-pocket');if(bld)bld.after(sec);else if(foot)foot.before(sec);else host.append(sec);
-await palette();pickInitial();drawOrder();bind();
+await palette();pickInitial();drawOrder();bind();bindPreview();
 document.addEventListener('deadlove:player',e=>{const id=String(e.detail&&e.detail.player);if(data.players.some(p=>String(p.id)===id)){sel=id;variant=0;drawOrder()}})
 }catch(e){console.warn('Habilidades indisponíveis.',e)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
