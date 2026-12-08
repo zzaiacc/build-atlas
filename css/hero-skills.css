@@ -19,10 +19,17 @@ main.pr-main{max-width:1240px}
 .sk-quip{margin:3px 0 0;color:var(--mut);font-size:13px;font-style:italic}
 .sk-key{flex:none;margin-left:auto;min-width:28px;height:28px;padding:0 8px;display:grid;place-items:center;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--bg);background:var(--p)}
 .sk-card.ult .sk-key{background:var(--a)}
-.sk-desc{margin:0;color:#e3e6dc;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sk-desc{margin:0;color:#e3e6dc;font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .sk-desc.open{-webkit-line-clamp:unset;display:block}
 .sk-more{align-self:flex-start;margin-top:-6px;padding:2px 0;border:0;background:none;color:var(--a);font:inherit;font-size:13px;font-weight:650;cursor:pointer}
 .sk-more:hover{text-decoration:underline}
+.sk-mode{display:inline-block;padding:2px 7px;margin:2px 6px 2px 0;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:baseline;line-height:1.3}
+.sk-mode-pass{background:rgba(255,255,255,.1);color:#d9e0d6;border:1px solid rgba(255,255,255,.22)}
+.sk-mode-act{background:color-mix(in srgb,var(--a) 18%,transparent);color:var(--a);border:1px solid color-mix(in srgb,var(--a) 45%,transparent)}
+.sk-dmg-spirit{color:#b38cff;font-weight:600}
+.sk-dmg-bullet{color:#ff9e3b;font-weight:600}
+.sk-dmg-melee{color:#ffd043;font-weight:600}
+.sk-status-slow{color:#8bd3ff;font-weight:600}
 .sk-stats{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .sk-stats li{display:flex;flex-direction:column;min-width:76px;padding:7px 10px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff12}
 .sk-stats span{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
@@ -57,7 +64,6 @@ main.pr-main{max-width:1240px}
 .sk-legend{margin:8px 0 0;font-size:12px;color:var(--mut)}
 .sk-note{margin:12px 0 0;padding:10px 12px;border-radius:10px;border-left:3px solid var(--a);background:#ffffff08;font-size:13.5px;line-height:1.5;color:#d9ddd2}
 .sk-note.warn{border-left-color:#e0b252}
-@media(min-width:1100px){.hero-skills{width:max(100%,80vw);margin-left:min(0px,calc(50% - 40vw))}}
 @media(max-width:1099px){.sk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sk-order{padding:14px}.sk-cards{grid-template-columns:1fr;gap:16px}.sk-card{padding:18px}}
 @media(prefers-reduced-motion:reduce){.sk-card,.sk-tabs button,.sk-variants button{transition:none}.sk-card:hover{transform:none}}
