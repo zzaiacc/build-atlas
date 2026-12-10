@@ -110,7 +110,7 @@ def main():
 
     for it in news:
         title = it.get("title", "")
-        if not re.search(r"update|patch|hotfix", title, re.I):
+        if not re.search(r"update|patch|hotfix|holiday|greetings|event|season|winter", title, re.I):
             continue
         pid = str(it["gid"])
         found, general, items = parse(clean_lines(it.get("contents", "")), heroes)
