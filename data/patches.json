@@ -224,14 +224,6 @@
  "patches": [
   {
    "date": 1796934201,
-   "general": [
-    "{STEAM_CLAN_LOC_IMAGE}/45164767/fb709e88002782300e59984d73975e4869bb3688.png",
-    "{STEAM_CLAN_LOC_IMAGE}/45164767/5a4eb20c92e7a41043c50335cb5f98130cf1a8f4.png",
-    "December 25th.",
-    "{STEAM_CLAN_LOC_IMAGE}/45164767/db16debb49e7fb2a8ecbf76b312c0180372f8671.png",
-    "This winter event is available in-game now, and will run from",
-    "Thursday December 10th, 2026 to Tuesday January 12th, 2027."
-   ],
    "heroes": {},
    "id": "1851729137116116",
    "title": "Holiday Greetings from NYC",
@@ -722,9 +714,9 @@
   {
    "date": 1793393509,
    "general": [
-    "{STEAM_CLAN_LOC_IMAGE}/45164767/6073862c8be5bfb374b9d02531bd64d50c1db8c5.png",
     "As Halloween draws near, the residents of The Cursed Apple have put out some decorations to celebrate their favorite holiday. The Hideout gains a spooky new look, our heroes don masks, and NYC is now littered with pumpkins and curious",
     "New this year - Halloween Cauldrons:",
+    "The Halloween festivities are available in-game now through November 2nd, 2026. Happy Haunting!",
     "Mid-Boss: Adjusted the terrain layout where the midboss is, the area is a little bigger now and has more cover",
     "Mid-Boss: Health increased by 20%",
     "Mid-Boss: Health gained per minute increased by 20%",
@@ -1403,7 +1395,6 @@
    "date": 1785438877,
    "general": [
     "This update includes a revamp to how the matchmaking system works, as well as the introduction of a new matchmaking mode. You can now choose to play in Standard Mode (unranked), or the new Ranked Mode introduced in this update.",
-    "{STEAM_CLAN_LOC_IMAGE}/45164767/f6a6d5724077ee5ea7b3b3701f4af907c9517df4.png",
     "UPDATED RANKS & BADGES:",
     "Each Rank has 6 Subranks within (I - VI).",
     "ELIGIBILITY AND SEASONS:",
@@ -1708,7 +1699,26 @@
     "After 3 Minutes from spawn the Urn will start walking very slowly on his own towards the deposit location",
     "Urn runner's passive bonuses while holding it now scales based on how behind you are, rather than being on or off (same as the Unstable Rift 0%-15% NW linear scaling). Bonuses are the same as the previous urn runner bonuses.",
     "citadel_koth_dev_test_spawn - This moves your hero and spawns the Unstable Rift in the early warning state then quickly transitions to the 25s broadcasted timer",
-    "Reworked Boon reward table"
+    "Reworked Boon reward table",
+    "[img src=\" Health per boon reduced by 5%",
+    "All ultimate base and upgrade cooldowns nerfed by 15% (rounded to the nearest multiple of 5)",
+    "Rejuv buff duration reduced from 4 minutes to 3",
+    "Respawn ramp changed from 8-30s from 5-19m to 8-35s from 5-20m",
+    "Guardian bounty reduced from 1500 to 1250",
+    "Walker bounty reduced from 4000 to 3500",
+    "First blood bounty reduced from 150 to 125",
+    "Base kill bounty reduced from 250 to 200 (max is still 2200 at 40m)",
+    "Trooper bounty rescaled from 116 + 1.16/m to 100 + 2/m (less before 20m, more after)",
+    "Trooper bounty ratio in the deniable flying orb increased from 40% to 50%",
+    "Minimum unsecured souls allowed to drop reduced from 150 to 50 + 5/min",
+    "Dash Jump input window increased from 0.2s to 0.25s duration (start time: 0.3s to end time: 0.55s)",
+    "Dash Jump distance increased from 18m to 19m",
+    "Dash Jump vertical impulse increased from 400 to 425",
+    "Jump Pads on top of the double sinner buildings have been removed",
+    "Hovering an item in the shop now shows you a preview for your investment bars",
+    "Street Brawl: No longer locks you out of getting off the zipline in the first few seconds",
+    "Street Brawl: Increased item randomness a bit",
+    "Street Brawl: Fixed Enhanced Sharpshooter and Enhanced Spiritual Overflow not maintaining the bonuses from their enhanced components"
    ],
    "heroes": {
     "Abrams": [
