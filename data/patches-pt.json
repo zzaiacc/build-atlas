@@ -198,4 +198,12 @@
 {"k":"Mid-Boss: Roar HP threshold and rejuv crystal drop timer now depend on the net worth lead of the team, ranging from -15% to +15% NW. When behind 15% the roar is at 10% and timer at 6s. When ahead 15% the roar is at 60% and timer at 9s. Still at 30% and 7.5s when teams are even.","pt":"Mid-Boss: O limiar do Roar HP e o temporizador de queda de cristal rejuvenescido agora dependem do valor líquido da equipe, variando de -15% a +15% NW. Quando atrás de 15% o ruído é em 10% e o temporizador em 6s. Quando à frente 15% o ruído é em 60% e o temporizador em 9s. Ainda em 30% e 7,5s quando as equipes são iguais.","m":1},
 {"k":"Note: The different audio tracks authored are 6s, 6.5s, 7s, 7.5s, 8s and 9s. The timer and audio used is based on the closest value to one of those. The timer will always round to one of these values to suit the audio, keeping audio and the time it hits the ground in sync.","pt":"Nota: As diferentes faixas de áudio autorizadas são 6s, 6,5s, 7s, 7,5s, 8s e 9s. O temporizador e o áudio usados são baseados no valor mais próximo de um deles.","m":1},
 {"k":"Mid-Boss: The HUD health bar now has a marker showing the health at which your team will trigger the roar.","pt":"Mid-Boss: A barra de saúde HUD agora tem um marcador mostrando a saúde em que sua equipe irá desencadear o grito.","m":1}
+],
+"1851729137116116":[
+{"k":"{STEAM_CLAN_LOC_IMAGE}/45164767/fb709e88002782300e59984d73975e4869bb3688.png","pt":"{STEAM_CLAN_LOC_IMAGEM}/45164767/fb709e88002782300e59984d73975e4869bb3688.png","m":1},
+{"k":"{STEAM_CLAN_LOC_IMAGE}/45164767/5a4eb20c92e7a41043c50335cb5f98130cf1a8f4.png","pt":"{STEAM_CLAN_LOC_IMAGEM}/45164767/5a4eb20c92e7a41043c50335cb5f98130cf1a8f4.png","m":1},
+{"k":"December 25th.","pt":"25 de dezembro.","m":1},
+{"k":"{STEAM_CLAN_LOC_IMAGE}/45164767/db16debb49e7fb2a8ecbf76b312c0180372f8671.png","pt":"{STEAM_CLAN_LOC_IMAGEM}/45164767/db16debb49e7fb2a8ecbf76b312c0180372f8671.png","m":1},
+{"k":"This winter event is available in-game now, and will run from","pt":"Este evento de inverno está disponível no jogo agora, e será executado a partir de","m":1},
+{"k":"Thursday December 10th, 2026 to Tuesday January 12th, 2027.","pt":"Quinta-feira, 10 de dezembro de 2026 a terça-feira, 12 de janeiro de 2027.","m":1}
 ]}}
