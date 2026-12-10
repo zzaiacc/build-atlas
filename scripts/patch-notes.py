@@ -54,6 +54,7 @@ def fetch():
 
 def clean_lines(text):
     text = html.unescape(text or "")
+    text = re.sub(r"\{STEAM_CLAN_[A-Z_]*\}\S*", "", text)
     text = text.replace("[*]", "\n").replace("\r", "")
     text = re.sub(r"\[/?[A-Za-z0-9_]+(=[^\]]*)?\]", "\n", text)
     out = []
@@ -114,6 +115,8 @@ def main():
             continue
         pid = str(it["gid"])
         found, general, items = parse(clean_lines(it.get("contents", "")), heroes)
+        if not re.search(r"update|patch|hotfix", title, re.I):
+            found, general, items = {}, [], []
         entry = {
             "id": pid,
             "title": title,
