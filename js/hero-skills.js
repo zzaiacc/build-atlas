@@ -128,7 +128,7 @@ sec.querySelectorAll('.sk-card').forEach((c,i)=>{
 const a=abil[i];if(!a)return;c.tabIndex=0;let t=0;
 c.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);t=setTimeout(()=>showPv(c,a),120)});
 c.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;clearTimeout(t);if(scrolling)return;hidePv()});
-c.addEventListener('focus',()=>showPv(c,a));c.addEventListener('blur',hidePv);
+c.addEventListener('focus',()=>{if(!touch)showPv(c,a)});c.addEventListener('blur',()=>{if(!touch)hidePv()});
 const head=c.querySelector('header');
 if(head&&touch)head.addEventListener('click',()=>{pvFor===c?hidePv():showPv(c,a)});
 hasVid(a).then(ok=>{
