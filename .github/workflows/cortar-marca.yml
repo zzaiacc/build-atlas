@@ -1,0 +1,57 @@
+name: Cortar marca dagua dos videos
+on:
+  workflow_dispatch:
+    inputs:
+      arquivos:
+        description: 'Nomes dos videos separados por espaco (ex: 11_1.mp4 13_1.mp4)'
+        required: true
+        type: string
+      corte:
+        description: 'Fracao da altura mantida (0.91 corta 9% de baixo)'
+        required: true
+        default: '0.91'
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: pocket-diario
+  cancel-in-progress: false
+jobs:
+  cortar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Cortar videos
+        env:
+          ARQUIVOS: ${{ inputs.arquivos }}
+          CORTE: ${{ inputs.corte }}
+        run: |
+          mkdir -p data/auditoria
+          touch data/auditoria/videos-cortados.txt
+          for f in $ARQUIVOS; do
+            case "$f" in *[!A-Za-z0-9_.]*|*..*) echo "nome invalido: $f"; continue;; esac
+            p="assets/ability-videos/$f"
+            if [ ! -f "$p" ]; then echo "nao existe: $f"; continue; fi
+            if grep -qx "$f" data/auditoria/videos-cortados.txt; then echo "ja cortado: $f"; continue; fi
+            h=$(ffprobe -v error -select_streams v:0 -show_entries stream=height -of csv=p=0 "$p")
+            nh=$(awk -v h="$h" -v c="$CORTE" 'BEGIN{printf "%d", int(h*c/2)*2}')
+            echo "$f: altura $h -> $nh"
+            ffmpeg -y -loglevel error -i "$p" -vf "crop=iw:${nh}:0:0" -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart /tmp/out.mp4
+            mv /tmp/out.mp4 "$p"
+            echo "$f" >> data/auditoria/videos-cortados.txt
+          done
+      - name: Gravar na main
+        run: |
+          git add -A -- assets/ability-videos data/auditoria/videos-cortados.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "videos: corte da marca dagua (so embaixo)"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
