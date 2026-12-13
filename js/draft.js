@@ -54,7 +54,7 @@ async function loadFaces(){
     if(Array.isArray(j))j.forEach(h=>{
       if(!h||!Number.isInteger(h.id))return;
       const im=h.images||{};
-      const ok=v=>typeof v==='string'&&v.startsWith('https://');const g=[im.hero_card_gloat_webp,im.hero_card_gloat].find(ok);const c=g||[im.hero_card_critical_webp,im.hero_card_critical].find(ok);
+      const ok=v=>typeof v==='string'&&v.startsWith('https://');const c=[im.hero_card_critical_webp,im.hero_card_critical].find(ok);
       if(c)crit.set(h.id,c);
       if(h.disabled||h.player_selectable!==true)return;
       const u=['hero_card_gloat_webp','hero_card_gloat','icon_hero_card_webp','selection_image_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));
