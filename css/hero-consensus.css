@@ -1,8 +1,0 @@
-.multi-pocket .tile{position:relative}
-.cons-badge{position:absolute;top:6px;right:6px;z-index:2;font:600 11px/1 system-ui,sans-serif;letter-spacing:.02em;padding:4px 7px;border-radius:999px;border:1px solid transparent;background:rgba(9,13,24,.78);color:#dfe6ff;pointer-events:none}
-.cons-badge[data-level="all"]{background:var(--accent,#7a5ffa);color:#fff;border-color:rgba(255,255,255,.35)}
-.cons-badge[data-level="high"]{border-color:var(--accent,#7a5ffa);color:#fff}
-.cons-badge[data-level="low"]{color:#9aa4c7;opacity:.85}
-.cons-legend{margin:.6rem 0 .2rem;font-size:.85rem;opacity:.75}
-.cons-note{margin:.2rem 0 .6rem;font-size:.85rem;opacity:.85}
-body[data-consensus] .build-id,body[data-consensus] .build-id-hint{display:none}

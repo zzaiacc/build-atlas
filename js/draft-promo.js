@@ -10,7 +10,7 @@ $('dd-p').textContent=T.p;
 $('dd-cta-t').textContent=T.cta;
 [...$('dd-chips').children].forEach((li,i)=>{li.textContent=T.c[i]||''});
 const IDS=[1,2,3,4,6,7,8,10,11,12,13,14,15,16,17,18,19,20,25,27,31,35,50,52,58,60,63,64,65,66,67,69,72,76,77,78,79,80,81,84,85,86,87,88];
-const src=id=>'assets/heroes/'+id+'.png';
+const src=id=>'assets/heroes/'+id+'.webp';
 function analyze(url){
   return new Promise(res=>{
     const i=new Image();
