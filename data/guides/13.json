@@ -2,17 +2,6 @@
  "schema": 2,
  "heroId": 13,
  "updated": "2026-12-13",
- "curve": {
-  "short": 50.2,
-  "mid": 54.4,
-  "long": 55.5,
-  "since": "2026-12-06",
-  "until": "2026-12-13",
-  "source": {
-   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
-   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
-  }
- },
  "pt": {
   "tagline": "Assassina de arma. Fica invisível, põe pra dormir e derrete um alvo por vez.",
   "tags": [

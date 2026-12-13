@@ -1,94 +1,263 @@
 {
- "schema": 2,
+ "schema": 3,
  "heroId": 88,
  "updated": "2026-12-13",
- "curve": {
-  "short": 54.5,
-  "mid": 54.6,
-  "long": 52.4,
-  "since": "2026-12-06",
-  "until": "2026-12-13",
-  "source": {
-   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
-   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
-  }
- },
  "pt": {
-  "tagline": "Bruxa de controle. Rouba espírito dos inimigos, silencia com o chá e tem uma ult que transforma geral em pombo.",
+  "tagline": "Bruxa de controle que briga de perto. Rouba espírito com o fio, chuta com o banco e fecha a luta com os pombos.",
   "tags": [
    "Espiritual",
-   "Controle",
-   "Média"
+   "Corpo a corpo",
+   "Controle"
   ],
-  "peak": "Forte cedo. Perde força em partida que passa dos 35 minutos.",
-  "howto": [
-   "Fios Sugadores segue sua mira e explode no caminho. Rouba espírito de quem acerta e, enquanto você estiver com ele, cada bala dá dano espiritual a mais. Joga o fio e atira logo depois.",
-   "Pernocas da Vovó dá velocidade, pulo e resistência. O golpe leve empurra, o forte joga pra cima e deixa lento.",
-   "O chá troca sozinho entre barreira, silêncio e queimadura. Aperta de novo pra travar no que você quer antes de jogar.",
-   "Alimentar os Pássaros canaliza por 6,5 s. Quanto mais pão cai no inimigo, mais lento ele fica e mais dano os pombos dão no fim."
-  ],
-  "phases": [
+  "verdict": "Mais forte no mid. Boa no early, cai no late.",
+  "spike": "Fica forte de verdade com Torment Pulse e Spirit Snatch, entre 15 e 20 minutos. Torment Pulse e Radiant Regeneration crescem com o espírito que o fio rouba: quanto mais inimigos o fio pega, mais dano e cura você faz.",
+  "buildLabels": {
+   "lane": "Lane",
+   "spike": "Pico",
+   "late": "Fim de jogo"
+  },
+  "buildNote": "Coloca Duration Extender e Compress Cooldown nas Pernocas. Item de arma vai mal nela: se estiver apanhando de arma, compra Bullet Resilience.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Onde ela mais ganha. Fio, depois tiro. Guarda as Pernocas pra fugir de gank."
+    "name": "Fios Sugadores",
+    "facts": [
+     "Segue sua mira e explode no caminho todo. Cada inimigo atingido perde 10 de espírito, até 45 no total, e pra você vale 75% a mais.",
+     "O roubo dura 10 s. Enquanto durar, cada bala sua dá dano espiritual extra."
+    ],
+    "when": [
+     "Passa o fio por mais de um inimigo, o caminho inteiro acerta.",
+     "Atira logo depois: o bônus é por bala, então os 10 s são sua janela de dano.",
+     "Com o nível 3, o fio puxa 7 m. Dá pra trazer alguém pra perto e emendar o chute."
+    ]
    },
    {
-    "t": "Meio da partida",
-    "d": "Ainda forte. Anda com o time e trava o chá no silêncio quando o inimigo tem habilidade importante."
+    "name": "Pernocas da Vovó",
+    "facts": [
+     "10 s com mais velocidade, pulo alto e 25% de resistência a debuff e a corpo a corpo.",
+     "Golpe leve: chute que empurra 8 m. Golpe forte: pisão que joga pra cima e deixa 50% mais lento por 2 s."
+    ],
+    "when": [
+     "Liga pra entrar na briga, não só pra fugir. O dano da build vem do chute e do pisão.",
+     "Usa o chute pra jogar alguém pra longe do time dele ou pra fora de cima de um aliado.",
+     "Cuidado com parry: se o inimigo aparar seu golpe, você fica atordoada.",
+     "Segurar agachar carrega o pulo alto, que serve pra fugir por cima."
+    ]
    },
    {
-    "t": "Fim de partida",
-    "d": "Fica atrás. Fio passando por vários inimigos e ult só quando eles já estiverem presos ou ocupados."
+    "name": "Bebidinha da Baba",
+    "facts": [
+     "O chá troca de efeito a cada 1,6 s, em ordem aleatória. Botão de mira trava o efeito atual.",
+     "Enquanto prepara, você não atira, não usa o fio nem a ult. Mas pode chutar, usar as Pernocas, aparar e usar itens."
+    ],
+    "effects": [
+     {
+      "name": "Barreira",
+      "fact": "90 de barreira por 8 s nos aliados da área.",
+      "when": "Joga no seu time logo antes de eles tomarem o burst, ou em você mesma quando for entrar com as Pernocas."
+     },
+     {
+      "name": "Silêncio",
+      "fact": "2,75 s sem usar habilidade.",
+      "when": "Usa em quem depende de habilidade, como Yamato, Apollo e Mina, ou na hora que o inimigo vai entrar com tudo na lane. Antes da sua ult, cala quem tem atordoamento."
+     },
+     {
+      "name": "Queimadura",
+      "fact": "Dano por 8 s e reduz a resistência espiritual.",
+      "when": "Abre a luta com ela. Como reduz a resistência, o fio, o chute e os pombos que vêm depois batem mais forte. Também serve pra limpar wave na lane."
+     }
+    ],
+    "when": [
+     "Começa a preparar enquanto anda pra luta. Como dá pra chutar durante, nada se perde.",
+     "Silenciada, você ainda consegue travar o efeito. Atordoada, não."
+    ]
+   },
+   {
+    "name": "Alimentar os Pássaros",
+    "facts": [
+     "Canaliza por 6,5 s soltando pão num cone de 20 m. Cada inimigo acumula o próprio pão.",
+     "O dano cresce no fim: os três últimos pães valem mais da metade do dano total. A transformação em pombo dura até 2,75 s."
+    ],
+    "when": [
+     "Use em grupo. Cada inimigo no cone toma o próprio dano e vira pombo, então três pegos valem muito mais que um.",
+     "Vai até o fim. O dano está no final do canal.",
+     "Antes de começar, usa o pulo alto das Pernocas pra subir num lugar alto. De cima fica mais fácil manter todo mundo no cone.",
+     "Se te atordoarem, a ult não é perdida: os pombos caem na hora, mas só com o pão que já tinha. Por isso, silencia antes quem tem atordoamento.",
+     "Não use em quem está imparável ou com Divine Barrier. Imparável não vira pombo, e Divine Barrier anula tudo."
+    ]
    }
   ],
   "do": [
    "Fio antes de atirar",
-   "Travar o chá no efeito certo",
-   "Ult de um lugar seguro"
+   "Queimadura antes do combo",
+   "Ult em grupo e até o fim"
   ],
   "avoid": [
-   "Canalizar a ult no aberto",
-   "Jogar o chá sem ver o efeito",
-   "Deixar a partida arrastar"
-  ]
+   "Comprar item de arma",
+   "Ult em quem está imparável",
+   "Chutar alguém que está esperando pra aparar"
+  ],
+  "opener": "Combo de abertura: prepara o chá enquanto chega, joga a queimadura, entra com as Pernocas, passa o fio e chuta.",
+  "matchups": {
+   "hard": [
+    "Rat King",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Lady Geist",
+    "Kelvin",
+    "Graves"
+   ]
+  }
  },
  "en": {
-  "tagline": "Control witch. Steals enemy spirit, silences with her tea and has an ult that turns people into pigeons.",
+  "tagline": "Control witch who fights up close. Steals spirit with her thread, kicks with her bench and ends fights with pigeons.",
   "tags": [
    "Spirit",
-   "Control",
-   "Medium"
+   "Melee",
+   "Control"
   ],
-  "peak": "Strong early. Falls off in games that go past 35 minutes.",
-  "howto": [
-   "Threadsap follows your crosshair and bursts along its path. It steals spirit from whoever it hits, and while you hold it every bullet deals extra spirit damage. Thread, then shoot.",
-   "Granny Long Legs gives speed, jump height and resistances. Light melee kicks back, heavy melee knocks up and slows.",
-   "The brew cycles between barrier, silence and burn. Press again to lock the one you want before throwing.",
-   "Feed The Birds channels for 6.5 s. The more bread lands on someone, the slower they get and the harder the pigeons hit at the end."
-  ],
-  "phases": [
+  "verdict": "Strongest mid game. Good early, falls off late.",
+  "spike": "She really comes online with Torment Pulse and Spirit Snatch, between 15 and 20 minutes. Torment Pulse and Radiant Regeneration grow with the spirit your thread steals: the more enemies it hits, the more damage and healing you get.",
+  "buildLabels": {
+   "lane": "Lane",
+   "spike": "Spike",
+   "late": "Late game"
+  },
+  "buildNote": "Put Duration Extender and Compress Cooldown on Long Legs. Gun items do badly on her: if guns are wrecking you, buy Bullet Resilience.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Where she wins the most. Thread, then shoot. Save Long Legs to escape ganks."
+    "name": "Threadsap",
+    "facts": [
+     "Follows your crosshair and bursts along its whole path. Each enemy hit loses 10 spirit, up to 45 total, and it's worth 75% more to you.",
+     "The steal lasts 10 s. While it's up, every bullet deals extra spirit damage."
+    ],
+    "when": [
+     "Run the thread through more than one enemy, the whole path hits.",
+     "Shoot right after: the bonus is per bullet, so those 10 s are your damage window.",
+     "At tier 3 the thread pulls 7 m. Drag someone in and follow up with a kick."
+    ]
    },
    {
-    "t": "Mid game",
-    "d": "Still strong. Stick with your team and lock the brew on silence when an enemy has a key ability."
+    "name": "Granny Long Legs",
+    "facts": [
+     "10 s of extra speed, high jumps and 25% debuff and melee resist.",
+     "Light melee: a kick that knocks back 8 m. Heavy melee: a ground pound that knocks up and slows 50% for 2 s."
+    ],
+    "when": [
+     "Pop it to fight, not just to run. Your build's damage comes from kicks and ground pounds.",
+     "Kick enemies away from their team or off one of your allies.",
+     "Watch out for parries: if your hit gets parried, you're stunned.",
+     "Holding crouch charges a high jump you can use to escape over things."
+    ]
    },
    {
-    "t": "Late game",
-    "d": "Stay back. Thread through several enemies and only ult once they're locked down or busy."
+    "name": "Baba's Brew",
+    "facts": [
+     "The tea changes effect every 1.6 s in random order. Zoom locks the current one.",
+     "While brewing you can't shoot, thread or ult. You can still kick, use Long Legs, parry and use items."
+    ],
+    "effects": [
+     {
+      "name": "Barrier",
+      "fact": "90 barrier for 8 s on allies in the area.",
+      "when": "Throw it on your team right before they eat burst, or on yourself when you go in with Long Legs."
+     },
+     {
+      "name": "Silence",
+      "fact": "2.75 s without abilities.",
+      "when": "Use it on ability-reliant heroes like Yamato, Apollo and Mina, or when your lane opponent goes all in. Before your ult, silence whoever has a stun."
+     },
+     {
+      "name": "Burn",
+      "fact": "Damage over 8 s and lowers spirit resist.",
+      "when": "Open the fight with it. Lower resist makes the thread, kicks and pigeons that follow hit harder. Also good for clearing waves in lane."
+     }
+    ],
+    "when": [
+     "Start brewing while walking into the fight. You can kick while brewing, so nothing is wasted.",
+     "Silenced, you can still lock the effect. Stunned, you can't."
+    ]
+   },
+   {
+    "name": "Feed The Birds",
+    "facts": [
+     "Channels for 6.5 s dropping bread in a 20 m cone. Each enemy builds their own bread stack.",
+     "Damage is back-loaded: the last three breads are worth more than half the total. The pigeon hex lasts up to 2.75 s."
+    ],
+    "when": [
+     "Use it on groups. Every enemy in the cone takes their own damage and turns into a pigeon, so catching three is worth far more than one.",
+     "Go to the end. The damage is at the end of the channel.",
+     "Before starting, use Long Legs' high jump to get up high. From above it's easier to keep everyone in the cone.",
+     "If you get stunned, the ult isn't lost: the pigeons drop right away, but only with the bread already stacked. So silence whoever has a stun first.",
+     "Don't use it on unstoppable targets or into Divine Barrier. Unstoppable blocks the pigeon, Divine Barrier blocks everything."
+    ]
    }
   ],
   "do": [
    "Thread before shooting",
-   "Lock the brew on the right effect",
-   "Ult from a safe spot"
+   "Burn before the combo",
+   "Ult on groups and all the way"
   ],
   "avoid": [
-   "Channeling the ult in the open",
-   "Throwing the brew without checking it",
-   "Letting the game drag on"
-  ]
- }
+   "Buying gun items",
+   "Ulting unstoppable targets",
+   "Kicking someone who's waiting to parry"
+  ],
+  "opener": "Opening combo: brew while walking up, throw burn, go in with Long Legs, thread and kick.",
+  "matchups": {
+   "hard": [
+    "Rat King",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Lady Geist",
+    "Kelvin",
+    "Graves"
+   ]
+  }
+ },
+ "power": {
+  "early": 2,
+  "mid": 3,
+  "late": 1
+ },
+ "build": [
+  {
+   "k": "lane",
+   "items": [
+    3776945997,
+    1439347412,
+    465043967,
+    754480263
+   ]
+  },
+  {
+   "k": "spike",
+   "items": [
+    395944548,
+    3190916303,
+    2951612397,
+    380806748
+   ]
+  },
+  {
+   "k": "late",
+   "items": [
+    2717651715,
+    1193964439,
+    3005970438,
+    2519598785
+   ]
+  }
+ ],
+ "sources": [
+  "https://deadlock.wiki/Baba",
+  "https://mobalytics.gg/deadlock/builds/suzu-baba",
+  "https://deadlocklabs.gg/builds/baba-updated-the-passionate-guide-to-baba-855740/",
+  "https://www.dexerto.com/wikis/deadlock/baba/",
+  "https://deadlocktiers.com/heroes/baba/",
+  "https://deadlockitembuilder.com/how-to-play/baba"
+ ]
 }

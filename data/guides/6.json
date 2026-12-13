@@ -2,17 +2,6 @@
  "schema": 2,
  "heroId": 6,
  "updated": "2026-12-13",
- "curve": {
-  "short": 47.6,
-  "mid": 51.3,
-  "long": 52.2,
-  "since": "2026-12-06",
-  "until": "2026-12-13",
-  "source": {
-   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
-   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
-  }
- },
  "pt": {
   "tagline": "Tanque de curta distância. Vai pra cima, prende na parede e se cura brigando.",
   "tags": [
