@@ -102,3 +102,24 @@
 .dr-me .dr-slot .dr-fire{position:absolute;z-index:0;pointer-events:none;filter:blur(.6px) saturate(1.1)}
 .dr-me .dr-slot.is-on.has-fire::before{display:none}
 .dr-me .dr-slot.is-on.has-fire::after{opacity:.55}
+
+/* Time inimigo "sangrando": vinheta vermelha nas bordas no ritmo de um batimento, como a tela de vida baixa */
+.dr-foes .dr-slot.is-on .dr-slot-btn{--blood:#e0263a;border-color:color-mix(in srgb,var(--hc,#a78bfa) 45%,var(--blood))}
+.dr-foes .dr-slot.is-on .dr-slot-btn::before{
+  content:'';position:absolute;z-index:2;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #ff4d5e55,inset 0 0 18px 2px #e0263acc,inset 0 0 44px 8px #7a0a1999;
+  opacity:.35;animation:dr-bleed 1.9s ease-in-out infinite}
+.dr-foes .dr-slot.is-on .dr-slot-btn::after{
+  content:'';position:absolute;z-index:2;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,#e0263a26,transparent 22%),radial-gradient(120% 70% at 50% 100%,transparent 55%,#7a0a1955);
+  opacity:.6;animation:dr-bleed 1.9s ease-in-out infinite}
+.dr-foes .dr-slot.is-on .dr-slot-name{z-index:3}
+/* cada inimigo num tempo diferente, para não pulsarem juntos */
+.dr-foes .dr-slot:nth-child(2) .dr-slot-btn::before,.dr-foes .dr-slot:nth-child(2) .dr-slot-btn::after{animation-delay:-.4s}
+.dr-foes .dr-slot:nth-child(3) .dr-slot-btn::before,.dr-foes .dr-slot:nth-child(3) .dr-slot-btn::after{animation-delay:-1.1s}
+.dr-foes .dr-slot:nth-child(4) .dr-slot-btn::before,.dr-foes .dr-slot:nth-child(4) .dr-slot-btn::after{animation-delay:-.7s}
+.dr-foes .dr-slot:nth-child(5) .dr-slot-btn::before,.dr-foes .dr-slot:nth-child(5) .dr-slot-btn::after{animation-delay:-1.5s}
+.dr-foes .dr-slot:nth-child(6) .dr-slot-btn::before,.dr-foes .dr-slot:nth-child(6) .dr-slot-btn::after{animation-delay:-.2s}
+/* batimento duplo: tum-tum, pausa */
+@keyframes dr-bleed{0%,100%{opacity:.3}12%{opacity:1}22%{opacity:.5}32%{opacity:.9}55%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.dr-foes .dr-slot.is-on .dr-slot-btn::before,.dr-foes .dr-slot.is-on .dr-slot-btn::after{animation:none;opacity:.6}}
