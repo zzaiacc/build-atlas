@@ -33,25 +33,14 @@ jobs:
           echo "exit=$?" >> data/auditoria/guias-en.log
           tail -c 3000 data/auditoria/guias-en.log
           exit 0
-      - name: Usar os guias em ingles no site
+      - name: Conferir os guias em ingles
         if: hashFiles('data/item-guides.en.json') != ''
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          OLD=r"""try{const g=await fetch('data/item-guides.json',{cache:'no-cache'});if(g.ok)window.__itemGuides=await g.json()}catch(error){}"""
-          NEW=r"""try{const en=window.I18N&&window.I18N.lang==='en';let g=en?await fetch('data/item-guides.en.json',{cache:'no-cache'}):null;if(!g||!g.ok)g=await fetch('data/item-guides.json',{cache:'no-cache'});if(g.ok)window.__itemGuides=await g.json()}catch(error){}"""
-          p=Path('hero-builds.js');s=p.read_text(encoding='utf-8')
-          if 'item-guides.en.json' not in s:
-              if s.count(OLD)!=1:sys.exit('Trecho nao encontrado em hero-builds.js')
-              p.write_text(s.replace(OLD,NEW),encoding='utf-8')
-          PY
-          node --check hero-builds.js
           python3 -c "import json;d=json.load(open('data/item-guides.en.json',encoding='utf-8'));print(len(d['items']),{h:len(v) for h,v in d['heroes'].items()})"
       - name: Gravar na main
         if: always()
         run: |
-          git add -A -- data hero-builds.js
+          git add -A -- data
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

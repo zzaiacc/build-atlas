@@ -23,28 +23,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Avisar a secao de habilidades quando o jogador muda
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          p=Path('hero-builds.js');s=p.read_text(encoding='utf-8')
-          old="build=defaultBuild(player);filter='all';query='';phaseFilter='all';render()}"
-          new="build=defaultBuild(player);filter='all';query='';phaseFilter='all';render();window.__deadlovePlayer=player.id;document.dispatchEvent(new CustomEvent('deadlove:player',{detail:{player:player.id}}))}"
-          if 'deadlove:player' not in s:
-              if s.count(old)!=1:sys.exit('Trecho nao encontrado em hero-builds.js')
-              p.write_text(s.replace(old,new),encoding='utf-8')
-          PY
-          node --check hero-builds.js
       - name: Coletar habilidades e ordens de upgrade
         run: python3 scripts/coletar_habilidades.py
       - name: Conferir arquivos
         run: |
-          node --check hero-skills.js
+          node --check js/hero-skills.js
           python3 -c "import json,glob;[json.load(open(f,encoding='utf-8')) for f in glob.glob('data/skills/*.json')]"
       - name: Gravar na main
         run: |
-          git add -A -- data/skills data/auditoria/habilidades.log hero-builds.js
+          git add -A -- data/skills data/auditoria/habilidades.log
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
