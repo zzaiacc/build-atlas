@@ -13,27 +13,26 @@ const T=(pt,en)=>EN?en:pt;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const pct=v=>(EN?v.toFixed(1):v.toFixed(1).replace('.',','))+'%';
 
-function curveCard(c){
+function curveCard(c,peak){
   const box=el('div','hg-card hg-curve');
-  box.append(el('h3','hg-h',T('Quando bate mais forte','When they hit hardest')));
-  const rows=[['short',T('Partida curta','Short game'),T('menos de 25 min','under 25 min')],['mid',T('Partida média','Mid-length'),'25–35 min'],['long',T('Partida longa','Long game'),T('mais de 35 min','35+ min')]];
-  const vals=rows.map(r=>c[r[0]]);
-  const best=Math.max(...vals);
-  const lo=44,hi=58; // escala do gráfico
-  const bars=el('div','hg-bars');
-  rows.forEach(([k,lab,sub])=>{
-    const v=c[k];
-    const r=el('div','hg-bar'+(v===best?' is-best':''));
-    const name=el('div','hg-bar-lab');name.append(el('b',null,lab),el('span',null,sub));
-    const track=el('div','hg-track');const fill=el('div','hg-fill');
-    fill.style.setProperty('--w',Math.max(4,Math.min(100,(v-lo)/(hi-lo)*100))+'%');
-    track.append(fill);
-    const num=el('div','hg-num',pct(v));
-    r.append(name,track,num);bars.append(r);
-  });
-  box.append(bars);
-  const s=c.source&&c.source[L];
-  if(s)box.append(el('p','hg-src',s));
+  box.append(el('h3','hg-h',T('Quando é forte','When it’s strong')));
+  if(peak)box.append(el('p','hg-text hg-peakline',peak));
+  if(c){
+    const rows=[['short',T('Até 25 min','Under 25 min')],['mid','25–35 min'],['long',T('Mais de 35 min','35+ min')]];
+    const best=Math.max(...rows.map(r=>c[r[0]]));
+    const lo=44,hi=58;
+    const bars=el('div','hg-bars');
+    rows.forEach(([k,lab])=>{
+      const v=c[k];
+      const r=el('div','hg-bar'+(v===best?' is-best':''));
+      const track=el('div','hg-track');const fill=el('div','hg-fill');
+      fill.style.setProperty('--w',Math.max(4,Math.min(100,(v-lo)/(hi-lo)*100))+'%');
+      track.append(fill);
+      r.append(el('div','hg-bar-lab',lab),track,el('div','hg-num',pct(v)));bars.append(r);
+    });
+    box.append(bars);
+    box.append(el('p','hg-src',T('Taxa de vitória por duração da partida, últimos 7 dias.','Win rate by match length, last 7 days.')));
+  }
   return box;
 }
 
@@ -49,32 +48,18 @@ function build(g){
   const d=g[L]||g.pt;if(!d)return null;
   const root=el('section','hg-root');root.setAttribute('aria-label',T('Guia do herói','Hero guide'));
 
-  // vibe
-  const vibe=el('div','hg-card hg-vibe');
-  vibe.append(el('span','hg-eyebrow',T('A vibe','The vibe')));
-  vibe.append(el('h2','hg-tagline',d.tagline));
-  vibe.append(el('p','hg-text',d.vibe));
+  const top=el('div','hg-card hg-vibe');
+  top.append(el('p','hg-tagline',d.tagline));
   const tags=el('div','hg-tags');(d.tags||[]).forEach(t=>tags.append(el('span','hg-tag',t)));
-  vibe.append(tags);
-  if(d.tldr){const tl=el('p','hg-tldr');tl.append(el('b',null,'TL;DR '),document.createTextNode(d.tldr));vibe.append(tl)}
+  top.append(tags);
 
-  // pico + curva
-  const peak=el('div','hg-card hg-peak');
-  peak.append(el('span','hg-eyebrow',T('Pico de poder','Power spike')));
-  peak.append(el('h3','hg-peak-lab',d.peak.label));
-  peak.append(el('p','hg-text',d.peak.text));
-  const grid=el('div','hg-grid2');grid.append(peak);
-  if(g.curve)grid.append(curveCard(g.curve));
-
-  // como jogar
   const how=el('div','hg-card hg-how');
-  how.append(el('h3','hg-h',T('Como jogar','How to play')));
+  how.append(el('h3','hg-h',T('Habilidades','Abilities')));
   const ol=el('ol','hg-steps');(d.howto||[]).forEach(t=>ol.append(el('li',null,t)));
   how.append(ol);
 
-  // fases
   const ph=el('div','hg-card hg-phases');
-  ph.append(el('h3','hg-h',T('Fase por fase','Phase by phase')));
+  ph.append(el('h3','hg-h',T('Durante a partida','During the match')));
   const tl=el('div','hg-timeline');
   (d.phases||[]).forEach((p,i)=>{
     const step=el('div','hg-phase');
@@ -85,11 +70,9 @@ function build(g){
   ph.append(tl);
 
   const flags=el('div','hg-grid2');
-  flags.append(list('hg-green',T('Green flags','Green flags'),d.green||[],'✓'),list('hg-red',T('Red flags','Red flags'),d.red||[],'✕'));
+  flags.append(list('hg-green',T('Faça','Do'),d.do||[],'✓'),list('hg-red',T('Evite','Avoid'),d.avoid||[],'✕'));
 
-  root.append(vibe,grid,how,ph,flags);
-  const up=g.updated?new Date(g.updated+'T12:00:00Z'):null;
-  if(up)root.append(el('p','hg-src hg-foot',T('Guia atualizado em ','Guide updated ')+up.toLocaleDateString(EN?'en-US':'pt-BR',{day:'2-digit',month:'short',year:'numeric'})));
+  root.append(top,curveCard(g.curve,d.peak),how,ph,flags);
   return root;
 }
 
