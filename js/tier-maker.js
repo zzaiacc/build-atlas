@@ -12,9 +12,6 @@ const KEY='deadlove-tiermaker';
 const TIERS=[
   {k:'S',c:'#ff6b81'},{k:'A',c:'#ffa45c'},{k:'B',c:'#ffd966'},{k:'C',c:'#8fdc7a'},{k:'D',c:'#6fb6ff'}
 ];
-const IDEAS=EN
-  ?['Strongest right now','Most annoying to face','Most fun to play','Best for beginners','Best looking']
-  :['Mais fortes agora','Mais chatos de enfrentar','Mais divertidos de jogar','Melhores pra iniciante','Mais bonitos'];
 
 let heroes=[],byId=new Map(),pics=new Map();
 let state={t:'',r:{S:[],A:[],B:[],C:[],D:[]}};
@@ -65,12 +62,10 @@ function move(id,tier,beforeId){
 
 // ---------- montagem da tela ----------
 const head=el('div','tm-head');
-const lab=el('label','tm-lab',T('Tema da sua tier list','Your tier list theme'));lab.htmlFor='tm-title';
+const lab=el('label','tm-lab',T('Tema','Theme'));lab.htmlFor='tm-title';
 const title=el('input','tm-title');title.id='tm-title';title.maxLength=80;title.autocomplete='off';
 title.placeholder=T('Ex.: Mais chatos de enfrentar','E.g. Most annoying to face');
-const ideas=el('div','tm-ideas');
-IDEAS.forEach(t=>{const b=el('button','tm-idea',t);b.type='button';b.onclick=()=>{state.t=t;title.value=t;save();syncTitle()};ideas.append(b)});
-head.append(lab,title,ideas);
+head.append(lab,title);
 
 const hint=el('p','tm-hint');
 const board=el('div','tm-board');
@@ -144,13 +139,13 @@ function render(){
   const left=heroes.filter(h=>!used.has(h.id));
   pool.replaceChildren(...left.map(h=>heroEl(h.id)));
   poolLab.textContent=left.length
-    ?T(`Heróis pra ranquear · faltam ${left.length}`,`Heroes to rank · ${left.length} left`)
-    :T('Todos os heróis ranqueados 🎉','All heroes ranked 🎉');
+    ?T(`Heróis · ${left.length}`,`Heroes · ${left.length}`)
+    :T('Tudo ranqueado 🎉','All ranked 🎉');
   poolWrap.classList.toggle('is-target',picked!=null&&!!where(picked));
   const name=picked!=null?byId.get(picked).name:'';
   hint.textContent=picked!=null
-    ?T(`Agora toque na tier pra colocar ${name}`,`Now tap a tier to place ${name}`)
-    :T('Toque num herói e depois na tier. No computador dá pra arrastar.','Tap a hero, then a tier. On desktop you can drag.');
+    ?T(`${name} → escolha a tier`,`${name} → pick a tier`)
+    :'';
   hint.classList.toggle('is-active',picked!=null);
   root.classList.toggle('is-picking',picked!=null);
 }

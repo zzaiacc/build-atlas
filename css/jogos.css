@@ -12,6 +12,7 @@
 .tm-idea{padding:7px 12px;border:1px solid #ffffff1f;border-radius:999px;background:#ffffff0a;color:#d8cff5;font:600 13px/1 var(--font-body,'Source Sans 3',system-ui,sans-serif);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .tm-idea:hover{background:#a78bfa22;border-color:#a78bfa66;color:#fff}
 
+.tm-hint:empty{display:none}
 .tm-hint{margin:0;text-align:center;font-size:14px;color:#9a8fc0;min-height:20px;transition:color .2s}
 .tm-hint.is-active{color:#f6efe0;font-weight:600}
 
