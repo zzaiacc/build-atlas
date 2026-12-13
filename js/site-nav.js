@@ -8,6 +8,7 @@ const ICONS={
 'itens.html':'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
 'draft.html':'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
 'tierlist.html':'<circle cx="12" cy="6" r="3"/><path d="M3 21h18M5 21v-5h4v5M9 21v-8h6v8M15 21v-3h4v3"/>',
+'jogos.html':'<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18" cy="14" r="1" fill="currentColor" stroke="none"/>',
 'patches.html':'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>'
 };
 const FLAGS={
@@ -16,7 +17,7 @@ const FLAGS={
 };
 const flag=code=>'<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">'+(FLAGS[code]||'<rect width="24" height="16" rx="2" fill="#4b3787"/>')+'</svg>';
 const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-const LINKS=[['index.html#heroes','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['patches.html','Patch notes','Patch notes']];
+const LINKS=[['index.html#heroes','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['jogos.html','Joguinhos','Mini games'],['patches.html','Patch notes','Patch notes']];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
 const st=document.createElement('style');st.textContent='#heroes{scroll-margin-top:16px}';document.head.append(st);
