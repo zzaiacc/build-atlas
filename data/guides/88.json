@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "heroId": 88,
+ "updated": "2026-12-13",
+ "curve": {
+  "short": 54.5,
+  "mid": 54.6,
+  "long": 52.4,
+  "since": "2026-12-06",
+  "until": "2026-12-13",
+  "source": {
+   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
+   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
+  }
+ },
+ "pt": {
+  "tagline": "A vovó bruxa que rouba seu poder e ainda transforma você em pombo",
+  "vibe": "Baba é a vó do bairro que não leva desaforo: senta no banco, faz um chazinho e amaldiçoa quem passar. É caótica, rouba poder espiritual dos inimigos e tem a ult mais cômica do jogo.",
+  "tags": [
+   "Bruxa 🔮",
+   "Controle 🕊️",
+   "Caótica"
+  ],
+  "tldr": "Rouba o espiritual com o fio, atira com o bônus e termina com pombos.",
+  "peak": {
+   "label": "Forte cedo, cai um pouco no late",
+   "text": "Ganha bem em partidas curtas e médias (cerca de 54,5%), e cai pra 52,4% quando o jogo passa de 35 minutos. Aproveite pra fechar o jogo cedo."
+  },
+  "howto": [
+   "Fios Sugadores: mire na linha dos inimigos. Ele dá dano e rouba espiritual deles, e enquanto você está com o espiritual roubado, cada bala sua dá dano espiritual extra. Fio primeiro, tiro depois.",
+   "Pernocas da Vovó: as pernas do banco crescem e você ganha velocidade, pulo e resistências. O chute leve empurra, e o pisão forte joga pra cima e deixa lento.",
+   "Bebidinha da Baba: o chá alterna entre barreira, silêncio e queimadura. Aperte de novo pra pausar no efeito que você quer antes de jogar.",
+   "Alimentar os Pássaros (ult): você canaliza por 6,5 s jogando pão. Quanto mais pão, mais lento o alvo fica e mais forte o bombardeio de pombos no fim."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Seu melhor momento. Use o fio pra roubar espiritual e logo depois troque tiro: você bate mais forte do que parece. Guarde as Pernocas pra fugir de gank ou pra ganhar uma briga perto."
+   },
+   {
+    "t": "Mid · rotações",
+    "d": "Ainda está no pico. Ande com o time, segure o chá no efeito certo (silêncio pra cortar habilidades, barreira pra salvar aliado) e procure lutas curtas."
+   },
+   {
+    "t": "Late · lutas em time",
+    "d": "Fica mais difícil. Jogue de trás, use o fio em vários inimigos de uma vez e só canalize a ult quando os inimigos já estiverem presos ou distraídos com seu time."
+   }
+  ],
+  "green": [
+   "Fio antes de atirar, sempre",
+   "Pausar o chá no efeito que a luta pede",
+   "Ult de um canto seguro, com o time na frente"
+  ],
+  "red": [
+   "Canalizar a ult no meio do mapa, exposta",
+   "Jogar o chá sem olhar qual efeito está ativo",
+   "Arrastar a partida pro late sem necessidade"
+  ]
+ },
+ "en": {
+  "tagline": "The witchy granny who steals your power and turns you into a pigeon",
+  "vibe": "Baba is the neighborhood granny who takes no nonsense: sits on her bench, brews some tea and hexes whoever walks by. She's chaotic, steals enemy spirit power and has the funniest ult in the game.",
+  "tags": [
+   "Witch 🔮",
+   "Control 🕊️",
+   "Chaotic"
+  ],
+  "tldr": "Steal spirit with the thread, shoot with the bonus, finish with pigeons.",
+  "peak": {
+   "label": "Strong early, dips late",
+   "text": "She wins a lot in short and mid-length games (about 54.5%) and drops to 52.4% once the match goes past 35 minutes. Use it to close games early."
+  },
+  "howto": [
+   "Threadsap: aim it through enemies. It deals damage and steals their spirit, and while you hold stolen spirit every bullet deals bonus spirit damage. Thread first, then shoot.",
+   "Granny Long Legs: your bench grows legs, giving move speed, jumps and resistances. Light melee kicks enemies back, heavy melee knocks them up and slows.",
+   "Baba's Brew: the tea cycles between barrier, silence and burn. Press again to pause on the effect you want before throwing.",
+   "Feed The Birds (ult): you channel for 6.5 s throwing bread. More bread means more slow and a bigger pigeon bombardment at the end."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Your best moment. Thread to steal spirit, then trade shots right after: you hit harder than it looks. Save Long Legs to escape ganks or win a close brawl."
+   },
+   {
+    "t": "Mid · rotations",
+    "d": "Still at your peak. Move with your team, hold the brew on the right effect (silence to stop abilities, barrier to save an ally) and look for short fights."
+   },
+   {
+    "t": "Late · team fights",
+    "d": "It gets harder. Play from the back, thread several enemies at once and only channel the ult when enemies are already locked down or busy with your team."
+   }
+  ],
+  "green": [
+   "Thread before shooting, always",
+   "Pausing the brew on the effect the fight needs",
+   "Ulting from a safe angle with your team in front"
+  ],
+  "red": [
+   "Channeling the ult in the open",
+   "Throwing the brew without checking which effect is up",
+   "Dragging the game to late for no reason"
+  ]
+ }
+}

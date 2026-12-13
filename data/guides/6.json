@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "heroId": 6,
+ "updated": "2026-12-13",
+ "curve": {
+  "short": 47.6,
+  "mid": 51.3,
+  "long": 52.2,
+  "since": "2026-12-06",
+  "until": "2026-12-13",
+  "source": {
+   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
+   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
+  }
+ },
+ "pt": {
+  "tagline": "O tanque cabeça-dura que entra na briga primeiro e sai por último",
+  "vibe": "Abrams é aquele amigo que resolve tudo no braço. Ele tem vida pra caramba, se cura no meio da porrada e ama prender inimigo na parede. Não precisa de mira perfeita: precisa de coragem e timing.",
+  "tags": [
+   "Tanque 🛡️",
+   "Brigão 👊",
+   "Fácil de pegar"
+  ],
+  "tldr": "Chega perto, prende na parede, drena a vida e não morre.",
+  "peak": {
+   "label": "Cresce no mid e brilha no late",
+   "text": "Em partida curta ele sofre (47,6% de vitória). Conforme o jogo passa de 25 minutos, ele vira um muro que o time inteiro usa de escudo."
+  },
+  "howto": [
+   "Use a Investida Escapular pra empurrar o inimigo contra a parede: bateu na parede, ele fica atordoado.",
+   "Dreno de Vida é sua cura: ligue colado nos inimigos e fique perto até acabar.",
+   "Resiliência Infernal é passiva: quanto mais dano você toma, mais vida volta. Você foi feito pra apanhar.",
+   "O Impacto Sísmico (ult) é seu botão de começar a luta: pule em cima de quem está agrupado e atordoe geral."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Não força troca longa contra quem atira de longe. Farma, usa o corpo-a-corpo quando der e guarda o Dreno pra virar trocas. Se o inimigo encostar na parede, é investida na hora."
+   },
+   {
+    "t": "Mid · rotações",
+    "d": "Aqui o Abrams começa a acordar. Rode pras lanes vizinhas com a investida pronta e caia de surpresa. Uma investida na parede mais a ult costuma valer uma kill fácil pro seu time."
+   },
+   {
+    "t": "Late · lutas em time",
+    "d": "Você é a linha de frente. Entre primeiro, segure o foco do time inimigo e procure os frágeis (atiradores e magos) pra prender na parede. Sua função é criar caos pro time limpar."
+   }
+  ],
+  "green": [
+   "Prender alguém na parede antes de usar a ult",
+   "Entrar na luta junto com o time",
+   "Ligar o Dreno quando estiver no meio de vários inimigos"
+  ],
+  "red": [
+   "Usar a investida só pra andar mais rápido",
+   "Pular de ult sozinho em 5 inimigos",
+   "Brigar à distância contra quem só atira de longe"
+  ]
+ },
+ "en": {
+  "tagline": "The bull-headed tank who's first into the fight and last one out",
+  "vibe": "Abrams is that friend who solves everything with his fists. Tons of health, heals mid-brawl and loves pinning enemies into walls. You don't need perfect aim: you need guts and timing.",
+  "tags": [
+   "Tank 🛡️",
+   "Brawler 👊",
+   "Easy to pick up"
+  ],
+  "tldr": "Get close, pin them on a wall, drain their life and don't die.",
+  "peak": {
+   "label": "Grows in mid, shines late",
+   "text": "Short games are rough for him (47.6% win rate). Once the match goes past 25 minutes he turns into a wall the whole team hides behind."
+  },
+  "howto": [
+   "Use Shoulder Charge to push enemies into a wall: wall hit means stun.",
+   "Siphon Life is your heal: pop it right next to enemies and stay close until it ends.",
+   "Infernal Resilience is passive: the more damage you take, the more health comes back. You're built to get hit.",
+   "Seismic Impact (ult) is your fight starter: land on a grouped team and stun everyone."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Don't force long trades against ranged heroes. Farm, melee when you can and save Siphon to flip trades. If an enemy is near a wall, charge right away."
+   },
+   {
+    "t": "Mid · rotations",
+    "d": "This is where Abrams wakes up. Rotate to nearby lanes with charge ready and show up by surprise. Wall charge plus ult is usually a free kill for your team."
+   },
+   {
+    "t": "Late · team fights",
+    "d": "You're the frontline. Go in first, soak the enemy focus and hunt the squishy carries to pin on walls. Your job is to create chaos for your team to clean up."
+   }
+  ],
+  "green": [
+   "Pinning someone on a wall before you ult",
+   "Going in together with your team",
+   "Popping Siphon in the middle of several enemies"
+  ],
+  "red": [
+   "Using charge just to run faster",
+   "Ulting alone into 5 enemies",
+   "Trading at range against heroes who only shoot from afar"
+  ]
+ }
+}

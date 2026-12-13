@@ -1,0 +1,104 @@
+{
+ "schema": 1,
+ "heroId": 13,
+ "updated": "2026-12-13",
+ "curve": {
+  "short": 50.2,
+  "mid": 54.4,
+  "long": 55.5,
+  "since": "2026-12-06",
+  "until": "2026-12-13",
+  "source": {
+   "pt": "Taxa de vitória pela duração da partida, todos os ranks, últimos 7 dias (deadlock-api.com).",
+   "en": "Win rate by match length, all ranks, last 7 days (deadlock-api.com)."
+  }
+ },
+ "pt": {
+  "tagline": "A assassina invisível que fica mais perigosa a cada minuto",
+  "vibe": "Haze é a ninja do grupo: some na fumaça, coloca você pra dormir e aparece atrás do time inimigo descarregando bala. Parece simples, e é, mas no late game ela vira um pesadelo.",
+  "tags": [
+   "Assassina 🗡️",
+   "Furtiva 👻",
+   "Escala no late"
+  ],
+  "tldr": "Farma tranquila, some na fumaça e derrete todo mundo no late.",
+  "peak": {
+   "label": "Late game puro",
+   "text": "Em partida curta ela fica no 50,2%. Passou de 25 minutos, vai pra 54,4%, e depois dos 35 chega a 55,5%, uma das melhores do jogo. Quanto mais longa a partida, melhor pra ela."
+  },
+  "howto": [
+   "Obsessão é passiva: cada bala no mesmo alvo aumenta seu dano nele, e headshot conta triplo. Escolha um alvo e não troque.",
+   "Adaga Tranquilizante faz o inimigo dormir. Use pra fugir, pra parar alguém que está fugindo ou pra preparar a ult. Se o alvo tomar dano, ele acorda logo depois, então combine com o time.",
+   "Bomba de Fumaça te deixa invisível e mais rápida. Use pra chegar pelas costas ou pra escapar. Atirar tira a invisibilidade, usar item não.",
+   "Dança das Balas (ult): você atira sozinha em todo mundo por perto, com mira perfeita. Entre no meio do time inimigo e solte."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Fase pra sobreviver e farmar. Acerte headshots nos minions e no inimigo da lane quando der, mas sem se arriscar. A adaga é seu botão de fuga."
+   },
+   {
+    "t": "Mid · rotações",
+    "d": "Farma muito e use a fumaça pra pegar alvos sozinhos nas laterais do mapa. Ainda não é hora de entrar sozinha em 3 inimigos."
+   },
+   {
+    "t": "Late · lutas em time",
+    "d": "Agora é com você. Espere a luta começar, entre invisível pelas costas e solte a Dança das Balas no meio deles. Quem sobrar, termina com a Obsessão."
+   }
+  ],
+  "green": [
+   "Ficar no mesmo alvo pra acumular Obsessão",
+   "Entrar na luta depois que o time inimigo gastou os controles",
+   "Usar a fumaça pra flanquear, não só pra fugir"
+  ],
+  "red": [
+   "Abrir a luta de ult na cara de todo mundo",
+   "Trocar de alvo toda hora",
+   "Brigar sozinha no early em vez de farmar"
+  ]
+ },
+ "en": {
+  "tagline": "The invisible assassin who gets scarier every minute",
+  "vibe": "Haze is the squad's ninja: vanishes in smoke, puts you to sleep and pops up behind the enemy team unloading bullets. Looks simple, and it is, but late game she's a nightmare.",
+  "tags": [
+   "Assassin 🗡️",
+   "Stealthy 👻",
+   "Late-game scaler"
+  ],
+  "tldr": "Farm in peace, vanish in smoke and melt everyone late.",
+  "peak": {
+   "label": "Pure late game",
+   "text": "In short games she sits at 50.2%. Past 25 minutes she goes to 54.4%, and after 35 she hits 55.5%, one of the best in the game. The longer the match, the better for her."
+  },
+  "howto": [
+   "Fixation is passive: every bullet on the same target raises your damage on it, and headshots count triple. Pick a target and stick to it.",
+   "Sleep Dagger puts the enemy to sleep. Use it to escape, stop someone running away or set up your ult. Taking damage wakes the target shortly after, so coordinate with your team.",
+   "Smoke Bomb makes you invisible and faster. Use it to get behind enemies or to get away. Shooting breaks invisibility, using items doesn't.",
+   "Bullet Dance (ult): you auto-fire at everyone nearby with perfect aim. Get in the middle of the enemy team and let it rip."
+  ],
+  "phases": [
+   {
+    "t": "Early · lane",
+    "d": "Survive and farm. Land headshots on minions and your lane opponent when you can, without taking risks. The dagger is your escape button."
+   },
+   {
+    "t": "Mid · rotations",
+    "d": "Farm a lot and use smoke to catch lone targets on the sides of the map. It's not time to dive into 3 enemies alone yet."
+   },
+   {
+    "t": "Late · team fights",
+    "d": "Now it's your show. Wait for the fight to start, sneak in invisible from behind and pop Bullet Dance in the middle of them. Whoever survives, Fixation finishes."
+   }
+  ],
+  "green": [
+   "Staying on one target to stack Fixation",
+   "Going in after the enemy team used their crowd control",
+   "Using smoke to flank, not just to run"
+  ],
+  "red": [
+   "Opening the fight by ulting in front of everyone",
+   "Switching targets constantly",
+   "Fighting alone early instead of farming"
+  ]
+ }
+}
