@@ -97,3 +97,8 @@
   .dr-me .dr-slot.is-on .dr-slot-btn::before{animation:none}
   .dr-me .dr-slot.is-on .dr-slot-btn{box-shadow:0 0 0 1px color-mix(in srgb,var(--f) 60%,transparent),0 0 14px 2px color-mix(in srgb,var(--f) 55%,transparent),0 12px 30px #0008}
   .dr-me .dr-slot.is-on .dr-slot-btn::after{display:none}}
+
+/* Fogo de partículas (js/draft-spree.js): substitui as labaredas de CSS quando o script roda */
+.dr-me .dr-slot .dr-fire{position:absolute;z-index:0;pointer-events:none;filter:blur(.6px) saturate(1.1)}
+.dr-me .dr-slot.is-on.has-fire::before{display:none}
+.dr-me .dr-slot.is-on.has-fire::after{opacity:.55}
