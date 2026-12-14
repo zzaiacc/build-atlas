@@ -1,0 +1,296 @@
+{
+ "schema": 3,
+ "heroId": 8,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Engenheira que controla o terreno com torretas, parede e foguetes. Planta a {a:1}, corta o mapa com a {a:3} e chove foguete com o {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Controle de área",
+   "Suporte"
+  ],
+  "verdict": "Na média, um pouco melhor no mid.",
+  "spike": "Ela fica entre 50% e 51% o jogo todo. A build é espiritual com recarga: {i:3776945997} pra mais torretas, {i:754480263}, {i:2081037738}, {i:787198704} e {i:3005970438}.",
+  "opener": "Planta as {a:1} antes da luta, corta o grupo com a {a:3}, deixa o {a:2} pro time e solta o {a:4} em quem ficar preso.",
+  "abilities": [
+   {
+    "name": "Minitorreta",
+    "facts": [
+     "Coloca uma torreta que atira nos inimigos com dano espiritual por um tempo.",
+     "Dá menos dano em tropas, criaturas e objetivos."
+    ],
+    "when": [
+     "Planta antes da luta, com visão do lugar onde o inimigo vai estar.",
+     "Ela mira no herói mais perto quando é colocada. Atira num herói e todas as torretas trocam pro seu alvo."
+    ],
+    "pro": [
+     {
+      "t": "Golpe, habilidade ou item seu num herói não muda o alvo das torretas. Só tiro."
+     },
+     {
+      "t": "As torretas tomam dano total de arma de qualquer distância."
+     },
+     {
+      "t": "Cada torreta morta dá almas pro inimigo. Parte dá pra negar."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 cargas."
+     },
+     {
+      "lvl": 3,
+      "t": "+25% de cadência e +12 s de vida pras torretas."
+     }
+    ]
+   },
+   {
+    "name": "Espectro Curandeiro",
+    "facts": [
+     "Solta um espírito que cura os aliados por perto por 6,5 s."
+    ],
+    "when": [
+     "Coloca atrás de cobertura no meio da luta.",
+     "Dois espectros no mesmo lugar não somam a cura. Espalha."
+    ],
+    "pro": [
+     {
+      "t": "Os bônus duram 1 s depois de sair da área."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s de recarga e +100% de recuperação de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "+2% de vida máxima por segundo, +3 m de raio e +40% de resistência espiritual."
+     }
+    ]
+   },
+   {
+    "name": "Parede Espectral",
+    "facts": [
+     "Lança uma parede que deixa lento quem ela atravessa. Depois ela sobe, divide o terreno e dá dano.",
+     "Aperta de novo pra subir antes."
+    ],
+    "when": [
+     "Usa pra separar o time inimigo no meio da luta.",
+     "Coloca atrás de quem está fugindo pra fechar o caminho.",
+     "Qualquer um pode quebrar com golpe: cada pedaço tem 200 de vida, golpe leve tira 50 e golpe forte tira 100."
+    ],
+    "pro": [
+     {
+      "t": "A parede leva 1,8 s pra chegar no alcance máximo. Mais alcance deixa ela mais rápida."
+     },
+     {
+      "t": "Colocar a parede não quebra invisibilidade, mas lançar e cancelar quebram."
+     },
+     {
+      "lvl": 1,
+      "t": "Inimigos atingidos tomam +20% de dano seu por 7 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Coloca 2 torretas do seu lado da parede por 8 s e +24% de lentidão."
+     }
+    ]
+   },
+   {
+    "name": "Bombardeio Intenso",
+    "facts": [
+     "Solta uma chuva de foguetes por 8 s numa área até 36 m.",
+     "Você fica mais lenta mas ainda pode usar vigor."
+    ],
+    "when": [
+     "Usa em quem está preso: atrás da {a:3}, imobilizado ou numa cúpula.",
+     "Dá 50% de dano em objetivos."
+    ],
+    "pro": [
+     {
+      "t": "{i:2447176615} reduz sua lentidão, e {i:3357231760} tira ela enquanto durar."
+     },
+     {
+      "lvl": 2,
+      "t": "−45 s de recarga e +6 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m de raio e +15 de dano por foguete."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Torretas antes da luta",
+   "Parede pra dividir o time",
+   "Ult em quem está preso"
+  ],
+  "avoid": [
+   "Espectros no mesmo lugar",
+   "Ult em área aberta",
+   "Torretas onde dão almas fáceis"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Quem entra rápido de perto ignora sua área. Deixa uma {a:1} perto de você."
+  }
+ },
+ "en": {
+  "tagline": "An engineer who controls terrain with turrets, a wall and rockets. Plant {a:1}, split the map with {a:3}, rain rockets with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Zone control",
+   "Support"
+  ],
+  "verdict": "Average, slightly better mid.",
+  "spike": "She sits between 50% and 51% all game. Spirit and cooldown build: {i:3776945997} for more turrets, {i:754480263}, {i:2081037738}, {i:787198704} and {i:3005970438}.",
+  "opener": "Plant {a:1} before the fight, split the group with {a:3}, leave {a:2} for the team, {a:4} whoever gets stuck.",
+  "abilities": [
+   {
+    "name": "Mini Turret",
+    "facts": [
+     "Places a turret that shoots enemies for spirit damage for a while.",
+     "It deals less damage to troopers, creatures and objectives."
+    ],
+    "when": [
+     "Plant it before the fight, with sight of where enemies will be.",
+     "It targets the nearest hero when placed. Shoot a hero and every turret switches to your target."
+    ],
+    "pro": [
+     {
+      "t": "Your melee, abilities or items on a hero don't change turret targets. Only bullets do."
+     },
+     {
+      "t": "Turrets take full weapon damage from any distance."
+     },
+     {
+      "t": "Each turret killed gives enemies souls. Part can be denied."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 charges."
+     },
+     {
+      "lvl": 3,
+      "t": "+25% fire rate and +12 s lifetime."
+     }
+    ]
+   },
+   {
+    "name": "Medicinal Specter",
+    "facts": [
+     "Releases a spirit that heals nearby allies for 6.5 s."
+    ],
+    "when": [
+     "Place it behind cover mid-fight.",
+     "Two specters in the same spot don't stack. Spread them."
+    ],
+    "pro": [
+     {
+      "t": "Its buffs linger 1 s after leaving the area."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s cooldown and +100% stamina recovery."
+     },
+     {
+      "lvl": 3,
+      "t": "+2% max health per second, +3 m radius and +40% spirit resist."
+     }
+    ]
+   },
+   {
+    "name": "Spectral Wall",
+    "facts": [
+     "Sends a wall that slows whoever it passes through. Then it erupts, splitting terrain and dealing damage.",
+     "Press again to erupt early."
+    ],
+    "when": [
+     "Use it to split the enemy team mid-fight.",
+     "Place it behind runners to cut off their path.",
+     "Anyone can melee it: each segment has 200 HP, light melee does 50, heavy does 100."
+    ],
+    "pro": [
+     {
+      "t": "The wall takes 1.8 s to reach max range. More range makes it faster."
+     },
+     {
+      "t": "Placing the wall doesn't break stealth, but sending and cancelling do."
+     },
+     {
+      "lvl": 1,
+      "t": "Enemies hit take +20% damage from you for 7 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Deploys 2 turrets on your side of the wall for 8 s and +24% slow."
+     }
+    ]
+   },
+   {
+    "name": "Heavy Barrage",
+    "facts": [
+     "Rains rockets for 8 s on an area up to 36 m away.",
+     "You're slowed but can still use stamina."
+    ],
+    "when": [
+     "Use it on trapped enemies: behind {a:3}, immobilized, or in a dome.",
+     "Deals 50% damage to objectives."
+    ],
+    "pro": [
+     {
+      "t": "{i:2447176615} reduces your slow, and {i:3357231760} removes it while active."
+     },
+     {
+      "lvl": 2,
+      "t": "−45 s cooldown and +6 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m radius and +15 damage per rocket."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Turrets before the fight",
+   "Wall to split the team",
+   "Ult trapped enemies"
+  ],
+  "avoid": [
+   "Stacking specters",
+   "Ulting open ground",
+   "Turrets where they're free souls"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Fast divers ignore your zone. Keep a {a:1} next to you."
+  }
+ },
+ "power": {
+  "early": 2,
+  "mid": 3,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/McGinnis",
+  "https://deadlock-api.com"
+ ]
+}

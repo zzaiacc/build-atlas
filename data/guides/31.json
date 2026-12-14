@@ -1,0 +1,304 @@
+{
+ "schema": 3,
+ "heroId": 31,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Lutador de chicote que vive no ar. Puxa com o {a:2}, cai com o {a:1} e arremessa o time inimigo com a {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Mobilidade",
+   "Iniciador"
+  ],
+  "verdict": "Forte o jogo todo.",
+  "spike": "Ele ganha mais de 51% em todas as fases. A build é espiritual: {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:7409189}, com {i:334300056} e {i:4139877411} pra ficar mais tempo no ar.",
+  "opener": "Puxa com o {a:2} pra subir, cai com o {a:1} em cima do grupo, chicoteia com o {a:3} e fecha com a {a:4}.",
+  "abilities": [
+   {
+    "name": "Ataque Terrestre",
+    "facts": [
+     "Pisa no chão e dá dano numa cunha de 120° na sua frente.",
+     "No ar, você mergulha até o chão. Quanto mais alto, mais dano, e o ganho diminui depois de 25 m."
+    ],
+    "when": [
+     "Sobe bem alto antes de usar: a queda é o seu dano.",
+     "Dá pra girar até 90° a partir da direção em que você estava olhando.",
+     "Funciona até em tirolesa."
+    ],
+    "pro": [
+     {
+      "t": "Se bater num inimigo voando durante o mergulho, puxa ele pro chão."
+     },
+     {
+      "lvl": 1,
+      "t": "−10 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "Joga os atingidos pro alto e deixa 40% mais lentos por 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "+120% de dano por metro e escala melhor."
+     }
+    ]
+   },
+   {
+    "name": "Arpéu",
+    "facts": [
+     "Se puxa pelo ar até um alvo a até 30 m.",
+     "Reseta o limite de pulos e avanços no ar."
+    ],
+    "when": [
+     "Pega qualquer herói, aliado ou inimigo, e qualquer unidade.",
+     "Usa pra subir antes do {a:1}, ou pra fugir puxando um aliado longe."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−17 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+20 m de alcance e +7 de dano de arma por 6 s. Cada uso renova o bônus."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 carga, +1 de vigor, +60% de controle no ar e pulo mais alto."
+     }
+    ]
+   },
+   {
+    "name": "Açoite",
+    "facts": [
+     "Chicoteia os inimigos na sua frente até 20 m.",
+     "Cura uma parte do dano que deu."
+    ],
+    "when": [
+     "Usa no meio do grupo pra curar mais.",
+     "É sua cura principal: guarda pra quando a vida baixar."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−28% de velocidade por 3 s nos atingidos."
+     },
+     {
+      "lvl": 2,
+      "t": "−30% de cadência nos atingidos e −16 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+80 de dano, ângulo maior e +15% de cura."
+     }
+    ]
+   },
+   {
+    "name": "Pancada Mortal",
+    "facts": [
+     "Foca nos inimigos pra prender o chicote neles. Depois de canalizar, levanta, atordoa e arremessa todos no chão.",
+     "Quem cai e quem estiver na área do impacto toma dano e fica lento."
+    ],
+    "when": [
+     "Aperta de novo pra arremessar antes, se alguém estiver saindo do alcance.",
+     "Arremessa o grupo em cima de outro inimigo ou do seu time.",
+     "Quem sair da linha de visão ou do alcance antes de prender não é pego."
+    ],
+    "pro": [
+     {
+      "t": "Tem uma pequena tolerância antes de perder um inimigo que está quase preso."
+     },
+     {
+      "t": "Não prende ninguém atrás do Véu Cósmico, nem pelo lado visível."
+     },
+     {
+      "t": "Com o tempo certo, dá pra dar um golpe forte durante o puxão inicial e acertar vários sem risco de aparo."
+     },
+     {
+      "t": "Alcance aumenta a área do impacto."
+     },
+     {
+      "lvl": 3,
+      "t": "Atordoa por 1,2 s quem estiver na área do impacto e +6 m de alcance."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Subir bem alto antes do {a:1}",
+   "Ult no grupo",
+   "{a:2} pra subir e pra fugir"
+  ],
+  "avoid": [
+   "{a:1} de pouca altura",
+   "Ult com metade fora de vista",
+   "Gastar o {a:3} com vida cheia"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Contra quem tem muita lentidão, você perde o controle no ar. Pega o nível 3 do {a:2} cedo."
+  }
+ },
+ "en": {
+  "tagline": "A whip fighter who lives in the air. Pull with {a:2}, drop with {a:1}, throw their team with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Mobility",
+   "Initiator"
+  ],
+  "verdict": "Strong all game.",
+  "spike": "He wins over 51% in every phase. Spirit build: {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:7409189}, with {i:334300056} and {i:4139877411} to stay airborne longer.",
+  "opener": "Grapple up with {a:2}, drop {a:1} on the group, whip with {a:3}, finish with {a:4}.",
+  "abilities": [
+   {
+    "name": "Ground Strike",
+    "facts": [
+     "Stomps the ground for damage in a 120° wedge in front.",
+     "In the air you dive to the ground. The higher you are, the more damage, and the gain slows past 25 m."
+    ],
+    "when": [
+     "Get high before using it: the fall is your damage.",
+     "You can turn up to 90° from where you were looking.",
+     "It even works on ziplines."
+    ],
+    "pro": [
+     {
+      "t": "Hitting a flying enemy during the dive drags them to the ground."
+     },
+     {
+      "lvl": 1,
+      "t": "−10 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "Knocks up and slows targets 40% for 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "+120% damage per meter and better scaling."
+     }
+    ]
+   },
+   {
+    "name": "Grapple",
+    "facts": [
+     "Pull yourself through the air to a target within 30 m.",
+     "Resets your air jump and dash limit."
+    ],
+    "when": [
+     "It hooks any hero, ally or enemy, and any unit.",
+     "Use it to climb before {a:1}, or escape by pulling to a distant ally."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−17 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+20 m range and +7 weapon damage for 6 s. Each use refreshes it."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 charge, +1 stamina, +60% air control and higher jump."
+     }
+    ]
+   },
+   {
+    "name": "Flog",
+    "facts": [
+     "Whips enemies in front of you up to 20 m.",
+     "Heals for part of the damage dealt."
+    ],
+    "when": [
+     "Use it in the middle of the group for more healing.",
+     "It's your main heal: save it for low health."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−28% move speed for 3 s on targets hit."
+     },
+     {
+      "lvl": 2,
+      "t": "−30% fire rate on targets hit and −16 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+80 damage, wider angle and +15% heal."
+     }
+    ]
+   },
+   {
+    "name": "Death Slam",
+    "facts": [
+     "Focus on enemies to latch your whip. After the channel, lift, stun and slam them into the ground.",
+     "Slammed enemies and anyone in the landing zone take damage and are slowed."
+    ],
+    "when": [
+     "Press again to throw early if someone is leaving range.",
+     "Slam the group onto another enemy or onto your team.",
+     "Anyone leaving line of sight or range before latching isn't grabbed."
+    ],
+    "pro": [
+     {
+      "t": "There's a short grace period before losing a nearly-latched enemy."
+     },
+     {
+      "t": "It can't latch anyone behind Cosmic Veil, even from the visible side."
+     },
+     {
+      "t": "With good timing you can heavy melee during the initial pull and hit several targets with no parry risk."
+     },
+     {
+      "t": "Range increases the landing zone."
+     },
+     {
+      "lvl": 3,
+      "t": "Stuns everyone in the landing zone for 1.2 s and +6 m range."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Get high before {a:1}",
+   "Ult the group",
+   "{a:2} to climb and to escape"
+  ],
+  "avoid": [
+   "Low-altitude {a:1}",
+   "Ulting with half the targets out of sight",
+   "Wasting {a:3} at full health"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Against heavy slows you lose air control. Get {a:2} level 3 early."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Lash",
+  "https://deadlock-api.com"
+ ]
+}
