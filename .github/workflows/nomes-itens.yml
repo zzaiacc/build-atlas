@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '20 7 * * 1'
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/nomes-itens.yml'
+      - 'scripts/coletar_nomes_itens.py'
 permissions:
   contents: write
 concurrency:
