@@ -1,0 +1,288 @@
+{
+ "schema": 3,
+ "heroId": 14,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Pistoleira que vive de tiro na cabeça. Explode com o {a:1}, voa com o {a:2} e laça com o {a:4}.",
+  "tags": [
+   "Arma",
+   "Tiro na cabeça",
+   "Controle"
+  ],
+  "verdict": "Abaixo da média nas três fases. Depende muito da mira.",
+  "spike": "A build é de arma e tiro na cabeça: {i:2010028405}, {i:2152872419} e {i:4053935515}, mais {i:3776945997} e {i:787198704} pro {a:1}. Ela ganha uns 48% em todas as fases, então quem mira bem tira mais dela.",
+  "opener": "Joga o {a:1}, pula no {a:2} pra cair em cima do grupo, laça com o {a:4} e mira na cabeça.",
+  "abilities": [
+   {
+    "name": "Barril de Pólvora",
+    "facts": [
+     "Joga um barril que explode depois de um tempo: dano espiritual, fogo e lançamento pro alto.",
+     "Explode antes se levar tiro, golpe ou outro barril. Queimaduras de vários barris somam."
+    ],
+    "when": [
+     "Explode na hora se encostar num herói ou tropa inimiga.",
+     "Dá um golpe no barril pra lançar ele rápido pra onde você olha. Golpe forte manda mais longe.",
+     "Barril que cai no {a:2} pula em arco."
+    ],
+    "pro": [
+     {
+      "t": "Com vários barris no mesmo lugar, o golpe só lança um por vez."
+     },
+     {
+      "t": "O uso alternativo coloca o barril na sua frente, bom pra preparar e chutar."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 3,
+      "t": "+40 de dano, +13,3 de fogo por segundo, −5 s entre cargas e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Saltador",
+    "facts": [
+     "Coloca um trampolim que lança qualquer herói. Ao cair, você explode e dá dano em volta.",
+     "Fica 22 s no mundo. A explosão só acontece uma vez por pessoa em cada trampolim."
+    ],
+    "when": [
+     "Aliados também usam e também explodem ao cair, com o dano dos seus itens de espírito.",
+     "Pula ou dá avanço logo antes de pisar pra voar mais baixo e cair mais rápido.",
+     "Usar o trampolim aumenta a duração do {a:4}."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "Você e os aliados ganham +4 m/s por 4 s ao cair."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,7 s de atordoamento na queda. Só vale pra você, não pros aliados, e itens de duração aumentam."
+     }
+    ]
+   },
+   {
+    "name": "Tirando o Chapéu",
+    "facts": [
+     "Tiro na cabeça dá dano extra e deixa o alvo mais lento por um tempo. Depois entra em recarga de 20 s.",
+     "Acertar tropa corta a recarga pela metade. Ignora a queda de dano por distância."
+    ],
+    "when": [
+     "Mira sempre na cabeça, inclusive em tropa, pra recarregar mais rápido.",
+     "Não funciona em objetivos."
+    ],
+    "pro": [
+     {
+      "t": "Escala com espírito, mas o dano é de arma."
+     },
+     {
+      "t": "Funciona com tiros na cabeça do Ricochete, ao contrário da maioria dos efeitos de tiro na cabeça."
+     },
+     {
+      "lvl": 2,
+      "t": "+49,5 de dano e −6% de resistência a bala por 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Tiro na cabeça em herói corta 6 s da recarga. Se zerar, ativa de novo na hora."
+     }
+    ]
+   },
+   {
+    "name": "Laço Espiritual",
+    "facts": [
+     "Joga o laço: dano espiritual, puxa e atordoa por 2,25 s.",
+     "Alcance de 20 m."
+    ],
+    "when": [
+     "Laça e arrasta o alvo pro seu time.",
+     "Pula no {a:2} durante o laço pra aumentar a duração."
+    ],
+    "pro": [
+     {
+      "t": "Usa {i:3270001687} logo antes do laço acabar pra arremessar o alvo bem longe. Mais alcance joga mais rápido."
+     },
+     {
+      "lvl": 2,
+      "t": "+0,75 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "−40 s de recarga."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Mirar na cabeça, até nas tropas",
+   "Chutar o barril",
+   "Trampolim durante o laço"
+  ],
+  "avoid": [
+   "Lutar de perto sem barril",
+   "Gastar o {a:3} em objetivo",
+   "Laçar sem o time perto"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "O barril explode quando leva tiro. Cuidado pra não deixar ele perto de você numa troca de tiros."
+  }
+ },
+ "en": {
+  "tagline": "A gunslinger who lives on headshots. Explode with {a:1}, fly with {a:2}, rope with {a:4}.",
+  "tags": [
+   "Gun",
+   "Headshots",
+   "Control"
+  ],
+  "verdict": "Below average in all three phases. Very aim-dependent.",
+  "spike": "Gun and headshot build: {i:2010028405}, {i:2152872419} and {i:4053935515}, plus {i:3776945997} and {i:787198704} for {a:1}. She sits around 48% every phase, so good aimers get more out of her.",
+  "opener": "Throw {a:1}, take {a:2} to land on the group, rope with {a:4}, aim for heads.",
+  "abilities": [
+   {
+    "name": "Powder Keg",
+    "facts": [
+     "Throws a barrel that explodes after a delay: spirit damage, fire and knockup.",
+     "It blows early when shot, meleed or hit by another barrel. Burns from several barrels stack."
+    ],
+    "when": [
+     "It explodes on contact with an enemy hero or trooper.",
+     "Melee the barrel to launch it fast where you look. Heavy melee sends it further.",
+     "A barrel landing on {a:2} bounces in an arc."
+    ],
+    "pro": [
+     {
+      "t": "With several barrels in one spot, melee only launches one at a time."
+     },
+     {
+      "t": "Alt-cast places it in front of you, good for setting up a kick."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 3,
+      "t": "+40 damage, +13.3 burn per second, −5 s charge time and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Bounce Pad",
+    "facts": [
+     "Places a pad that launches any hero. You explode on landing for area damage.",
+     "It stays 22 s. The explosion only happens once per person per pad."
+    ],
+    "when": [
+     "Allies use it too and also explode on landing, with your spirit items' damage.",
+     "Jump or dash right before stepping on to fly lower and land sooner.",
+     "Using the pad extends {a:4}."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "You and allies get +4 m/s for 4 s on landing."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.7 s stun on landing. Only yours, not allies', and duration items extend it."
+     }
+    ]
+   },
+   {
+    "name": "Crackshot",
+    "facts": [
+     "Headshots deal bonus damage and a fading slow. Then it goes on a 20 s cooldown.",
+     "Trooper hits halve the cooldown. It ignores damage falloff."
+    ],
+    "when": [
+     "Always aim for heads, troopers included, to reload it faster.",
+     "It doesn't work on objectives."
+    ],
+    "pro": [
+     {
+      "t": "It scales with spirit but deals weapon damage."
+     },
+     {
+      "t": "It procs from Ricochet headshots, unlike most headshot effects."
+     },
+     {
+      "lvl": 2,
+      "t": "+49.5 damage and −6% bullet resist for 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Hero headshots cut 6 s off the cooldown. If it hits zero, it procs again instantly."
+     }
+    ]
+   },
+   {
+    "name": "Spirit Lasso",
+    "facts": [
+     "Throws the lasso: spirit damage, pull and a 2.25 s stun.",
+     "20 m range."
+    ],
+    "when": [
+     "Rope and drag the target to your team.",
+     "Take {a:2} during the lasso to extend it."
+    ],
+    "pro": [
+     {
+      "t": "Use {i:3270001687} right before the lasso ends to fling the target far. More range flings faster."
+     },
+     {
+      "lvl": 2,
+      "t": "+0.75 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "−40 s cooldown."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Aim for heads, even on troopers",
+   "Kick the barrel",
+   "Bounce pad during the lasso"
+  ],
+  "avoid": [
+   "Close fights with no barrel",
+   "Wasting {a:3} on objectives",
+   "Roping with no team nearby"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Your barrel explodes when shot. Don't leave it next to you in a gunfight."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Holliday",
+  "https://deadlock-api.com"
+ ]
+}

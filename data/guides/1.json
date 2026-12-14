@@ -1,0 +1,308 @@
+{
+ "schema": 3,
+ "heroId": 1,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Demônio de fogo que queima tudo aos poucos. Acende com a arma e o {a:1}, corre com o {a:2} e explode com o {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Dano contínuo",
+   "Iniciador"
+  ],
+  "verdict": "Forte no early. Cai do mid em diante.",
+  "spike": "A build mistura espírito e arma: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} e {i:3696726732}. Ele ganha 51% no early e cai pra 49% depois, então aproveita o começo pra pressionar.",
+  "opener": "Corre com o {a:2} pelo meio do grupo, joga o {a:1}, atira pra manter a queimadura e solta o {a:4} no meio deles.",
+  "abilities": [
+   {
+    "name": "Napalm",
+    "facts": [
+     "Cospe uma mistura que dá dano espiritual, deixa lento e cobre os alvos de napalm.",
+     "Alcance de 20 m."
+    ],
+    "when": [
+     "Joga antes de atirar: o bônus do napalm é pro seu dano contra quem está coberto.",
+     "Usa pra renovar a queimadura do {a:3}."
+    ],
+    "pro": [
+     {
+      "t": "O dano extra e o roubo de vida do napalm só valem pro seu dano contra o alvo coberto."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 2,
+      "t": "+20% de roubo de vida contra quem está com napalm."
+     },
+     {
+      "lvl": 3,
+      "t": "Alvos com napalm tomam +17% de dano e recebem −33% de cura."
+     }
+    ]
+   },
+   {
+    "name": "Avanço Flamejante",
+    "facts": [
+     "Avança deixando um rastro de fogo com dano por 3 s, e ganha resistência a lentidão.",
+     "Segura W pra ir mais longe e A ou D pra desviar."
+    ],
+    "when": [
+     "Passa pelo meio do time inimigo: o rastro queima todo mundo.",
+     "Dá pra usar o {a:1} e itens como {i:3270001687} durante o avanço sem cortar.",
+     "Pular, deslizar, dar avanço e andar pra trás ficam bloqueados enquanto dura."
+    ],
+    "pro": [
+     {
+      "t": "Quem sai do rastro continua queimando por um tempo, e resistência a debuff não reduz isso."
+     },
+     {
+      "t": "{i:600033864}, {i:2533252781} e {i:677738769} cortam o avanço."
+     },
+     {
+      "lvl": 1,
+      "t": "−12 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Duas cargas, com 14 s de recarga cada."
+     }
+    ]
+   },
+   {
+    "name": "Incendiar",
+    "facts": [
+     "Seus tiros acumulam uma queimadura com dano espiritual por segundo.",
+     "Habilidades renovam a duração base, e cada tiro aumenta a duração."
+    ],
+    "when": [
+     "Atira sem parar no mesmo alvo pra manter a queimadura.",
+     "Tiro na cabeça aumenta mais a duração do que tiro no corpo.",
+     "De longe acumula menos, porque segue a queda de dano por distância."
+    ],
+    "pro": [
+     {
+      "t": "Golpe leve e golpe forte também acumulam e renovam."
+     },
+     {
+      "t": "Itens de duração não aumentam a duração base da queimadura."
+     },
+     {
+      "lvl": 2,
+      "t": "Quem está queimando dá −35% de dano espiritual. {i:3357231760} ativo suprime isso."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s de duração máxima da queimadura."
+     }
+    ]
+   },
+   {
+    "name": "Combustão Contusiva",
+    "facts": [
+     "Vira uma bomba viva: depois de um tempo, dá dano espiritual e atordoa todo mundo em volta.",
+     "Não dá pra cancelar depois de começar."
+    ],
+    "when": [
+     "Entra com o {a:2} e ativa no meio do grupo.",
+     "Aparece um anel de fogo em volta de você mostrando o alcance, e o inimigo vê mesmo sem linha de visão."
+    ],
+    "pro": [
+     {
+      "t": "Invisível, com {i:1798666702}, o anel some pro inimigo até você ser revelado."
+     },
+     {
+      "t": "O Dynamo consegue desviar dela com o teleporte. Espera ele gastar."
+     },
+     {
+      "lvl": 2,
+      "t": "−65 s de recarga e a explosão cura 100% do dano causado."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,9 s de atordoamento, +10 m de raio e escala melhor com espírito."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Napalm antes de atirar",
+   "Rastro de fogo pelo meio do grupo",
+   "Ult com o {a:2} pra entrar"
+  ],
+  "avoid": [
+   "Ult com o anel visível de longe",
+   "Cortar o avanço com {i:600033864}",
+   "Ficar longe demais pra acumular a queimadura"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Sinclair",
+    "Mirage"
+   ],
+   "note": "Contra quem tem {i:3731635960}, o fogo que fica depois do rastro pode ser dissipado."
+  }
+ },
+ "en": {
+  "tagline": "A fire demon who burns everything slowly. Ignite with gun and {a:1}, run with {a:2}, explode with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Damage over time",
+   "Initiator"
+  ],
+  "verdict": "Strong early. Falls off from mid on.",
+  "spike": "Spirit and gun build: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} and {i:3696726732}. He wins 51% early and drops to 49% after, so push hard early.",
+  "opener": "Run {a:2} through the group, throw {a:1}, shoot to keep the burn up, {a:4} in the middle of them.",
+  "abilities": [
+   {
+    "name": "Napalm",
+    "facts": [
+     "Spews a mixture that deals spirit damage, slows, and coats targets in napalm.",
+     "20 m range."
+    ],
+    "when": [
+     "Throw it before shooting: the napalm bonus is for your damage against coated targets.",
+     "Use it to refresh {a:3}'s burn."
+    ],
+    "pro": [
+     {
+      "t": "Napalm's damage boost and lifesteal only apply to your damage against the coated target."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 2,
+      "t": "+20% lifesteal against napalmed targets."
+     },
+     {
+      "lvl": 3,
+      "t": "Napalmed targets take +17% damage and −33% healing."
+     }
+    ]
+   },
+   {
+    "name": "Flame Dash",
+    "facts": [
+     "Dash leaving a fire trail that burns for 3 s, with slow resist.",
+     "Hold W to go further, A or D to strafe."
+    ],
+    "when": [
+     "Run through their team: the trail burns everyone.",
+     "You can cast {a:1} and items like {i:3270001687} during it without breaking it.",
+     "Jumping, sliding, dashing and backing up are locked while it lasts."
+    ],
+    "pro": [
+     {
+      "t": "Enemies who leave the trail keep burning for a moment, and debuff resist doesn't reduce it."
+     },
+     {
+      "t": "{i:600033864}, {i:2533252781} and {i:677738769} cancel the dash."
+     },
+     {
+      "lvl": 1,
+      "t": "−12 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "Two charges, 14 s recharge each."
+     }
+    ]
+   },
+   {
+    "name": "Afterburn",
+    "facts": [
+     "Your shots build a burn that deals spirit damage per second.",
+     "Abilities refresh the base duration, and each shot extends it."
+    ],
+    "when": [
+     "Keep shooting the same target to sustain the burn.",
+     "Headshots extend it more than body shots.",
+     "At range it builds slower, because it follows damage falloff."
+    ],
+    "pro": [
+     {
+      "t": "Light and heavy melee also build and refresh it."
+     },
+     {
+      "t": "Duration items don't extend the base burn duration."
+     },
+     {
+      "lvl": 2,
+      "t": "Burning enemies deal −35% spirit damage. An active {i:3357231760} suppresses this."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s max burn duration."
+     }
+    ]
+   },
+   {
+    "name": "Concussive Combustion",
+    "facts": [
+     "Become a living bomb: after a delay, deals spirit damage and stuns everyone around.",
+     "It can't be interrupted once started."
+    ],
+    "when": [
+     "Go in with {a:2} and cast in the middle of the group.",
+     "A ring of fire around you shows the range, and enemies see it even without line of sight."
+    ],
+    "pro": [
+     {
+      "t": "While invisible with {i:1798666702}, the ring is hidden from enemies until you're revealed."
+     },
+     {
+      "t": "Dynamo can dodge it with his teleport. Wait for him to use it."
+     },
+     {
+      "lvl": 2,
+      "t": "−65 s cooldown and the explosion heals 100% of its damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.9 s stun, +10 m radius and better spirit scaling."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Napalm before shooting",
+   "Fire trail through the group",
+   "Ult with {a:2} to get in"
+  ],
+  "avoid": [
+   "Ulting with the ring visible from afar",
+   "Cancelling the dash with {i:600033864}",
+   "Staying too far to build the burn"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Sinclair",
+    "Mirage"
+   ],
+   "note": "Against {i:3731635960}, the lingering trail burn can be dispelled."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Infernus",
+  "https://deadlock-api.com"
+ ]
+}
