@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(document.body.dataset.portal!=='hero')return;
-const raw=new URLSearchParams(location.search).get('hero');
+const raw=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
 if(!raw||!/^[0-9]+$/.test(raw))return;
 const heroId=Number(raw),EN=!!(window.I18N&&window.I18N.lang==='en'),LK=EN?'en':'pt',LOC=(window.I18N&&window.I18N.locale)||'pt-BR';
 const S=EN?{title:'Abilities and upgrade order',ult:'ULT',more:'Read more',less:'Show less',order:'UPGRADE ORDER',plan:'Default plan',points:'Point',time:'Avg. time',unlock:'Unlock',tier:'Upgrade',legend:'\u25c6 unlock \u00b7 I, II, III = upgrades T1 to T3',variant:'Order',matches:'matches',wins:'win rate',community:'community',spirit:'spirit',none:'No upgrade data for this hero yet.',video:'Watch video',lang:{cooldown:'Cooldown',range:'Range',duration:'Duration',channel:'Channel',charges:'Charges',damage:'Damage'}}:{title:'Habilidades e ordem de upgrade',ult:'ULT',more:'Ler mais',less:'Ver menos',order:'ORDEM DE UPGRADE',plan:'Plano padr\u00e3o',points:'Ponto',time:'Tempo m\u00e9dio',unlock:'Desbloqueio',tier:'Upgrade',legend:'\u25c6 desbloqueio \u00b7 I, II, III = upgrades T1 a T3',variant:'Ordem',matches:'partidas',wins:'de vit\u00f3rias',community:'comunidade',spirit:'esp\u00edrito',none:'Ainda n\u00e3o h\u00e1 dados de upgrade para este her\u00f3i.',video:'Ver v\u00eddeo',lang:{cooldown:'Recarga',range:'Alcance',duration:'Dura\u00e7\u00e3o',channel:'Canaliza\u00e7\u00e3o',charges:'Cargas',damage:'Dano'}};

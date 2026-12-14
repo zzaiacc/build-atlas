@@ -22,7 +22,7 @@ const names=new Map(),images=new Map(),rankImg=new Map();
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function localize(){
   if(!EN)return;
-  document.title='Deadlove — Tier list by rank';
+  document.title='Deadlock tier list by rank | Deadlove';
   const h=document.querySelector('.tl-intro h1');if(h)h.textContent='Tier list by rank';
   bandsEl.setAttribute('aria-label','Rank');tabsEl.setAttribute('aria-label','View');
   const f=document.querySelector('footer');
@@ -73,7 +73,7 @@ function rows(){
   const b=data.bands[band];if(!b||!Array.isArray(b.heroes))return null;
   return b.heroes.filter(h=>names.has(h.id)).map(h=>({id:h.id,name:names.get(h.id),m:h.matches,wr:h.wins/h.matches*100}));
 }
-const href=r=>'hero.html?hero='+r.id;
+const href=r=>window.heroUrl?heroUrl(r.id):'hero.html?hero='+r.id;
 function chip(r){
   const a=el('a','tl-chip');a.href=href(r);a.title=r.name+' · '+pc(r.wr)+' · '+nf.format(r.m)+MATCHES;
   a.append(face(r.id,r.name),el('b','',r.name),el('small','',pc(r.wr)));return a;

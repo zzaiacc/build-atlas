@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(document.body.dataset.portal!=='hero')return;
-const raw=new URLSearchParams(location.search).get('hero');
+const raw=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
 if(!raw||!/^[0-9]+$/.test(raw))return;
 const id=Number(raw),EN=!!(window.I18N&&window.I18N.lang==='en');
 const T=EN?{src:'Video: Deadlock News',title:'Open this hero on Deadlock News'}:{src:'V\u00eddeo: Deadlock News',title:'Ver este her\u00f3i na Deadlock News'};

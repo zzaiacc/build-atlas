@@ -207,7 +207,7 @@ function renderBoard(){
   const mr=el('div','dr-row');mr.append(slot('me',0));me.append(mr);
   if(state.me&&byId.has(state.me)){
     const a=el('a','dr-btn dr-builds',T.builds(byId.get(state.me).name));
-    a.href='hero.html?hero='+state.me+'#aba=builds';
+    a.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';
     const pc=pal[String(state.me)];if(pc&&pc.hp)a.style.setProperty('--hc',pc.hp);
     me.append(a);
   }
@@ -386,7 +386,7 @@ function hurtStyle(){
 }
 async function init(){
   hurtStyle();
-  document.title='Deadlove — '+T.title;
+  if(EN)document.title='Deadlock counter draft | Deadlove';
   $('dr-sub').textContent=T.sub;
   const status=$('dr-status');status.textContent=T.loading;
   try{await Promise.all([loadHeroes(),loadGuide(),loadPalettes()])}

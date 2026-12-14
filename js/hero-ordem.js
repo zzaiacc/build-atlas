@@ -1,6 +1,6 @@
 (()=>{'use strict';
 if(document.body.dataset.portal!=='hero')return;
-const raw=new URLSearchParams(location.search).get('hero');
+const raw=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
 if(!raw||!/^[0-9]+$/.test(raw))return;
 const heroId=Number(raw),EN=!!(window.I18N&&window.I18N.lang==='en'),LOC=(window.I18N&&window.I18N.locale)||'pt-BR',LK=EN?'en':'pt';
 const S=EN?{common:'Most common',max:'Maxes first',matches:'matches',wins:'win rate',legend:'◆ unlock · I, II, III = upgrades T1 to T3',none:'No upgrade data for this hero yet.',label:'Upgrade order',ult:'ULT'}:{common:'Mais comum',max:'Maximiza primeiro',matches:'partidas',wins:'de vitórias',legend:'◆ desbloqueio · I, II, III = upgrades T1 a T3',none:'Ainda não há dados de upgrade para este herói.',label:'Ordem de upgrade',ult:'ULT'};

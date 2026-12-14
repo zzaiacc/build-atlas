@@ -3,8 +3,8 @@
 const page=document.body.dataset.portal;
 if(page!=='hero')return;
 const READY=new Set(window.__readyHeroes||[50,81]);
-const route=id=>'hero.html?hero='+encodeURIComponent(id);
-const raw=new URLSearchParams(location.search).get('hero');
+const route=id=>(window.heroUrl?heroUrl(id):(window.heroUrl?heroUrl(id):'hero.html?hero='+encodeURIComponent(id)));
+const raw=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
 const current=raw&&/^[0-9]+$/.test(raw)?Number(raw):null;
 const key=x=>String(x).normalize('NFD').toLowerCase().replace(/[^a-z0-9 ]/g,'');
 const style=document.createElement('style');

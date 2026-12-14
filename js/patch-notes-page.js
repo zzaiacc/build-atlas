@@ -78,7 +78,7 @@ const history_=window.history;
 function heroCard(h,lines){
   const pal=palette(h.id),c=el('article','px-card');c.style.cssText='--hp:'+pal.hp+';--ha:'+pal.ha;
   const shown=lines.map(l=>txt(h,l)),kinds=lines.map(l=>kind(l)||'a'),ct=counts(lines);
-  const top=el('a','px-ctop');top.href='hero.html?hero='+encodeURIComponent(h.id);top.title=T('Ver builds de ','See builds for ')+h.name;
+  const top=el('a','px-ctop');top.href=(window.heroUrl?heroUrl(h.id):'hero.html?hero='+encodeURIComponent(h.id));top.title=T('Ver builds de ','See builds for ')+h.name;
   const av=el('span','px-av');av.append(portrait(h));
   const tt=el('span','px-ctt');tt.append(el('b',null,h.name));
   const sc=el('span','px-score');if(ct.b)sc.append(el('em','up','▲ '+ct.b));if(ct.n)sc.append(el('em','down','▼ '+ct.n));if(!ct.b&&!ct.n)sc.append(el('em',null,shown.length+' '+T(shown.length===1?'mudança':'mudanças',shown.length===1?'change':'changes')));tt.append(sc);
@@ -133,7 +133,7 @@ function render(){
 }
 async function enrich(){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);try{const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:ctl.signal});if(!r.ok)return;const raw=await r.json();if(!Array.isArray(raw))return;for(const h of raw){const im=h.images||{};const src=['icon_hero_card_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));if(src)images.set(h.id,src)}render()}catch{}finally{clearTimeout(t)}}
 async function init(){
-  document.getElementById('pn-eyebrow').textContent='PATCH NOTES';document.getElementById('pn-title').textContent=T('O que mudou no jogo','What changed in the game');document.getElementById('pn-lead').textContent=T('Cada atualização do Deadlock, herói por herói.','Every Deadlock update, hero by hero.');document.title='Deadlove — Patch notes';
+  document.getElementById('pn-eyebrow').textContent='PATCH NOTES';document.getElementById('pn-title').textContent=T('O que mudou no jogo','What changed in the game');document.getElementById('pn-lead').textContent=T('Cada atualização do Deadlock, herói por herói.','Every Deadlock update, hero by hero.');if(EN)document.title='Deadlock patch notes | Deadlove';
   try{const [hs,pj,pal,ptj,tgj]=await Promise.all([get('heroes.json'),get('data/patches.json'),get('hero-palettes.json').catch(()=>({})),get('data/patches-pt.json').catch(()=>null),get('data/patches-tags.json').catch(()=>null)]);
     for(const h of hs.heroes||[])byName.set(h.name,h);palettes=(pal&&pal.heroes)||{};
     for(const [id,arr] of Object.entries((ptj&&ptj.patches)||{}))trAll[id]=(Array.isArray(arr)?arr:[]).filter(e=>e&&e.k&&e.pt).map(e=>({k:norm(e.k),pt:e.pt}));

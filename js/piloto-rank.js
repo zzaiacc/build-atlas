@@ -6,7 +6,7 @@ const TOP=4;
 const API='https://api.deadlock-api.com/v1/assets/items?language=english';
 const $=id=>document.getElementById(id);
 const status=$('pr-status'),sel=$('pr-band'),meta=$('pr-meta'),list=$('pr-list'),modal=$('pr-modal'),mTitle=$('pr-modal-title'),mList=$('pr-modal-list'),heroEl=$('pr-hero');
-const HERO=(()=>{const r=new URLSearchParams(location.search).get('hero');return r&&/^[0-9]+$/.test(r)?r:'6'})();
+const HERO=(()=>{const r=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));return r&&/^[0-9]+$/.test(r)?r:'6'})();
 const nf=new Intl.NumberFormat(LOC);
 const dec=x=>x.toLocaleString(LOC,{minimumFractionDigits:1,maximumFractionDigits:1});
 const pct=x=>dec(x*100)+'%';
