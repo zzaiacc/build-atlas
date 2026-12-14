@@ -1,0 +1,318 @@
+{
+ "schema": 3,
+ "heroId": 19,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Assassino de facas que adia o dano que toma e executa quem está com pouca vida. Sangra com as {a:1}, entra com o {a:2} e finaliza com o {a:4}.",
+  "tags": [
+   "Assassino",
+   "Corpo a corpo",
+   "Execução"
+  ],
+  "verdict": "Abaixo da média nas três fases.",
+  "spike": "Ele fica entre 45% e 47% o jogo todo. A build mistura espírito e sobrevivência: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} e {i:3144988365}.",
+  "opener": "Joga as {a:1}, entra com o {a:2}, aguenta a troca com a {a:3} e, com a fúria cheia, executa com o {a:4}.",
+  "abilities": [
+   {
+    "name": "Facas Serradas",
+    "facts": [
+     "Joga uma faca que faz o alvo sangrar. Cada acerto soma um acúmulo e renova o sangramento.",
+     "Duas cargas."
+    ],
+    "when": [
+     "Acerta as duas facas no mesmo alvo pra acumular o sangramento.",
+     "Dá pra pegar orbes de alma com a faca, mas ela não devolve a carga."
+    ],
+    "pro": [
+     {
+      "t": "Todo dano em herói enche sua fúria, inclusive o sangramento."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 s de sangramento."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 cargas."
+     },
+     {
+      "lvl": 3,
+      "t": "+12 de dano por segundo no sangramento."
+     }
+    ]
+   },
+   {
+    "name": "Fatiar e Picar",
+    "facts": [
+     "Avança pra frente e corta quem estiver no caminho.",
+     "Os atingidos perdem resistência espiritual, e isso acumula."
+    ],
+    "when": [
+     "Passa pelo grupo inteiro: cada herói atingido perde resistência.",
+     "É sua entrada e sua saída."
+    ],
+    "pro": [
+     {
+      "t": "Cada acúmulo de redução dura 14 s e não é renovado por outro corte."
+     },
+     {
+      "t": "Passa pela cúpula do Kelvin."
+     },
+     {
+      "lvl": 1,
+      "t": "−6 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "−4% de resistência espiritual e −2 s de recarga por herói atingido."
+     }
+    ]
+   },
+   {
+    "name": "Sangria",
+    "facts": [
+     "Você toma só uma parte do dano na hora. O resto é adiado e entra aos poucos.",
+     "Ativa pra apagar uma parte do dano adiado."
+    ],
+    "when": [
+     "Ativa depois de uma troca pesada pra apagar o dano que ia entrar.",
+     "Anticura deixa a ativa mais fraca."
+    ],
+    "pro": [
+     {
+      "t": "Dano em barreira não é adiado. Se você ligar uma barreira depois, o dano adiado bate nela."
+     },
+     {
+      "t": "Com a Aflição do Pocket em você, dá pra morrer pelo dano adiado mesmo com 1 de vida."
+     },
+     {
+      "lvl": 1,
+      "t": "−15 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+40% de dano adiado apagado."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% do dano é adiado."
+     }
+    ]
+   },
+   {
+    "name": "Golpe Letal",
+    "facts": [
+     "Pula até um inimigo a até 12 m. Se ele estiver abaixo do limite de vida, é executado com dano puro.",
+     "Libera a fúria: dano em heróis enche uma barra de 10 pontos, e cheia dá bônus de dano."
+    ],
+    "when": [
+     "Quando um herói pode ser executado, aparece uma aura vermelha e um coração rachado nele, a uns 25 m.",
+     "Executar enche a fúria na hora."
+    ],
+    "pro": [
+     {
+      "t": "No caminho, você atravessa e dá dano em quem não pode ser executado, e até em quem está logo atrás do alvo."
+     },
+     {
+      "t": "A fúria começa a cair depois de um tempo sem dar dano. Só a barra cheia dá bônus."
+     },
+     {
+      "t": "Tiro na cabeça enche a fúria 1,65 vez mais rápido que no corpo."
+     },
+     {
+      "lvl": 2,
+      "t": "+16% de dano na fúria cheia e −25 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+8% no limite de execução."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Fúria cheia antes de lutar",
+   "Sangria depois da troca",
+   "Executar quando aparecer o coração rachado"
+  ],
+  "avoid": [
+   "Lutar com a fúria pela metade",
+   "Usar a {a:4} em quem não pode ser executado",
+   "Ignorar anticura"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Haze"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Ele precisa da fúria cheia pra brigar de igual. Troca tiro de longe até encher antes de entrar."
+  }
+ },
+ "en": {
+  "tagline": "A knife assassin who defers the damage he takes and executes low-health targets. Bleed with {a:1}, dive with {a:2}, finish with {a:4}.",
+  "tags": [
+   "Assassin",
+   "Melee",
+   "Execute"
+  ],
+  "verdict": "Below average in all three phases.",
+  "spike": "He sits between 45% and 47% all game. The build mixes spirit and survival: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} and {i:3144988365}.",
+  "opener": "Throw {a:1}, dive with {a:2}, tank the trade with {a:3}, and at full rage execute with {a:4}.",
+  "abilities": [
+   {
+    "name": "Serrated Knives",
+    "facts": [
+     "Throws a knife that makes the target bleed. Each hit adds a stack and refreshes the bleed.",
+     "Two charges."
+    ],
+    "when": [
+     "Land both knives on one target to stack the bleed.",
+     "You can secure soul orbs with a knife, but it doesn't refund the charge."
+    ],
+    "pro": [
+     {
+      "t": "All hero damage fills your rage, the bleed included."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 s bleed."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 charges."
+     },
+     {
+      "lvl": 3,
+      "t": "+12 bleed DPS."
+     }
+    ]
+   },
+   {
+    "name": "Slice and Dice",
+    "facts": [
+     "Dashes forward, cutting anyone in the path.",
+     "Targets lose spirit resist, and it stacks."
+    ],
+    "when": [
+     "Go through the whole group: each hero hit loses resist.",
+     "It's your entry and your exit."
+    ],
+    "pro": [
+     {
+      "t": "Each shred stack lasts 14 s and isn't refreshed by another dash."
+     },
+     {
+      "t": "It goes through Kelvin's dome."
+     },
+     {
+      "lvl": 1,
+      "t": "−6 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "−4% spirit resist and −2 s cooldown per hero hit."
+     }
+    ]
+   },
+   {
+    "name": "Bloodletting",
+    "facts": [
+     "You take only part of the damage immediately. The rest is deferred and comes in over time.",
+     "Activate to clear part of the deferred damage."
+    ],
+    "when": [
+     "Activate after a heavy trade to erase damage that was coming.",
+     "Anti-heal weakens the active."
+    ],
+    "pro": [
+     {
+      "t": "Damage to barriers isn't deferred. If you pop a barrier after, the deferred damage hits it."
+     },
+     {
+      "t": "With Pocket's Affliction on you, deferred damage can kill you even at 1 HP."
+     },
+     {
+      "lvl": 1,
+      "t": "−15 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+40% deferred damage cleared."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% of damage deferred."
+     }
+    ]
+   },
+   {
+    "name": "Killing Blow",
+    "facts": [
+     "Leaps at an enemy within 12 m. If they're under the health threshold, they're executed with pure damage.",
+     "It unlocks rage: hero damage fills a 10-point bar, and full rage gives bonus damage."
+    ],
+    "when": [
+     "When a hero is executable, a red aura and cracked heart show on them, within about 25 m.",
+     "Executing fills rage instantly."
+    ],
+    "pro": [
+     {
+      "t": "On the way, you pass through and damage anyone not executable, and even targets just behind."
+     },
+     {
+      "t": "Rage decays after a while without dealing damage. Only a full bar gives bonuses."
+     },
+     {
+      "t": "Headshots fill rage 1.65 times faster than body shots."
+     },
+     {
+      "lvl": 2,
+      "t": "+16% full-rage damage and −25 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+8% execute threshold."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Full rage before fighting",
+   "Bloodletting after the trade",
+   "Execute on the cracked heart"
+  ],
+  "avoid": [
+   "Fighting at half rage",
+   "{a:4} on non-executable targets",
+   "Ignoring anti-heal"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Haze"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "He needs full rage to fight evenly. Trade from range until it fills, then go in."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Shiv",
+  "https://deadlock-api.com"
+ ]
+}

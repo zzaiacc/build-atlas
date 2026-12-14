@@ -1,0 +1,304 @@
+{
+ "schema": 3,
+ "heroId": 60,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Mágico de palco que transforma inimigos em coelho e rouba a ult deles. Lança o {a:1}, troca de lugar com o {a:2} e copia a ult com a {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Controle",
+   "Utilidade"
+  ],
+  "verdict": "Abaixo da média, principalmente no early e no mid.",
+  "spike": "Ele ganha só 43% no early e no mid e 47% no late. A build é espiritual com recarga: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} e {i:3970837787}.",
+  "opener": "Solta o {a:2} num lugar seguro, joga o {a:1}, transforma o grupo em coelho com o {a:3} e copia a ult mais forte do time inimigo com a {a:4}.",
+  "abilities": [
+   {
+    "name": "Raio Atormentador",
+    "facts": [
+     "Dispara um raio mágico que dá mais dano quanto mais longe vai. Alcance enorme.",
+     "Se o assistente estiver fora, ele também dispara um raio mais fraco."
+    ],
+    "when": [
+     "Joga de longe: o dano cresce com a distância.",
+     "Aperta de novo pra virar o raio pra onde você mira. Funciona até em alvos atrás de parede, se a mira estiver em cima deles."
+    ],
+    "pro": [
+     {
+      "t": "Virar o raio não quebra invisibilidade. Lançar quebra."
+     },
+     {
+      "lvl": 1,
+      "t": "−25% de cadência nos atingidos por 5 s."
+     },
+     {
+      "lvl": 2,
+      "t": "−13 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+126 de dano máximo e +50% de dano do assistente."
+     }
+    ]
+   },
+   {
+    "name": "Assistente Espectral",
+    "facts": [
+     "Invoca um assistente que ataca toda vez que você atira.",
+     "Com ele fora, aperta de novo pra trocar de lugar com ele. Usar também recarrega sua arma."
+    ],
+    "when": [
+     "Dá pra trocar duas vezes: uma na hora e outra depois de 2 s.",
+     "Coloca ele num lugar seguro pra fugir trocando de lugar.",
+     "Os ataques dele miram sozinhos perto de um herói, até atrás de parede."
+    ],
+    "pro": [
+     {
+      "t": "Trocar de lugar te faz largar a urna."
+     },
+     {
+      "t": "{i:1813726886} impede a troca, mas não impede invocar."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 s de duração e +5 m de alcance."
+     },
+     {
+      "lvl": 3,
+      "t": "+60% de cadência e mais dano do assistente."
+     }
+    ]
+   },
+   {
+    "name": "Feitiço Lagomórfico",
+    "facts": [
+     "Transforma todos os inimigos numa área em coelhos por um tempo.",
+     "Coelhos são pequenos e rápidos, mas tomam mais dano e quase não podem agir."
+    ],
+    "when": [
+     "Tem 0,9 s de preparo. Mira onde o grupo vai estar.",
+     "Não corta golpe forte, aparo nem habilidade canalizada."
+    ],
+    "pro": [
+     {
+      "t": "Só pega jogadores."
+     },
+     {
+      "t": "Silver transformada em lobo vira um lobo pequeno, não coelho."
+     },
+     {
+      "lvl": 1,
+      "t": "−10 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+7% de amplificação de dano e +2 m de raio."
+     }
+    ]
+   },
+   {
+    "name": "Participação do Público",
+    "facts": [
+     "Copia a ult de um herói inimigo por um tempo. Usa de novo pra soltar a ult copiada.",
+     "A cópia usa os níveis desta habilidade e herda a recarga da ult copiada."
+    ],
+    "when": [
+     "Copia a ult mais forte do time inimigo.",
+     "Funciona até em quem ainda não liberou a ult.",
+     "Se não usar a cópia, a recarga volta pra 85 s."
+    ],
+    "pro": [
+     {
+      "t": "Tem 1 s de espera antes de poder usar a cópia."
+     },
+     {
+      "t": "Você copia só a ult, não o resto do kit. A Dança das Balas da Haze, por exemplo, fica mais fraca."
+     },
+     {
+      "t": "Ganha os acúmulos permanentes da ult copiada: vida da Sequência do Mo & Krill, espírito da coruja do Grey Talon."
+     },
+     {
+      "t": "Itens imbuídos aqui valem pra cópia também."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Raio de longe",
+   "Assistente num lugar seguro",
+   "Copiar a ult mais forte"
+  ],
+  "avoid": [
+   "Coelho em quem está canalizando",
+   "Trocar de lugar com a urna",
+   "Guardar a cópia sem usar"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Baba",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Copiar a ult da Paige ou do Seven pode virar uma luta. Olha quem tem a ult mais forte antes de entrar."
+  }
+ },
+ "en": {
+  "tagline": "A stage magician who turns enemies into rabbits and steals their ult. Fire {a:1}, swap places with {a:2}, copy ults with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Control",
+   "Utility"
+  ],
+  "verdict": "Below average, especially early and mid.",
+  "spike": "He wins only 43% early and mid and 47% late. Spirit and cooldown build: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} and {i:3970837787}.",
+  "opener": "Drop {a:2} somewhere safe, fire {a:1}, turn the group into rabbits with {a:3}, and copy the enemy's strongest ult with {a:4}.",
+  "abilities": [
+   {
+    "name": "Vexing Bolt",
+    "facts": [
+     "Fires a magic bolt that deals more damage the further it travels. Huge range.",
+     "If the assistant is out, it fires a weaker bolt too."
+    ],
+    "when": [
+     "Fire it from far away: damage grows with distance.",
+     "Press again to redirect toward your crosshair. It works even on targets behind walls if your aim is on them."
+    ],
+    "pro": [
+     {
+      "t": "Redirecting doesn't break stealth. Casting does."
+     },
+     {
+      "lvl": 1,
+      "t": "−25% fire rate on targets for 5 s."
+     },
+     {
+      "lvl": 2,
+      "t": "−13 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+126 max damage and +50% assistant damage."
+     }
+    ]
+   },
+   {
+    "name": "Spectral Assistant",
+    "facts": [
+     "Summons an assistant that attacks whenever you shoot.",
+     "While it's out, press again to swap places with it. Casting also reloads your gun."
+    ],
+    "when": [
+     "You can swap twice: once immediately and again after 2 s.",
+     "Place it somewhere safe to escape by swapping.",
+     "Its attacks auto-aim near a hero, even behind walls."
+    ],
+    "pro": [
+     {
+      "t": "Swapping makes you drop the urn."
+     },
+     {
+      "t": "{i:1813726886} blocks the swap, but not the summon."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 s duration and +5 m range."
+     },
+     {
+      "lvl": 3,
+      "t": "+60% fire rate and more assistant damage."
+     }
+    ]
+   },
+   {
+    "name": "Rabbit Hex",
+    "facts": [
+     "Turns every enemy in an area into a rabbit for a while.",
+     "Rabbits are small and fast, but take more damage and can barely act."
+    ],
+    "when": [
+     "It has a 0.9 s windup. Aim where the group will be.",
+     "It doesn't interrupt heavy melee, parries or channels."
+    ],
+    "pro": [
+     {
+      "t": "Only hits players."
+     },
+     {
+      "t": "Silver in wolf form becomes a small wolf, not a rabbit."
+     },
+     {
+      "lvl": 1,
+      "t": "−10 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+7% damage amp and +2 m radius."
+     }
+    ]
+   },
+   {
+    "name": "Audience Participation",
+    "facts": [
+     "Copies an enemy hero's ult for a while. Press again to use the copy.",
+     "The copy uses this ability's upgrade levels and inherits the copied ult's cooldown."
+    ],
+    "when": [
+     "Copy the enemy's strongest ult.",
+     "It works even on heroes who haven't unlocked their ult.",
+     "If you don't use the copy, the cooldown falls back to 85 s."
+    ],
+    "pro": [
+     {
+      "t": "There's a 1 s delay before you can use the copy."
+     },
+     {
+      "t": "You only copy the ult, not the rest of the kit. Haze's Bullet Dance, for example, is weaker."
+     },
+     {
+      "t": "You gain the copied ult's permanent stacks: health from Mo & Krill's Combo, spirit from Grey Talon's owl."
+     },
+     {
+      "t": "Items imbued here apply to the copy too."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bolt from range",
+   "Assistant somewhere safe",
+   "Copy the strongest ult"
+  ],
+  "avoid": [
+   "Hexing channeling targets",
+   "Swapping with the urn",
+   "Holding the copy unused"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Baba",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Copying Paige's or Seven's ult can swing a fight. Check who has the strongest ult before engaging."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Sinclair",
+  "https://deadlock-api.com"
+ ]
+}

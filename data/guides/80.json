@@ -1,0 +1,314 @@
+{
+ "schema": 3,
+ "heroId": 80,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Caçadora que vira lobisomem. Chuta com a {a:2}, prende com a {a:3} e se transforma com a {a:4} quando a sede de sangue enche.",
+  "tags": [
+   "Arma",
+   "Corpo a corpo",
+   "Duelista"
+  ],
+  "verdict": "Abaixo da média nas três fases.",
+  "spike": "Ela fica entre 46% e 48% o jogo todo. A build é de arma de perto e golpe: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} e {i:2095565695}.",
+  "opener": "Prende com a {a:3}, chuta com a {a:2}, recarrega com o {a:1} e atira. Quando a sede encher, vira lobo com a {a:4}.",
+  "abilities": [
+   {
+    "name": "Tiro Rápido",
+    "facts": [
+     "Recarrega na hora e, por alguns tiros, atira mais rápido e dá dano extra pela vida do alvo, mas com menos precisão.",
+     "Dá dano extra em tropas e neutros."
+    ],
+    "when": [
+     "Usa quando a arma esvaziar no meio da troca.",
+     "O bônus contra neutros também vale pro golpe: limpa acampamentos rápido."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+15% de dano de arma, que também vale pro golpe."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Se acertar todos os tiros no mesmo alvo, dá +7% da vida atual como dano."
+     }
+    ]
+   },
+   {
+    "name": "Sola da Bota",
+    "facts": [
+     "Imobiliza o alvo por um instante e chuta ele pra longe.",
+     "Só pega jogadores e objetivos."
+    ],
+    "when": [
+     "Mexe a mira depois de acertar pra escolher pra onde ele vai.",
+     "Corta habilidades de movimento: o voo da Vindicta, a chuva de flechas do Grey Talon, o avanço do Abrams e do Infernus, o caminho de gelo do Kelvin e a ult da Ivy."
+    ],
+    "pro": [
+     {
+      "t": "O dano é de golpe, mesmo que o ícone diga espiritual."
+     },
+     {
+      "t": "{i:3357231760} impede o chute."
+     },
+     {
+      "lvl": 2,
+      "t": "Acertar um herói devolve 2 de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "+80 de dano, e o chutado dá −35% de dano por 5 s."
+     }
+    ]
+   },
+   {
+    "name": "Boleadeira",
+    "facts": [
+     "Joga uma boleadeira: dano espiritual, lentidão e o alvo fica sem habilidades de movimento e sem vigor.",
+     "Voa até bater em algo. Alcance não muda."
+    ],
+    "when": [
+     "Usa em quem vai fugir.",
+     "Derruba a Vindicta voando e o Grey Talon na chuva de flechas."
+    ],
+    "pro": [
+     {
+      "t": "Só pega jogadores."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% de velocidade."
+     },
+     {
+      "lvl": 2,
+      "t": "−8 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,75 s de debuff e pula pra mais dois inimigos próximos."
+     }
+    ]
+   },
+   {
+    "name": "Maldição Lupina",
+    "facts": [
+     "Passiva: dar dano enche a sede de sangue, mais rápido com vida baixa. Cheia, você se transforma sozinho depois de 3 s.",
+     "Ativa: vira lobo na hora, com mais vida, cadência que acumula e versões selvagens da arma e das habilidades."
+    ],
+    "when": [
+     "Ativa na hora certa em vez de esperar os 3 s.",
+     "Dá pra ativar mesmo silenciada.",
+     "Dano em tropa não enche a sede."
+    ],
+    "pro": [
+     {
+      "t": "Como lobo, você não fica lenta ao atirar e toma menos dano na cabeça."
+     },
+     {
+      "t": "Matar como lobo te cura."
+     },
+     {
+      "t": "A recarga só começa quando a transformação acaba, e a arma volta recarregada."
+     },
+     {
+      "t": "Item imbuído numa habilidade vale nas duas formas."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 m/s e +200 de vida."
+     },
+     {
+      "lvl": 3,
+      "t": "Matar um herói renova as habilidades e a duração."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Boleadeira em quem foge",
+   "Chute pra cortar mobilidade",
+   "Lobo na hora certa"
+  ],
+  "avoid": [
+   "Lutar de longe",
+   "Chutar quem está imparável",
+   "Encher a sede em tropa"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Contra heróis que voam, como Vindicta e Grey Talon, a boleadeira e o chute derrubam eles. Guarda pra isso."
+  }
+ },
+ "en": {
+  "tagline": "A hunter who turns into a werewolf. Kick with {a:2}, snare with {a:3}, transform with {a:4} once bloodlust fills.",
+  "tags": [
+   "Gun",
+   "Melee",
+   "Duelist"
+  ],
+  "verdict": "Below average in all three phases.",
+  "spike": "She sits between 46% and 48% all game. Close-range gun and melee build: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} and {i:2095565695}.",
+  "opener": "Snare with {a:3}, kick with {a:2}, reload with {a:1} and shoot. When bloodlust fills, go wolf with {a:4}.",
+  "abilities": [
+   {
+    "name": "Slam Fire",
+    "facts": [
+     "Reloads instantly and, for a few shots, fires faster with bonus damage based on target health, but less accuracy.",
+     "Bonus damage against troopers and neutrals."
+    ],
+    "when": [
+     "Use it when your clip empties mid-trade.",
+     "The neutral bonus applies to melee too: clear camps fast."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+15% weapon damage, which also applies to melee."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "Land every shot on one target for +7% current health damage."
+     }
+    ]
+   },
+   {
+    "name": "Boot Kick",
+    "facts": [
+     "Briefly immobilizes the target, then kicks them away.",
+     "Only hits players and objectives."
+    ],
+    "when": [
+     "Move your aim after landing it to choose where they fly.",
+     "It interrupts movement abilities: Vindicta's flight, Grey Talon's rain of arrows, Abrams' and Infernus' dashes, Kelvin's ice path and Ivy's ult."
+    ],
+    "pro": [
+     {
+      "t": "It's melee damage, even though the icon says spirit."
+     },
+     {
+      "t": "{i:3357231760} prevents the kick."
+     },
+     {
+      "lvl": 2,
+      "t": "Hitting a hero restores 2 stamina."
+     },
+     {
+      "lvl": 3,
+      "t": "+80 damage, and kicked enemies deal −35% damage for 5 s."
+     }
+    ]
+   },
+   {
+    "name": "Entangling Bola",
+    "facts": [
+     "Throws a bola: spirit damage, slow, and no movement abilities or stamina for the target.",
+     "It flies until it hits something. Range doesn't change it."
+    ],
+    "when": [
+     "Use it on runners.",
+     "It knocks down flying Vindicta and Grey Talon mid-rain."
+    ],
+    "pro": [
+     {
+      "t": "Only hits players."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% move speed."
+     },
+     {
+      "lvl": 2,
+      "t": "−8 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.75 s debuff and bounces to two more nearby enemies."
+     }
+    ]
+   },
+   {
+    "name": "Lycan Curse",
+    "facts": [
+     "Passive: dealing damage builds bloodlust, faster at low health. When full, you auto-transform after 3 s.",
+     "Active: become a wolf instantly, with more health, stacking fire rate and feral versions of your gun and abilities."
+    ],
+    "when": [
+     "Trigger it at the right moment instead of waiting 3 s.",
+     "You can activate it even while silenced.",
+     "Trooper damage doesn't build bloodlust."
+    ],
+    "pro": [
+     {
+      "t": "As a wolf you aren't slowed while shooting and take less headshot damage."
+     },
+     {
+      "t": "Kills as a wolf heal you."
+     },
+     {
+      "t": "The cooldown only starts when the transform ends, and your gun comes back reloaded."
+     },
+     {
+      "t": "An item imbued on an ability applies to both forms."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 m/s and +200 health."
+     },
+     {
+      "lvl": 3,
+      "t": "Hero kills refresh abilities and duration."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bola on runners",
+   "Kick to cut mobility",
+   "Wolf at the right time"
+  ],
+  "avoid": [
+   "Fighting at range",
+   "Kicking unstoppable targets",
+   "Building bloodlust on troopers"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Against flyers like Vindicta and Grey Talon, the bola and kick knock them down. Save them for that."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Silver",
+  "https://deadlock-api.com"
+ ]
+}
