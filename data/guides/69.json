@@ -1,0 +1,326 @@
+{
+ "schema": 3,
+ "heroId": 69,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Porteiro de hotel que abre portais, empurra com o carrinho e manda inimigos pro hotel. Joga a {a:1}, liga o {a:2} e hospeda o alvo com o {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Controle",
+   "Utilidade"
+  ],
+  "verdict": "Abaixo da média, principalmente no early e no mid.",
+  "spike": "Ele ganha só 44% no early e no mid e 47% no late. A build é espiritual com alcance: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:1193964439}.",
+  "opener": "Joga a {a:1} pra deixar lento, manda o alvo pro hotel com o {a:4} e espera ele voltar com outra {a:1} e o {a:3}.",
+  "abilities": [
+   {
+    "name": "Sineta",
+    "facts": [
+     "Joga uma sineta que dá dano ao bater. Depois de um tempo explode: mais dano, lentidão e menos precisão nas armas.",
+     "Dá pra explodir antes com tiro ou golpe."
+    ],
+    "when": [
+     "A sineta deixa lento em volta enquanto não explode.",
+     "Joga antes do {a:4}: alvo lento tem mais chance de não sair do hotel a tempo.",
+     "Joga no lugar onde o alvo vai voltar do hotel. A animação de girar chaves avisa a volta."
+    ],
+    "pro": [
+     {
+      "t": "Ela anda até 45 m ou até bater em algo. Alcance só aumenta o raio."
+     },
+     {
+      "t": "{i:3357231760} tira a lentidão, mas não a perda de precisão."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 3,
+      "t": "+4,5 m de raio e a sineta dura 26 s a mais. Dá pra deixar várias prontas."
+     }
+    ]
+   },
+   {
+    "name": "Portal",
+    "facts": [
+     "Coloca duas portas ligadas. Quem entra numa sai pela outra, e a maioria dos projéteis também.",
+     "Só dá pra colocar em parede vertical."
+    ],
+    "when": [
+     "Liga uma luta com a base pra recuar ou voltar rápido.",
+     "Empurra inimigos pela porta com o {a:3}.",
+     "Depois de colocar a segunda, as portas ficam abertas um tempo mínimo."
+    ],
+    "pro": [
+     {
+      "t": "Colocar a porta quebra caixas e estátuas perto."
+     },
+     {
+      "t": "{i:1813726886} não impede o portal."
+     },
+     {
+      "t": "Quem passa com a urna larga ela na porta de entrada."
+     },
+     {
+      "lvl": 2,
+      "t": "Barreira na primeira passagem."
+     },
+     {
+      "lvl": 3,
+      "t": "+30 m de alcance e +40 m entre as portas. Dá pra ligar a sala de spawn com o guardião da base e empurrar inimigos pra dentro."
+     }
+    ]
+   },
+   {
+    "name": "Carrinho de Bagagem",
+    "facts": [
+     "Solta um carrinho que dá dano espiritual e arrasta os heróis inimigos no caminho.",
+     "O uso alternativo empurra aliados."
+    ],
+    "when": [
+     "Empurra o inimigo pra parede, pro seu time ou pelo {a:2}.",
+     "Não atordoa nem corta: o alvo ainda pode usar itens enquanto é arrastado."
+    ],
+    "pro": [
+     {
+      "t": "{i:3731635960} ou {i:3357231760} tiram o alvo do carrinho na hora."
+     },
+     {
+      "t": "Torres e guardiões esperam o carrinho acabar antes de atirar no alvo."
+     },
+     {
+      "t": "Alcance aumenta a distância e o tempo do carrinho."
+     },
+     {
+      "lvl": 2,
+      "t": "+25 m de alcance e +90 de dano ao bater na parede."
+     },
+     {
+      "lvl": 3,
+      "t": "−18 s de recarga e 1,25 s de atordoamento na parede."
+     }
+    ]
+   },
+   {
+    "name": "Hóspede do Hotel",
+    "facts": [
+     "Manda o alvo pro hotel debaixo do mapa. Ele tem que chegar no elevador de saída a tempo.",
+     "A estadia custa dano espiritual. Não sair a tempo custa mais dano."
+    ],
+    "when": [
+     "Tem um tempo de canalização: você mal anda e o alvo fica congelado, mas pode tomar dano.",
+     "Usa em quem é importante pra luta: ele some por 6,5 s.",
+     "Deixa o alvo lento antes pra ele não conseguir sair."
+    ],
+    "pro": [
+     {
+      "t": "Ficar invencível ou bloquear com {i:1414025773} evita o dano. {i:951866250} impede de ir pro hotel."
+     },
+     {
+      "t": "Se te cortarem durante a canalização, a ult entra em recarga mesmo assim."
+     },
+     {
+      "t": "No hotel, o alvo não usa teleporte de volta, como a capa do Pocket."
+     },
+     {
+      "lvl": 2,
+      "t": "+150 de dano e 1,5 s de atordoamento se não sair."
+     },
+     {
+      "lvl": 3,
+      "t": "Você fica imparável enquanto o hotel está ocupado, e a recarga cai pra 15 s se ele não sair."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Sineta antes do hotel",
+   "Carrinho pela porta",
+   "Esperar o alvo na saída"
+  ],
+  "avoid": [
+   "Ult em quem tem {i:951866250}",
+   "Canalizar a ult no meio do tiro",
+   "Portal longe da luta"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Ele precisa do time pra matar. Avisa quando mandar alguém pro hotel pra todos esperarem a volta."
+  }
+ },
+ "en": {
+  "tagline": "A hotel doorman who opens portals, shoves with a cart and sends enemies to the hotel. Throw {a:1}, open {a:2}, check the target in with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Control",
+   "Utility"
+  ],
+  "verdict": "Below average, especially early and mid.",
+  "spike": "He wins only 44% early and mid and 47% late. Spirit build with range: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:1193964439}.",
+  "opener": "Throw {a:1} to slow, send the target to the hotel with {a:4}, and greet their return with another {a:1} and {a:3}.",
+  "abilities": [
+   {
+    "name": "Call Bell",
+    "facts": [
+     "Throws a bell that damages on impact. After a delay it explodes: more damage, slow and reduced weapon accuracy.",
+     "Shoot or melee it to detonate early."
+    ],
+    "when": [
+     "The bell slows around it while it hasn't exploded.",
+     "Throw it before {a:4}: slowed targets are more likely to miss the checkout.",
+     "Throw it where the target returns from the hotel. The key-turning animation warns of their return."
+    ],
+    "pro": [
+     {
+      "t": "It travels up to 45 m or until it hits something. Range only grows the radius."
+     },
+     {
+      "t": "{i:3357231760} removes the slow, but not the accuracy debuff."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 3,
+      "t": "+4.5 m radius and the bell lasts 26 s longer. You can stack several ready."
+     }
+    ]
+   },
+   {
+    "name": "Doorway",
+    "facts": [
+     "Places two linked doors. Anyone entering one exits the other, and most projectiles too.",
+     "Only on vertical walls."
+    ],
+    "when": [
+     "Link a fight to base to retreat or return fast.",
+     "Shove enemies through the door with {a:3}.",
+     "Once the second door is placed, they stay open a minimum time."
+    ],
+    "pro": [
+     {
+      "t": "Placing a door breaks nearby crates and statues."
+     },
+     {
+      "t": "{i:1813726886} doesn't block the doorway."
+     },
+     {
+      "t": "Anyone carrying the urn drops it at the entry door."
+     },
+     {
+      "lvl": 2,
+      "t": "Barrier on first pass."
+     },
+     {
+      "lvl": 3,
+      "t": "+30 m range and +40 m between doors. You can link the spawn room to the base guardian and shove enemies inside."
+     }
+    ]
+   },
+   {
+    "name": "Luggage Cart",
+    "facts": [
+     "Sends a cart that deals spirit damage and drags enemy heroes in its path.",
+     "Alt-cast pushes allies."
+    ],
+    "when": [
+     "Push enemies into walls, into your team, or through {a:2}.",
+     "It doesn't stun or interrupt: targets can still use items while dragged."
+    ],
+    "pro": [
+     {
+      "t": "{i:3731635960} or {i:3357231760} drop the target off the cart instantly."
+     },
+     {
+      "t": "Towers and guardians wait for the cart to end before shooting the target."
+     },
+     {
+      "t": "Range increases the cart's distance and lifetime."
+     },
+     {
+      "lvl": 2,
+      "t": "+25 m range and +90 damage on wall impact."
+     },
+     {
+      "lvl": 3,
+      "t": "−18 s cooldown and 1.25 s stun on wall impact."
+     }
+    ]
+   },
+   {
+    "name": "Hotel Guest",
+    "facts": [
+     "Sends the target to the hotel under the map. They must reach the exit elevator in time.",
+     "The stay costs spirit damage. Missing checkout costs more."
+    ],
+    "when": [
+     "There's a channel: you barely move and the target freezes, but can still take damage.",
+     "Use it on someone key to the fight: they vanish for 6.5 s.",
+     "Slow the target first so they miss checkout."
+    ],
+    "pro": [
+     {
+      "t": "Going invincible or blocking with {i:1414025773} avoids the damage. {i:951866250} stops the trip."
+     },
+     {
+      "t": "If you're interrupted during the channel, the ult still goes on cooldown."
+     },
+     {
+      "t": "In the hotel, the target can't teleport back, like Pocket's cloak."
+     },
+     {
+      "lvl": 2,
+      "t": "+150 damage and 1.5 s stun on missed checkout."
+     },
+     {
+      "lvl": 3,
+      "t": "You're unstoppable while the hotel is occupied, and cooldown drops to 15 s on missed checkout."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bell before the hotel",
+   "Cart through the door",
+   "Wait at the exit"
+  ],
+  "avoid": [
+   "Ulting {i:951866250} users",
+   "Channeling under fire",
+   "Doorway far from the fight"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "He needs his team to kill. Call it out when you hotel someone so everyone waits for the return."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/The_Doorman",
+  "https://deadlock-api.com"
+ ]
+}

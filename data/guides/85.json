@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 85,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Mestre do xadrez que move peças pelo campo. Posiciona o {a:1}, salta aliados com o {a:2} e dá xeque-mate com a {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Controle de área",
+   "Suporte"
+  ],
+  "verdict": "Forte no early. Cai bastante do mid em diante.",
+  "spike": "Ele ganha 55% no early, mas cai pra 49% no mid e 47% no late. Aproveita o começo. A build é espiritual com alcance: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} e {i:2121044373}.",
+  "opener": "Coloca o {a:1} no caminho do inimigo, prende com as {a:3}, move o bispo por cima deles e solta a {a:4} no grupo.",
+  "abilities": [
+   {
+    "name": "Preparar Bispo",
+    "facts": [
+     "Cria um bispo que fica no lugar até você recolher. Mover ele dá dano e lentidão em quem ele atravessa.",
+     "Depois de um tempo, ativa casas na diagonal que dão dano em quem pisa."
+    ],
+    "when": [
+     "Clica com o botão direito pra mover o bispo.",
+     "Coloca as casas onde o inimigo precisa passar.",
+     "A recarga só começa quando você recolhe o bispo ou morre."
+    ],
+    "pro": [
+     {
+      "t": "Dá 50% de dano em objetivos."
+     },
+     {
+      "t": "O Bebop do seu time pode grudar a bomba no bispo."
+     },
+     {
+      "t": "Alcance aumenta o número de casas: 25% leva pra 3 casas."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 peça máxima e dá pra usar de novo em até 8 s. Se não usar, sai sozinho na sua mira."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 casa de alcance e cada impacto tira 5% de resistência espiritual, até 5 vezes."
+     }
+    ]
+   },
+   {
+    "name": "Cavalo do Rei",
+    "facts": [
+     "Promove um aliado a cavalo: ganha vigor e barreira por um tempo. Mover ele deixa invulnerável até cair.",
+     "Em você mesmo, vira rei: barreira dobrada, sem vigor. Ativa de novo pra mover."
+    ],
+    "when": [
+     "Salva aliados de efeitos avisados, como a carga do Seven ou {i:1254091416}.",
+     "Promove antes da luta: depois dá pra salvar de bem longe."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−8 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+80 de barreira e +1 de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "Pega dois aliados no raio. Em você, remove os debuffs depois de mover, exceto ult e atordoamento."
+     }
+    ]
+   },
+   {
+    "name": "Torres Dobradas",
+    "facts": [
+     "Solta duas torres que andam pra frente, dão dano espiritual e imobilizam.",
+     "Se baterem na parede, voltam. Ativa de novo pra separar elas pros lados."
+    ],
+    "when": [
+     "Usa em corredores: a torre volta da parede e acerta de novo.",
+     "Separa as torres pra pegar quem está desviando pro lado."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−25% de cadência por 5 s nos atingidos."
+     },
+     {
+      "lvl": 2,
+      "t": "Cada acerto dá 5% da vida atual como dano."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 volta na parede, −10 s de recarga e +0,5 s de imobilização."
+     }
+    ]
+   },
+   {
+    "name": "Desenvolver Rainha",
+    "facts": [
+     "Invoca uma rainha que ataca uma área inteira na hora e, logo depois, explode as casas em linhas e diagonais.",
+     "Os dois ataques executam quem estiver abaixo do limite de vida. Ela pode se mover algumas vezes."
+    ],
+    "when": [
+     "O primeiro ataque sai 0,75 s depois de invocar. O segundo começa 1,2 s depois e anda casa por casa.",
+     "A recarga só começa quando a rainha faz o último movimento, você recolhe ela ou morre."
+    ],
+    "pro": [
+     {
+      "t": "O Bebop do seu time pode grudar bomba e empurrar a rainha com o soco. O Viscous também empurra."
+     },
+     {
+      "t": "Alcance aumenta o número de casas: 17% leva pra 4 casas."
+     },
+     {
+      "lvl": 2,
+      "t": "+15% de lentidão e +150 no limite de execução."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 movimentos e +1 casa de alcance."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Lutar muito no early",
+   "Promover aliados antes da luta",
+   "Rainha no grupo com pouca vida"
+  ],
+  "avoid": [
+   "Esquecer de recolher o bispo",
+   "Lutar longo no late",
+   "Rainha em área aberta"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Ele perde força rápido depois do early. Tenta fechar a partida cedo."
+  }
+ },
+ "en": {
+  "tagline": "A chess master who moves pieces across the field. Place {a:1}, leap allies with {a:2}, checkmate with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Zone control",
+   "Support"
+  ],
+  "verdict": "Strong early. Drops hard from mid on.",
+  "spike": "He wins 55% early, but drops to 49% mid and 47% late. Use the early game. Spirit build with range: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} and {i:2121044373}.",
+  "opener": "Place {a:1} on the enemy's path, pin with {a:3}, move the bishop over them and drop {a:4} on the group.",
+  "abilities": [
+   {
+    "name": "Setup Bishop",
+    "facts": [
+     "Creates a bishop that stays until recalled. Moving it damages and slows anyone it passes through.",
+     "After a delay, it activates diagonal squares that damage whoever steps on them."
+    ],
+    "when": [
+     "Right-click to move the bishop.",
+     "Put the squares where enemies have to walk.",
+     "The cooldown only starts when you recall it or die."
+    ],
+    "pro": [
+     {
+      "t": "50% damage to objectives."
+     },
+     {
+      "t": "An allied Bebop can stick his bomb on the bishop."
+     },
+     {
+      "t": "Range adds squares: 25% gets you to 3."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 max piece and recast within 8 s. If you don't, it auto-casts at your crosshair."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 square range and each impact shreds 5% spirit resist, up to 5 times."
+     }
+    ]
+   },
+   {
+    "name": "Kingside Knight",
+    "facts": [
+     "Promotes an ally to knight: stamina and barrier for a while. Moving them makes them invulnerable until landing.",
+     "On yourself you become king: double barrier, no stamina. Recast to move."
+    ],
+    "when": [
+     "Save allies from telegraphed effects like Seven's charge or {i:1254091416}.",
+     "Promote before the fight: then you can save from very far."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−8 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+80 barrier and +1 stamina."
+     },
+     {
+      "lvl": 3,
+      "t": "Hits two allies in range. On yourself, removes debuffs after moving, except ults and stuns."
+     }
+    ]
+   },
+   {
+    "name": "Rook Battery",
+    "facts": [
+     "Sends two rooks forward, dealing spirit damage and immobilizing.",
+     "They bounce back off walls. Recast to split them sideways."
+    ],
+    "when": [
+     "Use it in corridors: the rook bounces back and hits again.",
+     "Split them to catch targets dodging sideways."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−25% fire rate for 5 s on targets."
+     },
+     {
+      "lvl": 2,
+      "t": "Each hit deals 5% current health as damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 wall bounce, −10 s cooldown and +0.5 s immobilize."
+     }
+    ]
+   },
+   {
+    "name": "Develop Queen",
+    "facts": [
+     "Summons a queen that hits a whole area instantly, then explodes squares along lines and diagonals.",
+     "Both attacks execute anyone under the health threshold. She can move a few times."
+    ],
+    "when": [
+     "The first attack lands 0.75 s after cast. The second starts 1.2 s later and travels square by square.",
+     "The cooldown only starts after her last move, your recall, or your death."
+    ],
+    "pro": [
+     {
+      "t": "An allied Bebop can stick a bomb on her and punch her around. Viscous can push her too."
+     },
+     {
+      "t": "Range adds squares: 17% gets you to 4."
+     },
+     {
+      "lvl": 2,
+      "t": "+15% slow and +150 execute threshold."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 moves and +1 square range."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Fight a lot early",
+   "Promote allies before fights",
+   "Queen on a low-health group"
+  ],
+  "avoid": [
+   "Forgetting to recall the bishop",
+   "Long late-game fights",
+   "Queen in open ground"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "He loses power fast after the early game. Try to close the match early."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Solomon",
+  "https://deadlock-api.com"
+ ]
+}
