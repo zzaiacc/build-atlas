@@ -1,0 +1,314 @@
+{
+ "schema": 3,
+ "heroId": 65,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Caçador de vampiros com escopeta, armadilhas e uma besta abençoada. Queima com a {a:1}, empurra na parede com o {a:2} e executa com a {a:4}.",
+  "tags": [
+   "Arma",
+   "Execução",
+   "Pegada"
+  ],
+  "verdict": "Na média no early. Cai do mid em diante.",
+  "spike": "Ele ganha 50% no early e cai pra 45% depois. A build é de arma e sobrevivência: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} e {i:3585132399}.",
+  "opener": "Deixa a {a:3} no caminho, joga a {a:1}, empurra o alvo na parede com o {a:2} e fecha com as estacas da {a:4}.",
+  "abilities": [
+   {
+    "name": "Granada da Consagração",
+    "facts": [
+     "Dispara uma granada que quica e explode: dano de arma e põe fogo nos inimigos.",
+     "Quem está pegando fogo dá dano puro em quem está perto e recebe menos cura."
+    ],
+    "when": [
+     "Ela explode 0,5 s depois de quicar. Acertar direto explode na hora.",
+     "Joga no grupo: um queimando machuca os outros."
+    ],
+    "pro": [
+     {
+      "t": "Não dá pra usar durante a {a:4}."
+     },
+     {
+      "lvl": 1,
+      "t": "−5 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+1,5 m de raio e +1 s de fogo."
+     },
+     {
+      "lvl": 3,
+      "t": "−20% de cura recebida e ativa itens de carga, como {i:787198704}. Sozinho não dá carga extra."
+     }
+    ]
+   },
+   {
+    "name": "Tiro de Escopeta",
+    "facts": [
+     "Dispara a escopeta: dano de arma e empurra os inimigos.",
+     "Quem estiver perto de uma parede fica atordoado e toma dano extra."
+    ],
+    "when": [
+     "Posiciona o alvo de costas pra parede antes.",
+     "No ar, o tiro te empurra pro lado contrário da mira. Serve pra se mover."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25 de dano."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s de recarga e +0,4 s de atordoamento."
+     },
+     {
+      "lvl": 3,
+      "t": "Atordoar na parede abençoa seu próximo golpe forte: dano puro e execução de quem estiver com pouca vida. Aparo cancela, mas errar não gasta."
+     }
+    ]
+   },
+   {
+    "name": "Armadilha Santa",
+    "facts": [
+     "Chuta uma armadilha que se arma depois de um instante. Pega o primeiro inimigo: dano espiritual, imobiliza e revela por um tempo.",
+     "Duas cargas, sem limite de armadilhas no mapa."
+    ],
+    "when": [
+     "Coloca nas rotas de fuga e nas entradas.",
+     "Só heróis ativam. Tropas não."
+    ],
+    "pro": [
+     {
+      "t": "Depois de armada, o inimigo pode quebrar com tiro, mas não com golpe nem habilidade."
+     },
+     {
+      "lvl": 1,
+      "t": "−11 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s de imobilização."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 carga e +30% de dano contra revelados."
+     }
+    ]
+   },
+   {
+    "name": "Ira Domini",
+    "facts": [
+     "Carrega a besta com 3 estacas de dano enorme. A última é abençoada: dano puro extra e executa quem estiver com pouca vida.",
+     "As estacas atravessam inimigos e acertam na hora."
+    ],
+    "when": [
+     "Tem uns 1 s pra trocar de arma no começo e no fim, e uns 0,8 s entre as estacas. Não atira nesse tempo.",
+     "Guarda a estaca abençoada pra quem está quase morrendo."
+    ],
+    "pro": [
+     {
+      "t": "Desarme impede de atirar."
+     },
+     {
+      "t": "As Pestimentas do Rat King devolvem o dano de arma, mas não a parte abençoada."
+     },
+     {
+      "t": "Dá dano extra em vampiros: Drifter, Mina e quem estiver com {i:1055679805} ativo."
+     },
+     {
+      "t": "Com {i:3647584222}, sai 3 estacas por tiro."
+     },
+     {
+      "lvl": 2,
+      "t": "−15 s de recarga e +65 de dano extra."
+     },
+     {
+      "lvl": 3,
+      "t": "Todas as estacas são abençoadas."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Alvo de costas pra parede",
+   "Armadilhas nas rotas de fuga",
+   "Estaca abençoada em quem está fraco"
+  ],
+  "avoid": [
+   "Ult em quem pode desarmar",
+   "Estacas no Rat King com armadura",
+   "Lutar longo no late"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Rat King"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "Contra Drifter e Mina, sua ult dá dano extra. Guarda ela pra eles."
+  }
+ },
+ "en": {
+  "tagline": "A vampire hunter with a shotgun, traps and a blessed crossbow. Burn with {a:1}, wall-pin with {a:2}, execute with {a:4}.",
+  "tags": [
+   "Gun",
+   "Execute",
+   "Pick"
+  ],
+  "verdict": "Average early. Drops from mid on.",
+  "spike": "He wins 50% early and drops to 45% after. Gun and survival build: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} and {i:3585132399}.",
+  "opener": "Lay {a:3} on the path, throw {a:1}, push the target into a wall with {a:2}, finish with {a:4} stakes.",
+  "abilities": [
+   {
+    "name": "Consecrating Grenade",
+    "facts": [
+     "Fires a grenade that bounces and explodes: weapon damage and sets enemies on fire.",
+     "Burning targets deal pure damage to nearby enemies and receive less healing."
+    ],
+    "when": [
+     "It blows 0.5 s after bouncing. A direct hit detonates instantly.",
+     "Throw it at groups: one burning target hurts the others."
+    ],
+    "pro": [
+     {
+      "t": "You can't use it during {a:4}."
+     },
+     {
+      "lvl": 1,
+      "t": "−5 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+1.5 m radius and +1 s burn."
+     },
+     {
+      "lvl": 3,
+      "t": "−20% healing received and enables charge items like {i:787198704}. It gives no extra charge by itself."
+     }
+    ]
+   },
+   {
+    "name": "Gutshot",
+    "facts": [
+     "Fires a shotgun blast: weapon damage and knockback.",
+     "Enemies near a wall are stunned and take bonus damage."
+    ],
+    "when": [
+     "Get the target's back to a wall first.",
+     "In the air, it pushes you opposite your aim. Use it to move."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25 damage."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s cooldown and +0.4 s stun."
+     },
+     {
+      "lvl": 3,
+      "t": "A wall stun blesses your next heavy melee: pure damage and executes low-health targets. A parry cancels it, but missing doesn't use it."
+     }
+    ]
+   },
+   {
+    "name": "Hex-Lined Snap Trap",
+    "facts": [
+     "Kicks a trap that arms after a moment. It springs on the first enemy: spirit damage, immobilize and a reveal.",
+     "Two charges, no limit on active traps."
+    ],
+    "when": [
+     "Place them on escape routes and entrances.",
+     "Only heroes trigger them. Not troopers."
+    ],
+    "pro": [
+     {
+      "t": "Once armed, enemies can break it with bullets, but not melee or abilities."
+     },
+     {
+      "lvl": 1,
+      "t": "−11 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s immobilize."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 charge and +30% damage against revealed targets."
+     }
+    ]
+   },
+   {
+    "name": "Ira Domini",
+    "facts": [
+     "Loads the crossbow with 3 huge-damage stakes. The last is blessed: bonus pure damage and executes low-health targets.",
+     "Stakes pierce enemies and are hitscan."
+    ],
+    "when": [
+     "There's about 1 s to swap weapons at start and end, and about 0.8 s between stakes. You can't shoot then.",
+     "Save the blessed stake for someone nearly dead."
+    ],
+    "pro": [
+     {
+      "t": "Disarm stops you from shooting."
+     },
+     {
+      "t": "Rat King's Royal Pestments reflect the weapon damage, but not the blessed part."
+     },
+     {
+      "t": "Bonus damage to vampires: Drifter, Mina and anyone with {i:1055679805} active."
+     },
+     {
+      "t": "With {i:3647584222}, you fire 3 stakes per shot."
+     },
+     {
+      "lvl": 2,
+      "t": "−15 s cooldown and +65 bonus damage."
+     },
+     {
+      "lvl": 3,
+      "t": "Every stake is blessed."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Target's back to a wall",
+   "Traps on escape routes",
+   "Blessed stake on low targets"
+  ],
+  "avoid": [
+   "Ult into disarms",
+   "Stakes into an armored Rat King",
+   "Long late-game fights"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Rat King"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "Your ult deals bonus damage to Drifter and Mina. Save it for them."
+  }
+ },
+ "power": {
+  "early": 2,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Venator",
+  "https://deadlock-api.com"
+ ]
+}
