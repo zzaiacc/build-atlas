@@ -1,0 +1,320 @@
+{
+ "schema": 3,
+ "heroId": 18,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Dupla que cava debaixo da terra e prende um alvo até ele morrer. Desarma com o {a:3}, entra pelo {a:2} e trava com a {a:4}.",
+  "tags": [
+   "Tanque",
+   "Controle",
+   "Pegada"
+  ],
+  "verdict": "Fraco no early e no mid. Melhora no late.",
+  "spike": "Ele ganha uns 47% no early e no mid e chega perto de 50% no late. A build é espiritual com recarga: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} e {i:1976391348}.",
+  "opener": "Entra pelo {a:2} até o alvo, sai jogando ele pro alto, desarma com o {a:3}, prende com a {a:4} e usa o {a:1} durante.",
+  "abilities": [
+   {
+    "name": "Desprezo",
+    "facts": [
+     "Dá dano nos inimigos em volta e cura você com base no dano.",
+     "Cura mais contra heróis. Passa por parede e chão."
+    ],
+    "when": [
+     "Usa durante a {a:4}: dá pra usar até enquanto prende o alvo.",
+     "Funciona também durante golpe forte e em tirolesa. Só não durante escalada."
+    ],
+    "pro": [
+     {
+      "t": "Se o inimigo usar {i:3731635960} na hora, ele tira o dano e se cura."
+     },
+     {
+      "lvl": 2,
+      "t": "−5 s de recarga e +1 m de raio."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada acerto deixa o inimigo tomando +15% de dano seu por 16 s, sem limite de acúmulos."
+     }
+    ]
+   },
+   {
+    "name": "Entocar",
+    "facts": [
+     "Cava debaixo da terra: fica mais rápido e ganha armadura contra bala e espírito. Dano de herói diminui a velocidade.",
+     "Ao sair, dá dano, deixa lento e joga os inimigos pro alto."
+    ],
+    "when": [
+     "Usa pra chegar no alvo sem ser parado. {i:1813726886} não te impede.",
+     "Desliza em descida pra ir mais rápido.",
+     "Fora de combate, entra nos dutos do mapa."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra usar o {a:1}, o {a:3} e itens enquanto cava."
+     },
+     {
+      "t": "Golpes ainda te acertam. {i:1254091416} te atordoa e cancela na hora."
+     },
+     {
+      "t": "A maioria dos itens com alvo, como {i:2617435668}, não te pega enquanto você está debaixo da terra."
+     },
+     {
+      "t": "O avanço do Abrams não te arrasta e o carrinho do Doorman não te empurra."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 s debaixo da terra e +2 m de raio."
+     },
+     {
+      "lvl": 3,
+      "t": "−20 s de recarga e +4 m/s."
+     }
+    ]
+   },
+   {
+    "name": "Punhado de Areia",
+    "facts": [
+     "Joga areia na sua frente: desarma os inimigos por 2,5 s e dá dano.",
+     "Alcance de 25 m."
+    ],
+    "when": [
+     "Usa no inimigo que mais atira: desarmado, ele não pode atirar.",
+     "Combina com a {a:4}: o alvo não pode revidar."
+    ],
+    "pro": [
+     {
+      "t": "Com o nível 1, a areia passa a ativar {i:1998374645}. Sem ele, só o {a:1} ativa e cura com o item."
+     },
+     {
+      "lvl": 1,
+      "t": "+45 de dano e +5 m de alcance."
+     },
+     {
+      "lvl": 2,
+      "t": "−28% de velocidade e de distância de avanço."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,5 s de duração e −25 s de recarga."
+     }
+    ]
+   },
+   {
+    "name": "Sequência",
+    "facts": [
+     "Prende o alvo no lugar, atordoando e dando dano durante a canalização.",
+     "Se ele morrer durante ou até 3 s depois, você ganha vida máxima pra sempre."
+    ],
+    "when": [
+     "Usa em quem está com pouca vida pra ganhar o acúmulo.",
+     "Dá pra usar itens durante."
+    ],
+    "pro": [
+     {
+      "t": "Se alguém puxar você ou o alvo, os dois vão juntos."
+     },
+     {
+      "t": "Você mantém o embalo ao usar, o que fica bem claro logo depois de um {i:600033864}."
+     },
+     {
+      "lvl": 1,
+      "t": "+100% de roubo de vida."
+     },
+     {
+      "lvl": 2,
+      "t": "−30 s de recarga e +50% de resistência a bala."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,7 s de duração e mais dano."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "{a:1} durante a {a:4}",
+   "Entrar pelo {a:2}",
+   "Areia antes de prender"
+  ],
+  "avoid": [
+   "Cavar perto de quem dá golpe",
+   "Ult em quem está com vida cheia",
+   "Lutar cedo sem itens"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Paige",
+    "Baba"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Contra quem tem {i:1254091416}, entrar cavando é arriscado: o item te atordoa e cancela o {a:2}."
+  }
+ },
+ "en": {
+  "tagline": "A duo that digs underground and holds one target until they die. Disarm with {a:3}, dive with {a:2}, lock with {a:4}.",
+  "tags": [
+   "Tank",
+   "Control",
+   "Pick"
+  ],
+  "verdict": "Weak early and mid. Better late.",
+  "spike": "He wins about 47% early and mid and gets close to 50% late. Spirit and cooldown build: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} and {i:1976391348}.",
+  "opener": "Burrow to the target with {a:2}, pop out to knock them up, disarm with {a:3}, lock with {a:4} and use {a:1} during it.",
+  "abilities": [
+   {
+    "name": "Scorn",
+    "facts": [
+     "Damages nearby enemies and heals you based on damage dealt.",
+     "Heals more against heroes. It goes through walls and floors."
+    ],
+    "when": [
+     "Use it during {a:4}: it works even while holding the target.",
+     "It also works during heavy melee and on ziplines. Not while mantling."
+    ],
+    "pro": [
+     {
+      "t": "If the enemy uses {i:3731635960} at that moment, they remove the damage and heal."
+     },
+     {
+      "lvl": 2,
+      "t": "−5 s cooldown and +1 m radius."
+     },
+     {
+      "lvl": 3,
+      "t": "Each hit makes the enemy take +15% damage from you for 16 s, with no stack limit."
+     }
+    ]
+   },
+   {
+    "name": "Burrow",
+    "facts": [
+     "Dig underground: faster, with bullet and spirit armor. Hero damage reduces the speed.",
+     "On exit, damage, slow and knock up enemies."
+    ],
+    "when": [
+     "Use it to reach the target unstopped. {i:1813726886} doesn't stop it.",
+     "Slide down slopes to go faster.",
+     "Out of combat, you can enter vents."
+    ],
+    "pro": [
+     {
+      "t": "You can use {a:1}, {a:3} and items while burrowed."
+     },
+     {
+      "t": "Melee still hits you. {i:1254091416} stuns you and cancels it instantly."
+     },
+     {
+      "t": "Most targeted items, like {i:2617435668}, can't reach you underground."
+     },
+     {
+      "t": "Abrams' charge doesn't drag you and Doorman's cart doesn't push you."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 s underground and +2 m radius."
+     },
+     {
+      "lvl": 3,
+      "t": "−20 s cooldown and +4 m/s."
+     }
+    ]
+   },
+   {
+    "name": "Sand Blast",
+    "facts": [
+     "Sprays sand in front: disarms enemies for 2.5 s and deals damage.",
+     "25 m range."
+    ],
+    "when": [
+     "Use it on the heaviest shooter: disarmed, they can't shoot.",
+     "Pair it with {a:4}: the target can't fight back."
+    ],
+    "pro": [
+     {
+      "t": "Level 1 makes the sand proc {i:1998374645}. Without it, only {a:1} procs it and heals from it."
+     },
+     {
+      "lvl": 1,
+      "t": "+45 damage and +5 m range."
+     },
+     {
+      "lvl": 2,
+      "t": "−28% move speed and dash distance."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.5 s duration and −25 s cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Combo",
+    "facts": [
+     "Holds the target in place, stunning and damaging during the channel.",
+     "If they die during it or within 3 s after, you permanently gain max health."
+    ],
+    "when": [
+     "Use it on low-health targets to earn the stack.",
+     "You can use items during it."
+    ],
+    "pro": [
+     {
+      "t": "If anyone pulls you or the target, you both move together."
+     },
+     {
+      "t": "You keep momentum on cast, which is most obvious right after {i:600033864}."
+     },
+     {
+      "lvl": 1,
+      "t": "+100% lifesteal."
+     },
+     {
+      "lvl": 2,
+      "t": "−30 s cooldown and +50% bullet resist."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.7 s duration and more damage."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "{a:1} during {a:4}",
+   "Dive with {a:2}",
+   "Sand before the lock"
+  ],
+  "avoid": [
+   "Burrowing near melee heroes",
+   "Ulting full-health targets",
+   "Fighting early without items"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Paige",
+    "Baba"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Against {i:1254091416}, burrowing in is risky: it stuns you and cancels {a:2}."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Mo_%26_Krill",
+  "https://deadlock-api.com"
+ ]
+}
