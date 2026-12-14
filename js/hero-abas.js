@@ -2,9 +2,9 @@
 if(document.body.dataset.portal!=='hero')return;
 const main=document.querySelector('.portal-main');if(!main)return;
 const EN=!!(window.I18N&&window.I18N.lang==='en');
-const TABS=EN?[['habilidades','Abilities'],['builds','Builds'],['itens','Items']]:[['habilidades','Habilidades'],['builds','Builds'],['itens','Itens']];
-const fromHash=()=>{const m=/aba=(itens|builds|habilidades|ordem)/.exec(location.hash);return m?(m[1]==='ordem'?'habilidades':m[1]):'habilidades'};
-let cur=fromHash(),have=false,haveB=false;
+const TABS=EN?[['guia','Guide'],['habilidades','Abilities'],['builds','Builds'],['itens','Items']]:[['guia','Guia'],['habilidades','Habilidades'],['builds','Builds'],['itens','Itens']];
+const fromHash=()=>{const m=/aba=(guia|itens|builds|habilidades|ordem)/.exec(location.hash);return m?(m[1]==='ordem'?'habilidades':m[1]):null};
+let cur=fromHash(),have=false,haveB=false,haveG=false;
 function onColor(){
   const v=getComputedStyle(document.documentElement).getPropertyValue('--hp').trim(),m=/^#([0-9a-f]{6})$/i.exec(v);
   if(!m)return '#0b0f0d';
@@ -26,7 +26,7 @@ TABS.forEach(([id,label])=>{
   };
   btns[id]=b;bar.append(b);
 });
-btns.habilidades.hidden=true;btns.builds.hidden=true;
+btns.guia.hidden=true;btns.habilidades.hidden=true;btns.builds.hidden=true;
 const intro=main.querySelector('.portal-intro');
 if(intro)intro.after(bar);else main.prepend(bar);
 function set(id,user){
@@ -38,9 +38,9 @@ function set(id,user){
 }
 function apply(){
   have=!!main.querySelector('.hero-skills');
-  haveB=!!main.querySelector('.bt-root');
-  btns.habilidades.hidden=!have;btns.builds.hidden=!haveB;
-  let eff=cur;
+  haveB=!!main.querySelector('.bt-root');haveG=!!main.querySelector('.hg-root');
+  btns.habilidades.hidden=!have;btns.builds.hidden=!haveB;btns.guia.hidden=!haveG;
+  let eff=cur||(haveG?'guia':'habilidades');if(eff==='guia'&&!haveG)eff='habilidades';
   if(eff==='habilidades'&&!have)eff='itens';
   if(eff==='builds'&&!haveB)eff='itens';
   document.body.dataset.aba=eff;
