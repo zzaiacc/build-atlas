@@ -1,6 +1,6 @@
 // Herói do Dia: um herói por dia, igual para todo mundo. Só vale digitar o nome (sem lista pra clicar).
-// 6 tentativas. A arte começa num zoom enorme, cinza e borrada, e abre a cada erro; as dicas de texto
-// vão do vago (perfil) ao quase entregue (nome da ult).
+// 6 tentativas. A arte começa num zoom enorme, cinza e borrada, e abre a cada erro. Dicas, nesta ordem:
+// vida e dano da arma no nível 1 → recarga de 2 habilidades → uma fala → uma tag → nome da ult.
 (async()=>{
 'use strict';
 const root=document.getElementById('jg-game');if(!root||!window.JG)return;
@@ -49,14 +49,22 @@ function clue(label,body,icon){
   return c;
 }
 // dica liberada depois de N erros (0 = já no começo, junto com o zoom)
-const cd=a=>{const c=a&&(a.stats||[]).find(x=>x.k==='cooldown');return c?Math.round(c.v)+' s':'?'};
-const traits=ans.traits.slice();const oneTrait=traits.length?traits[Math.floor(R()*traits.length)]:'?';
+const quiz=((await JG.getJson('data/hero-quiz.json').catch(()=>null))||{}).heroes||{};
+const Q=quiz[ans.id]||{};
+const num=(v,d)=>Number(v).toLocaleString(EN?'en-US':'pt-BR',{maximumFractionDigits:d==null?2:d});
+const cdOf=a=>{const c=a&&(a.stats||[]).find(x=>x.k==='cooldown');return c&&c.v>0?c.v:null};
+const withCd=shuffle(abil.filter(a=>cdOf(a)),R).slice(0,2);
+const line=(Q.lines&&Q.lines.length)?Q.lines[Math.floor(R()*Q.lines.length)]:null;
+const tags=((Q.tags&&(EN?Q.tags.en:Q.tags.pt))||ans.traits||[]);
+const tag=tags.length?tags[Math.floor(R()*tags.length)]:'?';
+const gun=Q.bullet?(Q.pellets>1?T(`${num(Q.bullet)} × ${Q.pellets} projéteis por tiro`,`${num(Q.bullet)} × ${Q.pellets} pellets per shot`):T(`${num(Q.bullet)} por bala`,`${num(Q.bullet)} per bullet`)):'?';
+// dica liberada depois de N erros (0 = já aparece no começo)
 const clues=[
-  [1,()=>clue(T('Números','Numbers'),T(`Dificuldade ${diffVal||'?'}/5 · recarga da ult ${cd(ult)}`,`Difficulty ${diffVal||'?'}/5 · ult cooldown ${cd(ult)}`))],
-  [2,()=>clue(T('Uma palavra sobre o herói','One word about the hero'),oneTrait)],
-  [3,()=>clue(T('Uma fala da habilidade','An ability tagline'),quipAb?'“'+mask(L(quipAb.quip)||L(quipAb.desc).split('. ')[0])+'”':'?')],
-  [4,()=>{const a=ab(1);return clue(T('1ª habilidade e perfil','1st ability and profile'),traits.join(' · ')||'?',a&&a.image)}],
-  [5,()=>clue(T('O que a ult faz','What the ult does'),ult?mask(L(ult.desc).split(/(?<=\.)\s/)[0]):'?',ult&&ult.image)],
+  [0,()=>clue(T('Nível 1','Level 1'),T(`Vida ${Q.hp?num(Q.hp,0):'?'} · dano da arma ${gun}`,`Health ${Q.hp?num(Q.hp,0):'?'} · weapon damage ${gun}`))],
+  [1,()=>clue(T('Recarga de duas habilidades','Two ability cooldowns'),withCd.length?withCd.map(a=>num(cdOf(a),1)+' s').join(T(' e ',' and ')):'?')],
+  [2,()=>clue(T('Uma fala do herói (sem áudio)','A voice line (no audio)'),line?'“'+mask(line)+'”':(quipAb?'“'+mask(L(quipAb.quip))+'”':'?'))],
+  [3,()=>clue(T('Uma das tags dele','One of the hero’s tags'),tag)],
+  [4,()=>clue(T('Nome da ult','Ult name'),ult?L(ult.name):'?')],
 ];
 // zoom da arte por número de erros: escala, borrão, cinza
 const Z=[[6,1.2,1],[5.3,1,1],[4.5,.8,1],[3.5,.4,.7],[2.5,0,.3],[1.7,0,0]];
@@ -127,7 +135,6 @@ function render(){
   paintZoom();
   const open=clues.filter(([n])=>st.done||wrong>=n);
   cluesBox.replaceChildren(...open.map(([,f],i)=>{const c=f();c.style.setProperty('--i',i);return c}));
-  if(!open.length)cluesBox.append(el('p','jg-note dd-wide',T('Por enquanto, só esse pedacinho. Cada erro abre mais a imagem e libera uma dica.','For now, just this tiny piece. Each miss zooms out and unlocks a clue.')));
   guessBox.replaceChildren(...st.g.map(id=>{const h=byId.get(id);const r=el('div','dd-g '+(id===ans.id?'ok':'no'));r.append(portrait(h,'small'),el('span',null,h.name),el('i',null,id===ans.id?'✓':'✕'));return r}));
   form.hidden=st.done;
   end.replaceChildren();
@@ -147,7 +154,7 @@ function render(){
       const r=await share(`Deadlove · ${T('Herói do Dia','Daily Hero')} #${day} ${st.won?st.g.length:'X'}/${MAX}\n${sq}\n${location.origin}${location.pathname}`);
       if(r==='copied')toast(T('Resultado copiado!','Result copied!'));
     };
-    end.append(card,sts,btn,el('p','jg-note',T('Herói novo todo dia à meia-noite (horário de Brasília).','A new hero every day at midnight (Brasília time).')));
+    end.append(card,sts,btn,el('p','jg-note',T('Herói novo todo dia à meia-noite (horário de Brasília). Falas: Deadlock Wiki.','A new hero every day at midnight (Brasília time). Voice lines: Deadlock Wiki.')));
   }
 }
 render();

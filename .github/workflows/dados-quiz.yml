@@ -1,0 +1,37 @@
+name: Dados do Herói do Dia
+on:
+  schedule:
+    - cron: '40 7 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dados-quiz.yml'
+      - 'scripts/coletar_dados_quiz.py'
+permissions:
+  contents: write
+concurrency:
+  group: dados-quiz
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar vida, arma, tags e falas
+        run: python3 scripts/coletar_dados_quiz.py
+      - name: Conferir arquivo
+        run: python3 -c "import json;d=json.load(open('data/hero-quiz.json',encoding='utf-8'));assert len(d['heroes'])>20"
+      - name: Gravar
+        run: |
+          git add -A -- data/hero-quiz.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: dados do Herói do Dia"
+          B="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin "$B" && git push origin "HEAD:$B" && exit 0
+            sleep 10
+          done
+          exit 1
