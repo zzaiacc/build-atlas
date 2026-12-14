@@ -185,3 +185,12 @@
 .dd-msg.bad{color:#fca5a5}
 .dd-clue span{font-weight:600;line-height:1.45}
 .dd-wide{grid-column:1/-1}
+.dd-stats{display:flex;flex-wrap:wrap;gap:8px}
+.dd-stat{display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:999px;font-weight:800;font-size:16px}
+.dd-stat i{display:grid;place-items:center;width:20px;height:20px}
+.dd-stat svg{width:20px;height:20px}
+.dd-hp{color:#8fe06a;background:#6cc04a1f;border:1px solid #6cc04a55}
+.dd-gun{color:#f5a742;background:#f0962b1f;border:1px solid #f0962b55}
+.dd-clue .dd-stat b{font:800 17px/1 var(--font-display,'Josefin Sans',sans-serif);letter-spacing:0;text-transform:none;color:inherit}
+.dd-clue .dd-hp{color:#8fe06a}
+.dd-clue .dd-gun{color:#f5a742}

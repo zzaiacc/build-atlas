@@ -48,6 +48,11 @@ function clue(label,body,icon){
   if(body)c.append(el('span',null,body));
   return c;
 }
+// ícones da dica de nível 1, nas cores do jogo (vitalidade verde, arma laranja)
+const ICON_HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.5h1.8c.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const ICON_GUN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 7h17l1-2h2v5h-3l-.6 1.5H13l-1 2.5h-2l-1.4 5.5c-.2.9-1.1 1.5-2 1.5H4.4c-.9 0-1.5-.9-1.2-1.8L5.3 12H4a2 2 0 0 1-2-2V7zm9.4 4.5H9.6l-.5 2h1.5z"/></svg>';
+function stat(kind,svg,val,label){const s=el('span','dd-stat dd-'+kind);s.title=label;s.setAttribute('aria-label',label+': '+val);
+  const i=el('i');i.innerHTML=svg;s.append(i,el('b',null,val));return s}
 // dica liberada depois de N erros (0 = já no começo, junto com o zoom)
 const quiz=((await JG.getJson('data/hero-quiz.json').catch(()=>null))||{}).heroes||{};
 const Q=quiz[ans.id]||{};
@@ -60,7 +65,9 @@ const tag=tags.length?tags[Math.floor(R()*tags.length)]:'?';
 const gun=Q.bullet?num(Q.bullet*(Q.pellets||1),1):'?'; // dano total do tiro (soma os projéteis)
 // dica liberada depois de N erros (nada de dica antes do 1º erro)
 const clues=[
-  [1,()=>clue(T('Nível 1','Level 1'),T(`Vida ${Q.hp?num(Q.hp,0):'?'} · dano da arma ${gun}`,`Health ${Q.hp?num(Q.hp,0):'?'} · weapon damage ${gun}`))],
+  [1,()=>{const c=clue(T('Nível 1','Level 1'));const row=el('div','dd-stats');
+    row.append(stat('hp',ICON_HP,Q.hp?num(Q.hp,0):'?',T('Vida','Health')),stat('gun',ICON_GUN,gun,T('Dano da arma','Weapon damage')));
+    c.append(row);return c}],
   [2,()=>clue(T('Recarga de duas habilidades','Two ability cooldowns'),withCd.length?withCd.slice().sort((x,y)=>x.slot-y.slot).map(a=>T('Habilidade ','Ability ')+a.slot+': '+num(cdOf(a),1)+' s').join(' · '):'?')],
   [3,()=>clue(T('Uma fala do herói','A voice line'),line?'“'+mask(line)+'”':(quipAb?'“'+mask(L(quipAb.quip))+'”':'?'))],
   [4,()=>clue(T('Uma das tags dele','One of the hero’s tags'),tag)],
