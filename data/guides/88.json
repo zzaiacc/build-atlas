@@ -3,20 +3,14 @@
  "heroId": 88,
  "updated": "2026-12-13",
  "pt": {
-  "tagline": "Bruxa de controle que briga de perto. Rouba espírito com o fio, chuta com o banco e fecha a luta com os pombos.",
+  "tagline": "Bruxa de controle que briga de perto. Rouba espírito com o {a:1}, chuta com as {a:2} e fecha a luta com {a:4}.",
   "tags": [
    "Espiritual",
    "Corpo a corpo",
    "Controle"
   ],
   "verdict": "Mais forte no mid. Boa no early, cai no late.",
-  "spike": "Fica forte de verdade com Torment Pulse e Spirit Snatch, entre 15 e 20 minutos. Torment Pulse e Radiant Regeneration crescem com o espírito que o fio rouba: quanto mais inimigos o fio pega, mais dano e cura você faz.",
-  "buildLabels": {
-   "lane": "Lane",
-   "spike": "Pico",
-   "late": "Fim de jogo"
-  },
-  "buildNote": "Coloca Duration Extender e Compress Cooldown nas Pernocas. Item de arma vai mal nela: se estiver apanhando de arma, compra Bullet Resilience.",
+  "spike": "Fica forte de verdade com {i:395944548} e {i:3190916303}, entre 15 e 20 minutos. {i:395944548} e {i:2947183272} crescem com o espírito que o {a:1} rouba: quanto mais inimigos ele pega, mais dano e cura você faz. Coloca {i:2951612397} e {i:380806748} nas {a:2}.",
   "abilities": [
    {
     "name": "Fios Sugadores",
@@ -27,7 +21,8 @@
     "when": [
      "Passa o fio por mais de um inimigo, o caminho inteiro acerta.",
      "Atira logo depois: o bônus é por bala, então os 10 s são sua janela de dano.",
-     "Com o nível 3, o fio puxa 7 m. Dá pra trazer alguém pra perto e emendar o chute."
+     "Com o nível 3, o fio puxa 7 m. Dá pra trazer alguém pra perto e emendar o chute das {a:2}.",
+     "Com {i:3190916303}, o espírito roubado no chute também ativa o bônus das balas."
     ]
    },
    {
@@ -37,7 +32,7 @@
      "Golpe leve: chute que empurra 8 m. Golpe forte: pisão que joga pra cima e deixa 50% mais lento por 2 s."
     ],
     "when": [
-     "Liga pra entrar na briga, não só pra fugir. O dano da build vem do chute e do pisão.",
+     "Liga pra entrar na briga, não só pra fugir. O dano da build vem do chute e do pisão, ainda mais com {i:3190916303}.",
      "Usa o chute pra jogar alguém pra longe do time dele ou pra fora de cima de um aliado.",
      "Cuidado com parry: se o inimigo aparar seu golpe, você fica atordoada.",
      "Segurar agachar carrega o pulo alto, que serve pra fugir por cima."
@@ -47,23 +42,23 @@
     "name": "Bebidinha da Baba",
     "facts": [
      "O chá troca de efeito a cada 1,6 s, em ordem aleatória. Botão de mira trava o efeito atual.",
-     "Enquanto prepara, você não atira, não usa o fio nem a ult. Mas pode chutar, usar as Pernocas, aparar e usar itens."
+     "Enquanto prepara, você não atira nem usa {a:1} ou {a:4}. Mas pode chutar, usar as {a:2}, aparar e usar itens."
     ],
     "effects": [
      {
       "name": "Barreira",
       "fact": "90 de barreira por 8 s nos aliados da área.",
-      "when": "Joga no seu time logo antes de eles tomarem o burst, ou em você mesma quando for entrar com as Pernocas."
+      "when": "Joga no seu time logo antes de eles tomarem o burst, ou em você mesma quando for entrar com as {a:2}."
      },
      {
       "name": "Silêncio",
       "fact": "2,75 s sem usar habilidade.",
-      "when": "Usa em quem depende de habilidade, como Yamato, Apollo e Mina, ou na hora que o inimigo vai entrar com tudo na lane. Antes da sua ult, cala quem tem atordoamento."
+      "when": "Usa em quem depende de habilidade, como Yamato, Apollo e Mina, ou quando o inimigo da lane vai entrar com tudo. Antes da {a:4}, cala quem tem atordoamento."
      },
      {
       "name": "Queimadura",
       "fact": "Dano por 8 s e reduz a resistência espiritual.",
-      "when": "Abre a luta com ela. Como reduz a resistência, o fio, o chute e os pombos que vêm depois batem mais forte. Também serve pra limpar wave na lane."
+      "when": "Abre a luta com ela. Como reduz a resistência, o {a:1}, o chute e os pombos que vêm depois batem mais forte. Também limpa wave na lane."
      }
     ],
     "when": [
@@ -80,23 +75,23 @@
     "when": [
      "Use em grupo. Cada inimigo no cone toma o próprio dano e vira pombo, então três pegos valem muito mais que um.",
      "Vai até o fim. O dano está no final do canal.",
-     "Antes de começar, usa o pulo alto das Pernocas pra subir num lugar alto. De cima fica mais fácil manter todo mundo no cone.",
+     "Antes de começar, usa o pulo alto das {a:2} pra subir num lugar alto. De cima fica mais fácil manter todo mundo no cone.",
      "Se te atordoarem, a ult não é perdida: os pombos caem na hora, mas só com o pão que já tinha. Por isso, silencia antes quem tem atordoamento.",
-     "Não use em quem está imparável ou com Divine Barrier. Imparável não vira pombo, e Divine Barrier anula tudo."
+     "Não use em quem está com {i:3357231760} ou {i:1662311306}. Imparável não vira pombo, e a barreira anula tudo."
     ]
    }
   ],
   "do": [
-   "Fio antes de atirar",
+   "{a:1} antes de atirar",
    "Queimadura antes do combo",
-   "Ult em grupo e até o fim"
+   "{a:4} em grupo e até o fim"
   ],
   "avoid": [
-   "Comprar item de arma",
-   "Ult em quem está imparável",
+   "Item de arma, como {i:2356412290} e {i:668299740}",
+   "{a:4} em quem está imparável",
    "Chutar alguém que está esperando pra aparar"
   ],
-  "opener": "Combo de abertura: prepara o chá enquanto chega, joga a queimadura, entra com as Pernocas, passa o fio e chuta.",
+  "opener": "Prepara a {a:3} enquanto chega, joga a queimadura, entra com as {a:2}, passa o {a:1} e chuta.",
   "matchups": {
    "hard": [
     "Rat King",
@@ -107,24 +102,19 @@
     "Lady Geist",
     "Kelvin",
     "Graves"
-   ]
+   ],
+   "note": "Se estiver apanhando muito de arma, compra {i:3140772621}."
   }
  },
  "en": {
-  "tagline": "Control witch who fights up close. Steals spirit with her thread, kicks with her bench and ends fights with pigeons.",
+  "tagline": "Control witch who fights up close. Steals spirit with {a:1}, kicks with {a:2} and ends fights with {a:4}.",
   "tags": [
    "Spirit",
    "Melee",
    "Control"
   ],
   "verdict": "Strongest mid game. Good early, falls off late.",
-  "spike": "She really comes online with Torment Pulse and Spirit Snatch, between 15 and 20 minutes. Torment Pulse and Radiant Regeneration grow with the spirit your thread steals: the more enemies it hits, the more damage and healing you get.",
-  "buildLabels": {
-   "lane": "Lane",
-   "spike": "Spike",
-   "late": "Late game"
-  },
-  "buildNote": "Put Duration Extender and Compress Cooldown on Long Legs. Gun items do badly on her: if guns are wrecking you, buy Bullet Resilience.",
+  "spike": "She really comes online with {i:395944548} and {i:3190916303}, between 15 and 20 minutes. {i:395944548} and {i:2947183272} grow with the spirit {a:1} steals: the more enemies it hits, the more damage and healing you get. Put {i:2951612397} and {i:380806748} on {a:2}.",
   "abilities": [
    {
     "name": "Threadsap",
@@ -135,7 +125,8 @@
     "when": [
      "Run the thread through more than one enemy, the whole path hits.",
      "Shoot right after: the bonus is per bullet, so those 10 s are your damage window.",
-     "At tier 3 the thread pulls 7 m. Drag someone in and follow up with a kick."
+     "At tier 3 the thread pulls 7 m. Drag someone in and follow up with a {a:2} kick.",
+     "With {i:3190916303}, spirit stolen on kicks also turns on the bullet bonus."
     ]
    },
    {
@@ -145,7 +136,7 @@
      "Light melee: a kick that knocks back 8 m. Heavy melee: a ground pound that knocks up and slows 50% for 2 s."
     ],
     "when": [
-     "Pop it to fight, not just to run. Your build's damage comes from kicks and ground pounds.",
+     "Pop it to fight, not just to run. Your build's damage comes from kicks and ground pounds, even more with {i:3190916303}.",
      "Kick enemies away from their team or off one of your allies.",
      "Watch out for parries: if your hit gets parried, you're stunned.",
      "Holding crouch charges a high jump you can use to escape over things."
@@ -155,23 +146,23 @@
     "name": "Baba's Brew",
     "facts": [
      "The tea changes effect every 1.6 s in random order. Zoom locks the current one.",
-     "While brewing you can't shoot, thread or ult. You can still kick, use Long Legs, parry and use items."
+     "While brewing you can't shoot or use {a:1} or {a:4}. You can still kick, use {a:2}, parry and use items."
     ],
     "effects": [
      {
       "name": "Barrier",
       "fact": "90 barrier for 8 s on allies in the area.",
-      "when": "Throw it on your team right before they eat burst, or on yourself when you go in with Long Legs."
+      "when": "Throw it on your team right before they eat burst, or on yourself when you go in with {a:2}."
      },
      {
       "name": "Silence",
       "fact": "2.75 s without abilities.",
-      "when": "Use it on ability-reliant heroes like Yamato, Apollo and Mina, or when your lane opponent goes all in. Before your ult, silence whoever has a stun."
+      "when": "Use it on ability-reliant heroes like Yamato, Apollo and Mina, or when your lane opponent goes all in. Before {a:4}, silence whoever has a stun."
      },
      {
       "name": "Burn",
       "fact": "Damage over 8 s and lowers spirit resist.",
-      "when": "Open the fight with it. Lower resist makes the thread, kicks and pigeons that follow hit harder. Also good for clearing waves in lane."
+      "when": "Open the fight with it. Lower resist makes {a:1}, your kicks and the pigeons hit harder. Also clears waves in lane."
      }
     ],
     "when": [
@@ -188,23 +179,23 @@
     "when": [
      "Use it on groups. Every enemy in the cone takes their own damage and turns into a pigeon, so catching three is worth far more than one.",
      "Go to the end. The damage is at the end of the channel.",
-     "Before starting, use Long Legs' high jump to get up high. From above it's easier to keep everyone in the cone.",
+     "Before starting, use {a:2}'s high jump to get up high. From above it's easier to keep everyone in the cone.",
      "If you get stunned, the ult isn't lost: the pigeons drop right away, but only with the bread already stacked. So silence whoever has a stun first.",
-     "Don't use it on unstoppable targets or into Divine Barrier. Unstoppable blocks the pigeon, Divine Barrier blocks everything."
+     "Don't use it on targets with {i:3357231760} or {i:1662311306}. Unstoppable blocks the pigeon, the barrier blocks everything."
     ]
    }
   ],
   "do": [
-   "Thread before shooting",
+   "{a:1} before shooting",
    "Burn before the combo",
-   "Ult on groups and all the way"
+   "{a:4} on groups and all the way"
   ],
   "avoid": [
-   "Buying gun items",
-   "Ulting unstoppable targets",
+   "Gun items like {i:2356412290} and {i:668299740}",
+   "{a:4} on unstoppable targets",
    "Kicking someone who's waiting to parry"
   ],
-  "opener": "Opening combo: brew while walking up, throw burn, go in with Long Legs, thread and kick.",
+  "opener": "Brew {a:3} while walking up, throw burn, go in with {a:2}, use {a:1} and kick.",
   "matchups": {
    "hard": [
     "Rat King",
@@ -215,7 +206,8 @@
     "Lady Geist",
     "Kelvin",
     "Graves"
-   ]
+   ],
+   "note": "If guns are wrecking you, buy {i:3140772621}."
   }
  },
  "power": {
@@ -223,35 +215,6 @@
   "mid": 3,
   "late": 1
  },
- "build": [
-  {
-   "k": "lane",
-   "items": [
-    3776945997,
-    1439347412,
-    465043967,
-    754480263
-   ]
-  },
-  {
-   "k": "spike",
-   "items": [
-    395944548,
-    3190916303,
-    2951612397,
-    380806748
-   ]
-  },
-  {
-   "k": "late",
-   "items": [
-    2717651715,
-    1193964439,
-    3005970438,
-    2519598785
-   ]
-  }
- ],
  "sources": [
   "https://deadlock.wiki/Baba",
   "https://mobalytics.gg/deadlock/builds/suzu-baba",
