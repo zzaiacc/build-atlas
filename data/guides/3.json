@@ -1,0 +1,332 @@
+{
+ "schema": 3,
+ "heroId": 3,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Caçadora que voa por cima da luta e acerta tiros de longe. Prende com a {a:1}, voa com o {a:2} e finaliza com o rifle da {a:4}.",
+  "tags": [
+   "Arma",
+   "Longo alcance",
+   "Finalizadora"
+  ],
+  "spike": "A build é de arma de longe com recarga: {i:3776945997} e {i:787198704} pras habilidades, {i:2152872419}, {i:3077079169}, {i:3331811235} e {i:2739107182}.",
+  "opener": "Prende o alvo com a {a:1}, solta o {a:3}, voa com o {a:2} e atira de cima. Quando ele ficar abaixo da metade, usa a {a:4}.",
+  "abilities": [
+   {
+    "name": "Estaca",
+    "facts": [
+     "Joga uma estaca que prende os inimigos no lugar onde ela cai. Eles só andam até o fim da corda.",
+     "Quem está preso não usa habilidades nem itens de movimento."
+    ],
+    "when": [
+     "Joga no grupo pra segurar vários de uma vez.",
+     "Usa antes da {a:4}: o alvo preso não sai da sua mira."
+    ],
+    "pro": [
+     {
+      "t": "Alcance não aumenta o tamanho da corda."
+     },
+     {
+      "t": "Prender de novo só renova a corda, não muda o lugar."
+     },
+     {
+      "lvl": 1,
+      "t": "+45 de dano."
+     },
+     {
+      "lvl": 2,
+      "t": "−22 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,75 s preso e +2 m de raio de captura."
+     }
+    ]
+   },
+   {
+    "name": "Voo",
+    "facts": [
+     "Pula e voa. No ar, sua arma dá dano espiritual extra e seus itens têm mais alcance."
+    ],
+    "when": [
+     "Voa por cima da cobertura do inimigo e atira de cima.",
+     "Dá pra correr e fazer movimento lateral no ar pra ir mais rápido.",
+     "Você pode dar golpe e aparar sem parar de voar, até usar {i:1414025773}."
+    ],
+    "pro": [
+     {
+      "t": "O dano extra cai com a distância, como a arma."
+     },
+     {
+      "t": "O atalho de avanço vira subir durante o voo. Muda a tecla se quiser avançar no ar."
+     },
+     {
+      "lvl": 1,
+      "t": "+50% de munição base ao voar."
+     },
+     {
+      "lvl": 2,
+      "t": "+10 s de voo."
+     },
+     {
+      "lvl": 3,
+      "t": "Abater um herói renova o voo e dá um impulso."
+     }
+    ]
+   },
+   {
+    "name": "Familiar Corvino",
+    "facts": [
+     "Solta corvos que dão dano, reduzem a resistência a bala e fazem sangrar pela vida atual do alvo.",
+     "Saem 12 corvos em forma de asterisco."
+    ],
+    "when": [
+     "Mira um pouco à esquerda do alvo: tem um buraco no desenho perto do corvo de baixo.",
+     "Dá pra usar sem sair da mira da {a:4}."
+    ],
+    "pro": [
+     {
+      "t": "Mirando reto pra cima ou pra baixo, os corvos ficam numa linha vertical."
+     },
+     {
+      "lvl": 1,
+      "t": "−35% de cura recebida no alvo."
+     },
+     {
+      "lvl": 2,
+      "t": "Mais sangramento e −16 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 s e −8% de resistência a bala e espiritual."
+     }
+    ]
+   },
+   {
+    "name": "Assassinar",
+    "facts": [
+     "Mira com o rifle e dispara um tiro forte de longe. Só dá o dano todo depois de 1 s mirando.",
+     "Dá dano extra em quem está abaixo da metade da vida, e abater com ele te dá dano de arma permanente."
+    ],
+    "when": [
+     "Inimigos abaixo da metade aparecem roxos com \"ASSASSINAR!\" embaixo da vida.",
+     "Acerta na hora, sem queda de dano pela distância, e atravessa inimigos.",
+     "Você continua mirando depois do tiro, e pode usar a {a:1} e o {a:3} sem sair."
+    ],
+    "pro": [
+     {
+      "t": "Se o alvo morrer até 4 s depois de levar o tiro, você ganha o acúmulo, mesmo que ele reviva."
+     },
+     {
+      "t": "Desarme não impede a ult."
+     },
+     {
+      "t": "Usar o {a:2} tira você da mira."
+     },
+     {
+      "t": "Inimigos veem um laser vermelho indicando sua linha de tiro."
+     },
+     {
+      "lvl": 2,
+      "t": "+80 de dano extra máximo."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% de dano de arma por abate, inclusive pros acúmulos que você já tinha."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Estaca antes da ult",
+   "Atirar de cima no voo",
+   "Ult em quem está roxo"
+  ],
+  "avoid": [
+   "Voar sem cobertura perto",
+   "Atirar antes de 1 s de mira",
+   "Ult sem prender o alvo"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Viscous"
+   ],
+   "note": "A Silver derruba você do voo com a boleadeira e o chute. Fica longe dela no ar."
+  }
+ },
+ "en": {
+  "tagline": "A huntress who flies over fights and lands long-range shots. Pin with {a:1}, fly with {a:2}, finish with the {a:4} rifle.",
+  "tags": [
+   "Gun",
+   "Long range",
+   "Finisher"
+  ],
+  "spike": "Long-range gun build with cooldown: {i:3776945997} and {i:787198704} for abilities, {i:2152872419}, {i:3077079169}, {i:3331811235} and {i:2739107182}.",
+  "opener": "Pin the target with {a:1}, send {a:3}, fly with {a:2} and shoot from above. Once they drop under half, use {a:4}.",
+  "abilities": [
+   {
+    "name": "Stake",
+    "facts": [
+     "Throws a stake that tethers enemies to where it lands. They can only move to the end of the rope.",
+     "Tethered enemies can't use movement abilities or items."
+    ],
+    "when": [
+     "Throw it at the group to hold several at once.",
+     "Use it before {a:4}: a tethered target can't leave your sights."
+    ],
+    "pro": [
+     {
+      "t": "Range doesn't lengthen the tether."
+     },
+     {
+      "t": "Re-tethering only refreshes it, it doesn't move the anchor."
+     },
+     {
+      "lvl": 1,
+      "t": "+45 damage."
+     },
+     {
+      "lvl": 2,
+      "t": "−22 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.75 s tether and +2 m capture radius."
+     }
+    ]
+   },
+   {
+    "name": "Flight",
+    "facts": [
+     "Leap into the air and fly. In the air your gun deals bonus spirit damage and your items get more range."
+    ],
+    "when": [
+     "Fly over enemy cover and shoot from above.",
+     "You can sprint and air strafe for more speed.",
+     "You can melee and parry without stopping flight, even with {i:1414025773}."
+    ],
+    "pro": [
+     {
+      "t": "The bonus damage falls off with distance, like your gun."
+     },
+     {
+      "t": "The dash key becomes fly up during flight. Rebind it if you want to dash in the air."
+     },
+     {
+      "lvl": 1,
+      "t": "+50% base ammo while flying."
+     },
+     {
+      "lvl": 2,
+      "t": "+10 s flight."
+     },
+     {
+      "lvl": 3,
+      "t": "Hero kills refresh flight and give a burst."
+     }
+    ]
+   },
+   {
+    "name": "Crow Familiar",
+    "facts": [
+     "Sends crows that deal damage, shred bullet resist and apply a bleed based on current health.",
+     "12 crows fly out in an asterisk shape."
+    ],
+    "when": [
+     "Aim a bit to the left of the target: there's a gap in the pattern near the bottom crow.",
+     "You can cast it without leaving {a:4}'s scope."
+    ],
+    "pro": [
+     {
+      "t": "Aiming straight up or down flattens the crows into a vertical line."
+     },
+     {
+      "lvl": 1,
+      "t": "−35% healing received on the target."
+     },
+     {
+      "lvl": 2,
+      "t": "More bleed and −16 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 s and −8% bullet and spirit resist."
+     }
+    ]
+   },
+   {
+    "name": "Assassinate",
+    "facts": [
+     "Scope in and fire a powerful long-range shot. Full damage only after 1 s scoped.",
+     "Bonus damage under half health, and kills give you permanent weapon damage."
+    ],
+    "when": [
+     "Enemies under half show purple with \"ASSASSINATE!\" under their health bar.",
+     "It's hitscan with no falloff and pierces enemies.",
+     "You stay scoped after firing, and can use {a:1} and {a:3} without leaving."
+    ],
+    "pro": [
+     {
+      "t": "If the target dies within 4 s of the hit, you get the stack, even if they revive."
+     },
+     {
+      "t": "Disarm doesn't stop the ult."
+     },
+     {
+      "t": "Using {a:2} unscopes you."
+     },
+     {
+      "t": "Enemies see a red laser showing your line of fire."
+     },
+     {
+      "lvl": 2,
+      "t": "+80 max bonus damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% weapon damage per kill, including stacks you already had."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Stake before the ult",
+   "Shoot from above in flight",
+   "Ult the purple targets"
+  ],
+  "avoid": [
+   "Flying with no cover nearby",
+   "Firing before 1 s scoped",
+   "Ulting without pinning the target"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Viscous"
+   ],
+   "note": "Silver knocks you out of flight with her bola and kick. Keep away from her in the air."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 2,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Vindicta",
+  "https://deadlock-api.com"
+ ]
+}

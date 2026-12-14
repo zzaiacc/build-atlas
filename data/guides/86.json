@@ -1,0 +1,322 @@
+{
+ "schema": 3,
+ "heroId": 86,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Pintora que desenha no campo de batalha. Fortalece os tiros com a {a:1}, desliza no rastro do {a:2}, desenha o inimigo com a {a:3} e prende todo mundo na {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Controle",
+   "Utilidade"
+  ],
+  "spike": "A build é espiritual com recarga: {i:3776945997} e {i:787198704} pra ter mais {a:1}, {i:968099481}, {i:7409189}, {i:2519598785} e {i:1672893796}.",
+  "opener": "Começa a desenhar o alvo com a {a:3}, fortalece a arma com a {a:1}, prende o grupo com a {a:4} e desliza no {a:2} pra fugir ou entrar.",
+  "abilities": [
+   {
+    "name": "Tinta Viva",
+    "facts": [
+     "Tem dois usos, cada um gasta uma carga. Fortalecer: seus tiros viram tinta com dano de bala extra e dano espiritual.",
+     "Desenhar: pinta um traço no cenário por 20 s. Inimigo que quebra o traço toma dano espiritual."
+    ],
+    "when": [
+     "Os tiros de tinta não acertam na cabeça e deixam sua cadência menor. Mira no corpo.",
+     "O traço trava o caminho das tropas e de quem vem na tirolesa."
+    ],
+    "pro": [
+     {
+      "t": "Desenhar não ativa a espera entre cargas, então dá pra desenhar logo depois de fortalecer."
+     },
+     {
+      "t": "Você e os aliados quebram o traço com golpe forte sem tomar dano."
+     },
+     {
+      "t": "A tinta ganha bônus de itens de arma condicionais e não cai com a distância."
+     },
+     {
+      "lvl": 2,
+      "t": "Ao fortalecer, +10% de cadência por 10 s, até 5 vezes."
+     },
+     {
+      "lvl": 3,
+      "t": "+45% de dano de bala, e cada acerto reduz 1 s da recarga."
+     }
+    ]
+   },
+   {
+    "name": "Estado de Fluxo",
+    "facts": [
+     "Arrasta um pincel que segue em frente deixando um rastro. Aliados deslizam mais longe nele, e inimigos tomam dano e ficam lentos.",
+     "Ativa de novo pra jogar o pincel: acaba antes, mas dá dano numa área maior."
+    ],
+    "when": [
+     "O pincel não tem limite de alcance. Ele anda até bater em algo.",
+     "Desliza no rastro: o pincel acompanha sua velocidade. Se você parar, ele some.",
+     "Vira a câmera pra guiar o pincel depois de lançado."
+    ],
+    "pro": [
+     {
+      "t": "No rastro você acelera até 12,7 m/s no plano, e lentidão não afeta isso."
+     },
+     {
+      "t": "O rastro desliga o deslize em rampa da Vyper."
+     },
+     {
+      "lvl": 1,
+      "t": "+150% de recuperação de vigor ao deslizar, pra você e aliados."
+     },
+     {
+      "lvl": 3,
+      "t": "Deslizar dá até 20% de dano extra por 6 s, também pros aliados."
+     }
+    ]
+   },
+   {
+    "name": "Natureza Morta",
+    "facts": [
+     "Escolhe um herói e desenha ele: dano espiritual enquanto você olha pra ele.",
+     "Se terminar, ele toma mais dano, fica atordoado e solta um esboço. Pegar o esboço te dá bônus permanente."
+    ],
+    "when": [
+     "Mantém o alvo na mira: se ele sair do cone ou da linha de visão por muito tempo, cancela. Distância não cancela.",
+     "Pega o esboço: o bônus depende do tipo do herói (dano de arma, espírito, vida, velocidade ou cura)."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra usar itens enquanto desenha."
+     },
+     {
+      "t": "O alvo fica congelado no ar durante o atordoamento."
+     },
+     {
+      "t": "O esboço aparece através de parede de perto."
+     },
+     {
+      "lvl": 2,
+      "t": "O alvo dá −35% de dano enquanto você desenha."
+     },
+     {
+      "lvl": 3,
+      "t": "+20% de velocidade, −11 s de recarga e mais atordoamento."
+     }
+    ]
+   },
+   {
+    "name": "Paisagem Abstrata",
+    "facts": [
+     "Cria um círculo de tinta que bloqueia a visão e dá espírito pros aliados. Inimigos dentro ficam revelados.",
+     "Quem sai toma dano espiritual, fica silenciado e lento, e quebra a parede."
+    ],
+    "when": [
+     "Usa em cima do grupo inimigo: sair custa caro.",
+     "A parede se forma em círculo começando atrás de você. Usa antes de entrar.",
+     "A altura da parede depende de onde você mira."
+    ],
+    "pro": [
+     {
+      "t": "As paredes funcionam como Véu Cósmico: atrapalham várias habilidades, até a ult do Lash."
+     },
+     {
+      "t": "O bônus de espírito continua um pouco depois de sair."
+     },
+     {
+      "t": "Dá pra cancelar usando de novo. Com {i:677738769}, cancela a primeira antes de soltar a segunda."
+     },
+     {
+      "lvl": 2,
+      "t": "+25% de roubo de vida espiritual e +15 de espírito no bônus."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,25 s de silêncio e +4 s de duração."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Pegar os esboços",
+   "Deslizar no rastro com o time",
+   "Paisagem em cima do grupo"
+  ],
+  "avoid": [
+   "Mirar na cabeça com a tinta",
+   "Perder o alvo de vista no desenho",
+   "Paisagem sem o time por perto"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Cada herói desenhado te dá um bônus diferente. Prioriza os que dão o que sua build precisa."
+  }
+ },
+ "en": {
+  "tagline": "A painter who draws on the battlefield. Empower shots with {a:1}, slide on {a:2}'s trail, sketch enemies with {a:3} and trap everyone in {a:4}.",
+  "tags": [
+   "Spirit",
+   "Control",
+   "Utility"
+  ],
+  "spike": "Spirit and cooldown build: {i:3776945997} and {i:787198704} for more {a:1}, {i:968099481}, {i:7409189}, {i:2519598785} and {i:1672893796}.",
+  "opener": "Start sketching the target with {a:3}, empower your gun with {a:1}, trap the group with {a:4} and slide on {a:2} to escape or engage.",
+  "abilities": [
+   {
+    "name": "Living Ink",
+    "facts": [
+     "Two uses, each spends a charge. Empower: your shots become ink with bonus bullet damage and spirit damage.",
+     "Draw: paint a stroke in the world for 20 s. Enemies who break it take spirit damage."
+    ],
+    "when": [
+     "Ink shots can't headshot and lower your fire rate. Aim center mass.",
+     "Strokes block troopers' path and anyone riding a zipline."
+    ],
+    "pro": [
+     {
+      "t": "Draw doesn't trigger the charge delay, so you can draw right after empowering."
+     },
+     {
+      "t": "You and allies break strokes with heavy melee without taking damage."
+     },
+     {
+      "t": "The ink benefits from conditional gun items and has no damage falloff."
+     },
+     {
+      "lvl": 2,
+      "t": "On empower, +10% fire rate for 10 s, stacking 5 times."
+     },
+     {
+      "lvl": 3,
+      "t": "+45% bullet damage, and each hit cuts 1 s off the cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Flow State",
+    "facts": [
+     "Drags a brush forward, leaving a trail. Allies slide further on it; enemies take damage and are slowed.",
+     "Recast to flick the brush: ends early but damages a bigger area."
+    ],
+    "when": [
+     "The brush has no range limit. It travels until it hits something.",
+     "Slide on the trail: the brush matches your speed. If you stop, it ends.",
+     "Turn the camera to steer the brush after launch."
+    ],
+    "pro": [
+     {
+      "t": "On the trail you accelerate up to 12.7 m/s on flat ground, and slows don't affect it."
+     },
+     {
+      "t": "The trail disables Vyper's slope slide."
+     },
+     {
+      "lvl": 1,
+      "t": "+150% stamina regen while sliding, for you and allies."
+     },
+     {
+      "lvl": 3,
+      "t": "Sliding builds up to 20% damage amp for 6 s, allies included."
+     }
+    ]
+   },
+   {
+    "name": "Still Life",
+    "facts": [
+     "Pick a hero and sketch them: spirit damage while you look at them.",
+     "If you finish, they take more damage, get stunned and drop a sketch. Picking it up gives a permanent bonus."
+    ],
+    "when": [
+     "Keep them in sight: leaving the cone or line of sight too long cancels it. Distance doesn't.",
+     "Grab the sketch: the bonus depends on the hero type (weapon damage, spirit, health, speed or healing)."
+    ],
+    "pro": [
+     {
+      "t": "You can use items while sketching."
+     },
+     {
+      "t": "The target is frozen midair during the stun."
+     },
+     {
+      "t": "Sketches show through walls up close."
+     },
+     {
+      "lvl": 2,
+      "t": "The target deals −35% damage while you sketch."
+     },
+     {
+      "lvl": 3,
+      "t": "+20% move speed, −11 s cooldown and longer stun."
+     }
+    ]
+   },
+   {
+    "name": "Abstract Landscape",
+    "facts": [
+     "Creates a ring of ink that blocks vision and gives allies spirit. Enemies inside are revealed.",
+     "Leaving deals spirit damage, silences and slows, and breaks the wall."
+    ],
+    "when": [
+     "Use it on top of the enemy group: leaving is costly.",
+     "The wall forms in a circle starting behind you. Cast before engaging.",
+     "Wall height depends on where you aim."
+    ],
+    "pro": [
+     {
+      "t": "The walls act like Cosmic Veil: they disrupt many abilities, even Lash's ult."
+     },
+     {
+      "t": "The spirit bonus lingers a bit after leaving."
+     },
+     {
+      "t": "Recast to cancel it. With {i:677738769}, cancel the first before casting the second."
+     },
+     {
+      "lvl": 2,
+      "t": "+25% spirit lifesteal and +15 spirit on the buff."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.25 s silence and +4 s duration."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Grab the sketches",
+   "Slide the trail with your team",
+   "Landscape on the group"
+  ],
+  "avoid": [
+   "Aiming for heads with ink",
+   "Losing sight during the sketch",
+   "Landscape with no team nearby"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Each sketched hero gives a different bonus. Prioritize the ones your build needs."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Violet",
+  "https://deadlock-api.com"
+ ]
+}
