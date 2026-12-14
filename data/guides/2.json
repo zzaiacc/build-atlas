@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 2,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Mago elétrico que atordoa, eletrifica as balas e cobre a luta com uma nuvem de raios. Joga o {a:1}, atordoa com a {a:2} e solta a {a:4} no meio do grupo.",
+  "tags": [
+   "Espiritual",
+   "Arma",
+   "Dano em área"
+  ],
+  "verdict": "Um dos heróis mais fortes do momento, em todas as fases.",
+  "spike": "Ele ganha 57% no early, 59% no mid e 54% no late. Até o pior confronto dele fica perto de 50%. A build mistura espírito e arma: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} e {i:2717651715}.",
+  "opener": "Marca o alvo com a {a:2}, liga o {a:3}, joga o {a:1} e solta a {a:4} quando o grupo estiver atordoado.",
+  "abilities": [
+   {
+    "name": "Raio Globular",
+    "facts": [
+     "Atira uma bola de raio que anda em linha reta e dá dano em tudo no raio.",
+     "Fica mais lenta ao acertar inimigos e para se bater na parede."
+    ],
+    "when": [
+     "Joga num corredor: ela fica mais tempo em cima de quem está no caminho.",
+     "Passa pela cúpula do Kelvin."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 2,
+      "t": "−28% de velocidade nos atingidos e +1 s de vida. A lentidão é reaplicada o tempo todo, então resistência a debuff não ajuda dentro dela."
+     },
+     {
+      "lvl": 3,
+      "t": "+58,5 de dano por segundo e +1,75 m de raio."
+     }
+    ]
+   },
+   {
+    "name": "Carga Elétrica",
+    "facts": [
+     "Coloca uma carga num herói inimigo. Depois de um tempo, ela atordoa e dá dano em todos em volta."
+    ],
+    "when": [
+     "Usa no alvo que está no meio do grupo: o atordoamento pega todo mundo perto dele.",
+     "Combina com a {a:4}: o grupo atordoado fica dentro da nuvem."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−20 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 m de raio e +5 m de alcance."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,1 s de atordoamento e +160 de dano."
+     }
+    ]
+   },
+   {
+    "name": "Surto de Energia",
+    "facts": [
+     "Eletrifica sua arma por 10 s: cada rajada dá dano de choque no alvo, que pula pros inimigos por perto."
+    ],
+    "when": [
+     "Liga quando o grupo estiver junto: o choque que pula dá mais dano que o do alvo principal.",
+     "Atira de perto: o dano cai com a distância."
+    ],
+    "pro": [
+     {
+      "t": "Com {i:2480592370}, o choque não vale nas balas que ricocheteiam."
+     },
+     {
+      "lvl": 1,
+      "t": "−18 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 m/s e +8 de dano."
+     },
+     {
+      "lvl": 3,
+      "t": "+10 s de duração e −15% de resistência espiritual nos atingidos."
+     }
+    ]
+   },
+   {
+    "name": "Nuvem Tempestuosa",
+    "facts": [
+     "Canaliza uma nuvem que cresce em volta de você e dá dano em todos os inimigos dentro.",
+     "Quem estiver fora da sua linha de visão não toma dano."
+    ],
+    "when": [
+     "A área é um cilindro infinito: voar ou subir não muda quem é pego.",
+     "Fica num lugar com visão do grupo inteiro. Parede protege o inimigo.",
+     "Dá 50% de dano em objetivos."
+    ],
+    "pro": [
+     {
+      "t": "A nuvem passa pela cúpula do Kelvin."
+     },
+     {
+      "t": "Ult canalizada: a coruja do Grey Talon e outros atordoamentos cortam ela. Usa atrás do seu time."
+     },
+     {
+      "lvl": 1,
+      "t": "+55% de resistência a bala enquanto canaliza."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 s de canalização e raio maior."
+     },
+     {
+      "lvl": 3,
+      "t": "+65 de dano por segundo e mais velocidade de voo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Carga no alvo do meio do grupo",
+   "Surto com o grupo junto",
+   "Ult com visão de todos"
+  ],
+  "avoid": [
+   "Ult com o inimigo atrás de parede",
+   "Surto de longe",
+   "Ult sem proteção contra atordoamento"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Haze"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Rem"
+   ],
+   "note": "Ele é forte contra quase todo mundo. Contra ele, quem corta canalização de longe é a melhor resposta."
+  }
+ },
+ "en": {
+  "tagline": "An electric mage who stuns, electrifies his bullets and covers fights in a lightning cloud. Throw {a:1}, stun with {a:2}, drop {a:4} in the middle of the group.",
+  "tags": [
+   "Spirit",
+   "Gun",
+   "Area damage"
+  ],
+  "verdict": "One of the strongest heroes right now, in every phase.",
+  "spike": "He wins 57% early, 59% mid and 54% late. Even his worst matchup is close to 50%. The build mixes spirit and gun: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} and {i:2717651715}.",
+  "opener": "Mark the target with {a:2}, turn on {a:3}, throw {a:1}, and drop {a:4} once the group is stunned.",
+  "abilities": [
+   {
+    "name": "Lightning Ball",
+    "facts": [
+     "Shoots a lightning ball that travels straight and damages everything in its radius.",
+     "It slows down when hitting enemies and stops on walls."
+    ],
+    "when": [
+     "Throw it down a corridor: it lingers on anyone in its path.",
+     "It goes through Kelvin's dome."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 2,
+      "t": "−28% move speed on targets and +1 s lifetime. The slow reapplies constantly, so debuff resist doesn't help inside it."
+     },
+     {
+      "lvl": 3,
+      "t": "+58.5 DPS and +1.75 m radius."
+     }
+    ]
+   },
+   {
+    "name": "Static Charge",
+    "facts": [
+     "Puts a charge on an enemy hero. After a delay, it stuns and damages everyone around them."
+    ],
+    "when": [
+     "Use it on a target in the middle of the group: the stun hits everyone nearby.",
+     "Pair it with {a:4}: the stunned group stays inside the cloud."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−20 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 m radius and +5 m range."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.1 s stun and +160 damage."
+     }
+    ]
+   },
+   {
+    "name": "Power Surge",
+    "facts": [
+     "Electrifies your gun for 10 s: each burst shocks the target and bounces to nearby enemies."
+    ],
+    "when": [
+     "Turn it on when the group is together: the bounce shock deals more than the main hit.",
+     "Shoot up close: damage falls off with distance."
+    ],
+    "pro": [
+     {
+      "t": "With {i:2480592370}, the shock doesn't apply to ricocheted bullets."
+     },
+     {
+      "lvl": 1,
+      "t": "−18 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 m/s and +8 damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+10 s duration and −15% spirit resist on targets."
+     }
+    ]
+   },
+   {
+    "name": "Storm Cloud",
+    "facts": [
+     "Channels a growing cloud around you that damages every enemy inside.",
+     "Enemies out of your line of sight take no damage."
+    ],
+    "when": [
+     "The area is an infinitely tall cylinder: flying higher doesn't change who's hit.",
+     "Stand where you can see the whole group. Walls protect enemies.",
+     "50% damage to objectives."
+    ],
+    "pro": [
+     {
+      "t": "The cloud goes through Kelvin's dome."
+     },
+     {
+      "t": "It's a channel: Grey Talon's owl and other stuns cut it. Cast it behind your team."
+     },
+     {
+      "lvl": 1,
+      "t": "+55% bullet resist while channeling."
+     },
+     {
+      "lvl": 2,
+      "t": "+7 s channel and bigger radius."
+     },
+     {
+      "lvl": 3,
+      "t": "+65 DPS and faster flight."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Charge on the target mid-group",
+   "Surge with the group stacked",
+   "Ult with sight on everyone"
+  ],
+  "avoid": [
+   "Ulting enemies behind walls",
+   "Surge at long range",
+   "Ulting with no stun protection"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Haze"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Rem"
+   ],
+   "note": "He's strong against almost everyone. Against him, long-range channel interrupts are the best answer."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Seven",
+  "https://deadlock-api.com"
+ ]
+}
