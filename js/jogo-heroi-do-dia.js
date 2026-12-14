@@ -51,6 +51,10 @@ function clue(label,body,icon){
 // ícones da dica de nível 1, nas cores do jogo (vitalidade verde, arma laranja)
 const ICON_HP='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.4 2.5h1.8c.8-1.4 2.3-2.5 4.4-2.5 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const ICON_GUN='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 7h17l1-2h2v5h-3l-.6 1.5H13l-1 2.5h-2l-1.4 5.5c-.2.9-1.1 1.5-2 1.5H4.4c-.9 0-1.5-.9-1.2-1.8L5.3 12H4a2 2 0 0 1-2-2V7zm9.4 4.5H9.6l-.5 2h1.5z"/></svg>';
+const ICON_CD='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 7v5l3 2M9 2h6M12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/></svg>';
+const ICON_QUOTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 18c0-4.5 1.4-8 5.6-10.5l1 1.6C8.3 10.6 7.4 12.3 7.3 14H10v6H4v-2zm10 0c0-4.5 1.4-8 5.6-10.5l1 1.6c-2.3 1.5-3.2 3.2-3.3 4.9H20v6h-6v-2z"/></svg>';
+const ICON_TAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4a1 1 0 0 1 1-1h7.6a2 2 0 0 1 1.4.6l7.8 7.8a2 2 0 0 1 0 2.8l-6.6 6.6a2 2 0 0 1-2.8 0L3.6 13A2 2 0 0 1 3 11.6V4zm5 5.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>';
+const ICON_ULT='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.3 6.2 19.8l1.6-6.6L2.6 8.8l6.8-.5z"/></svg>';
 function stat(kind,svg,val,label){const s=el('span','dd-stat dd-'+kind);s.title=label;s.setAttribute('aria-label',label+': '+val);
   const i=el('i');i.innerHTML=svg;s.append(i,el('b',null,val));return s}
 // dica liberada depois de N erros (0 = já no começo, junto com o zoom)
@@ -68,10 +72,15 @@ const clues=[
   [1,()=>{const c=clue(T('Nível 1','Level 1'));const row=el('div','dd-stats');
     row.append(stat('hp',ICON_HP,Q.hp?num(Q.hp,0):'?',T('Vida','Health')),stat('gun',ICON_GUN,gun,T('Dano da arma','Weapon damage')));
     c.append(row);return c}],
-  [2,()=>clue(T('Recarga de duas habilidades','Two ability cooldowns'),withCd.length?withCd.slice().sort((x,y)=>x.slot-y.slot).map(a=>T('Habilidade ','Ability ')+a.slot+': '+num(cdOf(a),1)+' s').join(' · '):'?')],
-  [3,()=>clue(T('Uma fala do herói','A voice line'),line?'“'+mask(line)+'”':(quipAb?'“'+mask(L(quipAb.quip))+'”':'?'))],
-  [4,()=>clue(T('Uma das tags dele','One of the hero’s tags'),tag)],
-  [5,()=>clue(T('Nome da ult','Ult name'),ult?L(ult.name):'?')],
+  [2,()=>{const c=clue(T('Recarga de duas habilidades','Two ability cooldowns'));const row=el('div','dd-stats');
+    if(!withCd.length)row.append(el('span',null,'?'));
+    withCd.slice().sort((x,y)=>x.slot-y.slot).forEach(a=>{const s=stat('cd',ICON_CD,num(cdOf(a),1)+' s',T('Recarga da habilidade ','Cooldown of ability ')+a.slot);
+      const k=el('em','dd-slot',a.slot===4?'ULT':String(a.slot));s.prepend(k);row.append(s)});
+    c.append(row);return c}],
+  [3,()=>{const c=clue(T('Uma fala do herói','A voice line'));const t=line?mask(line):(quipAb?mask(L(quipAb.quip)):'?');
+    const q=el('blockquote','dd-quote');const i=el('i');i.innerHTML=ICON_QUOTE;q.append(i,el('p',null,t));c.append(q);return c}],
+  [4,()=>{const c=clue(T('Uma das tags dele','One of the hero’s tags'));const row=el('div','dd-stats');row.append(stat('tag',ICON_TAG,tag,T('Tag','Tag')));c.append(row);return c}],
+  [5,()=>{const c=clue(T('Nome da ult','Ult name'));const row=el('div','dd-stats');const s=stat('ult',ICON_ULT,ult?L(ult.name):'?',T('Ult','Ult'));row.append(s);c.append(row);return c}],
 ];
 // zoom da arte por número de erros: escala, borrão, cinza
 const Z=[[6,1.2,1],[5.3,1,1],[4.5,.8,1],[3.5,.4,.7],[2.5,0,.3],[1.7,0,0]];
