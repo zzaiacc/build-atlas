@@ -133,3 +133,16 @@ body[data-aba="guia"] .pr-note{display:none}
 .hg-ref-item.vitality{color:#c8f7d6;border-color:#4ade8066;background:#4ade8018}
 .hg-ref-item.weapon{color:#ffd9b8;border-color:#fb923c66;background:#fb923c18}
 .hg-tagline .hg-ref{font-size:.85em}
+
+/* Detalhe de main: interações e o nível que muda o combo */
+.hg-pro{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgb(228 205 148/.32);background:linear-gradient(135deg,rgb(228 205 148/.1),rgb(228 205 148/.03))}
+.hg-pro-h{display:flex;align-items:center;gap:7px;margin-bottom:8px;color:#e4cd94;font:700 11px/1 var(--font-label,'Josefin Sans',sans-serif);letter-spacing:.18em;text-transform:uppercase}
+.hg-pro-h svg{width:14px;height:14px}
+.hg-pro-row{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:7px 0}
+.hg-pro-row+.hg-pro-row{border-top:1px solid #ffffff10}
+.hg-lvl{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgb(228 205 148/.18);border:1px solid rgb(228 205 148/.45);color:#f3e6c4;font:800 13px/1 var(--font-display,'Josefin Sans',sans-serif)}
+.hg-lvl i{font-style:normal}
+.hg-lvl i::before{content:'N';font-size:9px;opacity:.75;margin-right:1px}
+.hg-lvl.is-any{background:none;border-color:transparent}
+.hg-lvl.is-any::before{content:'';width:6px;height:6px;border-radius:50%;background:#e4cd94}
+.hg-pro-t{margin:0;font-size:15px;line-height:1.5;color:#ece6f6}
