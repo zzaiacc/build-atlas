@@ -57,14 +57,14 @@ const withCd=shuffle(abil.filter(a=>cdOf(a)),R).slice(0,2);
 const line=(Q.lines&&Q.lines.length)?Q.lines[Math.floor(R()*Q.lines.length)]:null;
 const tags=((Q.tags&&(EN?Q.tags.en:Q.tags.pt))||ans.traits||[]);
 const tag=tags.length?tags[Math.floor(R()*tags.length)]:'?';
-const gun=Q.bullet?(Q.pellets>1?T(`${num(Q.bullet)} × ${Q.pellets} projéteis por tiro`,`${num(Q.bullet)} × ${Q.pellets} pellets per shot`):T(`${num(Q.bullet)} por bala`,`${num(Q.bullet)} per bullet`)):'?';
-// dica liberada depois de N erros (0 = já aparece no começo)
+const gun=Q.bullet?num(Q.bullet*(Q.pellets||1),1):'?'; // dano total do tiro (soma os projéteis)
+// dica liberada depois de N erros (nada de dica antes do 1º erro)
 const clues=[
-  [0,()=>clue(T('Nível 1','Level 1'),T(`Vida ${Q.hp?num(Q.hp,0):'?'} · dano da arma ${gun}`,`Health ${Q.hp?num(Q.hp,0):'?'} · weapon damage ${gun}`))],
-  [1,()=>clue(T('Recarga de duas habilidades','Two ability cooldowns'),withCd.length?withCd.map(a=>num(cdOf(a),1)+' s').join(T(' e ',' and ')):'?')],
-  [2,()=>clue(T('Uma fala do herói (sem áudio)','A voice line (no audio)'),line?'“'+mask(line)+'”':(quipAb?'“'+mask(L(quipAb.quip))+'”':'?'))],
-  [3,()=>clue(T('Uma das tags dele','One of the hero’s tags'),tag)],
-  [4,()=>clue(T('Nome da ult','Ult name'),ult?L(ult.name):'?')],
+  [1,()=>clue(T('Nível 1','Level 1'),T(`Vida ${Q.hp?num(Q.hp,0):'?'} · dano da arma ${gun}`,`Health ${Q.hp?num(Q.hp,0):'?'} · weapon damage ${gun}`))],
+  [2,()=>clue(T('Recarga de duas habilidades','Two ability cooldowns'),withCd.length?withCd.map(a=>num(cdOf(a),1)+' s').join(T(' e ',' and ')):'?')],
+  [3,()=>clue(T('Uma fala do herói (sem áudio)','A voice line (no audio)'),line?'“'+mask(line)+'”':(quipAb?'“'+mask(L(quipAb.quip))+'”':'?'))],
+  [4,()=>clue(T('Uma das tags dele','One of the hero’s tags'),tag)],
+  [5,()=>clue(T('Nome da ult','Ult name'),ult?L(ult.name):'?')],
 ];
 // zoom da arte por número de erros: escala, borrão, cinza
 const Z=[[6,1.2,1],[5.3,1,1],[4.5,.8,1],[3.5,.4,.7],[2.5,0,.3],[1.7,0,0]];
