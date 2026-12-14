@@ -1,0 +1,338 @@
+{
+ "schema": 3,
+ "heroId": 66,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Monstro remendado que transforma a própria dor em dano. Carrega o {a:1} apanhando, liga a {a:3} e volta da morte com a {a:4}.",
+  "tags": [
+   "Tanque",
+   "Espiritual",
+   "Dano em área"
+  ],
+  "spike": "A build é espiritual com cura e sustentação: {i:876563814}, {i:968099481}, {i:2081037738}, {i:2566692615} e {i:1797283378}. Quanto mais ele aguenta no meio da luta, mais dano faz.",
+  "opener": "Entra no meio do grupo com a {a:3} ligada, usa o {a:2} pra se curar e solta o {a:1} assim que encher.",
+  "abilities": [
+   {
+    "name": "Pilhado",
+    "facts": [
+     "Tomar qualquer dano carrega a bateria. Cheia, a ativa dispara vários raios com dano espiritual, uma vez em cada alvo.",
+     "Alcance de 28 m."
+    ],
+    "when": [
+     "Ela enche com 40% da sua vida máxima em dano tomado. Recarga reduz esse valor.",
+     "A {a:2} e a {a:3} também te machucam, então ajudam a encher."
+    ],
+    "pro": [
+     {
+      "t": "Com 20% de redução de recarga, basta perder 32% da vida pra encher."
+     },
+     {
+      "lvl": 1,
+      "t": "Deixa os atingidos 32% mais lentos por 2 s."
+     },
+     {
+      "lvl": 2,
+      "t": "+50 de dano."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada herói atingido te cura 15% da vida que falta."
+     }
+    ]
+   },
+   {
+    "name": "Energizar",
+    "facts": [
+     "Dá dano em você e, em troca, ganha regeneração e velocidade que diminuem com o tempo."
+    ],
+    "when": [
+     "Usa pra correr atrás de alguém ou pra fugir.",
+     "O dano em você é puro: resistência espiritual não reduz.",
+     "Usa antes de uma ult inimiga chegar, como a Aflição do Pocket: com o nível 3, ela corta a duração pela metade."
+    ],
+    "pro": [
+     {
+      "t": "Com o nível 3 ativo antes de um debuff te pegar, qualquer debuff dura metade, até de ult. Debuffs que já estavam em você também caem pela metade, menos os de ult."
+     },
+     {
+      "lvl": 1,
+      "t": "+3 m/s."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 de regeneração total e −8 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 carga, +50% de resistência a debuff e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Aura do Sofrimento",
+    "facts": [
+     "Dá dano espiritual contínuo nos inimigos em volta e em você. O dano cresce quanto mais tempo a aura fica ligada.",
+     "Dura até 8 s."
+    ],
+    "when": [
+     "Liga antes de entrar: o dano começa baixo e sobe.",
+     "O dano em você é espiritual e não mata, então resistência espiritual ajuda muito."
+    ],
+    "pro": [
+     {
+      "t": "Dá 50% de dano em objetivos."
+     },
+     {
+      "t": "{i:2533252781} não desliga a aura."
+     },
+     {
+      "t": "Mesmo sem matar, o dano em você ainda pode ativar a {a:4}."
+     },
+     {
+      "lvl": 1,
+      "t": "−20% de velocidade e de avanço nos inimigos."
+     },
+     {
+      "lvl": 2,
+      "t": "Dano mínimo e máximo maiores."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 m de raio e os inimigos dentro tomam +16% de dano de tudo."
+     }
+    ]
+   },
+   {
+    "name": "Reanimação Chocante",
+    "facts": [
+     "Passiva: ao tomar dano fatal, solta uma onda que deixa lento e canaliza por 3 s. Depois revive, dá dano e atordoa quem está perto.",
+     "Durante a canalização você fica invencível e sem agir."
+    ],
+    "when": [
+     "Fica no meio do time inimigo: a revivida atordoa todo mundo em volta.",
+     "Não precisa apertar nada, e silêncio não impede."
+    ],
+    "pro": [
+     {
+      "t": "Ao ativar, remove todos os debuffs."
+     },
+     {
+      "t": "Se a {a:3} estiver ligada, ela desliga durante a canalização e volta ao reviver, mas o dano recomeça do mínimo."
+     },
+     {
+      "t": "Quem te \"matou\" ganha os efeitos de abate e assistência, mesmo sem contar no placar."
+     },
+     {
+      "t": "{i:3361811174} e o Rejuvenescedor só funcionam se a ult estiver em recarga."
+     },
+     {
+      "lvl": 1,
+      "t": "Enquanto ela estiver em recarga: +15% de cadência e +6 de dano espiritual por bala."
+     },
+     {
+      "lvl": 2,
+      "t": "Revive com 50% a mais de vida."
+     },
+     {
+      "lvl": 3,
+      "t": "+175 de dano, +1,5 s de atordoamento e −95 s de recarga."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Aura ligada antes de entrar",
+   "Resistência espiritual",
+   "Morrer no meio do grupo com a ult pronta"
+  ],
+  "avoid": [
+   "Brigar sozinho sem a ult",
+   "Desligar a aura no meio da luta",
+   "Energizar quando já está quase morto"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Contra quem tem muita anticura, sua regeneração rende menos. Aposta mais na aura e no {a:1}."
+  }
+ },
+ "en": {
+  "tagline": "A stitched monster who turns his own pain into damage. Charge {a:1} by getting hit, turn on {a:3}, come back from death with {a:4}.",
+  "tags": [
+   "Tank",
+   "Spirit",
+   "Area damage"
+  ],
+  "spike": "Spirit build with healing and sustain: {i:876563814}, {i:968099481}, {i:2081037738}, {i:2566692615} and {i:1797283378}. The longer he survives in a fight, the more damage he deals.",
+  "opener": "Walk into the group with {a:3} on, use {a:2} to heal, and fire {a:1} as soon as it's full.",
+  "abilities": [
+   {
+    "name": "Pain Battery",
+    "facts": [
+     "Taking any damage charges the battery. When full, the active fires several bolts of spirit damage, once per target.",
+     "28 m range."
+    ],
+    "when": [
+     "It fills after taking 40% of your max health in damage. Cooldown reduction lowers that.",
+     "{a:2} and {a:3} hurt you too, so they help fill it."
+    ],
+    "pro": [
+     {
+      "t": "With 20% cooldown reduction, you only need to lose 32% health to fill it."
+     },
+     {
+      "lvl": 1,
+      "t": "Targets are slowed 32% for 2 s."
+     },
+     {
+      "lvl": 2,
+      "t": "+50 damage."
+     },
+     {
+      "lvl": 3,
+      "t": "Each hero hit heals you 15% of missing health."
+     }
+    ]
+   },
+   {
+    "name": "Jumpstart",
+    "facts": [
+     "Damages yourself and in return gives regen and speed that fade over time."
+    ],
+    "when": [
+     "Use it to chase or escape.",
+     "The self damage is pure: spirit resist doesn't reduce it.",
+     "Cast it before an enemy ult lands, like Pocket's Affliction: at level 3 it halves the duration."
+    ],
+    "pro": [
+     {
+      "t": "With level 3 active before a debuff hits, any debuff lasts half as long, even ults. Debuffs already on you are halved too, except ults."
+     },
+     {
+      "lvl": 1,
+      "t": "+3 m/s."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 total regen and −8 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 charge, +50% debuff resist and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Aura of Suffering",
+    "facts": [
+     "Deals spirit damage over time to nearby enemies and to you. Damage grows the longer it stays on.",
+     "Lasts up to 8 s."
+    ],
+    "when": [
+     "Turn it on before engaging: damage starts low and ramps.",
+     "The self damage is spirit and non-lethal, so spirit resist helps a lot."
+    ],
+    "pro": [
+     {
+      "t": "50% damage to objectives."
+     },
+     {
+      "t": "{i:2533252781} doesn't turn it off."
+     },
+     {
+      "t": "Even though it can't kill you, its damage can still trigger {a:4}."
+     },
+     {
+      "lvl": 1,
+      "t": "−20% move and dash speed on enemies."
+     },
+     {
+      "lvl": 2,
+      "t": "Higher minimum and maximum damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 m radius and enemies inside take +16% damage from everything."
+     }
+    ]
+   },
+   {
+    "name": "Shocking Reanimation",
+    "facts": [
+     "Passive: on lethal damage, releases a slowing wave and channels for 3 s. Then you revive, damaging and stunning nearby enemies.",
+     "You're invincible and can't act during the channel."
+    ],
+    "when": [
+     "Stay in the middle of their team: the revive stuns everyone around you.",
+     "You don't press anything, and silence doesn't stop it."
+    ],
+    "pro": [
+     {
+      "t": "It purges every debuff when it triggers."
+     },
+     {
+      "t": "If {a:3} is on, it turns off during the channel and back on when you revive, but the damage restarts from the minimum."
+     },
+     {
+      "t": "Whoever \"killed\" you still gets kill and assist effects, even though the scoreboard doesn't count it."
+     },
+     {
+      "t": "{i:3361811174} and the Rejuvenator only work while the ult is on cooldown."
+     },
+     {
+      "lvl": 1,
+      "t": "While it's on cooldown: +15% fire rate and +6 spirit damage per bullet."
+     },
+     {
+      "lvl": 2,
+      "t": "Revive with 50% more health."
+     },
+     {
+      "lvl": 3,
+      "t": "+175 damage, +1.5 s stun and −95 s cooldown."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Aura on before engaging",
+   "Spirit resist",
+   "Die in the middle of the group with ult ready"
+  ],
+  "avoid": [
+   "Fighting alone without ult",
+   "Turning the aura off mid-fight",
+   "Jumpstart when almost dead"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mina",
+    "Mirage"
+   ],
+   "note": "Against heavy anti-heal, your regen is worth less. Lean on the aura and {a:1}."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Victor",
+  "https://deadlock-api.com"
+ ]
+}
