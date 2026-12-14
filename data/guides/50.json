@@ -9,8 +9,7 @@
    "Mobilidade",
    "Dano em área"
   ],
-  "verdict": "Bem abaixo da média, principalmente no mid.",
-  "spike": "Ele ganha 44% no early, só 41% no mid e 46% no late. A build é espiritual: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} e {i:343572757}.",
+  "spike": "A build é espiritual: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} e {i:343572757}.",
   "opener": "Joga a {a:2} até o grupo, teleporta, solta o {a:1} no ar, espalha a {a:4} e se esconde na {a:3}.",
   "abilities": [
    {
@@ -128,7 +127,7 @@
    "Aflição no grupo"
   ],
   "avoid": [
-   "Lutas longas no mid",
+   "Entrar sem a {a:2} pra fugir",
    "Usar o {a:1} de novo sem gastar os acúmulos",
    "Contar com a Aflição pra matar"
   ],
@@ -142,8 +141,7 @@
     "Mirage",
     "Mina",
     "Venator"
-   ],
-   "note": "Até o melhor confronto dele fica perto de 50%. Ele é uma escolha arriscada agora."
+   ]
   }
  },
  "en": {
@@ -153,8 +151,7 @@
    "Mobility",
    "Area damage"
   ],
-  "verdict": "Well below average, especially mid.",
-  "spike": "He wins 44% early, only 41% mid and 46% late. Spirit build: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} and {i:343572757}.",
+  "spike": "Spirit build: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} and {i:343572757}.",
   "opener": "Throw {a:2} to the group, teleport, fire {a:1} in the air, spread {a:4} and hide in {a:3}.",
   "abilities": [
    {
@@ -272,7 +269,7 @@
    "Affliction on the group"
   ],
   "avoid": [
-   "Long fights mid game",
+   "Diving with no {a:2} to escape",
    "Recasting {a:1} before using stacks",
    "Relying on Affliction to kill"
   ],
@@ -286,8 +283,7 @@
     "Mirage",
     "Mina",
     "Venator"
-   ],
-   "note": "Even his best matchup is around 50%. He's a risky pick right now."
+   ]
   }
  },
  "power": {

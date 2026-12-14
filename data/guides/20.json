@@ -9,8 +9,7 @@
    "Controle",
    "Arma"
   ],
-  "verdict": "Forte do mid em diante. Ok no early.",
-  "spike": "A build mistura arma e espírito: {i:2356412290}, {i:1548066885}, {i:811521119} e {i:710436191}, com {i:754480263} e {i:2566692615}. Ela ganha 52% no mid e 51% no late.",
+  "spike": "A build mistura arma e espírito: {i:2356412290}, {i:1548066885}, {i:811521119} e {i:710436191}, com {i:754480263} e {i:2566692615}.",
   "opener": "Conecta com o aliado mais forte, joga os {a:1} no grupo e cai em cima deles com a {a:3}.",
   "abilities": [
    {
@@ -159,8 +158,7 @@
    "Control",
    "Gun"
   ],
-  "verdict": "Strong from mid on. Fine early.",
-  "spike": "The build mixes gun and spirit: {i:2356412290}, {i:1548066885}, {i:811521119} and {i:710436191}, with {i:754480263} and {i:2566692615}. She wins 52% mid and 51% late.",
+  "spike": "The build mixes gun and spirit: {i:2356412290}, {i:1548066885}, {i:811521119} and {i:710436191}, with {i:754480263} and {i:2566692615}.",
   "opener": "Link with your strongest ally, throw {a:1} on the group and drop on them with {a:3}.",
   "abilities": [
    {

@@ -9,8 +9,7 @@
    "Longo alcance",
    "Atirador"
   ],
-  "verdict": "Fraco no early e no mid. Melhora no late.",
-  "spike": "A build é espiritual com recarga: {i:3776945997} pra ter duas {a:1}, {i:1998374645}, {i:787198704} e {i:2519598785}. Ele ganha 46% no começo e chega perto de 50% no late, quando a coruja mata com um acerto.",
+  "spike": "A build é espiritual com recarga: {i:3776945997} pra ter duas {a:1}, {i:1998374645}, {i:787198704} e {i:2519598785}.",
   "opener": "Joga a {a:3}, explode ela com a {a:1}, pula com a {a:2} e chove flecha. Guarda a {a:4} pra quem fugir.",
   "abilities": [
    {
@@ -166,8 +165,7 @@
    "Long range",
    "Marksman"
   ],
-  "verdict": "Weak early and mid. Better late.",
-  "spike": "Spirit and cooldown build: {i:3776945997} for two {a:1}s, {i:1998374645}, {i:787198704} and {i:2519598785}. He wins 46% early and gets close to 50% late, when the owl kills in one hit.",
+  "spike": "Spirit and cooldown build: {i:3776945997} for two {a:1}s, {i:1998374645}, {i:787198704} and {i:2519598785}.",
   "opener": "Throw {a:3}, pop it with {a:1}, jump with {a:2} and rain arrows. Save {a:4} for runners.",
   "abilities": [
    {

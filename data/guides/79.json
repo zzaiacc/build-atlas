@@ -9,8 +9,7 @@
    "Cura",
    "Controle"
   ],
-  "verdict": "Abaixo da média, principalmente no early e no mid.",
-  "spike": "Ele ganha só 43% no early e no mid e 48% no late. A build é espiritual com cura: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} e {i:857669956}.",
+  "spike": "A build é espiritual com cura: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} e {i:857669956}.",
   "opener": "Joga o {a:1} pra diminuir as recargas, pula num aliado com o {a:2} e solta a {a:4} no grupo inimigo.",
   "abilities": [
    {
@@ -157,7 +156,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "Ele perde muito no começo. Joga junto com um aliado forte e foca em farmar com os {a:3}."
+   "note": "Joga junto com um aliado forte e foca em farmar com os {a:3}."
   }
  },
  "en": {
@@ -167,8 +166,7 @@
    "Healing",
    "Control"
   ],
-  "verdict": "Below average, especially early and mid.",
-  "spike": "He wins only 43% early and mid and 48% late. Spirit and healing build: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} and {i:857669956}.",
+  "spike": "Spirit and healing build: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} and {i:857669956}.",
   "opener": "Throw {a:1} to cut cooldowns, hop on an ally with {a:2}, drop {a:4} on the enemy group.",
   "abilities": [
    {
@@ -315,7 +313,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "He loses a lot early. Stick to a strong ally and farm with your {a:3}."
+   "note": "Stick to a strong ally and farm with your {a:3}."
   }
  },
  "power": {

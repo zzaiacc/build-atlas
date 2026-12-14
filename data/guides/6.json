@@ -19,7 +19,6 @@
    "Corpo a corpo",
    "Fácil"
   ],
-  "verdict": "Mais forte no late. Sofre no early e cresce a cada item de corpo a corpo.",
   "spike": "O primeiro pico é {i:26002154}, por volta dos 9 minutos. Junto com {i:1342610602} e {i:1437614329}, seu soco forte passa a valer uma troca inteira. O pico de verdade é {i:800008313}, que quase todo Abrams fecha.",
   "opener": "{a:1} antes de entrar, {a:2} com uma parede atrás do inimigo e shotgun à queima-roupa. Com a {a:2} no nível 2, solta o soco forte no impacto.",
   "abilities": [
@@ -146,7 +145,6 @@
    "Melee",
    "Easy"
   ],
-  "verdict": "Strongest late. Struggles early and grows with every melee item.",
   "spike": "The first spike is {i:26002154}, around 9 minutes. With {i:1342610602} and {i:1437614329}, your heavy melee is worth a whole trade. The real spike is {i:800008313}, which almost every Abrams finishes.",
   "opener": "{a:1} before you go in, {a:2} with a wall behind the enemy and point-blank shotgun. With {a:2} at level 2, release heavy melee on impact.",
   "abilities": [

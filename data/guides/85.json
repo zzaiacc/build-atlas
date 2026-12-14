@@ -9,8 +9,7 @@
    "Controle de área",
    "Suporte"
   ],
-  "verdict": "Forte no early. Cai bastante do mid em diante.",
-  "spike": "Ele ganha 55% no early, mas cai pra 49% no mid e 47% no late. Aproveita o começo. A build é espiritual com alcance: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} e {i:2121044373}.",
+  "spike": "A build é espiritual com alcance: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} e {i:2121044373}.",
   "opener": "Coloca o {a:1} no caminho do inimigo, prende com as {a:3}, move o bispo por cima deles e solta a {a:4} no grupo.",
   "abilities": [
    {
@@ -123,13 +122,13 @@
    }
   ],
   "do": [
-   "Lutar muito no early",
+   "Lutar onde o bispo já está",
    "Promover aliados antes da luta",
    "Rainha no grupo com pouca vida"
   ],
   "avoid": [
    "Esquecer de recolher o bispo",
-   "Lutar longo no late",
+   "Lutar longe das suas peças",
    "Rainha em área aberta"
   ],
   "matchups": {
@@ -142,8 +141,7 @@
     "Pocket",
     "Mirage",
     "Mina"
-   ],
-   "note": "Ele perde força rápido depois do early. Tenta fechar a partida cedo."
+   ]
   }
  },
  "en": {
@@ -153,8 +151,7 @@
    "Zone control",
    "Support"
   ],
-  "verdict": "Strong early. Drops hard from mid on.",
-  "spike": "He wins 55% early, but drops to 49% mid and 47% late. Use the early game. Spirit build with range: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} and {i:2121044373}.",
+  "spike": "Spirit build with range: {i:7409189}, {i:754480263}, {i:968099481}, {i:3261353684}, {i:1193964439} and {i:2121044373}.",
   "opener": "Place {a:1} on the enemy's path, pin with {a:3}, move the bishop over them and drop {a:4} on the group.",
   "abilities": [
    {
@@ -267,13 +264,13 @@
    }
   ],
   "do": [
-   "Fight a lot early",
+   "Fight where your bishop is",
    "Promote allies before fights",
    "Queen on a low-health group"
   ],
   "avoid": [
    "Forgetting to recall the bishop",
-   "Long late-game fights",
+   "Fighting away from your pieces",
    "Queen in open ground"
   ],
   "matchups": {
@@ -286,8 +283,7 @@
     "Pocket",
     "Mirage",
     "Mina"
-   ],
-   "note": "He loses power fast after the early game. Try to close the match early."
+   ]
   }
  },
  "power": {

@@ -9,8 +9,7 @@
    "Cura",
    "Arma"
   ],
-  "verdict": "Forte no early e no mid. Na média no late.",
-  "spike": "Ela ganha 54% no early e 53% no mid. A build mistura arma e cura: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} e {i:1150006784}.",
+  "spike": "A build mistura arma e cura: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} e {i:1150006784}.",
   "opener": "Joga as {a:1} no grupo, atira pra carregar as {a:3}, troca pras seringas pra curar e solta os {a:4} de frente pra eles.",
   "abilities": [
    {
@@ -170,8 +169,7 @@
    "Healing",
    "Gun"
   ],
-  "verdict": "Strong early and mid. Average late.",
-  "spike": "She wins 54% early and 53% mid. Gun and healing build: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} and {i:1150006784}.",
+  "spike": "Gun and healing build: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} and {i:1150006784}.",
   "opener": "Throw {a:1} at the group, shoot to charge {a:3}, swap to syringes to heal, and open {a:4} facing them.",
   "abilities": [
    {

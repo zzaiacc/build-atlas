@@ -9,8 +9,7 @@
    "Mobilidade",
    "Mergulho"
   ],
-  "verdict": "Muito forte no early e no mid. Fica na média no late.",
-  "spike": "Ganha 57% no early e 55% no mid. A build é espiritual: {i:7409189}, {i:2121044373}, {i:1998374645} e {i:3261353684}, com {i:3077079169} pros tiros carregados.",
+  "spike": "A build é espiritual: {i:7409189}, {i:2121044373}, {i:1998374645} e {i:3261353684}, com {i:3077079169} pros tiros carregados.",
   "opener": "Espalha a {a:1} no caminho, voa com o {a:2}, cai em cima do grupo e termina com tiros carregados nas marcas.",
   "abilities": [
    {
@@ -161,8 +160,7 @@
    "Mobility",
    "Dive"
   ],
-  "verdict": "Very strong early and mid. Average late.",
-  "spike": "He wins 57% early and 55% mid. Spirit build: {i:7409189}, {i:2121044373}, {i:1998374645} and {i:3261353684}, with {i:3077079169} for charged shots.",
+  "spike": "Spirit build: {i:7409189}, {i:2121044373}, {i:1998374645} and {i:3261353684}, with {i:3077079169} for charged shots.",
   "opener": "Lay {a:1} on the path, fly with {a:2}, drop on the group, finish with charged shots on the marks.",
   "abilities": [
    {

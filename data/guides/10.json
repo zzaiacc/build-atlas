@@ -9,8 +9,7 @@
    "Controle",
    "Pegada"
   ],
-  "verdict": "Abaixo da média nas três fases.",
-  "spike": "Ela ganha uns 45% no early e no mid e 48% no late. A build é de arma com espírito: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} e {i:3331811235}.",
+  "spike": "A build é de arma com espírito: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} e {i:3331811235}.",
   "opener": "Joga a {a:1}, troca de lugar com o alvo pela {a:4}, levanta a {a:2} entre ele e o time dele e acerta a {a:3} carregada.",
   "abilities": [
    {
@@ -164,8 +163,7 @@
    "Control",
    "Pick"
   ],
-  "verdict": "Below average in all three phases.",
-  "spike": "She wins about 45% early and mid and 48% late. Gun build with some spirit: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} and {i:3331811235}.",
+  "spike": "Gun build with some spirit: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} and {i:3331811235}.",
   "opener": "Throw {a:1}, swap with the target via {a:4}, raise {a:2} between them and their team, and land a charged {a:3}.",
   "abilities": [
    {

@@ -9,8 +9,7 @@
    "Tiro na cabeça",
    "Controle"
   ],
-  "verdict": "Abaixo da média nas três fases. Depende muito da mira.",
-  "spike": "A build é de arma e tiro na cabeça: {i:2010028405}, {i:2152872419} e {i:4053935515}, mais {i:3776945997} e {i:787198704} pro {a:1}. Ela ganha uns 48% em todas as fases, então quem mira bem tira mais dela.",
+  "spike": "A build é de arma e tiro na cabeça: {i:2010028405}, {i:2152872419} e {i:4053935515}, mais {i:3776945997} e {i:787198704} pro {a:1}.",
   "opener": "Joga o {a:1}, pula no {a:2} pra cair em cima do grupo, laça com o {a:4} e mira na cabeça.",
   "abilities": [
    {
@@ -146,8 +145,7 @@
    "Headshots",
    "Control"
   ],
-  "verdict": "Below average in all three phases. Very aim-dependent.",
-  "spike": "Gun and headshot build: {i:2010028405}, {i:2152872419} and {i:4053935515}, plus {i:3776945997} and {i:787198704} for {a:1}. She sits around 48% every phase, so good aimers get more out of her.",
+  "spike": "Gun and headshot build: {i:2010028405}, {i:2152872419} and {i:4053935515}, plus {i:3776945997} and {i:787198704} for {a:1}.",
   "opener": "Throw {a:1}, take {a:2} to land on the group, rope with {a:4}, aim for heads.",
   "abilities": [
    {

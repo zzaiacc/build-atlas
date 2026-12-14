@@ -9,8 +9,7 @@
    "Espiritual",
    "Mobilidade global"
   ],
-  "verdict": "Bem abaixo da média, principalmente no mid.",
-  "spike": "Ele ganha 45% no early, só 41% no mid e 45% no late. Até o melhor confronto dele fica abaixo de 50%. A build mistura arma e espírito: {i:1439347412}, {i:3696726732}, {i:2081037738}, {i:2480592370} e {i:2356412290}.",
+  "spike": "A build mistura arma e espírito: {i:1439347412}, {i:3696726732}, {i:2081037738}, {i:2480592370} e {i:2356412290}.",
   "opener": "Joga os {a:1} no alvo, atira até as marcas da {a:3} acumularem e entra com o {a:2} quando ele tentar fugir.",
   "abilities": [
    {
@@ -131,7 +130,7 @@
    "{a:4} pra entrar em luta longe"
   ],
   "avoid": [
-   "Lutas longas no mid",
+   "Lutar sem marcas acumuladas",
    "Teleportar no meio do tiroteio",
    "Escaravelhos duas vezes no mesmo alvo"
   ],
@@ -145,8 +144,7 @@
     "Pocket",
     "Sinclair",
     "Venator"
-   ],
-   "note": "Até os melhores confrontos dele ficam abaixo de 50%. Ele é uma escolha arriscada agora."
+   ]
   }
  },
  "en": {
@@ -156,8 +154,7 @@
    "Spirit",
    "Global mobility"
   ],
-  "verdict": "Well below average, especially mid.",
-  "spike": "He wins 45% early, only 41% mid and 45% late. Even his best matchup is under 50%. The build mixes gun and spirit: {i:1439347412}, {i:3696726732}, {i:2081037738}, {i:2480592370} and {i:2356412290}.",
+  "spike": "The build mixes gun and spirit: {i:1439347412}, {i:3696726732}, {i:2081037738}, {i:2480592370} and {i:2356412290}.",
   "opener": "Throw {a:1} on the target, shoot until {a:3} marks stack, and dive in with {a:2} when they run.",
   "abilities": [
    {
@@ -278,7 +275,7 @@
    "{a:4} to join far fights"
   ],
   "avoid": [
-   "Long fights mid game",
+   "Fighting without stacked marks",
    "Teleporting mid-gunfight",
    "Double scarabs on one target"
   ],
@@ -292,8 +289,7 @@
     "Pocket",
     "Sinclair",
     "Venator"
-   ],
-   "note": "Even his best matchups are under 50%. He's a risky pick right now."
+   ]
   }
  },
  "power": {

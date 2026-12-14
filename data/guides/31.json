@@ -9,8 +9,7 @@
    "Mobilidade",
    "Iniciador"
   ],
-  "verdict": "Forte o jogo todo.",
-  "spike": "Ele ganha mais de 51% em todas as fases. A build é espiritual: {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:7409189}, com {i:334300056} e {i:4139877411} pra ficar mais tempo no ar.",
+  "spike": "A build é espiritual: {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:7409189}, com {i:334300056} e {i:4139877411} pra ficar mais tempo no ar.",
   "opener": "Puxa com o {a:2} pra subir, cai com o {a:1} em cima do grupo, chicoteia com o {a:3} e fecha com a {a:4}.",
   "abilities": [
    {
@@ -154,8 +153,7 @@
    "Mobility",
    "Initiator"
   ],
-  "verdict": "Strong all game.",
-  "spike": "He wins over 51% in every phase. Spirit build: {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:7409189}, with {i:334300056} and {i:4139877411} to stay airborne longer.",
+  "spike": "Spirit build: {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:7409189}, with {i:334300056} and {i:4139877411} to stay airborne longer.",
   "opener": "Grapple up with {a:2}, drop {a:1} on the group, whip with {a:3}, finish with {a:4}.",
   "abilities": [
    {

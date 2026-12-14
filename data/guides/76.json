@@ -9,8 +9,7 @@
    "Controle",
    "Espiritual"
   ],
-  "verdict": "A heroína mais forte do momento, em todas as fases.",
-  "spike": "Ela ganha 59% no early, 60% no mid e 55% no late. Os itens mais comprados misturam arma e espírito: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} e {i:395867183}.",
+  "spike": "Os itens mais comprados misturam arma e espírito: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} e {i:395867183}.",
   "opener": "Gruda a arma no alvo pra começar o {a:3}, joga o {a:1}, prende com as {a:2} quando ele tentar fugir e solta o {a:4} perto da luta.",
   "abilities": [
    {
@@ -143,7 +142,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "Ela é tão forte agora que até os piores confrontos dela são quase 50%. Contra ela, {i:1009965641} aumenta o dano nas invocações."
+   "note": "Contra ela, {i:1009965641} aumenta o dano nas invocações."
   }
  },
  "en": {
@@ -153,8 +152,7 @@
    "Control",
    "Spirit"
   ],
-  "verdict": "The strongest hero right now, in every phase.",
-  "spike": "She wins 59% early, 60% mid and 55% late. Most bought items mix gun and spirit: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} and {i:395867183}.",
+  "spike": "Most bought items mix gun and spirit: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} and {i:395867183}.",
   "opener": "Latch the gun on the target to start {a:3}, throw {a:1}, trap with {a:2} when they run, drop {a:4} near the fight.",
   "abilities": [
    {
@@ -287,7 +285,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "She's so strong right now that even her worst matchups are close to 50%. Against her, {i:1009965641} adds damage to summons."
+   "note": "Against her, {i:1009965641} adds damage to summons."
   }
  },
  "power": {

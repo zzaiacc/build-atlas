@@ -9,8 +9,7 @@
    "Controle",
    "Pegada"
   ],
-  "verdict": "Muito forte no early. Cai bastante do mid em diante.",
-  "spike": "Ganha 54% das partidas que acabam antes de 25 min. Os itens mais comprados são {i:465043967}, {i:1998374645} e {i:3190916303}. Como a {a:2} ganha dano permanente por acerto, cada luta cedo deixa o resto da partida mais fácil.",
+  "spike": "Os itens mais comprados são {i:465043967}, {i:1998374645} e {i:3190916303}.",
   "opener": "Gruda a {a:2} em você ou num aliado, puxa com a {a:3}, solta o {a:1} e atira.",
   "abilities": [
    {
@@ -120,14 +119,14 @@
    }
   ],
   "do": [
-   "Lutar muito no early",
+   "Lutar bastante pra acumular a {a:2}",
    "Virar pro seu time antes de puxar",
    "Ult de longe, varrendo o grupo"
   ],
   "avoid": [
    "Ult colado no inimigo",
    "Garra no meio das tropas",
-   "Esperar o late pra fazer diferença"
+   "Puxar sem o time por perto"
   ],
   "matchups": {
    "hard": [
@@ -150,8 +149,7 @@
    "Control",
    "Pick"
   ],
-  "verdict": "Very strong early. Drops off hard from mid on.",
-  "spike": "He wins 54% of games that end before 25 min. The most bought items are {i:465043967}, {i:1998374645} and {i:3190916303}. Since {a:2} gains permanent damage per hit, every early fight makes the rest of the game easier.",
+  "spike": "The most bought items are {i:465043967}, {i:1998374645} and {i:3190916303}. Since {a:2} gains permanent damage per hit, every early fight makes the rest of the game easier.",
   "opener": "Stick {a:2} on yourself or an ally, hook with {a:3}, {a:1}, then shoot.",
   "abilities": [
    {
@@ -261,14 +259,14 @@
    }
   ],
   "do": [
-   "Fight a lot early",
+   "Fight often to stack {a:2}",
    "Face your team before pulling",
    "Ult from range, sweeping the group"
   ],
   "avoid": [
    "Point-blank ult",
    "Hooking through troopers",
-   "Waiting for late game to matter"
+   "Hooking with no team nearby"
   ],
   "matchups": {
    "hard": [

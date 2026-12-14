@@ -9,8 +9,7 @@
    "Controle",
    "Utilidade"
   ],
-  "verdict": "Abaixo da média, principalmente no early e no mid.",
-  "spike": "Ele ganha só 43% no early e no mid e 47% no late. A build é espiritual com recarga: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} e {i:3970837787}.",
+  "spike": "A build é espiritual com recarga: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} e {i:3970837787}.",
   "opener": "Solta o {a:2} num lugar seguro, joga o {a:1}, transforma o grupo em coelho com o {a:3} e copia a ult mais forte do time inimigo com a {a:4}.",
   "abilities": [
    {
@@ -154,8 +153,7 @@
    "Control",
    "Utility"
   ],
-  "verdict": "Below average, especially early and mid.",
-  "spike": "He wins only 43% early and mid and 47% late. Spirit and cooldown build: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} and {i:3970837787}.",
+  "spike": "Spirit and cooldown build: {i:3776945997}, {i:787198704}, {i:7409189}, {i:754480263} and {i:3970837787}.",
   "opener": "Drop {a:2} somewhere safe, fire {a:1}, turn the group into rabbits with {a:3}, and copy the enemy's strongest ult with {a:4}.",
   "abilities": [
    {

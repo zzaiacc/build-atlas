@@ -9,8 +9,7 @@
    "Controle",
    "Espiritual"
   ],
-  "verdict": "Forte o jogo todo.",
-  "spike": "A build é de utilidade: {i:754480263}, {i:3776945997}, {i:1193964439} e itens de recarga como {i:3261353684} e {i:787198704}. Ele ganha mais de 51% em todas as fases, porque a ult decide luta em qualquer momento.",
+  "spike": "A build é de utilidade: {i:754480263}, {i:3776945997}, {i:1193964439} e itens de recarga como {i:3261353684} e {i:787198704}.",
   "opener": "Entra com o {a:2}, solta a {a:4} no meio do grupo e deixa o time atirar. Se não tiver ult, abre com o {a:1}.",
   "abilities": [
    {
@@ -151,8 +150,7 @@
    "Control",
    "Spirit"
   ],
-  "verdict": "Strong all game.",
-  "spike": "Utility build: {i:754480263}, {i:3776945997}, {i:1193964439} and cooldown items like {i:3261353684} and {i:787198704}. He wins over 51% in every phase because his ult decides fights at any time.",
+  "spike": "Utility build: {i:754480263}, {i:3776945997}, {i:1193964439} and cooldown items like {i:3261353684} and {i:787198704}.",
   "opener": "Go in with {a:2}, drop {a:4} in the middle of the group and let the team shoot. Without ult, open with {a:1}.",
   "abilities": [
    {

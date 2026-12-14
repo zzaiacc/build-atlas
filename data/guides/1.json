@@ -9,8 +9,7 @@
    "Dano contínuo",
    "Iniciador"
   ],
-  "verdict": "Forte no early. Cai do mid em diante.",
-  "spike": "A build mistura espírito e arma: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} e {i:3696726732}. Ele ganha 51% no early e cai pra 49% depois, então aproveita o começo pra pressionar.",
+  "spike": "A build mistura espírito e arma: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} e {i:3696726732}.",
   "opener": "Corre com o {a:2} pelo meio do grupo, joga o {a:1}, atira pra manter a queimadura e solta o {a:4} no meio deles.",
   "abilities": [
    {
@@ -156,8 +155,7 @@
    "Damage over time",
    "Initiator"
   ],
-  "verdict": "Strong early. Falls off from mid on.",
-  "spike": "Spirit and gun build: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} and {i:3696726732}. He wins 51% early and drops to 49% after, so push hard early.",
+  "spike": "Spirit and gun build: {i:7409189}, {i:876563814}, {i:2356412290}, {i:2717651715} and {i:3696726732}.",
   "opener": "Run {a:2} through the group, throw {a:1}, shoot to keep the burn up, {a:4} in the middle of them.",
   "abilities": [
    {
