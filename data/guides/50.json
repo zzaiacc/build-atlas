@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 50,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Mágico de rua que bombardeia, teleporta pela capa e se esconde na maleta. Voa com a {a:2}, dispara o {a:1} e espalha a {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Mobilidade",
+   "Dano em área"
+  ],
+  "verdict": "Bem abaixo da média, principalmente no mid.",
+  "spike": "Ele ganha 44% no early, só 41% no mid e 46% no late. A build é espiritual: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} e {i:343572757}.",
+  "opener": "Joga a {a:2} até o grupo, teleporta, solta o {a:1} no ar, espalha a {a:4} e se esconde na {a:3}.",
+  "abilities": [
+   {
+    "name": "Bombardeio",
+    "facts": [
+     "Canaliza e solta projéteis com dano espiritual e lentidão. Cada acerto em herói te dá um acúmulo de dano.",
+     "No ar, você flutua enquanto usa."
+    ],
+    "when": [
+     "Usa no ar, em cima do grupo.",
+     "Avanço no ar e a {a:2} não cortam o bombardeio.",
+     "Qualquer ação que não seja movimento cancela sem gastar a recarga."
+    ],
+    "pro": [
+     {
+      "t": "O dano extra vale contra todo mundo, não só contra quem foi atingido."
+     },
+     {
+      "t": "Usar de novo antes dos acúmulos acabarem apaga os acúmulos."
+     },
+     {
+      "lvl": 2,
+      "t": "−16 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% de amplificação por acúmulo e +3 m de raio."
+     }
+    ]
+   },
+   {
+    "name": "Capa Voadora",
+    "facts": [
+     "Lança uma capa que voa pra frente e dá dano.",
+     "Aperta de novo pra teleportar até ela."
+    ],
+    "when": [
+     "É sua entrada e sua fuga. Joga e decide se vai junto.",
+     "{i:1813726886} bloqueia só o teleporte, não a capa."
+    ],
+    "pro": [
+     {
+      "t": "Passa pela cúpula do Kelvin."
+     },
+     {
+      "t": "Teleportar pela capa dentro da {a:3} faz a explosão da maleta sair depois, no lugar novo."
+     },
+     {
+      "lvl": 2,
+      "t": "+5 de dano de arma por bala por 6 s, 35 a mais por tiro."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,6 s de vida da capa e −10 s de recarga."
+     }
+    ]
+   },
+   {
+    "name": "Maleta Encantada",
+    "facts": [
+     "Se esconde dentro da maleta. Quando acaba, dá dano espiritual em volta.",
+     "Qualquer ação termina antes."
+    ],
+    "when": [
+     "Usa pra escapar de uma ult ou de um combo.",
+     "Você fica desarmado dentro dela. Recarregar dentro termina a recarga na hora ao sair."
+    ],
+    "pro": [
+     {
+      "t": "{i:395944548} não funciona dentro da maleta."
+     },
+     {
+      "t": "Com {i:3270001687} ou {i:1371725689}, a explosão sai antes de teleportar."
+     },
+     {
+      "lvl": 2,
+      "t": "+90 de dano."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,5 s, +4 m de raio e −32% de velocidade e cadência por 4 s."
+     }
+    ]
+   },
+   {
+    "name": "Aflição",
+    "facts": [
+     "Aplica dano contínuo nos inimigos por perto.",
+     "Não mata e não ativa efeitos de itens."
+    ],
+    "when": [
+     "Usa no meio do grupo e deixa seu time finalizar.",
+     "Aplicar de novo só renova a duração.",
+     "Dá 50% de dano em objetivos."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−35 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 s de duração e +4 m de raio."
+     },
+     {
+      "lvl": 3,
+      "t": "Impede toda cura nos alvos e +13 de dano por segundo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bombardeio no ar",
+   "Maleta pra fugir de ult",
+   "Aflição no grupo"
+  ],
+  "avoid": [
+   "Lutas longas no mid",
+   "Usar o {a:1} de novo sem gastar os acúmulos",
+   "Contar com a Aflição pra matar"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Venator"
+   ],
+   "note": "Até o melhor confronto dele fica perto de 50%. Ele é uma escolha arriscada agora."
+  }
+ },
+ "en": {
+  "tagline": "A street magician who bombards, teleports through his cloak and hides in a satchel. Fly with {a:2}, fire {a:1}, spread {a:4}.",
+  "tags": [
+   "Spirit",
+   "Mobility",
+   "Area damage"
+  ],
+  "verdict": "Well below average, especially mid.",
+  "spike": "He wins 44% early, only 41% mid and 46% late. Spirit build: {i:1998374645}, {i:2121044373}, {i:3261353684}, {i:754480263} and {i:343572757}.",
+  "opener": "Throw {a:2} to the group, teleport, fire {a:1} in the air, spread {a:4} and hide in {a:3}.",
+  "abilities": [
+   {
+    "name": "Barrage",
+    "facts": [
+     "Channels projectiles that deal spirit damage and slow. Each hero hit gives you a damage stack.",
+     "In the air you float while using it."
+    ],
+    "when": [
+     "Use it in the air above the group.",
+     "Air dash and {a:2} don't cancel it.",
+     "Any non-movement input cancels it without spending the cooldown."
+    ],
+    "pro": [
+     {
+      "t": "The damage bonus applies against everyone, not just those hit."
+     },
+     {
+      "t": "Recasting before stacks expire wipes them."
+     },
+     {
+      "lvl": 2,
+      "t": "−16 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% amp per stack and +3 m radius."
+     }
+    ]
+   },
+   {
+    "name": "Flying Cloak",
+    "facts": [
+     "Launches a cloak that flies forward and deals damage.",
+     "Press again to teleport to it."
+    ],
+    "when": [
+     "It's your entry and your escape. Throw it, then decide whether to follow.",
+     "{i:1813726886} only blocks the teleport, not the cloak."
+    ],
+    "pro": [
+     {
+      "t": "It goes through Kelvin's dome."
+     },
+     {
+      "t": "Teleporting via the cloak while in {a:3} makes the satchel blast go off after, at the new spot."
+     },
+     {
+      "lvl": 2,
+      "t": "+5 weapon damage per bullet for 6 s, 35 more per shot."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.6 s cloak lifetime and −10 s cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Enchanter's Satchel",
+    "facts": [
+     "Hide inside your satchel. When it ends, deal spirit damage around you.",
+     "Any action ends it early."
+    ],
+    "when": [
+     "Use it to escape an ult or combo.",
+     "You're disarmed inside. Reloading inside finishes the reload instantly when you exit."
+    ],
+    "pro": [
+     {
+      "t": "{i:395944548} doesn't work inside the satchel."
+     },
+     {
+      "t": "With {i:3270001687} or {i:1371725689}, the blast happens before teleporting."
+     },
+     {
+      "lvl": 2,
+      "t": "+90 damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.5 s, +4 m radius and −32% move speed and fire rate for 4 s."
+     }
+    ]
+   },
+   {
+    "name": "Affliction",
+    "facts": [
+     "Applies damage over time to nearby enemies.",
+     "It can't kill and doesn't proc item effects."
+    ],
+    "when": [
+     "Use it in the middle of the group and let your team finish.",
+     "Reapplying only refreshes the duration.",
+     "50% damage to objectives."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−35 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 s duration and +4 m radius."
+     },
+     {
+      "lvl": 3,
+      "t": "Prevents all healing on targets and +13 DPS."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Barrage in the air",
+   "Satchel to dodge ults",
+   "Affliction on the group"
+  ],
+  "avoid": [
+   "Long fights mid game",
+   "Recasting {a:1} before using stacks",
+   "Relying on Affliction to kill"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Venator"
+   ],
+   "note": "Even his best matchup is around 50%. He's a risky pick right now."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Pocket",
+  "https://deadlock-api.com"
+ ]
+}

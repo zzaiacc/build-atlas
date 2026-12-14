@@ -1,0 +1,300 @@
+{
+ "schema": 3,
+ "heroId": 67,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Leitora de contos que protege o time e manda cavaleiros pela cidade inteira. Solta o dragão com a {a:1}, dá escudo com a {a:2} e cura o mapa todo com a {a:4}.",
+  "tags": [
+   "Suporte",
+   "Espiritual",
+   "Controle"
+  ],
+  "verdict": "Uma das heroínas mais fortes do momento, em todas as fases.",
+  "spike": "Ela ganha 58% no early, 59% no mid e 55% no late. Até os piores confrontos dela passam de 50%. A build é espiritual com alcance e recarga: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} e {i:857669956}.",
+  "opener": "Dá escudo com a {a:2} em quem vai entrar, prende o grupo com a {a:3} e solta o dragão da {a:1} por cima deles.",
+  "abilities": [
+   {
+    "name": "Leitura Voraz",
+    "facts": [
+     "Conjura um dragão no ponto escolhido que voa pra frente, dá dano espiritual e deixa um rastro de fogo.",
+     "O rastro continua queimando um pouco depois que o inimigo sai."
+    ],
+    "when": [
+     "Joga em corredores: se bater num obstáculo, o dragão desvia e segue pela parede.",
+     "O dano inicial pega um pouco mais largo que o rastro. Dá pra acertar o início e errar a queimadura."
+    ],
+    "pro": [
+     {
+      "t": "Alcance aumenta tanto o raio quanto a distância que o dragão voa."
+     },
+     {
+      "t": "O dragão passa pela cúpula do Kelvin."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 carga, +2 s de rastro e +1 m de raio."
+     },
+     {
+      "lvl": 3,
+      "t": "+12 m de voo, +100 de dano e +30 de dano por segundo."
+     }
+    ]
+   },
+   {
+    "name": "Proteção Narrativa",
+    "facts": [
+     "Dá uma barreira a um aliado. Enquanto ela durar, ele ganha dano de arma extra.",
+     "Dá pra usar em você mesma."
+    ],
+    "when": [
+     "A barreira não é na hora: sai um projétil que segue o aliado. Usa antes do dano chegar.",
+     "Usar de novo só renova a barreira, não soma."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+14% de cadência enquanto tiver a barreira."
+     },
+     {
+      "lvl": 2,
+      "t": "+100 de barreira e +2 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "Do aliado saem mais dois escudos pros aliados mais perto, até através de parede. Se faltar aliado, um vem pra você."
+     }
+    ]
+   },
+   {
+    "name": "Leitura Cativante",
+    "facts": [
+     "Marca uma área com magia que deixa lento. Depois de um tempo, explode com dano espiritual e imobiliza."
+    ],
+    "when": [
+     "Joga onde o inimigo vai ficar parado: num objetivo ou na saída de um corredor.",
+     "Combina com a {a:1}: o alvo imobilizado fica no rastro de fogo."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−14 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s de imobilização."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m de raio e −18% de resistência espiritual por 6 s."
+     }
+    ]
+   },
+   {
+    "name": "Marcha dos Cavaleiros",
+    "facts": [
+     "Solta cavaleiros que atravessam a cidade inteira, curando aliados e dando dano nos inimigos.",
+     "Quanto mais longe eles vão, mais forte fica a cura e o dano."
+    ],
+    "when": [
+     "Usa de longe: o efeito cresce com a distância percorrida.",
+     "Mira pra salvar uma luta do outro lado do mapa.",
+     "Mirando pra cima, os cavaleiros pulam em arco."
+    ],
+    "pro": [
+     {
+      "t": "Se não acertar ninguém, a recarga cai pela metade."
+     },
+     {
+      "t": "Você sempre ganha o efeito positivo ao usar."
+     },
+     {
+      "t": "Os cavaleiros aparecem no minimapa pros dois times."
+     },
+     {
+      "lvl": 2,
+      "t": "Fileira maior e −45 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+160 de dano, atordoamento de 0,5 s e +70% de amplificação máxima."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Escudo antes do dano",
+   "Ult de longe",
+   "Imobilizar e queimar"
+  ],
+  "avoid": [
+   "Ult de perto",
+   "Escudo depois que o aliado já caiu",
+   "Dragão em sala pequena"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Graves",
+    "Baba"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Ela ganha até dos piores confrontos. Contra ela, quem entra rápido de perto é a melhor resposta."
+  }
+ },
+ "en": {
+  "tagline": "A storyteller who shields her team and sends knights across the whole city. Release the dragon with {a:1}, shield with {a:2}, heal the map with {a:4}.",
+  "tags": [
+   "Support",
+   "Spirit",
+   "Control"
+  ],
+  "verdict": "One of the strongest heroes right now, in every phase.",
+  "spike": "She wins 58% early, 59% mid and 55% late. Even her worst matchups are over 50%. Spirit build with range and cooldown: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} and {i:857669956}.",
+  "opener": "Shield the ally going in with {a:2}, trap the group with {a:3}, run the {a:1} dragon over them.",
+  "abilities": [
+   {
+    "name": "Bookwyrm",
+    "facts": [
+     "Conjures a dragon at the chosen spot that flies forward, deals spirit damage and leaves a fire trail.",
+     "The trail keeps burning briefly after enemies leave it."
+    ],
+    "when": [
+     "Use it in corridors: if it hits an obstacle, the dragon deflects along the wall.",
+     "The initial hit is slightly wider than the trail. You can land the start and miss the burn."
+    ],
+    "pro": [
+     {
+      "t": "Range increases both the radius and the travel distance."
+     },
+     {
+      "t": "It goes through Kelvin's dome."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 charge, +2 s trail and +1 m radius."
+     },
+     {
+      "lvl": 3,
+      "t": "+12 m travel, +100 damage and +30 DPS."
+     }
+    ]
+   },
+   {
+    "name": "Plot Armor",
+    "facts": [
+     "Gives an ally a barrier. While it holds, they get bonus weapon damage.",
+     "You can self-cast it."
+    ],
+    "when": [
+     "It isn't instant: a homing projectile flies to the ally. Cast it before the damage lands.",
+     "Recasting only refreshes it, it doesn't stack."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+14% fire rate while the barrier holds."
+     },
+     {
+      "lvl": 2,
+      "t": "+100 barrier and +2 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "Two more shields fly from the ally to the nearest allies, even through walls. If allies are missing, one comes to you."
+     }
+    ]
+   },
+   {
+    "name": "Captivating Read",
+    "facts": [
+     "Marks an area with magic that slows. After a delay, it explodes for spirit damage and immobilize."
+    ],
+    "when": [
+     "Throw it where the enemy will stand still: an objective or a corridor exit.",
+     "Pair it with {a:1}: the immobilized target sits in the fire trail."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−14 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s immobilize."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m radius and −18% spirit resist for 6 s."
+     }
+    ]
+   },
+   {
+    "name": "Rallying Charge",
+    "facts": [
+     "Releases knights that cross the whole city, healing allies and damaging enemies.",
+     "The further they travel, the stronger the heal and damage."
+    ],
+    "when": [
+     "Use it from far away: the effect grows with distance.",
+     "Aim it to save a fight across the map.",
+     "Aiming up makes the knights leap in an arc."
+    ],
+    "pro": [
+     {
+      "t": "If it hits nobody, the cooldown is halved."
+     },
+     {
+      "t": "You always get the positive effect on cast."
+     },
+     {
+      "t": "The knights show on the minimap for both teams."
+     },
+     {
+      "lvl": 2,
+      "t": "Wider line and −45 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+160 damage, 0.5 s stun and +70% max amp."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Shield before the damage",
+   "Ult from range",
+   "Immobilize and burn"
+  ],
+  "avoid": [
+   "Point-blank ult",
+   "Shielding an ally already down",
+   "Dragon in a small room"
+  ],
+  "matchups": {
+   "hard": [
+    "Seven",
+    "Graves",
+    "Baba"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "She beats even her worst matchups. Against her, fast divers are the best answer."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Paige",
+  "https://deadlock-api.com"
+ ]
+}
