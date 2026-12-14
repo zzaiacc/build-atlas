@@ -18,6 +18,10 @@ const FLAGS={
 const flag=code=>'<svg class="flag" viewBox="0 0 24 16" aria-hidden="true">'+(FLAGS[code]||'<rect width="24" height="16" rx="2" fill="#4b3787"/>')+'</svg>';
 const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 const LINKS=[['index.html#heroes','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['jogos.html','Joguinhos','Mini games'],['patches.html','Patch notes','Patch notes']];
+// Submenus. Para adicionar um joguinho novo, é só colocar mais uma linha aqui.
+const SUB={'jogos.html':[
+['jogos.html#tierlist','Monte sua tier list','Make your tier list','<path d="M4 5h4M4 12h4M4 19h4"/><rect x="10" y="3" width="10" height="4" rx="1"/><rect x="10" y="10" width="7" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/>']
+]};
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
 const st=document.createElement('style');st.textContent='#heroes{scroll-margin-top:16px}';document.head.append(st);
@@ -40,6 +44,22 @@ for(const [href,pt,en] of LINKS){
   a.innerHTML='<svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[path]+'</svg><span></span>';
   a.lastChild.textContent=EN?en:pt;
   if(here===seg(path))a.setAttribute('aria-current','page');
+  const sub=SUB[path];
+  if(sub){
+    // item com submenu: abre ao passar o mouse (computador) e aparece aberto no menu do celular
+    const wrap=document.createElement('div');wrap.className='nav-drop';
+    a.setAttribute('aria-haspopup','true');
+    a.insertAdjacentHTML('beforeend',CHEV);
+    const ul=document.createElement('div');ul.className='nav-sub';
+    ul.setAttribute('aria-label',EN?en:pt);
+    for(const [shref,spt,sen,sico] of sub){
+      const s2=document.createElement('a');s2.href=shref;s2.className='nav-sub-link';
+      s2.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+sico+'</svg><span></span>';
+      s2.lastChild.textContent=EN?sen:spt;
+      ul.append(s2);
+    }
+    wrap.append(a,ul);list.append(wrap);continue;
+  }
   list.append(a);
 }
 const langs=()=>I&&typeof I.languages==='function'?Object.entries(I.languages()):[['pt-BR',{name:'Português (Brasil)'}],['en',{name:'English'}]];
@@ -101,4 +121,36 @@ list.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   if(!document.querySelector('body>header'))return;
   if(!document.querySelector('link[href*="discord-card.css"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='css/discord-card.css?v=2';document.head.append(l)}
   if(!document.querySelector('script[src*="discord-card.js"]')){const s=document.createElement('script');s.src='js/discord-card.js?v=2';s.defer=true;document.head.append(s)}
+})();
+// Rodapé do site: monta o mesmo rodapé em todas as páginas.
+(()=>{'use strict';
+const f=document.querySelector('body footer, main footer');
+if(!f||f.classList.contains('site-footer'))return;
+const EN=!!(window.I18N&&window.I18N.lang==='en');
+const T=(pt,en)=>EN?en:pt;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const link=(href,txt,cls)=>{const a=el('a',cls,txt);a.href=href;return a};
+f.textContent='';
+f.classList.add('site-footer');
+const top=el('div','sf-top');
+const brand=el('div','sf-brand');
+const home=link('index.html','', 'sf-logo');home.setAttribute('aria-label','Deadlove');
+const mk=new Image();mk.src='assets/logo-deadlove.svg';mk.alt='';mk.className='sf-mark';mk.loading='lazy';const nm=new Image();nm.src='assets/logoname-deadlove.svg';nm.alt='Deadlove';nm.className='sf-name';nm.loading='lazy';home.append(mk,nm);
+brand.append(home,el('p','sf-tag',T('Builds, guias e counters de Deadlock com dados de partidas reais.','Deadlock builds, guides and counters from real match data.')));
+const col=(title,items)=>{const c=el('div','sf-col');c.append(el('span','sf-h',title));const u=el('div','sf-links');items.forEach(([h,t])=>u.append(link(h,t)));c.append(u);return c};
+const cols=el('div','sf-cols');
+cols.append(
+  col(T('Explorar','Explore'),[['index.html#heroes',T('Heróis','Heroes')],['itens.html',T('Itens','Items')],['draft.html','Counter draft'],['tierlist.html','Tier list'],['patches.html','Patch notes']]),
+  col(T('Joguinhos','Mini games'),[['jogos.html#tierlist',T('Monte sua tier list','Make your tier list')]])
+);
+const com=el('div','sf-col');com.append(el('span','sf-h',T('Comunidade','Community')));
+const dc=link('https://discord.gg/m7JECUuM2W','Discord','sf-discord');dc.target='_blank';dc.rel='noopener';
+dc.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.7 15.7 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a17 17 0 0 0 5.2-2.6c.4-4.5-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>');
+com.append(dc);cols.append(com);
+top.append(brand,cols);
+const bot=el('div','sf-bottom');
+bot.append(el('span','sf-legal','© '+new Date().getFullYear()+' Deadlove · '+T('Projeto independente, sem vínculo com a Valve.','Independent project, not affiliated with Valve.')));
+const leg=el('div','sf-legal-links');leg.append(link('privacidade.html',T('Privacidade','Privacy')),link('termos.html',T('Termos','Terms')));
+bot.append(leg);
+f.append(top,bot);
 })();

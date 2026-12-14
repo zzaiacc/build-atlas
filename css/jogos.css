@@ -57,3 +57,4 @@
   .tm-name{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.tm.is-picking .tm-row{animation:none}}
+#tierlist{scroll-margin-top:16px}

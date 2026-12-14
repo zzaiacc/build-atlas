@@ -59,3 +59,45 @@ body>header{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding
   .site-nav-lang.open .lang-menu{display:block}
 }
 @media(prefers-reduced-motion:reduce){.site-nav-list a,.site-nav-list a .ni,.site-nav-list a .nd-ico,.site-nav-toggle span,.lang-trigger,.lc-chev,.lang-menu{transition:none}.site-nav-list a:hover .ni,.site-nav-list a:hover .nd-ico{transform:none}}
+
+/* Submenu (Mini games): abre ao passar o mouse no computador */
+.nav-drop{position:relative;display:flex}
+.nav-drop>a .lc-chev{position:absolute;right:4px;top:12px;width:11px;height:11px;opacity:.7;transition:transform .2s}
+.nav-sub{position:absolute;left:50%;top:calc(100% + 6px);z-index:70;display:grid;gap:2px;min-width:220px;padding:6px;border-radius:14px;background:#150c2af5;border:1px solid #4b3787;box-shadow:0 18px 40px #000a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .18s,transform .18s,visibility .18s}
+.nav-sub::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav-drop:hover>a .lc-chev,.nav-drop:focus-within>a .lc-chev{transform:rotate(180deg)}
+.site-nav-list .nav-sub a.nav-sub-link{flex-direction:row;justify-content:flex-start;gap:10px;min-width:0;padding:10px 12px;border:0;border-radius:9px;font-size:14px;letter-spacing:.02em;text-transform:none;color:#ddd6fe;white-space:nowrap}
+.site-nav-list .nav-sub a.nav-sub-link svg{width:20px;height:20px;flex:none;color:#c4b5fd}
+.site-nav-list .nav-sub a.nav-sub-link:hover,.site-nav-list .nav-sub a.nav-sub-link:focus-visible{background:#ffffff14;color:#fff}
+@media(max-width:860px){
+  .nav-drop{flex-direction:column;align-items:stretch}
+  .nav-drop>a .lc-chev{display:none}
+  .nav-sub{position:static;opacity:1;visibility:visible;transform:none;min-width:0;margin:0 0 6px 28px;padding:2px 0 2px 10px;border:0;border-left:2px solid #4b3787;border-radius:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .nav-sub::before{display:none}
+}
+@media(hover:none){.nav-drop:hover .nav-sub{transition:none}}
+
+/* Rodapé do site (montado pelo site-nav.js). Seletores fortes pra vencer os estilos antigos de cada página. */
+footer.site-footer{display:grid;gap:22px;margin:48px 0 0;padding:28px 0 22px;border-top:1px solid #4b378755;color:#9d93c2;font-size:14px;line-height:1.5;text-align:left;background:none}
+footer.site-footer a{color:#cfc6ee;text-decoration:none;transition:color .15s}
+footer.site-footer a:hover,footer.site-footer a:focus-visible{color:#fff}
+footer.site-footer .sf-top{display:grid;gap:26px}
+footer.site-footer .sf-logo{display:inline-flex;align-items:center;gap:10px;opacity:.95}
+footer.site-footer .sf-mark{width:38px;height:38px;object-fit:contain}
+footer.site-footer .sf-name{height:20px;width:auto}
+footer.site-footer,footer.site-footer *{text-align:left}
+footer.site-footer .sf-tag{margin:10px 0 0;max-width:34ch;color:#9d93c2}
+footer.site-footer .sf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+footer.site-footer .sf-h{display:block;margin-bottom:10px;color:#c4b5fd;font:700 11px/1 var(--font-label,'Josefin Sans',sans-serif);letter-spacing:.2em;text-transform:uppercase}
+footer.site-footer .sf-links{display:grid;gap:8px}
+footer.site-footer .sf-discord{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#5865f222;border:1px solid #5865f266;color:#e0e3ff;font-weight:700}
+footer.site-footer .sf-discord svg{width:18px;height:18px}
+footer.site-footer .sf-discord:hover{background:#5865f240;color:#fff}
+footer.site-footer .sf-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding-top:16px;border-top:1px solid #ffffff10;font-size:12.5px;color:#8177a8}
+footer.site-footer .sf-legal-links{display:flex;gap:16px}
+footer.site-footer .sf-legal-links a{color:#a99fd0}
+@media(min-width:760px){
+  footer.site-footer .sf-top{grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);align-items:start}
+  footer.site-footer .sf-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
