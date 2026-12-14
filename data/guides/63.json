@@ -1,0 +1,292 @@
+{
+ "schema": 3,
+ "heroId": 63,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Vampira que acumula mordidas e solta morcegos. Ataca com a {a:1}, some com a {a:2} e silencia o grupo com a {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Arma",
+   "Mobilidade"
+  ],
+  "verdict": "A heroína mais fraca do momento, em todas as fases.",
+  "spike": "Ela ganha só 42% no early, 41% no mid e 47% no late, e perde pra quase todo mundo. A build é espiritual: {i:7409189}, {i:968099481}, {i:1998374645} e {i:2121044373}. Melhor pegar a {a:4} cedo: cada mordida em herói aumenta os morcegos pra sempre.",
+  "opener": "Atira até a {a:3} ativar, usa a {a:1}, some com a {a:2} se apertar, e solta a {a:4} no grupo.",
+  "abilities": [
+   {
+    "name": "Sombrinha",
+    "facts": [
+     "Ataca com a sombrinha a até 10 m. Tropas mortas por ela já entregam as almas na hora.",
+     "Passiva: segurando o botão de mira no ar, você plana com a sombrinha por até 4 s por salto."
+    ],
+    "when": [
+     "Usa no ar pra travar a queda e ganhar um pouco de altura. Serve pra ir mais longe.",
+     "Farma acampamentos: ativa a {a:3} com tiro na cabeça e limpa todos com a sombrinha, se curando."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra parar e voltar a planar à vontade, sem gastar os 4 s."
+     },
+     {
+      "t": "Se gastar os 4 s e continuar segurando, você cai muito mais rápido."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 de cura por abate e −8 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+7% de dano pela vida que falta no alvo."
+     }
+    ]
+   },
+   {
+    "name": "Debandada Sanguínea",
+    "facts": [
+     "Vira morcegos por um instante, fica intocável e voa até o ponto escolhido.",
+     "Dá pra usar de novo numa janela curta."
+    ],
+    "when": [
+     "É sua fuga. Guarda pra quando entrarem em cima de você.",
+     "Também serve pra desviar de uma habilidade lenta e avisada."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra usar durante a {a:4}. Os morcegos param de sair enquanto você teleporta."
+     },
+     {
+      "lvl": 1,
+      "t": "Ao usar, +25% de cadência por 8 s e +8 balas."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 uso extra e +3 m de alcance."
+     }
+    ]
+   },
+   {
+    "name": "Beijo da Vampira",
+    "facts": [
+     "Suas balas dão dano espiritual extra, e o dano das habilidades acumula até uma mordida com dano grande.",
+     "A mordida tem uma recarga própria pra cada alvo."
+    ],
+    "when": [
+     "Tiro na cabeça acumula mais rápido que tiro no corpo. De longe acumula menos.",
+     "Golpe não acumula."
+    ],
+    "pro": [
+     {
+      "t": "O dano extra de cada bala não ativa itens como {i:2603935618} e {i:2081037738}. Só a mordida ativa."
+     },
+     {
+      "t": "O dano extra de cada bala aumenta 50% no ponto fraco."
+     },
+     {
+      "lvl": 1,
+      "t": "A mordida deixa 24% mais lento por 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−5 s de recarga, e cada mordida dá +25% de cadência por 5 s."
+     }
+    ]
+   },
+   {
+    "name": "Nox Nostra",
+    "facts": [
+     "Ativa: solta uma nuvem de morcegos que procura alvos. Cada um dá dano espiritual e silencia.",
+     "Passiva: cada mordida da {a:3} num herói aumenta pra sempre a quantidade de morcegos."
+    ],
+    "when": [
+     "Pega cedo pra começar a acumular morcegos.",
+     "Solta no grupo: o silêncio corta ults e itens.",
+     "Dá 50% de dano em objetivos."
+    ],
+    "pro": [
+     {
+      "t": "Se te acertarem com {i:1371725689} durante a ult, você termina de voar e só depois cai."
+     },
+     {
+      "lvl": 2,
+      "t": "−45 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada acerto dá 0,5% da vida atual como dano."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Pegar a {a:4} cedo",
+   "Mirar na cabeça pra acumular",
+   "Guardar a {a:2} pra fugir"
+  ],
+  "avoid": [
+   "Lutar de perto sem fuga",
+   "Contar com golpe pra acumular",
+   "Entrar em luta ruim só pra morder"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Sinclair"
+   ],
+   "note": "Até os melhores confrontos dela ficam perto de 50%. Se o time precisar ganhar a partida, ela é a escolha mais arriscada agora."
+  }
+ },
+ "en": {
+  "tagline": "A vampire who stacks bites and unleashes bats. Hit with {a:1}, vanish with {a:2}, silence the group with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Gun",
+   "Mobility"
+  ],
+  "verdict": "The weakest hero right now, in every phase.",
+  "spike": "She wins only 42% early, 41% mid and 47% late, and loses to almost everyone. Spirit build: {i:7409189}, {i:968099481}, {i:1998374645} and {i:2121044373}. Get {a:4} early: every bite on a hero permanently adds bats.",
+  "opener": "Shoot until {a:3} procs, use {a:1}, vanish with {a:2} if it gets tight, and drop {a:4} on the group.",
+  "abilities": [
+   {
+    "name": "Rake",
+    "facts": [
+     "Attacks with the umbrella up to 10 m. Troopers killed by it give their souls instantly.",
+     "Passive: holding aim in the air, you glide with the umbrella for up to 4 s per jump."
+    ],
+    "when": [
+     "Use it in the air to stall your fall and gain a little height. It extends your jumps.",
+     "Farm camps: proc {a:3} with headshots and clear them all with Rake, healing."
+    ],
+    "pro": [
+     {
+      "t": "You can stop and resume gliding freely without burning the 4 s."
+     },
+     {
+      "t": "If you use all 4 s and keep holding, you fall much faster."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 heal per kill and −8 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+7% damage based on the target's missing health."
+     }
+    ]
+   },
+   {
+    "name": "Sanguine Retreat",
+    "facts": [
+     "Briefly turn into bats, untargetable, and fly to a chosen spot.",
+     "You can recast within a short window."
+    ],
+    "when": [
+     "It's your escape. Save it for when they dive you.",
+     "It also dodges slow, telegraphed abilities."
+    ],
+    "pro": [
+     {
+      "t": "You can cast it during {a:4}. Bats pause while you teleport."
+     },
+     {
+      "lvl": 1,
+      "t": "On cast, +25% fire rate for 8 s and +8 bullets."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 recast and +3 m range."
+     }
+    ]
+   },
+   {
+    "name": "Love Bites",
+    "facts": [
+     "Your bullets deal bonus spirit damage, and ability damage builds up to a big bite.",
+     "The bite has its own cooldown per target."
+    ],
+    "when": [
+     "Headshots build faster than body shots. Range reduces build-up.",
+     "Melee doesn't build it."
+    ],
+    "pro": [
+     {
+      "t": "The per-bullet bonus doesn't proc items like {i:2603935618} and {i:2081037738}. Only the bite does."
+     },
+     {
+      "t": "The per-bullet bonus is 50% higher on weak points."
+     },
+     {
+      "lvl": 1,
+      "t": "The bite slows 24% for 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−5 s cooldown, and each bite gives +25% fire rate for 5 s."
+     }
+    ]
+   },
+   {
+    "name": "Nox Nostra",
+    "facts": [
+     "Active: release a cloud of bats that seek targets. Each deals spirit damage and silences.",
+     "Passive: every {a:3} bite on a hero permanently adds bats."
+    ],
+    "when": [
+     "Get it early to start stacking bats.",
+     "Release it on the group: the silence stops ults and items.",
+     "Deals 50% damage to objectives."
+    ],
+    "pro": [
+     {
+      "t": "If hit by {i:1371725689} during the ult, you finish flying and only then drop."
+     },
+     {
+      "lvl": 2,
+      "t": "−45 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "Each hit deals 0.5% current health as damage."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Get {a:4} early",
+   "Aim for heads to build",
+   "Save {a:2} to escape"
+  ],
+  "avoid": [
+   "Close fights with no escape",
+   "Relying on melee to build",
+   "Taking bad fights just to bite"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Rat King",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Sinclair"
+   ],
+   "note": "Even her best matchups are around 50%. If your team needs the win, she's the riskiest pick right now."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Mina",
+  "https://deadlock-api.com"
+ ]
+}
