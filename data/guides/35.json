@@ -1,0 +1,288 @@
+{
+ "schema": 3,
+ "heroId": 35,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Gosma que protege aliados num cubo, soca do chão e rola pelo mapa como uma bola. Joga a {a:1}, salva com o {a:2} e atropela com a {a:4}.",
+  "tags": [
+   "Suporte",
+   "Espiritual",
+   "Mobilidade"
+  ],
+  "spike": "A build é espiritual: {i:1998374645}, {i:754480263}, {i:2121044373}, {i:1193964439}, {i:3190916303} e {i:465043967}.",
+  "opener": "Joga a {a:1} no grupo, levanta eles com o {a:3} e entra rolando com a {a:4}. Guarda o {a:2} pra salvar quem cair.",
+  "abilities": [
+   {
+    "name": "Poça Grudenta",
+    "facts": [
+     "Joga uma bola de gosma que dá dano e deixa poças que deixam os inimigos lentos.",
+     "Pode acertar de novo a cada quique, com dano menor."
+    ],
+    "when": [
+     "Joga no chão perto do grupo pra pegar vários e deixar a área lenta."
+    ],
+    "pro": [
+     {
+      "t": "Itens de duração aumentam o tempo das poças, mas com efeito reduzido."
+     },
+     {
+      "lvl": 2,
+      "t": "−14 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 quique e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "O Cubo",
+    "facts": [
+     "Prende o alvo num cubo de gosma que protege de todo dano e aumenta a regeneração.",
+     "Dá pra usar em você. Pulo sai antes."
+    ],
+    "when": [
+     "Usa num aliado que vai morrer, ou em você pra fugir de uma ult.",
+     "Não corta o que o alvo já estava fazendo: um aparo começado antes ainda bloqueia."
+    ],
+    "pro": [
+     {
+      "t": "Dentro do cubo dá pra ser alvo de habilidades, mas sem tomar dano."
+     },
+     {
+      "t": "O cubo desliza em rampa e pode ser empurrado por golpes. Dá pra usar o embalo pra andar rápido."
+     },
+     {
+      "t": "Se o aliado for mandado pro hotel do Doorman dentro do cubo, ele não toma o dano da estadia."
+     },
+     {
+      "lvl": 3,
+      "t": "Remove os debuffs que não são de ult e −20 s de recarga."
+     }
+    ]
+   },
+   {
+    "name": "Soco Pegajoso",
+    "facts": [
+     "Faz um punho sair do chão que soca todo mundo na área e joga pro alto.",
+     "Você e os aliados ganham mais controle no ar."
+    ],
+    "when": [
+     "Usa em cima do grupo pra levantar vários e emendar com a {a:1}.",
+     "Pode ser aparado: o inimigo não é empurrado, mas você não fica atordoado."
+    ],
+    "pro": [
+     {
+      "t": "Não quebra caixas de ponte, o Sacrifício do Pecador nem o Rejuvenescedor."
+     },
+     {
+      "lvl": 2,
+      "t": "+1,5 m de raio e +60% de roubo de vida."
+     },
+     {
+      "lvl": 3,
+      "t": "−14 s de recarga e passa a dar dano de golpe forte: ativa {i:26002154} e {i:3190916303}, e quebra o túmulo da Graves."
+     }
+    ]
+   },
+   {
+    "name": "Bola de Gosma",
+    "facts": [
+     "Vira uma bola gigante que dá dano e atordoa ao bater nos inimigos.",
+     "Ganha muita resistência a bala e espiritual, quica nas paredes e pode pular duas vezes."
+    ],
+    "when": [
+     "Segura o botão de atirar pra acelerar.",
+     "Pula e dá avanço pra baixo seguidas vezes pra ficar batendo no mesmo lugar.",
+     "Também é ótima pra fugir pro outro lado do mapa."
+    ],
+    "pro": [
+     {
+      "t": "Como bola, você não atira, não dá golpe, não apara e não pega tirolesa."
+     },
+     {
+      "t": "Dá pra usar as outras habilidades e itens ativos. {i:3270001687} e {i:1371725689} te jogam direto em cima do inimigo."
+     },
+     {
+      "t": "{i:2533252781} cancela a bola."
+     },
+     {
+      "t": "Usar faz você largar a urna."
+     },
+     {
+      "lvl": 3,
+      "t": "+7 s de duração e mais atordoamento."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Cubo pra salvar aliado",
+   "Soco no grupo e poça em seguida",
+   "Rolar pra fugir ou entrar"
+  ],
+  "avoid": [
+   "Soco em quem está pronto pra aparar",
+   "Usar {i:2533252781} na bola",
+   "Cubo em quem já está seguro"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Rat King"
+   ],
+   "good": [
+    "Mina",
+    "Mirage",
+    "Pocket"
+   ]
+  }
+ },
+ "en": {
+  "tagline": "A goo who protects allies in a cube, punches from the ground and rolls across the map as a ball. Throw {a:1}, save with {a:2}, steamroll with {a:4}.",
+  "tags": [
+   "Support",
+   "Spirit",
+   "Mobility"
+  ],
+  "spike": "Spirit build: {i:1998374645}, {i:754480263}, {i:2121044373}, {i:1193964439}, {i:3190916303} and {i:465043967}.",
+  "opener": "Throw {a:1} at the group, launch them with {a:3} and roll in with {a:4}. Save {a:2} for whoever's about to die.",
+  "abilities": [
+   {
+    "name": "Splatter",
+    "facts": [
+     "Throws a goo ball that deals damage and leaves puddles that slow enemies.",
+     "It can hit again on each bounce, for less damage."
+    ],
+    "when": [
+     "Throw it at the ground near the group to hit several and slow the area."
+    ],
+    "pro": [
+     {
+      "t": "Duration items extend the puddles, at reduced effect."
+     },
+     {
+      "lvl": 2,
+      "t": "−14 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 bounce and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "The Cube",
+    "facts": [
+     "Encases the target in goo that blocks all damage and boosts regen.",
+     "You can self-cast. Jump to exit early."
+    ],
+    "when": [
+     "Use it on a dying ally, or on yourself to dodge an ult.",
+     "It doesn't interrupt what the target was doing: a parry started before still blocks."
+    ],
+    "pro": [
+     {
+      "t": "Cubed targets can still be targeted by abilities, but take no damage."
+     },
+     {
+      "t": "The cube slides down slopes and can be pushed by melee. You can use that momentum to travel fast."
+     },
+     {
+      "t": "If an ally gets sent to Doorman's hotel inside the cube, they don't take the stay damage."
+     },
+     {
+      "lvl": 3,
+      "t": "Removes non-ult debuffs and −20 s cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Puddle Punch",
+    "facts": [
+     "Raises a fist from the ground that punches everyone in the area and knocks them up.",
+     "You and allies get more air control."
+    ],
+    "when": [
+     "Use it on the group to launch several and follow with {a:1}.",
+     "It can be parried: the enemy isn't pushed, but you don't get stunned."
+    ],
+    "pro": [
+     {
+      "t": "It doesn't break bridge boxes, Sinner's Sacrifice or the Rejuvenator."
+     },
+     {
+      "lvl": 2,
+      "t": "+1.5 m radius and +60% lifesteal."
+     },
+     {
+      "lvl": 3,
+      "t": "−14 s cooldown and it becomes heavy melee: procs {i:26002154} and {i:3190916303}, and breaks Graves' tomb."
+     }
+    ]
+   },
+   {
+    "name": "Goo Ball",
+    "facts": [
+     "Become a giant ball that damages and stuns enemies on impact.",
+     "You get huge bullet and spirit resist, bounce off walls and can double jump."
+    ],
+    "when": [
+     "Hold fire to speed up.",
+     "Jump and down-dash repeatedly to keep hitting the same spot.",
+     "It's also great for escaping across the map."
+    ],
+    "pro": [
+     {
+      "t": "As a ball you can't shoot, melee, parry or grab ziplines."
+     },
+     {
+      "t": "You can use your other abilities and active items. {i:3270001687} and {i:1371725689} drop you right on top of enemies."
+     },
+     {
+      "t": "{i:2533252781} cancels the ball."
+     },
+     {
+      "t": "Using it drops the urn."
+     },
+     {
+      "lvl": 3,
+      "t": "+7 s duration and longer stun."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Cube to save an ally",
+   "Punch the group, then puddle",
+   "Roll to escape or engage"
+  ],
+  "avoid": [
+   "Punching someone ready to parry",
+   "Using {i:2533252781} as a ball",
+   "Cubing someone already safe"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Rat King"
+   ],
+   "good": [
+    "Mina",
+    "Mirage",
+    "Pocket"
+   ]
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Viscous",
+  "https://deadlock-api.com"
+ ]
+}

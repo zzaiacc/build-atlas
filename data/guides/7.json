@@ -1,0 +1,292 @@
+{
+ "schema": 3,
+ "heroId": 7,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Pistoleira que gera cartas atirando, teleporta e levanta o inimigo com a mente. Joga as {a:1}, aparece com a {a:2} e arremessa com a {a:4}.",
+  "tags": [
+   "Arma",
+   "Espiritual",
+   "Pegada"
+  ],
+  "spike": "A build é de arma com cadência e espírito: {i:84321454}, {i:1009965641}, {i:4104549924}, {i:668299740}, {i:811521119} e {i:1292979587}.",
+  "opener": "Atira pra gerar cartas, liga os {a:3}, joga as {a:1} e usa a {a:4} pra jogar o alvo em cima do seu time.",
+  "abilities": [
+   {
+    "name": "Truque de Cartas",
+    "facts": [
+     "Dar dano de arma gera cartas de naipes aleatórios. Cada carta jogada dá dano e um efeito diferente pelo naipe.",
+     "As cartas voam até o inimigo ou o ponto da sua mira."
+    ],
+    "when": [
+     "Atira e dá golpe pra gerar cartas. Tiro na cabeça gera mais.",
+     "As cartas saem de um baralho de 8 (2 de cada naipe), mais chance de coringa."
+    ],
+    "pro": [
+     {
+      "t": "Recarga normal e de carga não aceleram a recarga de 0,6 s entre cartas, mas aumentam um pouco a geração."
+     },
+     {
+      "t": "Copas cura você: cada alvo a mais cura 50% a mais. Em quem não é herói, cura metade."
+     },
+     {
+      "t": "Dano em tropas gera menos cartas."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 cargas."
+     },
+     {
+      "lvl": 3,
+      "t": "Todos os naipes melhoram e mais chance de coringa."
+     }
+    ]
+   },
+   {
+    "name": "Projeção Mental",
+    "facts": [
+     "Teleporta pro ponto escolhido.",
+     "Tem 1 s de canalização, e pode ser cortada nesse tempo."
+    ],
+    "when": [
+     "Usa pra entrar em cima de alguém ou pra fugir.",
+     "Teleporta pra um lugar alto pra pegar ângulo."
+    ],
+    "pro": [
+     {
+      "t": "A barreira do nível 2 só vem se o teleporte der certo."
+     },
+     {
+      "t": "O chute da Silver corta seu teleporte se acertar logo antes."
+     },
+     {
+      "lvl": 2,
+      "t": "300 de barreira por 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−32 s de recarga."
+     }
+    ]
+   },
+   {
+    "name": "Disparos Frenéticos",
+    "facts": [
+     "Aumenta sua cadência por um tempo e dá dano espiritual extra."
+    ],
+    "when": [
+     "Liga no começo da troca.",
+     "Também gera cartas mais rápido, porque você acerta mais tiros."
+    ],
+    "pro": [
+     {
+      "t": "Ligar o nível 3 durante a recarga termina a recarga na hora."
+     },
+     {
+      "lvl": 1,
+      "t": "−20 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+10% de cadência e +3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Munição infinita e mais dano espiritual por bala."
+     }
+    ]
+   },
+   {
+    "name": "Telecinese",
+    "facts": [
+     "Levanta um herói inimigo e joga ele em direção ao ponto da sua mira.",
+     "Silencia as habilidades de movimento enquanto ele está no ar."
+    ],
+    "when": [
+     "Joga o alvo no meio do seu time.",
+     "Mira no topo de árvores, paredes ou bordas acima: ele voa bem mais longe."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "−45 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,5 s de debuff e +6 m de alcance."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Atirar pra gerar cartas",
+   "Jogar o alvo no seu time",
+   "Disparos no começo da troca"
+  ],
+  "avoid": [
+   "Teleportar sem saber pra onde fugir",
+   "Gastar cartas em tropas",
+   "Telecinese no meio do time inimigo"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Lady Geist"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ]
+  }
+ },
+ "en": {
+  "tagline": "A gunslinger who makes cards by shooting, teleports and lifts enemies with her mind. Throw {a:1}, appear with {a:2}, fling with {a:4}.",
+  "tags": [
+   "Gun",
+   "Spirit",
+   "Pick"
+  ],
+  "spike": "Gun build with fire rate and spirit: {i:84321454}, {i:1009965641}, {i:4104549924}, {i:668299740}, {i:811521119} and {i:1292979587}.",
+  "opener": "Shoot to build cards, turn on {a:3}, throw {a:1} and use {a:4} to fling the target into your team.",
+  "abilities": [
+   {
+    "name": "Card Trick",
+    "facts": [
+     "Dealing weapon damage generates cards of random suits. Each card thrown deals damage with a suit-based effect.",
+     "Cards fly to the enemy or to your crosshair point."
+    ],
+    "when": [
+     "Shoot and melee to build cards. Headshots build more.",
+     "Cards come from an 8-card deck (2 per suit), plus a chance for jokers."
+    ],
+    "pro": [
+     {
+      "t": "Cooldown and charge items don't speed up the 0.6 s between cards, but slightly boost generation."
+     },
+     {
+      "t": "Hearts heal you: each extra target heals 50% more. Non-heroes heal half."
+     },
+     {
+      "t": "Trooper damage builds fewer cards."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 charges."
+     },
+     {
+      "lvl": 3,
+      "t": "Every suit improves and more joker chance."
+     }
+    ]
+   },
+   {
+    "name": "Project Mind",
+    "facts": [
+     "Teleports to the chosen spot.",
+     "It has a 1 s channel and can be interrupted then."
+    ],
+    "when": [
+     "Use it to land on a target or escape.",
+     "Teleport somewhere high for an angle."
+    ],
+    "pro": [
+     {
+      "t": "The level 2 barrier only comes on a successful teleport."
+     },
+     {
+      "t": "Silver's kick interrupts your teleport if it lands right before."
+     },
+     {
+      "lvl": 2,
+      "t": "300 barrier for 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−32 s cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Full Auto",
+    "facts": [
+     "Boosts your fire rate for a while and adds bonus spirit damage."
+    ],
+    "when": [
+     "Turn it on at the start of a trade.",
+     "It also builds cards faster since you land more shots."
+    ],
+    "pro": [
+     {
+      "t": "Casting at level 3 mid-reload finishes the reload instantly."
+     },
+     {
+      "lvl": 1,
+      "t": "−20 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+10% fire rate and +3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Unlimited ammo and more spirit damage per bullet."
+     }
+    ]
+   },
+   {
+    "name": "Telekinesis",
+    "facts": [
+     "Lifts an enemy hero and flings them toward your crosshair.",
+     "It silences their movement abilities while airborne."
+    ],
+    "when": [
+     "Fling the target into your team.",
+     "Aim at treetops, walls or ledges above them: they fly much further."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "−45 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.5 s debuff and +6 m range."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Shoot to build cards",
+   "Fling the target into your team",
+   "Full Auto at trade start"
+  ],
+  "avoid": [
+   "Teleporting with no escape plan",
+   "Wasting cards on troopers",
+   "Telekinesis inside their team"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Lady Geist"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ]
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Wraith",
+  "https://deadlock-api.com"
+ ]
+}
