@@ -1,0 +1,324 @@
+{
+ "schema": 3,
+ "heroId": 10,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Cientista do tempo que congela, troca de lugar e acerta tiros carregados. Para o tempo com a {a:3}, segura balas com a {a:2} e puxa o alvo pro seu lado com a {a:4}.",
+  "tags": [
+   "Arma",
+   "Controle",
+   "Pegada"
+  ],
+  "verdict": "Abaixo da média nas três fases.",
+  "spike": "Ela ganha uns 45% no early e no mid e 48% no late. A build é de arma com espírito: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} e {i:3331811235}.",
+  "opener": "Joga a {a:1}, troca de lugar com o alvo pela {a:4}, levanta a {a:2} entre ele e o time dele e acerta a {a:3} carregada.",
+  "abilities": [
+   {
+    "name": "Granada Pulsante",
+    "facts": [
+     "Joga uma granada que pulsa ao cair. Cada pulso aumenta o raio, dá dano espiritual, deixa lento e aumenta o dano que você dá na vítima.",
+     "Dá 50% de dano em objetivos."
+    ],
+    "when": [
+     "Não tem limite de acúmulos. Quanto mais pulsos pegar, mais dano você dá depois.",
+     "Se bater num inimigo no ar, ela para ali e pulsa no ar."
+    ],
+    "pro": [
+     {
+      "t": "Avanços não ficam lentos com ela."
+     },
+     {
+      "t": "{i:3357231760} tira a lentidão, mas não o aumento de dano."
+     },
+     {
+      "t": "Qualquer duração extra dá um pulso a mais."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% de amplificação por pulso e +1,6 s de duração."
+     }
+    ]
+   },
+   {
+    "name": "Parede Temporal",
+    "facts": [
+     "Cria uma parede que para no tempo as balas e projéteis inimigos e acelera e fortalece as balas aliadas.",
+     "Inimigos que encostam ficam lentos."
+    ],
+    "when": [
+     "Coloca entre você e o atirador inimigo.",
+     "Mira no chão pra colocar mais perto. Olhando reto pra baixo, ela fica onde você está.",
+     "No alto do pulo duplo, olhando pra baixo, ela fica deitada no chão: lentidão contínua."
+    ],
+    "pro": [
+     {
+      "t": "Projéteis de habilidades e itens aliados também ficam mais rápidos."
+     },
+     {
+      "t": "Habilidades aliadas que escalam com dano de arma ganham o bônus. As outras não."
+     },
+     {
+      "t": "Um projétil só ganha o bônus de uma parede, mesmo com várias."
+     },
+     {
+      "t": "Passa pela cúpula do Kelvin."
+     },
+     {
+      "lvl": 2,
+      "t": "Silencia por 2,3 s e +35% de dano de arma."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 cargas."
+     }
+    ]
+   },
+   {
+    "name": "Carabina Cinética",
+    "facts": [
+     "Carrega um tiro de energia temporal: dano espiritual e para o tempo no alvo.",
+     "O dano cresce com seu dano de arma. Quanto mais carregado, mais dano e mais tempo parado."
+    ],
+    "when": [
+     "Carrega antes de aparecer pro inimigo.",
+     "Ignora evasão de bala, mas desarme impede."
+    ],
+    "pro": [
+     {
+      "t": "O bônus de velocidade só vem depois de carregar tudo. Ele acelera todas as suas animações."
+     },
+     {
+      "t": "Contra objetivo aparece \"longe demais\" até de perto, mas o dano entra."
+     },
+     {
+      "lvl": 1,
+      "t": "+0,4 s de parada máxima."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 s pra segurar o tiro carregado e +40% de escala de dano."
+     }
+    ]
+   },
+   {
+    "name": "Troca Paradoxal",
+    "facts": [
+     "Dispara um projétil que troca de lugar você e o herói atingido.",
+     "A troca dura uns 1,25 s, e ninguém age durante."
+    ],
+    "when": [
+     "Puxa o alvo pro lado do seu time.",
+     "Depois de conectar, a troca não pode ser cortada e ignora paredes e distância.",
+     "Os dois podem tomar dano durante a troca."
+    ],
+    "pro": [
+     {
+      "t": "Não corta habilidades canalizadas, como a Singularidade do Dynamo."
+     },
+     {
+      "t": "{i:951866250} cancela a troca. O projétil segue e pode trocar outro inimigo no caminho."
+     },
+     {
+      "lvl": 1,
+      "t": "200 de barreira por 8 s ao trocar."
+     },
+     {
+      "lvl": 2,
+      "t": "−30 s de recarga e +13 m de alcance."
+     },
+     {
+      "lvl": 3,
+      "t": "Troca todos os inimigos a até 7 m do alvo e +10% de dano pela vida máxima."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Parede entre você e o atirador",
+   "Carregar a {a:3} escondida",
+   "Trocar o alvo pro seu time"
+  ],
+  "avoid": [
+   "Troca em quem tem {i:951866250}",
+   "Carabina contra quem desarma",
+   "Lutar sem a parede"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Lady Geist"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "A troca é ótima pra pegar um suporte de trás do time inimigo e entregar pro seu."
+  }
+ },
+ "en": {
+  "tagline": "A time scientist who freezes, swaps places and lands charged shots. Stop time with {a:3}, hold bullets with {a:2}, pull the target to your side with {a:4}.",
+  "tags": [
+   "Gun",
+   "Control",
+   "Pick"
+  ],
+  "verdict": "Below average in all three phases.",
+  "spike": "She wins about 45% early and mid and 48% late. Gun build with some spirit: {i:2121044373}, {i:2152872419}, {i:3077079169}, {i:690458959} and {i:3331811235}.",
+  "opener": "Throw {a:1}, swap with the target via {a:4}, raise {a:2} between them and their team, and land a charged {a:3}.",
+  "abilities": [
+   {
+    "name": "Pulse Grenade",
+    "facts": [
+     "Throws a grenade that pulses on landing. Each pulse grows the radius, deals spirit damage, slows and increases your damage on the victim.",
+     "50% damage to objectives."
+    ],
+    "when": [
+     "There's no stack limit. The more pulses they take, the more damage you deal after.",
+     "If it hits an enemy midair, it stops there and pulses in the air."
+    ],
+    "pro": [
+     {
+      "t": "Dashes aren't slowed by it."
+     },
+     {
+      "t": "{i:3357231760} removes the slow, but not the damage increase."
+     },
+     {
+      "t": "Any extra duration adds a pulse."
+     },
+     {
+      "lvl": 3,
+      "t": "+4% amp per pulse and +1.6 s duration."
+     }
+    ]
+   },
+   {
+    "name": "Time Wall",
+    "facts": [
+     "Creates a wall that freezes enemy bullets and projectiles and speeds up and strengthens allied bullets.",
+     "Enemies touching it are slowed."
+    ],
+    "when": [
+     "Place it between you and the enemy shooter.",
+     "Aim at the ground to place it closer. Looking straight down puts it where you stand.",
+     "At the top of a double jump, looking down, it lies flat on the ground: constant slow."
+    ],
+    "pro": [
+     {
+      "t": "Allied ability and item projectiles speed up too."
+     },
+     {
+      "t": "Allied abilities that scale with weapon damage get the bonus. Others don't."
+     },
+     {
+      "t": "A projectile only gets one wall's bonus, even with several."
+     },
+     {
+      "t": "It goes through Kelvin's dome."
+     },
+     {
+      "lvl": 2,
+      "t": "Silences for 2.3 s and +35% weapon damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 charges."
+     }
+    ]
+   },
+   {
+    "name": "Kinetic Carbine",
+    "facts": [
+     "Charges a time-energy shot: spirit damage and a time stop on the target.",
+     "Damage scales with weapon damage. The longer the charge, the more damage and stop."
+    ],
+    "when": [
+     "Charge it before showing yourself.",
+     "It ignores bullet evasion, but disarm blocks it."
+    ],
+    "pro": [
+     {
+      "t": "The speed bonus only comes once fully charged. It speeds up all your animations."
+     },
+     {
+      "t": "On objectives it says \"too far\" even up close, but the damage lands."
+     },
+     {
+      "lvl": 1,
+      "t": "+0.4 s max time stop."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 s to hold the charge and +40% damage scaling."
+     }
+    ]
+   },
+   {
+    "name": "Paradoxical Swap",
+    "facts": [
+     "Fires a projectile that swaps you with the hero hit.",
+     "The swap takes about 1.25 s, and nobody can act during it."
+    ],
+    "when": [
+     "Pull the target to your team's side.",
+     "Once connected, it can't be interrupted and ignores walls and distance.",
+     "Both of you can take damage during the swap."
+    ],
+    "pro": [
+     {
+      "t": "It doesn't interrupt channels like Dynamo's Singularity."
+     },
+     {
+      "t": "{i:951866250} cancels the swap. The projectile keeps going and can swap another enemy on its path."
+     },
+     {
+      "lvl": 1,
+      "t": "200 barrier for 8 s on swap."
+     },
+     {
+      "lvl": 2,
+      "t": "−30 s cooldown and +13 m range."
+     },
+     {
+      "lvl": 3,
+      "t": "Swaps every enemy within 7 m of the target and +10% max health damage."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Wall between you and the shooter",
+   "Charge {a:3} out of sight",
+   "Swap the target to your team"
+  ],
+  "avoid": [
+   "Swapping {i:951866250} users",
+   "Carbine into disarms",
+   "Fighting without the wall"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Lady Geist"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "The swap is great for pulling a support out of their backline and handing them to your team."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Paradox",
+  "https://deadlock-api.com"
+ ]
+}
