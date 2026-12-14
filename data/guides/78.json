@@ -1,0 +1,318 @@
+{
+ "schema": 3,
+ "heroId": 78,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Piloto de jetpack que voa, mina o chão e cai em cima de você. Marca com a {a:1}, voa com o {a:2} e leva um inimigo pro alto com o {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Mobilidade",
+   "Mergulho"
+  ],
+  "verdict": "Muito forte no early e no mid. Fica na média no late.",
+  "spike": "Ganha 57% no early e 55% no mid. A build é espiritual: {i:7409189}, {i:2121044373}, {i:1998374645} e {i:3261353684}, com {i:3077079169} pros tiros carregados.",
+  "opener": "Espalha a {a:1} no caminho, voa com o {a:2}, cai em cima do grupo e termina com tiros carregados nas marcas.",
+  "abilities": [
+   {
+    "name": "Rajada Agourenta",
+    "facts": [
+     "Solta 3 mísseis que se fincam no chão numa linha. Explodem depois de um tempo ou quando um inimigo chega perto, e marcam ele.",
+     "Tiro carregado em quem está marcado gasta uma marca: dano espiritual extra e lentidão."
+    ],
+    "when": [
+     "Segura a tecla até 1 s pra arrastar e escolher o ângulo da linha.",
+     "Coloca a linha no caminho de fuga ou na entrada de uma luta.",
+     "Cada míssil que o inimigo ativa é uma marca a mais. Cada tiro carregado gasta uma."
+    ],
+    "pro": [
+     {
+      "t": "Se vários inimigos estiverem na explosão, todos ganham marca."
+     },
+     {
+      "t": "As marcas da rajada não pegam em estruturas nem no chefe."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 de dano e +45 de dano nas marcas."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 mísseis (5 no total), mais alcance e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Quimera V1",
+    "facts": [
+     "Segura pulo pra voar. O jetpack esquenta, e no máximo superaquece.",
+     "Superaquecido, você mergulha no chão e explode, lançando você e quem estiver perto. Se não acertar herói, você fica atordoado."
+    ],
+    "when": [
+     "O jetpack apita em 70% de calor. É o aviso pra procurar onde cair.",
+     "Aperta a habilidade pra mergulhar antes, em cima de alguém.",
+     "Lentidão te deixa mais lento no ar. Maldição desliga o jetpack."
+    ],
+    "pro": [
+     {
+      "t": "A explosão do mergulho reseta o avanço e o pulo no ar."
+     },
+     {
+      "t": "Dá pra fazer o avanço com pulo no ar: avança e voa logo depois. Isso ativa {i:1150006784} e {i:3977876567}."
+     },
+     {
+      "t": "Toque rápido no pulo não gasta combustível. Segurar gasta."
+     },
+     {
+      "t": "Itens de gelo, como {i:1976391348} e {i:3812615317}, tiram 10% do seu calor quando você usa ou é atingido."
+     },
+     {
+      "lvl": 2,
+      "t": "Se acertar herói, cura e não toma dano da própria explosão."
+     },
+     {
+      "lvl": 3,
+      "t": "Se acertar herói, −50% de recarga e +120 de dano espiritual."
+     }
+    ]
+   },
+   {
+    "name": "Alijar Combustível",
+    "facts": [
+     "Borrifa combustível por 2 s: dano de arma contínuo e redução de resistência a bala, terminando numa explosão pra trás que te empurra.",
+     "Esfria o jetpack quando acerta."
+    ],
+    "when": [
+     "Usa pra esfriar o jetpack no meio da luta e continuar voando.",
+     "O empurrão final serve pra fugir ou reposicionar."
+    ],
+    "pro": [
+     {
+      "t": "O dano é de arma, então ativa efeitos de acúmulo e de acerto, incluindo itens de bala. {i:1378931225} bloqueia."
+     },
+     {
+      "t": "Aparar durante o borrifo pausa a habilidade até o aparo acabar."
+     },
+     {
+      "lvl": 2,
+      "t": "+60 na explosão, e acertar dá +18% de cadência por 7 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Mais redução de resistência, e a explosão aplica marca, até em estrutura e no chefe."
+     }
+    ]
+   },
+   {
+    "name": "Fechar Negócio",
+    "facts": [
+     "Agarra um inimigo, voa alto e cai com ele. Os dois tomam dano na queda e no impacto.",
+     "O dano é maior em quem está com menos da metade da vida."
+    ],
+    "when": [
+     "Usa em quem está com menos da metade da vida.",
+     "Leva o alvo pra longe do time dele.",
+     "Só o impacto mata. Nem você nem o alvo morrem pela queda."
+    ],
+    "pro": [
+     {
+      "t": "Se o jetpack estiver superaquecendo, usar a ult segura o timer da explosão até a queda. Os dois impactos somam."
+     },
+     {
+      "t": "Se o alvo ficar intocável, com {i:3357231760} por exemplo, você é lançado pra cima sozinho e a ult entra em recarga."
+     },
+     {
+      "t": "Se o alvo usar {i:1414025773} depois que você soltou a ult, o item não ativa mas a ult falha mesmo assim."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,5 s de atordoamento e +8 de dano por metro de queda."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Arrastar a linha da {a:1}",
+   "Mergulhar em cima de herói",
+   "Ult em quem está com meia vida"
+  ],
+  "avoid": [
+   "Superaquecer longe de inimigo",
+   "Voar contra quem tem muita lentidão",
+   "Ult em quem pode ficar intocável"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "The Doorman"
+   ],
+   "note": "Contra quem usa maldição, como {i:2617435668}, seu jetpack desliga. Guarda a mobilidade pra depois."
+  }
+ },
+ "en": {
+  "tagline": "A jetpack pilot who flies, mines the ground and drops on you. Mark with {a:1}, fly with {a:2}, take an enemy skyward with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Mobility",
+   "Dive"
+  ],
+  "verdict": "Very strong early and mid. Average late.",
+  "spike": "He wins 57% early and 55% mid. Spirit build: {i:7409189}, {i:2121044373}, {i:1998374645} and {i:3261353684}, with {i:3077079169} for charged shots.",
+  "opener": "Lay {a:1} on the path, fly with {a:2}, drop on the group, finish with charged shots on the marks.",
+  "abilities": [
+   {
+    "name": "Strix Salvo",
+    "facts": [
+     "Fires 3 missiles that lodge in the ground in a line. They explode after a delay or when an enemy comes close, marking them.",
+     "A charged shot on a marked target uses a mark: bonus spirit damage and slow."
+    ],
+    "when": [
+     "Hold the key up to 1 s to drag the line's angle.",
+     "Lay it on escape paths or a fight's entrance.",
+     "Each missile an enemy triggers is another mark. Each charged shot uses one."
+    ],
+    "pro": [
+     {
+      "t": "Everyone caught in the explosion gets marked."
+     },
+     {
+      "t": "Salvo marks don't apply to structures or the mid-boss."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 damage and +45 marked damage."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 missiles (5 total), longer range and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Chimera Mk1",
+    "facts": [
+     "Hold jump to fly. The jetpack heats up and overheats at max.",
+     "Overheated, you dive and explode, launching you and anyone nearby. If no hero is hit, you stun yourself."
+    ],
+    "when": [
+     "The jetpack beeps at 70% heat. That's your cue to pick a landing.",
+     "Press the ability to dive early onto someone.",
+     "Slows make you slower in the air. Curse disables the jetpack."
+    ],
+    "pro": [
+     {
+      "t": "The dive explosion resets air dash and air jump."
+     },
+     {
+      "t": "You can dash-jump in the air: air dash then fly. It procs {i:1150006784} and {i:3977876567}."
+     },
+     {
+      "t": "Tapping jump doesn't burn fuel. Holding does."
+     },
+     {
+      "t": "Cold items like {i:1976391348} and {i:3812615317} remove 10% heat when you use them or get hit."
+     },
+     {
+      "lvl": 2,
+      "t": "Hitting a hero heals you and removes self damage."
+     },
+     {
+      "lvl": 3,
+      "t": "Hitting a hero gives −50% cooldown and +120 spirit damage."
+     }
+    ]
+   },
+   {
+    "name": "Jettison Fuel",
+    "facts": [
+     "Sprays fuel for 2 s: weapon damage over time and bullet resist shred, ending in a backblast that pushes you.",
+     "It vents the jetpack when it hits."
+    ],
+    "when": [
+     "Use it to cool the jetpack mid-fight and keep flying.",
+     "The final push works as an escape or reposition."
+    ],
+    "pro": [
+     {
+      "t": "It's weapon damage, so it procs build-up and on-hit effects, bullet items included. {i:1378931225} blocks it."
+     },
+     {
+      "t": "Parrying during the spray pauses it until the parry ends."
+     },
+     {
+      "lvl": 2,
+      "t": "+60 backblast damage, and hitting gives +18% fire rate for 7 s."
+     },
+     {
+      "lvl": 3,
+      "t": "More resist shred, and the backblast applies a mark, even on structures and the mid-boss."
+     }
+    ]
+   },
+   {
+    "name": "Close The Deal",
+    "facts": [
+     "Grabs an enemy, flies high and crashes down with them. Both take damage during the fall and on impact.",
+     "Damage is higher on targets under half health."
+    ],
+    "when": [
+     "Use it on targets under half health.",
+     "Carry them away from their team.",
+     "Only the impact kills. Neither of you dies to the fall."
+    ],
+    "pro": [
+     {
+      "t": "If the jetpack is overheating, the ult holds the explosion timer until you land. Both impacts stack."
+     },
+     {
+      "t": "If the target turns untargetable, for example with {i:3357231760}, you get launched up alone and the ult goes on cooldown."
+     },
+     {
+      "t": "If the target uses {i:1414025773} after you cast, the item doesn't trigger but the ult still fails."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.5 s stun and +8 damage per meter fallen."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Drag the {a:1} line",
+   "Dive onto heroes",
+   "Ult on half-health targets"
+  ],
+  "avoid": [
+   "Overheating far from enemies",
+   "Flying into heavy slows",
+   "Ulting someone who can go untargetable"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "The Doorman"
+   ],
+   "note": "Against curse items like {i:2617435668}, your jetpack shuts off. Save your mobility."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Deadman_Danny",
+  "https://deadlock-api.com"
+ ]
+}

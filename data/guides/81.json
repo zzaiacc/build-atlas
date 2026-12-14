@@ -1,0 +1,294 @@
+{
+ "schema": 3,
+ "heroId": 81,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Artista de luz que rouba vida e cega o grupo. Marca com a {a:1}, se protege com o {a:2} e quica a {a:4} por todo mundo.",
+  "tags": [
+   "Espiritual",
+   "Dano em área",
+   "Roubo de vida"
+  ],
+  "verdict": "Um pouco abaixo da média nas três fases.",
+  "spike": "A build é espiritual com alcance: {i:754480263}, {i:1193964439} e {i:395944548}, com {i:3077079169} pra arma. Ela fica em uns 48% o jogo todo, então o que decide é acertar as {a:3} e a {a:4} no grupo.",
+  "opener": "Marca o grupo com a {a:1}, joga as {a:3} em cima deles, atira pra ativar a marca e solta a {a:4}.",
+  "abilities": [
+   {
+    "name": "Fome de Luz",
+    "facts": [
+     "Dispara um clarão em cone que marca os inimigos por 8 s.",
+     "Seus ataques em quem está marcado dão dano espiritual extra e te dão roubo de vida espiritual."
+    ],
+    "when": [
+     "Usa antes de atirar: a marca é o que faz seu dano.",
+     "Golpe leve e golpe forte também ativam o dano extra inteiro.",
+     "No ar, você para um instante ao usar. Dá pra usar isso pra mudar de direção numa fuga."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+15% de roubo de vida espiritual."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s de recarga e +3 m de alcance."
+     },
+     {
+      "lvl": 3,
+      "t": "+22 de dano e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Truque Deslumbrante",
+    "facts": [
+     "Cria um prisma em volta de você que absorve dano.",
+     "Se quebrar, silencia quem estiver perto e devolve parte da barreira como dano."
+    ],
+    "when": [
+     "Usa quando o inimigo for entrar em cima de você. Se ele quebrar, fica silenciado.",
+     "Bloqueia qualquer dano, não só bala, apesar do ícone."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+3,5 m/s de velocidade."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 de barreira e escala melhor com espírito."
+     },
+     {
+      "lvl": 3,
+      "t": "+0,75 s de silêncio e −20 s de recarga. A {a:4} pode quicar no prisma, e cada quique volta a duração dele pra 4 s."
+     }
+    ]
+   },
+   {
+    "name": "Adagas Radiantes",
+    "facts": [
+     "Chama um raio de luz do céu que explode depois de um tempo com dano espiritual em área.",
+     "Cada herói atingido te dá um acúmulo de dano espiritual."
+    ],
+    "when": [
+     "Joga onde o inimigo vai estar, não onde ele está.",
+     "O raio vai do chão até o céu. Dentro de prédio, pega todos os andares da área."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+2 cargas. Três raios seguidos fecham uma área inteira."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 de dano, −22 s de recarga e +5 m de alcance."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada acúmulo dá +5% de amplificação espiritual e +9% de cadência."
+     }
+    ]
+   },
+   {
+    "name": "Maravilha Brilhante",
+    "facts": [
+     "Lança um orbe que dá dano espiritual, deixa lento, reduz a distância do avanço e quica pros inimigos próximos.",
+     "Prioriza heróis. Sem alvo, fica um tempo procurando."
+    ],
+    "when": [
+     "Dá pra segurar a ult o quanto quiser. Solta quando o grupo estiver junto.",
+     "Quica em tropas e criaturas, mas atravessa objetivos.",
+     "Durante a animação dá pra usar uma habilidade ou item ativo."
+    ],
+    "pro": [
+     {
+      "t": "Se o orbe ficar numa tropa ou em você sem herói por perto, ele some. Só fica procurando em cima de herói."
+     },
+     {
+      "t": "Na cúpula do Kelvin, o orbe bate na parede antes de entrar, e isso conta como um quique."
+     },
+     {
+      "lvl": 1,
+      "t": "−14% de velocidade e −14% de distância de avanço."
+     },
+     {
+      "lvl": 3,
+      "t": "+6 quiques e −30 s de recarga."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "{a:1} antes de atirar",
+   "{a:3} onde o inimigo vai estar",
+   "Segurar a ult até o grupo juntar"
+  ],
+  "avoid": [
+   "Atirar sem a marca",
+   "Jogar a ult em quem está sozinho",
+   "Usar o {a:2} sem ninguém perto"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Graves"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Contra quem entra de perto, o {a:2} é sua defesa: se quebrarem, ficam silenciados."
+  }
+ },
+ "en": {
+  "tagline": "A light performer who steals life and blinds the group. Mark with {a:1}, shield with {a:2}, bounce {a:4} through everyone.",
+  "tags": [
+   "Spirit",
+   "Area damage",
+   "Lifesteal"
+  ],
+  "verdict": "A bit below average in all three phases.",
+  "spike": "Spirit build with range: {i:754480263}, {i:1193964439} and {i:395944548}, with {i:3077079169} for the gun. She sits around 48% all game, so landing {a:3} and {a:4} on groups is what decides it.",
+  "opener": "Mark the group with {a:1}, drop {a:3} on them, shoot to pop the mark, release {a:4}.",
+  "abilities": [
+   {
+    "name": "Light Eater",
+    "facts": [
+     "Fires a cone of light that marks enemies for 8 s.",
+     "Your attacks on marked targets deal bonus spirit damage and give you spirit lifesteal."
+    ],
+    "when": [
+     "Cast it before shooting: the mark is your damage.",
+     "Light and heavy melee also trigger the full bonus.",
+     "In the air you stall for a moment when casting. Use it to change direction while escaping."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+15% spirit lifesteal."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s cooldown and +3 m range."
+     },
+     {
+      "lvl": 3,
+      "t": "+22 damage and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Dazzling Trick",
+    "facts": [
+     "Creates a prism around you that absorbs damage.",
+     "If it breaks, it silences nearby enemies and deals part of the barrier as damage."
+    ],
+    "when": [
+     "Use it when someone dives you. If they break it, they get silenced.",
+     "It blocks any damage, not only bullets, despite the icon."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+3.5 m/s move speed."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 barrier and better spirit scaling."
+     },
+     {
+      "lvl": 3,
+      "t": "+0.75 s silence and −20 s cooldown. {a:4} can bounce off the prism, and each bounce resets it to 4 s."
+     }
+    ]
+   },
+   {
+    "name": "Radiant Daggers",
+    "facts": [
+     "Calls a beam of light that explodes after a delay for area spirit damage.",
+     "Each hero hit gives you a spirit damage stack."
+    ],
+    "when": [
+     "Throw it where the enemy will be, not where they are.",
+     "The beam reaches from the ground to the sky. Inside a building it hits every floor in the area."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+2 charges. Three beams in a row cover a whole area."
+     },
+     {
+      "lvl": 2,
+      "t": "+70 damage, −22 s cooldown and +5 m range."
+     },
+     {
+      "lvl": 3,
+      "t": "Each stack gives +5% spirit amp and +9% fire rate."
+     }
+    ]
+   },
+   {
+    "name": "Shining Wonder",
+    "facts": [
+     "Launches an orb that deals spirit damage, slows, cuts dash distance and bounces to nearby enemies.",
+     "It prioritizes heroes. With no target, it lingers looking for one."
+    ],
+    "when": [
+     "You can hold the ult as long as you want. Release when the group is together.",
+     "It bounces on troopers and creatures but passes through objectives.",
+     "During the animation you can use one ability or active item."
+    ],
+    "pro": [
+     {
+      "t": "If the orb stops on a trooper or on you with no hero nearby, it vanishes. It only lingers on heroes."
+     },
+     {
+      "t": "On Kelvin's dome, the orb hits the wall before going in, and that counts as one bounce."
+     },
+     {
+      "lvl": 1,
+      "t": "−14% move speed and −14% dash distance."
+     },
+     {
+      "lvl": 3,
+      "t": "+6 bounces and −30 s cooldown."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "{a:1} before shooting",
+   "{a:3} where the enemy will be",
+   "Hold the ult until the group stacks"
+  ],
+  "avoid": [
+   "Shooting without the mark",
+   "Ulting a lone target",
+   "Using {a:2} with nobody near"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Graves"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Against divers, {a:2} is your defense: breaking it silences them."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Celeste",
+  "https://deadlock-api.com"
+ ]
+}
