@@ -192,3 +192,37 @@
 .dd-quote i,.dd-quote svg{width:22px;height:22px;display:block;color:#f472b6}
 .dd-clue .dd-quote p{margin:0;font-size:17px;line-height:1.45;font-style:italic;font-weight:600;color:#fdf2f8}
 @media(max-width:480px){.dd-clue{grid-template-columns:1fr;row-gap:8px}.dd-clue>b{min-width:0}}
+
+/* Roleta v2: dificuldade, destaque no marcador, cartão do resultado */
+.rl-mode{flex-wrap:wrap}
+.rl-toggle.lv-leve.is-on{border-color:#4ade80;background:#4ade8022;color:#dcfce7}
+.rl-toggle.lv-medio.is-on{border-color:#e9d8a6;background:#e9d8a622;color:#fef3c7}
+.rl-toggle.lv-insano.is-on{border-color:#f87171;background:#f8717122;color:#fee2e2}
+.rl-cell .jg-pic{transition:transform .08s,border-color .08s}
+.rl-cell.is-center .jg-pic{transform:scale(1.08);border-color:#ffffff80}
+.rl-card{grid-template-columns:150px 1fr;gap:20px;padding:18px;border-color:color-mix(in srgb,var(--hc) 55%,transparent);background:radial-gradient(90% 140% at 0 0,color-mix(in srgb,var(--hc) 22%,transparent),transparent 65%),#ffffff06;box-shadow:0 18px 40px #0007;opacity:0;transform:translateY(10px)}
+.rl-card.is-in{animation:rl-in .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rl-in{to{opacity:1;transform:none}}
+.rl-pic .jg-pic{aspect-ratio:3/4;border-radius:14px;box-shadow:0 0 0 2px color-mix(in srgb,var(--hc) 70%,transparent),0 0 28px color-mix(in srgb,var(--hc) 45%,transparent)}
+.rl-info{display:grid;align-content:start;gap:4px;min-width:0}
+.rl-info h2{margin:0 0 6px;font:700 30px/1.05 var(--font-display,'Josefin Sans',sans-serif);color:#fff}
+.rl-rulebox{margin:6px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid #ffffff1f;background:#0b0816b3;transition:border-color .3s,box-shadow .3s}
+.rl-rulebox.lv-leve.is-in{border-color:#4ade8077;box-shadow:0 0 22px #4ade8022}
+.rl-rulebox.lv-medio.is-in{border-color:#e9d8a677;box-shadow:0 0 22px #e9d8a622}
+.rl-rulebox.lv-insano.is-in{border-color:#f8717188;box-shadow:0 0 26px #f8717133}
+.rl-rtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.rl-rtop .jg-kicker{margin:0}
+.rl-lv{padding:4px 9px;border-radius:999px;font:800 10px/1 var(--font-label,'Josefin Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase}
+.lv-leve .rl-lv{background:#4ade8026;color:#86efac}
+.lv-medio .rl-lv{background:#e9d8a626;color:#f3e6c4}
+.lv-insano .rl-lv{background:#f8717130;color:#fca5a5}
+.rl-cat{display:inline-flex;align-items:center;gap:5px;color:#a99fd0;font-size:12px;font-weight:700}
+.rl-cat svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rl-rule{min-height:2.7em;margin:0;font-size:18px;font-weight:700;line-height:1.35;color:#fff}
+.rl-rule.is-rolling{color:#8f85b5;filter:blur(.4px)}
+.rl-ab{display:inline-flex;align-items:center;gap:5px;margin:0 2px;padding:2px 8px 2px 3px;border-radius:999px;background:#a78bfa26;border:1px solid #a78bfa66;color:#ede9fe;vertical-align:-3px}
+.rl-ab img{width:20px;height:20px;object-fit:contain}
+.rl-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rl-actions .jg-btn{justify-self:auto}
+@media(max-width:520px){.rl-card{grid-template-columns:96px 1fr;gap:14px;padding:14px}.rl-info h2{font-size:24px}.rl-rule{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.rl-card{opacity:1;transform:none}.rl-card.is-in{animation:none}}
