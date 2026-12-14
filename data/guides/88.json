@@ -3,14 +3,14 @@
  "heroId": 88,
  "updated": "2026-12-13",
  "pt": {
-  "tagline": "Bruxa de controle que briga de perto. Rouba espírito com o {a:1}, chuta com as {a:2} e fecha a luta com {a:4}.",
+  "tagline": "Bruxa de controle que briga de perto. Rouba espírito com os {a:1}, chuta com as {a:2} e fecha a luta com {a:4}.",
   "tags": [
    "Espiritual",
    "Corpo a corpo",
    "Controle"
   ],
   "verdict": "Mais forte no mid. Boa no early, cai no late.",
-  "spike": "Fica forte de verdade com {i:395944548} e {i:3190916303}, entre 15 e 20 minutos. {i:395944548} e {i:2947183272} crescem com o espírito que o {a:1} rouba: quanto mais inimigos ele pega, mais dano e cura você faz. Coloca {i:2951612397} e {i:380806748} nas {a:2}.",
+  "spike": "Fica forte de verdade com {i:395944548} e {i:3190916303}, entre 15 e 20 minutos. {i:395944548} e {i:2947183272} crescem com o espírito que os {a:1} roubam: quanto mais inimigos eles pegam, mais dano e cura você faz. Coloca {i:2951612397} e {i:380806748} nas {a:2}.",
   "abilities": [
    {
     "name": "Fios Sugadores",
@@ -58,7 +58,7 @@
      {
       "name": "Queimadura",
       "fact": "Dano por 8 s e reduz a resistência espiritual.",
-      "when": "Abre a luta com ela. Como reduz a resistência, o {a:1}, o chute e os pombos que vêm depois batem mais forte. Também limpa wave na lane."
+      "when": "Abre a luta com ela. Como reduz a resistência, os {a:1}, o chute e os pombos que vêm depois batem mais forte. Também limpa wave na lane."
      }
     ],
     "when": [
@@ -91,7 +91,7 @@
    "{a:4} em quem está imparável",
    "Chutar alguém que está esperando pra aparar"
   ],
-  "opener": "Prepara a {a:3} enquanto chega, joga a queimadura, entra com as {a:2}, passa o {a:1} e chuta.",
+  "opener": "Prepara a {a:3} enquanto chega, joga a queimadura, entra com as {a:2}, passa os {a:1} e chuta.",
   "matchups": {
    "hard": [
     "Rat King",
