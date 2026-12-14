@@ -1,0 +1,262 @@
+{
+ "schema": 3,
+ "heroId": 16,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Gata das sombras que caça de perto. Bombardeia com as {a:1}, pula com o {a:2} e some com a {a:4}.",
+  "tags": [
+   "Corpo a corpo",
+   "Assassina",
+   "Mobilidade"
+  ],
+  "verdict": "Fraca no early e no mid. Melhora no late.",
+  "spike": "A build mistura golpe e espírito: {i:1437614329}, {i:98582110}, {i:465043967} e {i:3190916303} estão entre os mais comprados. Ela ganha só 46% das partidas curtas, então o começo é pra farmar e esperar os itens.",
+  "opener": "Chega como {a:3}, joga as {a:1} no centro do alvo, entra com o {a:2} e guarda a {a:4} pra sair ou finalizar.",
+  "abilities": [
+   {
+    "name": "Bombas Apáticas",
+    "facts": [
+     "Joga um punhado de bombas que explodem depois de um tempo, com dano espiritual.",
+     "Quando várias bombas pegam o mesmo inimigo, cada uma a mais dá 65% do dano."
+    ],
+    "when": [
+     "Mira no centro do corpo do alvo: até uns 8 m, todas as bombas acertam ele.",
+     "Elas demoram pra explodir. Joga onde o inimigo vai estar, ou em quem está parado."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "Cada bomba que toca o inimigo tira 6% de resistência a golpe por 6 s. Joga as bombas antes do {a:2}. {i:3731635960} e resistência a debuff cortam isso."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 bombas. Mais dano em quem está perto, e em grupo pega mais gente."
+     }
+    ]
+   },
+   {
+    "name": "Salto Cortante",
+    "facts": [
+     "Avança e corta tudo em volta com dano de golpe. Se acertar um herói, cura um pouco.",
+     "Recarga de 13 s."
+    ],
+    "when": [
+     "O avanço para no primeiro herói que bater. Mira em quem você quer cortar.",
+     "Serve pra fugir também: pula pra longe e ainda corta quem estiver no caminho."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "Herói que morrer até 3 s depois do corte dá +200 almas. Usa pra finalizar."
+     },
+     {
+      "lvl": 3,
+      "t": "+100 de dano e 60% da recarga volta se acertar herói. Dá pra cortar de novo logo em seguida."
+     }
+    ]
+   },
+   {
+    "name": "Ava",
+    "facts": [
+     "Vira a gata Ava: fica mais rápida com o tempo e some do minimapa.",
+     "Tomar dano de herói zera a velocidade e coloca a Ava em recarga."
+    ],
+    "when": [
+     "Usa pra rodar o mapa e chegar sem ser vista.",
+     "Ava entra nos dutos do mapa. Se acabar a duração num lugar apertado, ativa a transformação pra ser empurrada pra fora, senão você toma dano até sair.",
+     "Não clica com o botão de atirar: a Ava mia e os inimigos ouvem."
+    ],
+    "pro": [
+     {
+      "t": "O golpe da Ava quebra caixas e estátuas, mas não dá dano."
+     },
+     {
+      "lvl": 2,
+      "t": "+15 de regeneração e +40% de velocidade máxima. Dá pra curar andando entre as lutas."
+     },
+     {
+      "lvl": 3,
+      "t": "Ganha até 18% de amplificação de dano com o tempo, e isso dura 8 s depois que sai. Quanto mais tempo como Ava antes de atacar, mais forte o ataque."
+     }
+    ]
+   },
+   {
+    "name": "Retornar às Sombras",
+    "facts": [
+     "Vira sombra na hora: não pode ser alvo, fica mais rápida e dá dano espiritual.",
+     "Depois de uns 3 s, volta e dá dano de novo."
+    ],
+    "when": [
+     "É sua defesa: usa quando uma ult ou um combo vier em você.",
+     "Também serve pra entrar: some, anda até o grupo e volta dando dano no meio deles."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−20 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Ao terminar, cura 450 e zera a recarga das outras habilidades, mas não dela mesma. Volta e solta o combo inteiro de novo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bombas no centro do corpo",
+   "Rodar o mapa como {a:3}",
+   "Guardar a {a:4} pra se salvar"
+  ],
+  "avoid": [
+   "Lutar cedo sem itens",
+   "Miar como Ava perto do inimigo",
+   "Gastar a {a:4} só pelo dano"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Contra quem tem {i:3731635960}, a redução de resistência das bombas some. Corta logo depois de jogar."
+  }
+ },
+ "en": {
+  "tagline": "A shadow cat who hunts up close. Bomb with {a:1}, jump in with {a:2}, vanish with {a:4}.",
+  "tags": [
+   "Melee",
+   "Assassin",
+   "Mobility"
+  ],
+  "verdict": "Weak early and mid. Gets better late.",
+  "spike": "The build mixes melee and spirit: {i:1437614329}, {i:98582110}, {i:465043967} and {i:3190916303} are among the most bought. She wins only 46% of short games, so early on you farm and wait for items.",
+  "opener": "Arrive as {a:3}, throw {a:1} at the target's center, go in with {a:2}, save {a:4} to escape or finish.",
+  "abilities": [
+   {
+    "name": "Gloom Bombs",
+    "facts": [
+     "Throws a cluster of bombs that explode after a delay for spirit damage.",
+     "When several bombs hit the same enemy, each extra one deals 65% damage."
+    ],
+    "when": [
+     "Aim at the target's center of mass: within about 8 m every bomb hits them.",
+     "They take a moment to blow. Throw where the enemy will be, or at someone standing still."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "Each bomb that touches an enemy removes 6% melee resist for 6 s. Bombs before {a:2}. {i:3731635960} and debuff resist cut it."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 bombs. More damage up close and more people hit in a group."
+     }
+    ]
+   },
+   {
+    "name": "Leaping Slash",
+    "facts": [
+     "Dashes forward and slashes everything around for melee damage. Hitting a hero heals a little.",
+     "13 s cooldown."
+    ],
+    "when": [
+     "The dash stops at the first hero it hits. Aim at who you want to cut.",
+     "It's also an escape: leap away and still cut whoever is in the way."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "Heroes who die within 3 s give +200 souls. Use it to finish."
+     },
+     {
+      "lvl": 3,
+      "t": "+100 damage and 60% cooldown refund on hero hit. You can slash again right away."
+     }
+    ]
+   },
+   {
+    "name": "Ava",
+    "facts": [
+     "Become Ava the cat: you speed up over time and disappear from the minimap.",
+     "Taking hero damage resets the speed and puts Ava on cooldown."
+    ],
+    "when": [
+     "Use it to rotate and arrive unseen.",
+     "Ava fits in vents. If she runs out in a tight spot, activate the transform to get pushed out, or you take damage until you leave.",
+     "Don't click fire: Ava meows and enemies hear it."
+    ],
+    "pro": [
+     {
+      "t": "Ava's melee breaks boxes and statues but deals no damage."
+     },
+     {
+      "lvl": 2,
+      "t": "+15 regen and +40% max speed. You heal while rotating."
+     },
+     {
+      "lvl": 3,
+      "t": "Build up to 18% damage amp over time, lasting 8 s after leaving. The longer you stay Ava before attacking, the harder you hit."
+     }
+    ]
+   },
+   {
+    "name": "Return to Shadows",
+    "facts": [
+     "Instantly turn to shadow: untargetable, faster, and deals spirit damage.",
+     "After about 3 s you come back and deal damage again."
+    ],
+    "when": [
+     "It's your defense: use it when an ult or combo comes at you.",
+     "It also works to engage: vanish, walk into the group and return in the middle of them."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−20 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "On finish, heal 450 and refresh your other cooldowns, but not its own. Come back and run the whole combo again."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Bombs at center of mass",
+   "Rotate as {a:3}",
+   "Save {a:4} to survive"
+  ],
+  "avoid": [
+   "Fighting early without items",
+   "Meowing as Ava near enemies",
+   "Burning {a:4} just for damage"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Against {i:3731635960}, the bombs' resist shred disappears. Slash right after throwing."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Calico",
+  "https://deadlock-api.com"
+ ]
+}
