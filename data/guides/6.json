@@ -9,7 +9,8 @@
   "https://deadlockhandbook.com/heroes/abrams/",
   "https://guides-factory.com/guides/deadlock-abrams-guide",
   "https://deadlock.mgn.gg/abrams",
-  "https://deadlocktiers.com/heroes/abrams/"
+  "https://deadlocktiers.com/heroes/abrams/",
+  "https://deadlock.wiki/Melee_Attack"
  ],
  "pt": {
   "tagline": "Tanque de shotgun que vive colado no inimigo. Arrasta com a {a:2}, prende na parede e se cura com o {a:1}.",
@@ -20,7 +21,7 @@
   ],
   "verdict": "Mais forte no late. Sofre no early e cresce a cada item de corpo a corpo.",
   "spike": "O primeiro pico é {i:26002154}, por volta dos 9 minutos. Junto com {i:1342610602} e {i:1437614329}, seu soco forte passa a valer uma troca inteira. O pico de verdade é {i:800008313}, que quase todo Abrams fecha.",
-  "opener": "{a:2} com uma parede atrás do inimigo, soco forte durante o atordoamento, {a:1} e shotgun à queima-roupa.",
+  "opener": "{a:1} antes de entrar, {a:2} com uma parede atrás do inimigo e shotgun à queima-roupa. Com a {a:2} no nível 2, solta o soco forte no impacto.",
   "abilities": [
    {
     "name": "Dreno de Vida",
@@ -32,6 +33,11 @@
      "Liga quando já estiver colado, de preferência em mais de um inimigo. O raio é curto.",
      "Como você anda normal, dá pra ficar em cima de quem tenta fugir.",
      "Contra {i:2603935618}, a cura cai muito. Aí a troca depende mais do soco e do shotgun."
+    ],
+    "pro": [
+     {
+      "t": "Não é canalizada: depois de ativar você anda, dá dash, atira e usa a {a:2} normalmente. Atordoamento também não corta a drenagem, então ativa antes de entrar na luta, não no meio dela."
+     }
     ]
    },
    {
@@ -42,10 +48,26 @@
     ],
     "when": [
      "Antes de apertar, posiciona: a parede tem que estar atrás do inimigo. Em corredor e sala pequena é quase garantido.",
-     "Durante o atordoamento, soco forte e shotgun à queima-roupa.",
+     "Durante o atordoamento, shotgun à queima-roupa. Soco forte só com a {a:2} no nível 2 (veja o detalhe abaixo).",
      "Sem parede, usa só pra encurtar a distância.",
-     "No nível 3, colidir com herói dá +1,5 de dano de arma por 6 s em cada um dos 9 projéteis do shotgun.",
      "Não prende quem está com {i:3357231760} ou {i:951866250}."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "No nível 1 a parede atordoa só 0,3 s. O soco forte precisa de 0,2 s segurando o botão mais 0,55 s de preparo, então o inimigo já levantou e consegue dar parry: você fica atordoado 2,75 s e tomando 25% a mais de dano. Com nível 1, acertou a parede, atira."
+     },
+     {
+      "lvl": 2,
+      "t": "No nível 2 o atordoamento vai pra 1,1 s. Segura o soco forte no instante do impacto e ele entra antes do inimigo conseguir dar parry."
+     },
+     {
+      "lvl": 3,
+      "t": "O bônus do nível 3 (+1,5 de dano por projétil por 6 s) vale só pras balas, não pro soco. São 13,5 de dano a mais por tiro de shotgun, então depois de colidir, descarrega a arma antes de socar."
+     },
+     {
+      "t": "O atordoamento da investida ignora a redução por controles seguidos: mesmo logo depois de outro atordoamento do seu time, ele dura o tempo cheio."
+     }
     ]
    },
    {
@@ -57,6 +79,14 @@
     "when": [
      "Você ganha vida tomando dano, então entrar primeiro é o seu papel.",
      "Depois de uma troca, recua um pouco e deixa a regeneração devolver a vida antes de entrar de novo."
+    ],
+    "pro": [
+     {
+      "t": "A cura conta só a vida que você perdeu de verdade. Dano que bateu em escudo ou barreira não vira regeneração."
+     },
+     {
+      "t": "Com {i:3361811174}, enquanto você fica preso em 1 de vida, todo dano que você toma continua virando cura guardada. Quando o efeito acaba, você volta regenerando forte."
+     }
     ]
    },
    {
@@ -70,6 +100,18 @@
      "Cai em cima de grupo ou de quem está voando.",
      "Assim que cair, liga o {a:1} e guarda a {a:2} pra quem tentar fugir.",
      "Antes do nível 3, dá pra ser parado no salto, por exemplo pelo puxão do Bebop."
+    ],
+    "pro": [
+     {
+      "t": "Atordoa 1,6 s, ou 2,4 s com o nível 2. É tempo de sobra pro soco forte garantido assim que você cai."
+     },
+     {
+      "lvl": 3,
+      "t": "No nível 3 você fica {i:3357231760} por 5 s ao usar. Além de ignorar controle, o parry do inimigo não te atordoa: caiu no meio deles, pode socar sem medo."
+     },
+     {
+      "t": "Pega quem está voando até 6 m acima do chão, e se você bater em alguém no ar durante a descida, arrasta ele junto. Carregando até o fim, o pulo alcança uns 55 m: serve pra entrar de longe ou fugir."
+     }
     ]
    }
   ],
@@ -88,7 +130,7 @@
   },
   "do": [
    "Parede atrás do inimigo antes da {a:2}",
-   "Soco forte durante o atordoamento",
+   "Soco forte durante o atordoamento da {a:2} só depois do nível 2",
    "{a:4} com o time pronto pra seguir"
   ],
   "avoid": [
@@ -106,7 +148,7 @@
   ],
   "verdict": "Strongest late. Struggles early and grows with every melee item.",
   "spike": "The first spike is {i:26002154}, around 9 minutes. With {i:1342610602} and {i:1437614329}, your heavy melee is worth a whole trade. The real spike is {i:800008313}, which almost every Abrams finishes.",
-  "opener": "{a:2} with a wall behind the enemy, heavy melee during the stun, {a:1} and point-blank shotgun.",
+  "opener": "{a:1} before you go in, {a:2} with a wall behind the enemy and point-blank shotgun. With {a:2} at level 2, release heavy melee on impact.",
   "abilities": [
    {
     "name": "Siphon Life",
@@ -118,6 +160,11 @@
      "Pop it once you're already on top of them, ideally more than one. The radius is short.",
      "Since you move normally, you can stay on someone trying to run.",
      "Against {i:2603935618} the healing drops a lot. Then the trade depends more on melee and shotgun."
+    ],
+    "pro": [
+     {
+      "t": "It is not channeled: after you activate it you can walk, dash, shoot and use {a:2} normally. Stuns don't cut the drain either, so turn it on before you dive in, not in the middle of the fight."
+     }
     ]
    },
    {
@@ -128,10 +175,26 @@
     ],
     "when": [
      "Set it up before pressing: the wall has to be behind the enemy. In corridors and small rooms it's almost guaranteed.",
-     "During the stun, heavy melee and point-blank shotgun.",
+     "During the stun, point-blank shotgun. Heavy melee only with {a:2} at level 2 (see the tip below).",
      "Without a wall, use it just to close the gap.",
-     "At tier 3, colliding with a hero gives +1.5 weapon damage for 6 s on each of the shotgun's 9 pellets.",
      "It doesn't pin anyone with {i:3357231760} or {i:951866250}."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "At level 1 the wall stun is only 0.3 s. A heavy melee needs 0.2 s of holding plus a 0.55 s wind-up, so the enemy is already up and can parry: you get stunned for 2.75 s and take 25% more damage. At level 1, hit the wall and shoot."
+     },
+     {
+      "lvl": 2,
+      "t": "At level 2 the stun goes to 1.1 s. Start holding heavy melee the moment you hit the wall and it lands before they can parry."
+     },
+     {
+      "lvl": 3,
+      "t": "The level 3 bonus (+1.5 damage per pellet for 6 s) only applies to bullets, not to melee. That's 13.5 extra damage per shotgun blast, so after colliding, empty the gun before you punch."
+     },
+     {
+      "t": "The charge stun ignores crowd control diminishing returns: even right after another stun from your team, it lasts the full duration."
+     }
     ]
    },
    {
@@ -143,6 +206,14 @@
     "when": [
      "You gain health by taking damage, so going in first is your job.",
      "After a trade, back off a little and let the regen give the health back before going in again."
+    ],
+    "pro": [
+     {
+      "t": "The healing only counts health you actually lost. Damage that hits a shield or barrier doesn't turn into regen."
+     },
+     {
+      "t": "With {i:3361811174}, while you're held at 1 HP every hit you take still stores healing. When it ends, you come back regenerating hard."
+     }
     ]
    },
    {
@@ -156,6 +227,18 @@
      "Land on a group or on someone flying.",
      "As soon as you land, pop {a:1} and save {a:2} for whoever runs.",
      "Before tier 3 you can be stopped mid-jump, for example by Bebop's grapple."
+    ],
+    "pro": [
+     {
+      "t": "Stuns for 1.6 s, or 2.4 s at level 2. That's plenty of time for a guaranteed heavy melee right as you land."
+     },
+     {
+      "lvl": 3,
+      "t": "At level 3 you become {i:3357231760} for 5 s on cast. Besides ignoring CC, an enemy parry won't stun you: land in the middle of them and punch freely."
+     },
+     {
+      "t": "Hits targets flying up to 6 m above the ground, and if you collide with someone in the air on the way down, you drag them with you. Fully charged, the jump reaches about 55 m: use it to engage from far away or to escape."
+     }
     ]
    }
   ],
@@ -174,7 +257,7 @@
   },
   "do": [
    "Wall behind the enemy before {a:2}",
-   "Heavy melee during the stun",
+   "Heavy melee during the {a:2} stun only from level 2 on",
    "{a:4} with your team ready to follow"
   ],
   "avoid": [
@@ -185,5 +268,5 @@
  },
  "schema": 3,
  "heroId": 6,
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

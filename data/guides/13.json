@@ -31,8 +31,27 @@
     "when": [
      "Usa no inimigo que mais pode te parar, quem tem atordoamento ou silêncio, antes de entrar.",
      "Com o time: dorme um, mata outro e ninguém encosta no que está dormindo.",
-     "No nível 2, a adaga já dá 15 acúmulos de {a:3}. No nível 3, o alvo fica lento quando acorda.",
      "Não serve pra cortar ult canalizada, e não pega quem está com {i:3357231760}."
+    ],
+    "pro": [
+     {
+      "t": "O alvo acorda 0,1 s depois de tomar dano. Não encosta nele até o time estar pronto pra matar: um tiro perdido acaba com o sono inteiro."
+     },
+     {
+      "lvl": 1,
+      "t": "O -10% de resistência a bala só começa quando ele acorda. Acorda ele com o seu pente inteiro, não com um tiro solto."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s de sono e a adaga já coloca 15 acúmulos de {a:3}. O primeiro pente depois do sono já sai com dano extra."
+     },
+     {
+      "lvl": 3,
+      "t": "A recarga cai pra 13 s e o alvo acorda com 40% menos velocidade e dash por 3 s. Ele acorda e não consegue fugir."
+     },
+     {
+      "t": "{i:3357231760} deixa imune ao sono e limpa a lentidão do nível 3. {i:3731635960} limpa os efeitos de acordar e os acúmulos de {a:3}, mas não dá pra usar dormindo."
+     }
     ]
    },
    {
@@ -44,8 +63,24 @@
     "when": [
      "Ativa fora da vista dos inimigos: os 1,5 s de transição te entregam.",
      "Usa pra flanquear e escolher quem atacar, não só pra fugir.",
-     "Item ativo não quebra a invisibilidade, então dá pra usar {i:1813726886} antes de abrir fogo.",
-     "No nível 3, limpa debuffs (menos de ult) e dá 50% de roubo de vida com balas por 5 s."
+     "Item ativo não quebra a invisibilidade, então dá pra usar {i:1813726886} antes de abrir fogo."
+    ],
+    "pro": [
+     {
+      "t": "Chegar perto de um inimigo te mostra por até 0,5 s. Tomar dano te mostra por 1,5 s. Entra pelo lado que ninguém está olhando e sem passar colado em ninguém."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 m/s de velocidade correndo invisível. É o que faz você chegar nas costas antes da fumaça acabar."
+     },
+     {
+      "lvl": 2,
+      "t": "Duas cargas, 7 s entre elas. Guarda a segunda pra sair: entra com uma, foge com a outra."
+     },
+     {
+      "lvl": 3,
+      "t": "Limpa debuffs (menos de ult) e dá 50% de roubo de vida com balas por 5 s. Serve pra se livrar de lentidão ou silêncio no meio da luta e voltar atirando e curando."
+     }
     ]
    },
    {
@@ -58,6 +93,26 @@
      "Escolhe um alvo e não troca.",
      "Mira na cabeça: cada headshot vale três balas.",
      "Não conta com ela pra derrubar guardião."
+    ],
+    "pro": [
+     {
+      "t": "O bônus de dano da {a:3} cai com a distância, entre 20 m e 46 m. Encosta no alvo pra ele valer inteiro."
+     },
+     {
+      "lvl": 1,
+      "t": "A cada 20 acúmulos sai 40 de dano espiritual e 12% de lentidão por 2 s. Esse dano não cai com a distância."
+     },
+     {
+      "lvl": 2,
+      "t": "Até 80 acúmulos e 11 s de duração. Dá tempo de trocar de alvo, fugir e voltar sem perder o que juntou."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada acúmulo vira +0,11 a mais e passa a escalar com dano de arma. A partir daqui, item de dano de arma multiplica a {a:3}."
+     },
+     {
+      "t": "Contra {i:3491236900}, os efeitos ao acertar não ativam."
+     }
     ]
    },
    {
@@ -72,6 +127,22 @@
      "Com {a:3} já acumulada no alvo, a dança bate muito mais.",
      "Começa de dentro da {a:2}, assim ninguém sabe de onde você vem.",
      "No late, {i:3357231760} ou {i:951866250} pra ninguém te parar no meio."
+    ],
+    "pro": [
+     {
+      "t": "Ativa efeito de bala: {i:395867183} e {i:1396247347} disparam normalmente durante a dança."
+     },
+     {
+      "t": "Desarmar não para a dança. Você também pode deslizar e usar itens ativos no meio dela."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 de dano por bala durante a dança, somando com os 7 que ela já dá."
+     },
+     {
+      "lvl": 3,
+      "t": "A evasão vai pra 70% e a recarga cai de 165 s pra 100 s. No late, dá pra dançar em quase toda luta."
+     }
     ]
    }
   ],
@@ -119,8 +190,27 @@
     "when": [
      "Use it on the enemy most able to stop you, whoever has a stun or silence, before going in.",
      "With your team: sleep one, kill another, and nobody touches the sleeping one.",
-     "At tier 2 the dagger already gives 15 {a:3} stacks. At tier 3 the target is slowed when it wakes.",
      "It won't cancel a channeled ult, and it doesn't work on anyone with {i:3357231760}."
+    ],
+    "pro": [
+     {
+      "t": "The target wakes up 0.1 s after taking damage. Don't touch them until your team is ready to kill: one stray bullet ends the whole sleep."
+     },
+     {
+      "lvl": 1,
+      "t": "The -10% bullet resist only starts when they wake up. Wake them with your full magazine, not a single shot."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s of sleep and the dagger already applies 15 {a:3} stacks. Your first magazine after the sleep already hits harder."
+     },
+     {
+      "lvl": 3,
+      "t": "Cooldown drops to 13 s and the target wakes up with 40% less move and dash speed for 3 s. They wake up and can't run."
+     },
+     {
+      "t": "{i:3357231760} makes them immune to sleep and removes the level 3 slow. {i:3731635960} removes the wake-up effects and your {a:3} stacks, but can't be used while asleep."
+     }
     ]
    },
    {
@@ -132,8 +222,24 @@
     "when": [
      "Pop it out of the enemies' sight: the 1.5 s fade gives you away.",
      "Use it to flank and pick your target, not just to run.",
-     "Active items don't break invisibility, so you can use {i:1813726886} before opening fire.",
-     "At tier 3 it cleanses debuffs (except ults) and gives 50% bullet lifesteal for 5 s."
+     "Active items don't break invisibility, so you can use {i:1813726886} before opening fire."
+    ],
+    "pro": [
+     {
+      "t": "Getting close to an enemy reveals you for up to 0.5 s. Taking damage reveals you for 1.5 s. Come in from the side nobody is watching and don't pass right next to anyone."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 m/s sprint while invisible. That's what gets you behind them before the smoke ends."
+     },
+     {
+      "lvl": 2,
+      "t": "Two charges, 7 s apart. Save the second one to leave: go in with one, escape with the other."
+     },
+     {
+      "lvl": 3,
+      "t": "Dispels debuffs (except ults) and gives 50% bullet lifesteal for 5 s. Use it to shake off a slow or silence mid-fight and come back shooting and healing."
+     }
     ]
    },
    {
@@ -146,6 +252,26 @@
      "Pick one target and don't switch.",
      "Aim for the head: each headshot counts as three bullets.",
      "Don't rely on it to take down a guardian."
+    ],
+    "pro": [
+     {
+      "t": "{a:3}'s bonus damage falls off with distance, between 20 m and 46 m. Stay close for full value."
+     },
+     {
+      "lvl": 1,
+      "t": "Every 20 stacks deal 40 spirit damage and a 12% slow for 2 s. That damage has no falloff."
+     },
+     {
+      "lvl": 2,
+      "t": "Up to 80 stacks and 11 s duration. Enough time to switch targets, back off and come back without losing your stacks."
+     },
+     {
+      "lvl": 3,
+      "t": "Each stack gives +0.11 more and now scales with weapon damage. From here on, weapon damage items multiply {a:3}."
+     },
+     {
+      "t": "Against {i:3491236900}, on-hit effects don't trigger."
+     }
     ]
    },
    {
@@ -160,6 +286,22 @@
      "With {a:3} already stacked on the target, the dance hits much harder.",
      "Start it from inside {a:2} so nobody knows where you're coming from.",
      "Late, {i:3357231760} or {i:951866250} so nobody stops you mid-dance."
+    ],
+    "pro": [
+     {
+      "t": "Procs bullet effects: {i:395867183} and {i:1396247347} trigger normally during the dance."
+     },
+     {
+      "t": "Disarm doesn't stop the dance. You can also slide and use active items in the middle of it."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 damage per bullet during the dance, on top of the 7 it already gives."
+     },
+     {
+      "lvl": 3,
+      "t": "Evasion goes to 70% and the cooldown drops from 165 s to 100 s. Late game, you can dance in almost every fight."
+     }
     ]
    }
   ],
@@ -189,5 +331,5 @@
  },
  "schema": 3,
  "heroId": 13,
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

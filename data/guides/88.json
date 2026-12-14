@@ -1,7 +1,7 @@
 {
  "schema": 3,
  "heroId": 88,
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "pt": {
   "tagline": "Bruxa de controle que briga de perto. Rouba espírito com os {a:1}, chuta com as {a:2} e fecha a luta com {a:4}.",
   "tags": [
@@ -20,9 +20,23 @@
     ],
     "when": [
      "Passa o fio por mais de um inimigo, o caminho inteiro acerta.",
-     "Atira logo depois: o bônus é por bala, então os 10 s são sua janela de dano.",
-     "Com o nível 3, o fio puxa 7 m. Dá pra trazer alguém pra perto e emendar o chute das {a:2}.",
-     "Com {i:3190916303}, o espírito roubado no chute também ativa o bônus das balas."
+     "Atira logo depois: o bônus é por bala, então os 10 s são sua janela de dano."
+    ],
+    "pro": [
+     {
+      "t": "Espírito roubado de outro jeito também conta: com {i:3190916303}, o que você rouba vale 75% a mais e ativa o dano extra por bala."
+     },
+     {
+      "t": "Se o inimigo usar {i:3731635960}, o espírito que você roubou dele some na hora. Contra quem tem dissipador, gasta o bônus rápido."
+     },
+     {
+      "lvl": 2,
+      "t": "A recarga cai pra 14 s e o roubo dura 16 s. Dá pra manter o bônus das balas ligado quase a luta inteira."
+     },
+     {
+      "lvl": 3,
+      "t": "Ganha uma segunda carga e o fio puxa 7 m. O puxão dura 0,6 s e não diminui com resistência a debuff: traz o alvo e emenda o chute das {a:2}."
+     }
     ]
    },
    {
@@ -36,6 +50,24 @@
      "Usa o chute pra jogar alguém pra longe do time dele ou pra fora de cima de um aliado.",
      "Cuidado com parry: se o inimigo aparar seu golpe, você fica atordoada.",
      "Segurar agachar carrega o pulo alto, que serve pra fugir por cima."
+    ],
+    "pro": [
+     {
+      "t": "O pisão tem as mesmas interações do soco forte: quebra powerup e Rejuvenador, acerta o Sacrifício do Pecador e quebra o decreto do Graves."
+     },
+     {
+      "t": "Golpe para seu tiro, o pulo alto não. Pula, atira lá de cima e só desce chutando."
+     },
+     {
+      "t": "O pulo alto só carrega e sai com você no chão. Se cair de uma beirada carregando, sai um pulo normal e a carga se perde."
+     },
+     {
+      "t": "Se o tempo acabar enquanto você carrega o pulo alto, ele sai mesmo assim e as pernas duram até você pousar (no máximo 3 s). Mas nesse tempo extra não dá pra chutar nem pisar."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% de resistências e +50% de roubo de vida em golpes. É aqui que você para de ter medo de ficar na frente."
+     }
     ]
    },
    {
@@ -64,6 +96,19 @@
     "when": [
      "Começa a preparar enquanto anda pra luta. Como dá pra chutar durante, nada se perde.",
      "Silenciada, você ainda consegue travar o efeito. Atordoada, não."
+    ],
+    "pro": [
+     {
+      "t": "Atordoamento não interrompe o preparo. Você pode até começar a preparar no zipline e chegar na luta com o efeito pronto."
+     },
+     {
+      "lvl": 2,
+      "t": "A recarga cai de 28 s pra 14 s. Dá pra ter uma bebidinha em toda troca."
+     },
+     {
+      "lvl": 3,
+      "t": "+33% de efeito em tudo: a barreira sobe de 90 pra 120, e a queimadura e o silêncio ficam mais fortes."
+     }
     ]
    },
    {
@@ -78,6 +123,24 @@
      "Antes de começar, usa o pulo alto das {a:2} pra subir num lugar alto. De cima fica mais fácil manter todo mundo no cone.",
      "Se te atordoarem, a ult não é perdida: os pombos caem na hora, mas só com o pão que já tinha. Por isso, silencia antes quem tem atordoamento.",
      "Não use em quem está com {i:3357231760} ou {i:1662311306}. Imparável não vira pombo, e a barreira anula tudo."
+    ],
+    "pro": [
+     {
+      "t": "Quem já levou pão toma o efeito no final mesmo se sair do cone antes."
+     },
+     {
+      "t": "Parar no meio custa caro: no 6º pão você tem só 53% do dano. O 8º pão sozinho vale 26%."
+     },
+     {
+      "t": "Se você morrer antes de soltar, perde tudo. Se já tinha soltado, os pombos caem mesmo com você morta."
+     },
+     {
+      "t": "{i:3731635960} no pão para o dano dali pra frente. Contra quem tem dissipador, não espera o fim pra soltar nele."
+     },
+     {
+      "lvl": 2,
+      "t": "A recarga cai de 150 s pra 95 s. A ult volta a tempo da próxima luta grande."
+     }
     ]
    }
   ],
@@ -124,9 +187,23 @@
     ],
     "when": [
      "Run the thread through more than one enemy, the whole path hits.",
-     "Shoot right after: the bonus is per bullet, so those 10 s are your damage window.",
-     "At tier 3 the thread pulls 7 m. Drag someone in and follow up with a {a:2} kick.",
-     "With {i:3190916303}, spirit stolen on kicks also turns on the bullet bonus."
+     "Shoot right after: the bonus is per bullet, so those 10 s are your damage window."
+    ],
+    "pro": [
+     {
+      "t": "Spirit stolen other ways counts too: with {i:3190916303}, what you steal gets the 75% bonus and enables the per-bullet damage."
+     },
+     {
+      "t": "If the enemy uses {i:3731635960}, the spirit you stole from them is gone instantly. Against someone with dispel, spend the bonus fast."
+     },
+     {
+      "lvl": 2,
+      "t": "Cooldown drops to 14 s and the steal lasts 16 s. You can keep the bullet bonus up for almost the whole fight."
+     },
+     {
+      "lvl": 3,
+      "t": "Gains a second charge and the thread pulls 7 m. The pull lasts 0.6 s and isn't reduced by debuff resist: drag the target in and follow with the {a:2} kick."
+     }
     ]
    },
    {
@@ -140,6 +217,24 @@
      "Kick enemies away from their team or off one of your allies.",
      "Watch out for parries: if your hit gets parried, you're stunned.",
      "Holding crouch charges a high jump you can use to escape over things."
+    ],
+    "pro": [
+     {
+      "t": "The stomp has the same interactions as a heavy melee: breaks powerups and the Rejuvenator, hits Sinner's Sacrifice and breaks Graves' decree."
+     },
+     {
+      "t": "Melee stops your shooting, the high jump doesn't. Jump, shoot from up there and only come down kicking."
+     },
+     {
+      "t": "The high jump only charges and fires while you're on the ground. Walk off a ledge while charging and you get a normal jump and lose the charge."
+     },
+     {
+      "t": "If the duration ends while you're charging the high jump, it still fires and the legs last until you land (3 s max). But in that extra time you can't kick or stomp."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% resists and +50% melee lifesteal. This is where you stop being afraid of standing in front."
+     }
     ]
    },
    {
@@ -168,6 +263,19 @@
     "when": [
      "Start brewing while walking into the fight. You can kick while brewing, so nothing is wasted.",
      "Silenced, you can still lock the effect. Stunned, you can't."
+    ],
+    "pro": [
+     {
+      "t": "Stuns don't interrupt brewing. You can even start brewing on the zipline and arrive at the fight with the effect ready."
+     },
+     {
+      "lvl": 2,
+      "t": "Cooldown goes from 28 s to 14 s. You can have a brew for every trade."
+     },
+     {
+      "lvl": 3,
+      "t": "+33% effectiveness on everything: the barrier goes from 90 to 120, and the burn and silence get stronger."
+     }
     ]
    },
    {
@@ -182,6 +290,24 @@
      "Before starting, use {a:2}'s high jump to get up high. From above it's easier to keep everyone in the cone.",
      "If you get stunned, the ult isn't lost: the pigeons drop right away, but only with the bread already stacked. So silence whoever has a stun first.",
      "Don't use it on targets with {i:3357231760} or {i:1662311306}. Unstoppable blocks the pigeon, the barrier blocks everything."
+    ],
+    "pro": [
+     {
+      "t": "Anyone who already got bread takes the effect at the end even if they leave the cone before."
+     },
+     {
+      "t": "Stopping early is expensive: at the 6th bread you only have 53% of the damage. The 8th bread alone is worth 26%."
+     },
+     {
+      "t": "If you die before releasing, you lose everything. If you already released, the pigeons drop even with you dead."
+     },
+     {
+      "t": "{i:3731635960} on the bread stops the damage from that point on. Against someone with dispel, don't wait for the end to release on them."
+     },
+     {
+      "lvl": 2,
+      "t": "Cooldown drops from 150 s to 95 s. The ult is back in time for the next big fight."
+     }
     ]
    }
   ],

@@ -92,6 +92,14 @@ function abilityCard(a,img){
     c.append(fx);
   }
   if(a.when&&a.when.length){c.append(el('span','hg-sub',T('Quando usar','When to use')));c.append(bullets(a.when))}
+  if(a.pro&&a.pro.length){
+    // detalhes de main: interações e o nível da habilidade que muda o combo
+    const box=el('div','hg-pro');
+    const h=el('span','hg-pro-h');h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 5.6 6 .5-4.6 3.9 1.4 5.9L12 14.8 6.8 17.9l1.4-5.9L3.6 8.1l6-.5z"/></svg>';h.append(document.createTextNode(T('Detalhe de main','Main tip')));
+    box.append(h);
+    a.pro.forEach(p=>{const r=el('div','hg-pro-row');if(p.lvl){const lv=el('span','hg-lvl');lv.append(el('i',null,String(p.lvl)));lv.title=T('A partir do nível ','From level ')+p.lvl+T(' da habilidade',' of the ability');r.append(lv)}else r.append(el('span','hg-lvl is-any'));r.append(rich('hg-pro-t',p.t,'p'));box.append(r)});
+    c.append(box);
+  }
   return c;
 }
 
