@@ -29,12 +29,12 @@
       "t": "+15% de roubo de vida espiritual."
      },
      {
-      "lvl": 2,
-      "t": "−10 s de recarga e +3 m de alcance."
+      "t": "Golpe leve e golpe forte também ativam o dano extra inteiro da marca. Colada no alvo, marca e soca.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+22 de dano e escala melhor com espírito."
+      "t": "No ar, ao usar, você para um instante. Dá pra usar isso pra mudar o ritmo de queda e escapar de quem te persegue.",
+      "k": "combo"
      }
     ]
    },
@@ -50,16 +50,12 @@
     ],
     "pro": [
      {
-      "lvl": 1,
-      "t": "+3,5 m/s de velocidade."
-     },
-     {
-      "lvl": 2,
-      "t": "+70 de barreira e escala melhor com espírito."
-     },
-     {
       "lvl": 3,
-      "t": "+0,75 s de silêncio e −20 s de recarga. A {a:4} pode quicar no prisma, e cada quique volta a duração dele pra 4 s."
+      "t": "+0,75 s de silêncio e −20 s de recarga. A {a:4} pode quicar no prisma, e cada quique volta a duração dele pra 4 s.",
+      "k": "combo"
+     },
+     {
+      "t": "O prisma bloqueia qualquer dano, não só bala, apesar do ícone."
      }
     ]
    },
@@ -76,15 +72,12 @@
     "pro": [
      {
       "lvl": 1,
-      "t": "+2 cargas. Três raios seguidos fecham uma área inteira."
+      "t": "+2 cargas. Três raios seguidos fecham uma área inteira.",
+      "k": "combo"
      },
      {
-      "lvl": 2,
-      "t": "+70 de dano, −22 s de recarga e +5 m de alcance."
-     },
-     {
-      "lvl": 3,
-      "t": "Cada acúmulo dá +5% de amplificação espiritual e +9% de cadência."
+      "t": "O raio vai do chão até o céu. Dentro de prédio, pega todos os andares: quem se esconde em cima ou embaixo toma igual.",
+      "k": "combo"
      }
     ]
    },
@@ -104,15 +97,20 @@
       "t": "Se o orbe ficar numa tropa ou em você sem herói por perto, ele some. Só fica procurando em cima de herói."
      },
      {
-      "t": "Na cúpula do Kelvin, o orbe bate na parede antes de entrar, e isso conta como um quique."
-     },
-     {
-      "lvl": 1,
-      "t": "−14% de velocidade e −14% de distância de avanço."
+      "t": "Na cúpula do Kelvin, o orbe bate na parede antes de entrar, e isso conta como um quique.",
+      "k": "item"
      },
      {
       "lvl": 3,
       "t": "+6 quiques e −30 s de recarga."
+     },
+     {
+      "t": "Segura a ult o quanto quiser: ela sai quando você solta a tecla ou o botão de atirar. Durante a animação, dá pra usar uma habilidade ou item.",
+      "k": "combo"
+     },
+     {
+      "t": "Ela quica em tropas e criaturas, mas atravessa objetivos. Em santuários e na loja, o orbe para sem quicar.",
+      "k": "vs"
      }
     ]
    }
@@ -168,12 +166,12 @@
       "t": "+15% spirit lifesteal."
      },
      {
-      "lvl": 2,
-      "t": "−10 s cooldown and +3 m range."
+      "t": "Light and heavy melee also trigger the mark's full bonus. Up close, mark and punch.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+22 damage and better spirit scaling."
+      "t": "In the air, casting stalls you for a moment. Use it to break your fall rhythm and shake chasers.",
+      "k": "combo"
      }
     ]
    },
@@ -189,16 +187,12 @@
     ],
     "pro": [
      {
-      "lvl": 1,
-      "t": "+3.5 m/s move speed."
-     },
-     {
-      "lvl": 2,
-      "t": "+70 barrier and better spirit scaling."
-     },
-     {
       "lvl": 3,
-      "t": "+0.75 s silence and −20 s cooldown. {a:4} can bounce off the prism, and each bounce resets it to 4 s."
+      "t": "+0.75 s silence and −20 s cooldown. {a:4} can bounce off the prism, and each bounce resets it to 4 s.",
+      "k": "combo"
+     },
+     {
+      "t": "The prism blocks any damage, not just bullets, despite the icon."
      }
     ]
    },
@@ -215,15 +209,12 @@
     "pro": [
      {
       "lvl": 1,
-      "t": "+2 charges. Three beams in a row cover a whole area."
+      "t": "+2 charges. Three beams in a row cover a whole area.",
+      "k": "combo"
      },
      {
-      "lvl": 2,
-      "t": "+70 damage, −22 s cooldown and +5 m range."
-     },
-     {
-      "lvl": 3,
-      "t": "Each stack gives +5% spirit amp and +9% fire rate."
+      "t": "The beam reaches from the ground to the sky. Inside a building it hits every floor: hiding above or below doesn't help.",
+      "k": "combo"
      }
     ]
    },
@@ -243,15 +234,20 @@
       "t": "If the orb stops on a trooper or on you with no hero nearby, it vanishes. It only lingers on heroes."
      },
      {
-      "t": "On Kelvin's dome, the orb hits the wall before going in, and that counts as one bounce."
-     },
-     {
-      "lvl": 1,
-      "t": "−14% move speed and −14% dash distance."
+      "t": "On Kelvin's dome, the orb hits the wall before going in, and that counts as one bounce.",
+      "k": "item"
      },
      {
       "lvl": 3,
       "t": "+6 bounces and −30 s cooldown."
+     },
+     {
+      "t": "Hold the ult as long as you want: it fires when you release the key or fire. During the animation you can use one ability or item.",
+      "k": "combo"
+     },
+     {
+      "t": "It bounces on troopers and creatures but passes through objectives. On shrines and the shop, the orb stops without bouncing.",
+      "k": "vs"
      }
     ]
    }
