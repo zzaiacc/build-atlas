@@ -301,8 +301,8 @@
   }
  },
  "power": {
-  "early": 2,
-  "mid": 1,
+  "early": 3,
+  "mid": 2,
   "late": 1
  },
  "sources": [

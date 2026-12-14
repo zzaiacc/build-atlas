@@ -288,7 +288,7 @@
  },
  "power": {
   "early": 3,
-  "mid": 1,
+  "mid": 2,
   "late": 1
  },
  "sources": [

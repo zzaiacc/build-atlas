@@ -277,9 +277,9 @@
   }
  },
  "power": {
-  "early": 1,
-  "mid": 1,
-  "late": 1
+  "early": 3,
+  "mid": 2,
+  "late": 3
  },
  "sources": [
   "https://deadlock.wiki/Mina",
