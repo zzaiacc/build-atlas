@@ -1,83 +1,189 @@
 {
- "schema": 2,
- "heroId": 6,
- "updated": "2026-12-13",
+ "power": {
+  "early": 1,
+  "mid": 2,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Abrams",
+  "https://deadlockhandbook.com/heroes/abrams/",
+  "https://guides-factory.com/guides/deadlock-abrams-guide",
+  "https://deadlock.mgn.gg/abrams",
+  "https://deadlocktiers.com/heroes/abrams/"
+ ],
  "pt": {
-  "tagline": "Tanque de curta distância. Vai pra cima, prende na parede e se cura brigando.",
+  "tagline": "Tanque de shotgun que vive colado no inimigo. Arrasta com a {a:2}, prende na parede e se cura com o {a:1}.",
   "tags": [
    "Tanque",
    "Corpo a corpo",
    "Fácil"
   ],
-  "peak": "Fraco em partida curta, melhora a partir dos 25 minutos.",
-  "howto": [
-   "Investida Escapular arrasta quem você acerta. Se bater numa parede, atordoa.",
-   "Dreno de Vida tira vida de quem está perto e te cura. Liga quando já estiver colado.",
-   "Resiliência Infernal devolve parte do dano que você toma. Você aguenta mais troca que quase todo mundo.",
-   "Impacto Sísmico pula e atordoa onde cair. Usa em quem está junto ou logo depois de uma investida."
-  ],
-  "phases": [
+  "verdict": "Mais forte no late. Sofre no early e cresce a cada item de corpo a corpo.",
+  "spike": "O primeiro pico é {i:26002154}, por volta dos 9 minutos. Junto com {i:1342610602} e {i:1437614329}, seu soco forte passa a valer uma troca inteira. O pico de verdade é {i:800008313}, que quase todo Abrams fecha.",
+  "opener": "{a:2} com uma parede atrás do inimigo, soco forte durante o atordoamento, {a:1} e shotgun à queima-roupa.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Contra herói de longe, não fica trocando tiro. Farma, espera o inimigo chegar perto e aí usa investida e Dreno juntos."
+    "name": "Dreno de Vida",
+    "facts": [
+     "Drena quem está a até 8 m por 4 s e devolve 70% do dano em vida (35% contra tropas).",
+     "Não é canalizado: você continua andando, atirando e usando as outras habilidades."
+    ],
+    "when": [
+     "Liga quando já estiver colado, de preferência em mais de um inimigo. O raio é curto.",
+     "Como você anda normal, dá pra ficar em cima de quem tenta fugir.",
+     "Contra {i:2603935618}, a cura cai muito. Aí a troca depende mais do soco e do shotgun."
+    ]
    },
    {
-    "t": "Meio da partida",
-    "d": "Vai nas lanes do lado com investida e ult prontas. Investida na parede mais ult costuma dar a kill."
+    "name": "Investida Escapular",
+    "facts": [
+     "Corre uns 17,5 m e arrasta quem acertar. Arrastar não atordoa, e o alvo ainda usa itens.",
+     "Bater na parede atordoa por 0,3 s, ou 1,1 s com o nível 2."
+    ],
+    "when": [
+     "Antes de apertar, posiciona: a parede tem que estar atrás do inimigo. Em corredor e sala pequena é quase garantido.",
+     "Durante o atordoamento, soco forte e shotgun à queima-roupa.",
+     "Sem parede, usa só pra encurtar a distância.",
+     "No nível 3, colidir com herói dá +1,5 de dano de arma por 6 s em cada um dos 9 projéteis do shotgun.",
+     "Não prende quem está com {i:3357231760} ou {i:951866250}."
+    ]
    },
    {
-    "t": "Fim de partida",
-    "d": "Você entra primeiro. Procura o carry inimigo, prende na parede e fica em cima dele."
+    "name": "Resiliência Infernal",
+    "facts": [
+     "Passiva: 13% do dano que você toma volta em vida ao longo de 20 s (22% no nível 3).",
+     "Nível 1 dá +200 de vida e nível 2 dá +18% de roubo de vida no corpo a corpo."
+    ],
+    "when": [
+     "Você ganha vida tomando dano, então entrar primeiro é o seu papel.",
+     "Depois de uma troca, recua um pouco e deixa a regeneração devolver a vida antes de entrar de novo."
+    ]
+   },
+   {
+    "name": "Impacto Sísmico",
+    "facts": [
+     "Pula até uns 55 m e cai atordoando por 1,6 s numa área de 9 m (2,4 s no nível 2).",
+     "Quem estiver voando é puxado pro chão. No nível 3, você fica imparável por 5 s ao usar."
+    ],
+    "when": [
+     "Usa quando o time puder seguir. O atordoamento só vale se alguém atirar junto.",
+     "Cai em cima de grupo ou de quem está voando.",
+     "Assim que cair, liga o {a:1} e guarda a {a:2} pra quem tentar fugir.",
+     "Antes do nível 3, dá pra ser parado no salto, por exemplo pelo puxão do Bebop."
+    ]
    }
   ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Paige",
+    "Rat King",
+    "Graves"
+   ],
+   "note": "Itens que costumam comprar contra você: {i:3144988365}, {i:805079544} e {i:4204808176}. Se alguém tiver {i:4204808176}, não dá soco forte no parry."
+  },
   "do": [
-   "Prender na parede antes de usar a ult",
-   "Entrar junto com o time",
-   "Ligar o Dreno no meio de vários inimigos"
+   "Parede atrás do inimigo antes da {a:2}",
+   "Soco forte durante o atordoamento",
+   "{a:4} com o time pronto pra seguir"
   ],
   "avoid": [
-   "Usar investida só pra andar",
-   "Pular de ult sozinho em cinco",
-   "Trocar tiro de longe"
+   "{a:2} sem parede esperando atordoar",
+   "Trocar tiro de longe na lane",
+   "{a:4} sozinho em cinco"
   ]
  },
  "en": {
-  "tagline": "Close-range tank. Walks in, pins people on walls and heals by fighting.",
+  "tagline": "Shotgun tank who lives on top of enemies. Drags them with {a:2}, pins them on walls and heals with {a:1}.",
   "tags": [
    "Tank",
    "Melee",
    "Easy"
   ],
-  "peak": "Weak in short games, gets better after 25 minutes.",
-  "howto": [
-   "Shoulder Charge drags whoever you hit. Slam them into a wall and they're stunned.",
-   "Siphon Life drains nearby enemies and heals you. Pop it once you're already on top of them.",
-   "Infernal Resilience gives back part of the damage you take. You can out-trade almost anyone up close.",
-   "Seismic Impact jumps and stuns where you land. Use it on grouped enemies or right after a charge."
-  ],
-  "phases": [
+  "verdict": "Strongest late. Struggles early and grows with every melee item.",
+  "spike": "The first spike is {i:26002154}, around 9 minutes. With {i:1342610602} and {i:1437614329}, your heavy melee is worth a whole trade. The real spike is {i:800008313}, which almost every Abrams finishes.",
+  "opener": "{a:2} with a wall behind the enemy, heavy melee during the stun, {a:1} and point-blank shotgun.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Against ranged heroes, don't trade shots. Farm, wait for them to step close, then charge and Siphon together."
+    "name": "Siphon Life",
+    "facts": [
+     "Drains everyone within 8 m for 4 s and heals you for 70% of the damage (35% against troopers).",
+     "Not channeled: you keep moving, shooting and using other abilities."
+    ],
+    "when": [
+     "Pop it once you're already on top of them, ideally more than one. The radius is short.",
+     "Since you move normally, you can stay on someone trying to run.",
+     "Against {i:2603935618} the healing drops a lot. Then the trade depends more on melee and shotgun."
+    ]
    },
    {
-    "t": "Mid game",
-    "d": "Gank side lanes with charge and ult up. Wall charge into ult usually gets the kill."
+    "name": "Shoulder Charge",
+    "facts": [
+     "Runs about 17.5 m and drags whoever you hit. Dragging doesn't stun, and they can still use items.",
+     "Hitting a wall stuns for 0.3 s, or 1.1 s at tier 2."
+    ],
+    "when": [
+     "Set it up before pressing: the wall has to be behind the enemy. In corridors and small rooms it's almost guaranteed.",
+     "During the stun, heavy melee and point-blank shotgun.",
+     "Without a wall, use it just to close the gap.",
+     "At tier 3, colliding with a hero gives +1.5 weapon damage for 6 s on each of the shotgun's 9 pellets.",
+     "It doesn't pin anyone with {i:3357231760} or {i:951866250}."
+    ]
    },
    {
-    "t": "Late game",
-    "d": "You go in first. Find their carry, pin them on a wall and stay on them."
+    "name": "Infernal Resilience",
+    "facts": [
+     "Passive: 13% of the damage you take comes back as health over 20 s (22% at tier 3).",
+     "Tier 1 gives +200 health and tier 2 gives +18% melee lifesteal."
+    ],
+    "when": [
+     "You gain health by taking damage, so going in first is your job.",
+     "After a trade, back off a little and let the regen give the health back before going in again."
+    ]
+   },
+   {
+    "name": "Seismic Impact",
+    "facts": [
+     "Jumps up to about 55 m and lands stunning for 1.6 s in a 9 m area (2.4 s at tier 2).",
+     "Flying enemies get dragged down. At tier 3 you're unstoppable for 5 s on cast."
+    ],
+    "when": [
+     "Use it when your team can follow. The stun only matters if someone shoots too.",
+     "Land on a group or on someone flying.",
+     "As soon as you land, pop {a:1} and save {a:2} for whoever runs.",
+     "Before tier 3 you can be stopped mid-jump, for example by Bebop's grapple."
+    ]
    }
   ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Paige",
+    "Rat King",
+    "Graves"
+   ],
+   "note": "Items people usually buy against you: {i:3144988365}, {i:805079544} and {i:4204808176}. If someone has {i:4204808176}, don't heavy melee into the parry."
+  },
   "do": [
-   "Pin on a wall before ulting",
-   "Go in with your team",
-   "Siphon in the middle of several enemies"
+   "Wall behind the enemy before {a:2}",
+   "Heavy melee during the stun",
+   "{a:4} with your team ready to follow"
   ],
   "avoid": [
-   "Using charge just to move",
-   "Ulting alone into five",
-   "Trading shots from range"
+   "{a:2} with no wall hoping for a stun",
+   "Trading shots from range in lane",
+   "{a:4} alone into five"
   ]
- }
+ },
+ "schema": 3,
+ "heroId": 6,
+ "updated": "2026-12-13"
 }

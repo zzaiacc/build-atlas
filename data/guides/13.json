@@ -1,83 +1,193 @@
 {
- "schema": 2,
- "heroId": 13,
- "updated": "2026-12-13",
+ "power": {
+  "early": 1,
+  "mid": 2,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Haze",
+  "https://upforge.gg/blog/haze-guide-deadlock",
+  "https://guides-factory.com/guides/deadlock-haze-guide",
+  "https://games.gg/deadlock/guides/deadlock-haze-guide/",
+  "https://deadlocktiers.com/heroes/haze/"
+ ],
  "pt": {
-  "tagline": "Assassina de arma. Fica invisível, põe pra dormir e derrete um alvo por vez.",
+  "tagline": "Assassina de arma. Some com a {a:2}, põe pra dormir com a {a:1} e derrete um alvo com a {a:3}.",
   "tags": [
    "Arma",
    "Invisível",
    "Fácil"
   ],
-  "peak": "Fraca cedo, uma das melhores depois dos 35 minutos.",
-  "howto": [
-   "Obsessão aumenta seu dano a cada bala no mesmo alvo. Headshot conta três vezes. Escolhe um e não troca.",
-   "Adaga Tranquilizante faz dormir. Dano acorda o alvo logo depois, então usa pra fugir, segurar alguém ou preparar a ult.",
-   "Bomba de Fumaça deixa invisível e mais rápida. Atirar tira a invisibilidade, usar item não.",
-   "Dança das Balas atira sozinha em todo mundo perto, sem errar. Usa no meio deles."
-  ],
-  "phases": [
+  "verdict": "Mais forte no late. Fraca no early, vira uma das melhores depois dos 35 minutos.",
+  "spike": "Na lane, {i:668299740} e {i:4104549924} aumentam a cadência e acumulam {a:3} mais rápido. Fica perigosa com {i:2739107182}, por volta dos 20 minutos, e vira carry com {i:2480592370}, perto dos 25. No late, {i:1113837674} impede que usem habilidade em você durante a {a:4}.",
+  "opener": "{a:2} pra chegar pelas costas, {a:1} em quem poderia te parar, tiro no mesmo alvo pra acumular {a:3} e {a:4} quando estiverem perto.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Farma e não morre. Headshot nos minions e no inimigo quando estiver seguro. A adaga é sua fuga."
+    "name": "Adaga Tranquilizante",
+    "facts": [
+     "65 de dano e 2,75 s de sono (3,75 s no nível 2). Quem dorme anda a 1,5 m/s.",
+     "Tomar dano acorda logo depois. Não quebra sua invisibilidade e não interrompe canalização inimiga."
+    ],
+    "when": [
+     "Usa no inimigo que mais pode te parar, quem tem atordoamento ou silêncio, antes de entrar.",
+     "Com o time: dorme um, mata outro e ninguém encosta no que está dormindo.",
+     "No nível 2, a adaga já dá 15 acúmulos de {a:3}. No nível 3, o alvo fica lento quando acorda.",
+     "Não serve pra cortar ult canalizada, e não pega quem está com {i:3357231760}."
+    ]
    },
    {
-    "t": "Meio da partida",
-    "d": "Continua farmando. Usa a fumaça pra pegar alguém sozinho nas laterais, não pra entrar em três."
+    "name": "Bomba de Fumaça",
+    "facts": [
+     "8 s invisível. Leva 1,5 s pra sumir, e até lá você aparece.",
+     "Atirar te revela, usar item não. Inimigo perto te vê, e entrar ou sair faz barulho que se ouve de longe quando não tem parede no meio."
+    ],
+    "when": [
+     "Ativa fora da vista dos inimigos: os 1,5 s de transição te entregam.",
+     "Usa pra flanquear e escolher quem atacar, não só pra fugir.",
+     "Item ativo não quebra a invisibilidade, então dá pra usar {i:1813726886} antes de abrir fogo.",
+     "No nível 3, limpa debuffs (menos de ult) e dá 50% de roubo de vida com balas por 5 s."
+    ]
    },
    {
-    "t": "Fim de partida",
-    "d": "Espera a luta começar, chega invisível por trás e solta a ult quando eles já gastaram os controles."
+    "name": "Obsessão",
+    "facts": [
+     "1 acúmulo por bala e 3 por headshot, até 40 (80 no nível 2). Dura 6 s (11 s no nível 2).",
+     "Em objetivos, só 20% do efeito."
+    ],
+    "when": [
+     "Escolhe um alvo e não troca.",
+     "Mira na cabeça: cada headshot vale três balas.",
+     "Não conta com ela pra derrubar guardião."
+    ]
+   },
+   {
+    "name": "Dança das Balas",
+    "facts": [
+     "3,5 s atirando sozinha em quem estiver até 16 m, num cone de 65° na sua frente. Mira perfeita, 30% de evasão e +25% de cadência.",
+     "Durante a dança você pode deslizar e usar itens."
+    ],
+    "when": [
+     "O cone é na sua frente: vira pra onde estão os inimigos.",
+     "Entra depois que o time inimigo gastou os controles.",
+     "Com {a:3} já acumulada no alvo, a dança bate muito mais.",
+     "Começa de dentro da {a:2}, assim ninguém sabe de onde você vem.",
+     "No late, {i:3357231760} ou {i:951866250} pra ninguém te parar no meio."
+    ]
    }
   ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Seven",
+    "Graves",
+    "Paige"
+   ],
+   "note": "Itens que costumam comprar contra você: {i:1378931225}, {i:1371725689} e {i:1254091416}."
+  },
   "do": [
    "Ficar no mesmo alvo",
-   "Entrar depois que gastarem os controles",
-   "Usar a fumaça pra flanquear"
+   "{a:1} em quem pode te parar",
+   "{a:4} depois que gastarem os controles"
   ],
   "avoid": [
-   "Abrir a luta de ult",
-   "Trocar de alvo toda hora",
+   "Abrir a luta de {a:4}",
+   "Ativar a {a:2} na frente do inimigo",
    "Brigar cedo em vez de farmar"
   ]
  },
  "en": {
-  "tagline": "Gun assassin. Goes invisible, puts people to sleep and melts one target at a time.",
+  "tagline": "Gun assassin. Vanishes with {a:2}, puts people to sleep with {a:1} and melts one target with {a:3}.",
   "tags": [
    "Gun",
    "Stealth",
    "Easy"
   ],
-  "peak": "Weak early, one of the best after 35 minutes.",
-  "howto": [
-   "Fixation raises your damage with every bullet on the same target. Headshots count three times. Pick one and stay on it.",
-   "Sleep Dagger puts the target to sleep. Damage wakes them shortly after, so use it to escape, hold someone or set up your ult.",
-   "Smoke Bomb makes you invisible and faster. Shooting breaks it, using items doesn't.",
-   "Bullet Dance auto-fires at everyone nearby and never misses. Use it in the middle of them."
-  ],
-  "phases": [
+  "verdict": "Strongest late. Weak early, one of the best after 35 minutes.",
+  "spike": "In lane, {i:668299740} and {i:4104549924} raise your fire rate and stack {a:3} faster. She gets dangerous with {i:2739107182}, around 20 minutes, and becomes a carry with {i:2480592370}, near 25. Late, {i:1113837674} stops enemies from using abilities on you during {a:4}.",
+  "opener": "{a:2} to get behind them, {a:1} on whoever could stop you, shoot one target to stack {a:3} and {a:4} once they're close.",
+  "abilities": [
    {
-    "t": "Lane",
-    "d": "Farm and don't die. Headshot minions and your opponent when it's safe. The dagger is your escape."
+    "name": "Sleep Dagger",
+    "facts": [
+     "65 damage and 2.75 s of sleep (3.75 s at tier 2). Sleeping targets move at 1.5 m/s.",
+     "Taking damage wakes them shortly after. It doesn't break your invisibility or interrupt enemy channels."
+    ],
+    "when": [
+     "Use it on the enemy most able to stop you, whoever has a stun or silence, before going in.",
+     "With your team: sleep one, kill another, and nobody touches the sleeping one.",
+     "At tier 2 the dagger already gives 15 {a:3} stacks. At tier 3 the target is slowed when it wakes.",
+     "It won't cancel a channeled ult, and it doesn't work on anyone with {i:3357231760}."
+    ]
    },
    {
-    "t": "Mid game",
-    "d": "Keep farming. Use smoke to catch someone alone on the sides, not to dive three people."
+    "name": "Smoke Bomb",
+    "facts": [
+     "8 s invisible. Takes 1.5 s to fade, and you're visible until then.",
+     "Shooting reveals you, using items doesn't. Close enemies can see you, and going in or out makes a sound heard from far away when there's no wall in between."
+    ],
+    "when": [
+     "Pop it out of the enemies' sight: the 1.5 s fade gives you away.",
+     "Use it to flank and pick your target, not just to run.",
+     "Active items don't break invisibility, so you can use {i:1813726886} before opening fire.",
+     "At tier 3 it cleanses debuffs (except ults) and gives 50% bullet lifesteal for 5 s."
+    ]
    },
    {
-    "t": "Late game",
-    "d": "Wait for the fight to start, come in invisible from behind and ult once they've used their crowd control."
+    "name": "Fixation",
+    "facts": [
+     "1 stack per bullet and 3 per headshot, up to 40 (80 at tier 2). Lasts 6 s (11 s at tier 2).",
+     "Only 20% effect on objectives."
+    ],
+    "when": [
+     "Pick one target and don't switch.",
+     "Aim for the head: each headshot counts as three bullets.",
+     "Don't rely on it to take down a guardian."
+    ]
+   },
+   {
+    "name": "Bullet Dance",
+    "facts": [
+     "3.5 s auto-firing at anyone within 16 m in a 65° cone in front of you. Perfect aim, 30% evasion and +25% fire rate.",
+     "You can slide and use items during it."
+    ],
+    "when": [
+     "The cone is in front of you: face where the enemies are.",
+     "Go in after the enemy team used their crowd control.",
+     "With {a:3} already stacked on the target, the dance hits much harder.",
+     "Start it from inside {a:2} so nobody knows where you're coming from.",
+     "Late, {i:3357231760} or {i:951866250} so nobody stops you mid-dance."
+    ]
    }
   ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Seven",
+    "Graves",
+    "Paige"
+   ],
+   "note": "Items people usually buy against you: {i:1378931225}, {i:1371725689} and {i:1254091416}."
+  },
   "do": [
    "Staying on one target",
-   "Going in after they use their crowd control",
-   "Using smoke to flank"
+   "{a:1} on whoever can stop you",
+   "{a:4} after they used their crowd control"
   ],
   "avoid": [
-   "Opening the fight with your ult",
-   "Switching targets constantly",
+   "Opening the fight with {a:4}",
+   "Popping {a:2} in front of enemies",
    "Fighting early instead of farming"
   ]
- }
+ },
+ "schema": 3,
+ "heroId": 13,
+ "updated": "2026-12-13"
 }
