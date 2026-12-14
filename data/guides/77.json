@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 77,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Esgrimista que entra, pune e sai. Usa a {a:3} pra chegar, o {a:2} pra devolver o golpe e o {a:1} pra fugir.",
+  "tags": [
+   "Espiritual",
+   "Mobilidade",
+   "Duelista"
+  ],
+  "verdict": "Mais forte no early. Ok no mid, cai no late.",
+  "spike": "O dano dele vem das habilidades, então a build é espiritual. {i:1998374645} e {i:7409189} são os itens mais comprados. {i:3261353684} encurta o ciclo das três habilidades, e {i:2603935618} corta a cura de quem você está caçando.",
+  "opener": "Chega com a {a:3}, acerta as estocadas perfeitas, segura o {a:2} quando o alvo revidar e sai com o {a:1}.",
+  "abilities": [
+   {
+    "name": "Emblema do Desengajamento",
+    "facts": [
+     "Desenha um emblema na sua frente que explode com dano e lentidão, e você salta pra trás.",
+     "Recarga de 11 s, a mais curta do kit."
+    ],
+    "when": [
+     "É a sua saída. Guarda pra depois do combo, não pra abrir a luta.",
+     "Segura A ou D pra saltar pro lado, W pra saltar menos pra trás e S pra saltar mais longe. Mirar pra cima ou pra baixo não muda o salto."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25% de cadência e velocidade de bala por 8 s. Depois de saltar, atira: o bônus vale pra luta inteira."
+     },
+     {
+      "lvl": 2,
+      "t": "Acertar um herói devolve 1 de vigor e reseta pulo e avanço no ar. Explode em cima do alvo e você ganha um avanço extra pra voltar."
+     },
+     {
+      "lvl": 3,
+      "t": "Dá pra usar de novo em até 4 s. Uma carga pra entrar e outra pra sair."
+     }
+    ]
+   },
+   {
+    "name": "Riposte",
+    "facts": [
+     "Por 0,8 s você deflete dano de habilidades e golpes corpo a corpo, e as balas voltam pra quem atirou.",
+     "Se defletir, fica invulnerável por um instante e pode avançar até quem te atacou: dano espiritual, empurrão, lentidão e o alvo fica sem vigor."
+    ],
+    "when": [
+     "Usa quando o inimigo vai soltar a habilidade principal ou te dar um golpe forte, não antes.",
+     "Só deflete a primeira habilidade. Depois dos 0,3 s de invulnerabilidade, o resto do dano entra normal.",
+     "Não funciona contra aura de dano, como o rastro de fogo do Infernus, nem contra queimadura."
+    ],
+    "pro": [
+     {
+      "t": "O contra-ataque só vai em quem ativou o {a:2}. Balas refletidas não contam."
+     },
+     {
+      "t": "Itens de duração, como {i:2951612397}, aumentam a janela de 0,8 s."
+     },
+     {
+      "t": "Invocações também ativam: as caveiras e os carniçais da Graves, as torretas do McGinnis. Tropas comuns não."
+     },
+     {
+      "lvl": 3,
+      "t": "75% de roubo de vida contra o alvo por 13 s. Depois de acertar o contra-ataque, foca só nele."
+     }
+    ]
+   },
+   {
+    "name": "Investida Impecável",
+    "facts": [
+     "Uma série de estocadas na direção em que você anda. Segurar a tecla aumenta o dano, e soltar no momento certo dá o golpe perfeito.",
+     "Dura 8 s e tem 30 s de recarga."
+    ],
+    "when": [
+     "Sem apertar direção, você fica parado e só estoca. Sempre anda pra onde quer ir.",
+     "Pula antes de usar pra estocar de cima pra baixo.",
+     "Treina o tempo do golpe perfeito. É ele que faz o dano."
+    ],
+    "pro": [
+     {
+      "t": "Se te atordoarem no meio da investida, a carga volta e dá pra usar quando o atordoamento acabar."
+     },
+     {
+      "lvl": 1,
+      "t": "Cada estocada perfeita num herói cura 35."
+     },
+     {
+      "lvl": 2,
+      "t": "−12 s de recarga e +60% de resistência a bala durante a investida. Dá pra entrar no meio dos tiros."
+     },
+     {
+      "lvl": 3,
+      "t": "+65 de dano perfeito e escala melhor com espírito, com investidas mais rápidas e longas."
+     }
+    ]
+   },
+   {
+    "name": "Itani Lo Sahn",
+    "facts": [
+     "Carrega e solta um corte longo. Quem é atingido fica em câmera lenta, sem agir nem curar, e toma o dano quando o efeito acaba.",
+     "Você fica invulnerável enquanto eles estão lentos. O dano é maior contra quem está com menos da metade da vida."
+    ],
+    "when": [
+     "Depois de carregar, dá pra segurar a tecla o quanto quiser. Espera o alvo se posicionar.",
+     "Usa em quem já está com menos da metade da vida.",
+     "Quem estiver mais perto de onde você começou toma o dano antes."
+    ],
+    "pro": [
+     {
+      "t": "Quem tem {i:3357231760} não fica lento e toma o dano quase na hora. Se um aliado dele usar {i:1662311306}, o dano entra na hora em que a barreira sai."
+     },
+     {
+      "t": "Os atingidos ainda podem aparar e dar golpe. Podem bloquear com {i:1414025773}."
+     },
+     {
+      "t": "Itens que reduzem duração de debuff, como {i:1047818222}, não encurtam a câmera lenta."
+     },
+     {
+      "lvl": 3,
+      "t": "+60% de dano extra. Com isso, a ult finaliza quase qualquer um que esteja na metade da vida."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Guardar o {a:1} pra sair",
+   "{a:2} no momento do golpe inimigo",
+   "Ult em quem está com menos da metade da vida"
+  ],
+  "avoid": [
+   "Gastar o {a:2} cedo",
+   "Ult em quem tem {i:3357231760}",
+   "Lutar longe: a arma não dá dano além do alcance máximo"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Baba"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Quem tem muita invocação, como a Graves, gasta seu {a:2} à toa. Use o contra-ataque contra o herói, não contra as caveiras."
+  }
+ },
+ "en": {
+  "tagline": "A fencer who dives, punishes and leaves. {a:3} to get in, {a:2} to turn the hit around, {a:1} to get out.",
+  "tags": [
+   "Spirit",
+   "Mobility",
+   "Duelist"
+  ],
+  "verdict": "Strongest early. Fine mid, falls off late.",
+  "spike": "His damage comes from abilities, so build spirit. {i:1998374645} and {i:7409189} are the most bought. {i:3261353684} speeds up all three abilities, and {i:2603935618} cuts the healing of whoever you're hunting.",
+  "opener": "Dive with {a:3}, land the perfect stabs, hold {a:2} when the target hits back, leave with {a:1}.",
+  "abilities": [
+   {
+    "name": "Disengaging Sigil",
+    "facts": [
+     "Draws a sigil in front of you that explodes for damage and slow while you leap backwards.",
+     "11 s cooldown, the shortest in the kit."
+    ],
+    "when": [
+     "It's your exit. Save it for after the combo, not to open.",
+     "Hold A or D to leap sideways, W to leap less far back, S to leap further. Aiming up or down doesn't change the leap."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25% fire rate and bullet speed for 8 s. Shoot after leaping: the buff covers the whole fight."
+     },
+     {
+      "lvl": 2,
+      "t": "Hitting a hero restores 1 stamina and resets air jump and dash. Blow it on the target and you get an extra dash back in."
+     },
+     {
+      "lvl": 3,
+      "t": "Recast within 4 s. One to go in, one to go out."
+     }
+    ]
+   },
+   {
+    "name": "Riposte",
+    "facts": [
+     "For 0.8 s you deflect ability and melee damage, and bullets bounce back at the shooter.",
+     "On a deflect you're briefly invulnerable and can dash to the attacker: spirit damage, knockback, slow and no stamina."
+    ],
+    "when": [
+     "Cast it as the enemy commits their main ability or a heavy melee, not before.",
+     "Only the first ability is deflected. After the 0.3 s invulnerability, everything else hits normally.",
+     "It ignores damage auras like Infernus' fire trail, and afterburn."
+    ],
+    "pro": [
+     {
+      "t": "The counter only targets whoever triggered {a:2}. Reflected bullets don't count."
+     },
+     {
+      "t": "Duration items like {i:2951612397} widen the 0.8 s window."
+     },
+     {
+      "t": "Summons trigger it too: Graves' skulls and ghouls, McGinnis' turrets. Regular troopers don't."
+     },
+     {
+      "lvl": 3,
+      "t": "75% lifesteal against the target for 13 s. After landing the counter, focus only them."
+     }
+    ]
+   },
+   {
+    "name": "Flawless Advance",
+    "facts": [
+     "A series of lunges toward the direction you're moving. Holding the key adds damage, and releasing at the right moment lands a perfect hit.",
+     "Lasts 8 s, 30 s cooldown."
+    ],
+    "when": [
+     "With no direction held you stay in place and only stab. Always move where you want to go.",
+     "Jump first to stab downward.",
+     "Practice the perfect timing. That's where the damage is."
+    ],
+    "pro": [
+     {
+      "t": "If you're stunned mid-lunge, the charge is refunded and usable once the stun ends."
+     },
+     {
+      "lvl": 1,
+      "t": "Each perfect hit on a hero heals 35."
+     },
+     {
+      "lvl": 2,
+      "t": "−12 s cooldown and +60% bullet resist while lunging. You can dive through gunfire."
+     },
+     {
+      "lvl": 3,
+      "t": "+65 perfect damage and better spirit scaling, with faster, longer lunges."
+     }
+    ]
+   },
+   {
+    "name": "Itani Lo Sahn",
+    "facts": [
+     "Charge up a long slash. Anyone hit is stuck in slow motion, can't act or heal, and takes the damage when it ends.",
+     "You're invulnerable while they're slowed. Damage is higher against targets under half health."
+    ],
+    "when": [
+     "After charging you can hold the key as long as you like. Wait for the target to line up.",
+     "Use it on targets already under half health.",
+     "Enemies closer to where you started take the damage sooner."
+    ],
+    "pro": [
+     {
+      "t": "Targets with {i:3357231760} aren't slowed and take the damage almost instantly. If an ally uses {i:1662311306} on them, the damage lands when the barrier goes up."
+     },
+     {
+      "t": "Struck enemies can still parry and melee. They can block it with {i:1414025773}."
+     },
+     {
+      "t": "Debuff duration items like {i:1047818222} don't shorten the slow motion."
+     },
+     {
+      "lvl": 3,
+      "t": "+60% bonus damage. Now the ult finishes almost anyone at half health."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Save {a:1} for the exit",
+   "{a:2} as the enemy swings",
+   "Ult on targets under half health"
+  ],
+  "avoid": [
+   "Burning {a:2} early",
+   "Ulting someone with {i:3357231760}",
+   "Fighting at range: the gun does nothing past max range"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Baba"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Summon-heavy heroes like Graves waste your {a:2}. Counter the hero, not the skulls."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 2,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Apollo",
+  "https://deadlock-api.com"
+ ]
+}

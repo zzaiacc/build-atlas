@@ -1,0 +1,294 @@
+{
+ "schema": 3,
+ "heroId": 72,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Bode punk que vive de golpe corpo a corpo. Cada golpe recarrega a arma, dá vida e deixa o alvo ferrado com o {a:3}.",
+  "tags": [
+   "Corpo a corpo",
+   "Tanque",
+   "Iniciador"
+  ],
+  "verdict": "Fraco no early, melhora com o tempo. Mais forte no late.",
+  "spike": "A build é de golpe: {i:1252627263}, {i:800008313} e {i:26002154} estão entre os mais comprados, junto com {i:3190916303}. Ele perde muito no early (45%) e só fica bom quando os itens de golpe chegam.",
+  "opener": "Liga o {a:3}, entra com a {a:2}, desce com a {a:1} e emenda golpes fortes.",
+  "abilities": [
+   {
+    "name": "Tacada",
+    "facts": [
+     "Sobe e bate o taco no chão: puxa os inimigos pra baixo e solta uma onda que joga pro alto.",
+     "Dá pra segurar a tecla até 1 s pra subir mais antes de cair."
+    ],
+    "when": [
+     "Olha pra baixo pra onda sair perto de você. Olhando reto, ela sai mais longe.",
+     "Você mantém o embalo: pula ou corre antes de usar pra cair mais longe.",
+     "Se te imobilizarem enquanto segura, a tacada sai na hora."
+    ],
+    "pro": [
+     {
+      "t": "A tacada conta como golpe pro {a:3}: recarrega munição e dá vida."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 carga e +2 m de raio. Duas tacadas seguidas mantêm o alvo no ar."
+     },
+     {
+      "lvl": 3,
+      "t": "Passa a dar 50% do dano de golpe forte e conta como golpe forte: ativa {i:26002154} e {i:3190916303}, e quebra o túmulo da Graves."
+     }
+    ]
+   },
+   {
+    "name": "Chifrada",
+    "facts": [
+     "Investe de cabeça e lança o inimigo pro alto junto com você. A recarga cai pela metade se acertar.",
+     "Tem 0,4 s de preparo em que dá pra mudar a mira."
+    ],
+    "when": [
+     "Só pega heróis e neutros, não tropas nem objetivos. Não se preocupa com a onda de tropas na frente.",
+     "No ar, dá pra investir direto pra baixo. Subindo, o ângulo máximo é uns 50°.",
+     "Ajusta a mira no começo: perto do fim do preparo fica difícil virar."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25% de dano de arma por 5 s ao acertar. Atira no alvo enquanto ele está no ar."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% de vida máxima e −13 s de recarga. A vida extra aumenta junto com a vida atual, então você não fica com a barra mais vazia."
+     }
+    ]
+   },
+   {
+    "name": "Alterado",
+    "facts": [
+     "Passiva: golpes recarregam a munição e deixam o alvo ferrado por 7 s.",
+     "Ativa: dura 8 s. Golpes dão vida máxima e aumentam a duração."
+    ],
+    "when": [
+     "Golpe forte recarrega a arma toda. Golpe leve recarrega uma parte. Atira até acabar e fecha com golpe forte.",
+     "Golpe leve dá só metade da vida do golpe forte.",
+     "A duração não passa de um limite. Espaça os golpes pra manter ligado a luta inteira."
+    ],
+    "pro": [
+     {
+      "t": "Bater em estruturas e invocações também dá vida e duração, mas com efeito menor."
+     },
+     {
+      "lvl": 1,
+      "t": "+2,25 m/s enquanto estiver ativo. Liga antes de correr atrás de alguém."
+     },
+     {
+      "lvl": 2,
+      "t": "Ao ligar, ganha uma carga de {a:1} e +7% de dano de bala contra ferrados."
+     },
+     {
+      "lvl": 3,
+      "t": "+50 de vida por golpe e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Acorrentados",
+    "facts": [
+     "Por 2,8 s, você acorrenta inimigos a até 12 m. No fim, puxa todo mundo pra até 4 m de você e dá dano espiritual.",
+     "Acorrentados não usam habilidades de movimento e ficam bem lentos se tentarem puxar a corrente."
+    ],
+    "when": [
+     "Não é canalização: você continua andando, atirando e usando habilidades durante os 2,8 s.",
+     "Fica na linha de visão: atrás de parede por mais de 1 s, a corrente quebra.",
+     "Não usa {i:2533252781} nem pega tirolesa durante: cancela a ult."
+    ],
+    "pro": [
+     {
+      "t": "Quem tem {i:951866250} fica acorrentado mas não é puxado no fim."
+     },
+     {
+      "t": "A corrente também silencia algumas habilidades e itens, igual ao {i:1813726886}."
+     },
+     {
+      "lvl": 1,
+      "t": "+40% de resistência a bala e espiritual. Dá pra entrar no meio do time inimigo."
+     },
+     {
+      "lvl": 3,
+      "t": "+5 m de alcance e 1,3 s de imparável por herói puxado. Puxou três, ganha quase 4 s pra fazer o combo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Fechar a munição com golpe forte",
+   "Ult no meio do time inimigo",
+   "Tacada olhando pra baixo"
+  ],
+  "avoid": [
+   "Lutar 1x1 no começo da partida",
+   "Perder a linha de visão durante a ult",
+   "Golpe forte em quem está esperando pra aparar"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Sinclair",
+    "Pocket"
+   ],
+   "note": "Seu golpe forte pode ser aparado. Contra quem apara bem, abre com a {a:1} e a {a:2} antes de bater."
+  }
+ },
+ "en": {
+  "tagline": "A punk goat who lives on melee. Every hit reloads the gun, gives health and wrecks the target with {a:3}.",
+  "tags": [
+   "Melee",
+   "Tank",
+   "Initiator"
+  ],
+  "verdict": "Weak early, gets better over time. Strongest late.",
+  "spike": "Build melee: {i:1252627263}, {i:800008313} and {i:26002154} are among the most bought, plus {i:3190916303}. He loses a lot early (45%) and only comes online once the melee items arrive.",
+  "opener": "Turn on {a:3}, go in with {a:2}, come down with {a:1}, chain heavy melees.",
+  "abilities": [
+   {
+    "name": "Bashdown",
+    "facts": [
+     "Rises and slams the bat: pulls enemies down and sends a shockwave that knocks up.",
+     "You can hold the key up to 1 s to rise higher before dropping."
+    ],
+    "when": [
+     "Look down to spawn the wave near you. Looking straight ahead pushes it further out.",
+     "You keep momentum: jump or sprint first to land further away.",
+     "If you're immobilized while holding, it fires instantly."
+    ],
+    "pro": [
+     {
+      "t": "Bashdown counts as melee for {a:3}: it reloads ammo and gives health."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 charge and +2 m radius. Two slams in a row keep the target airborne."
+     },
+     {
+      "lvl": 3,
+      "t": "Now deals 50% heavy melee damage and counts as heavy melee: procs {i:26002154} and {i:3190916303}, and breaks Graves' tomb."
+     }
+    ]
+   },
+   {
+    "name": "Rising Ram",
+    "facts": [
+     "Charges head first and launches the enemy into the air with you. Cooldown halves on hit.",
+     "0.4 s wind-up where you can still re-aim."
+    ],
+    "when": [
+     "Only hits heroes and neutrals, not troopers or objectives. A trooper wave in front won't block it.",
+     "From the air you can charge straight down. Going up, the max angle is about 50°.",
+     "Aim early: turning gets hard near the end of the wind-up."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+25% weapon damage for 5 s on hit. Shoot the target while they're airborne."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% max health and −13 s cooldown. Current health scales with it, so your bar doesn't get emptier."
+     }
+    ]
+   },
+   {
+    "name": "Blasted",
+    "facts": [
+     "Passive: melee hits reload ammo and wreck the target for 7 s.",
+     "Active: lasts 8 s. Melee hits give max health and extend the duration."
+    ],
+    "when": [
+     "Heavy melee reloads the whole gun. Light melee reloads part of it. Empty the clip, then heavy melee.",
+     "Light melee gives only half the health of heavy melee.",
+     "Duration has a cap. Space out your hits to keep it up the whole fight."
+    ],
+    "pro": [
+     {
+      "t": "Hitting structures and summons also gives health and duration, at reduced value."
+     },
+     {
+      "lvl": 1,
+      "t": "+2.25 m/s while active. Turn it on before chasing."
+     },
+     {
+      "lvl": 2,
+      "t": "On cast, gain a {a:1} charge and +7% bullet damage against wrecked targets."
+     },
+     {
+      "lvl": 3,
+      "t": "+50 health per hit and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Chain Gang",
+    "facts": [
+     "For 2.8 s you chain enemies within 12 m. At the end, everyone is yanked to within 4 m of you for spirit damage.",
+     "Chained enemies can't use movement abilities and are heavily slowed if they pull on the chain."
+    ],
+    "when": [
+     "It's not a channel: you keep moving, shooting and casting during the 2.8 s.",
+     "Stay in line of sight: behind a wall for over 1 s, the chain breaks.",
+     "Don't use {i:2533252781} or grab a zipline during it: that cancels the ult."
+    ],
+    "pro": [
+     {
+      "t": "Targets with {i:951866250} stay chained but aren't pulled in at the end."
+     },
+     {
+      "t": "The chain also silences some abilities and items, like {i:1813726886}."
+     },
+     {
+      "lvl": 1,
+      "t": "+40% bullet and spirit resist. You can walk into their team."
+     },
+     {
+      "lvl": 3,
+      "t": "+5 m range and 1.3 s of unstoppable per hero pulled. Pull three and you get almost 4 s for your combo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Finish the clip with heavy melee",
+   "Ult in the middle of their team",
+   "Bashdown looking down"
+  ],
+  "avoid": [
+   "Early 1v1s",
+   "Breaking line of sight during the ult",
+   "Heavy melee into someone waiting to parry"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Sinclair",
+    "Pocket"
+   ],
+   "note": "Your heavy melee can be parried. Against good parriers, open with {a:1} and {a:2} before swinging."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Billy",
+  "https://deadlock-api.com"
+ ]
+}
