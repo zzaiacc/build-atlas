@@ -52,6 +52,28 @@ def fetch():
         return json.loads(r.read().decode("utf-8"))["appnews"]["newsitems"]
 
 
+IMG = re.compile(r"\{STEAM_CLAN(?:_LOC)?_IMAGE\}/(\d+/[0-9a-f]+\.(?:png|jpe?g|gif|webp))", re.I)
+
+
+def cover(text):
+    """Primeira imagem do post (a arte do evento/patch), ou "" se não tiver."""
+    m = IMG.search(text or "")
+    return "https://clan.akamai.steamstatic.com/images/" + m.group(1) if m else ""
+
+
+def intro(lines):
+    """Primeiro parágrafo de texto corrido do post (posts de evento). Corta numa frase, até ~300 letras."""
+    for s in lines[:3]:
+        if len(s) < 60 or s.isupper() or re.match(r"^\[.*\]$", s):
+            continue
+        if len(s) <= 300:
+            return s
+        cut = s[:300]
+        i = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+        return cut[: i + 1] if i > 80 else cut.rsplit(" ", 1)[0] + "…"
+    return ""
+
+
 def clean_lines(text):
     text = html.unescape(text or "")
     text = re.sub(r"\{STEAM_CLAN_[A-Z_]*\}\S*", "", text)
@@ -114,8 +136,10 @@ def main():
         if not re.search(r"update|patch|hotfix|holiday|greetings|event|season|winter", title, re.I):
             continue
         pid = str(it["gid"])
-        found, general, items = parse(clean_lines(it.get("contents", "")), heroes)
-        if not re.search(r"update|patch|hotfix", title, re.I):
+        lines = clean_lines(it.get("contents", ""))
+        found, general, items = parse(lines, heroes)
+        is_update = re.search(r"update|patch|hotfix", title, re.I)
+        if not is_update:
             found, general, items = {}, [], []
         entry = {
             "id": pid,
@@ -124,6 +148,13 @@ def main():
             "url": it.get("url", ""),
             "heroes": found,
         }
+        img = cover(it.get("contents", ""))
+        if img:
+            entry["image"] = img
+        if not is_update:
+            txt = intro(lines)
+            if txt:
+                entry["intro"] = txt
         if general:
             entry["general"] = general
         if items:

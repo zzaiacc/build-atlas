@@ -1,7 +1,10 @@
 // Intro "O olho desperta": o coração se desenha, o olho abre piscando, os raios explodem e o nome aparece.
-// Roda toda vez que a página carrega (inclusive no refresh), dura ~2,2 s, um toque pula, e não roda com "reduzir movimento".
+// Roda na primeira página da visita e sempre que a página é recarregada (F5); ao navegar entre páginas pelos links, não. Dura ~2,2 s, um toque pula, e não roda com "reduzir movimento".
 (()=>{
 'use strict';
+const KEY='deadlove-intro';
+let nav='navigate';try{const e=performance.getEntriesByType('navigation')[0];if(e)nav=e.type}catch(e){}
+try{if(nav!=='reload'&&sessionStorage.getItem(KEY))return;sessionStorage.setItem(KEY,'1')}catch(e){}
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 if(/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;
 
