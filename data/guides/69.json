@@ -9,8 +9,7 @@
    "Controle",
    "Utilidade"
   ],
-  "verdict": "Abaixo da média, principalmente no early e no mid.",
-  "spike": "Ele ganha só 44% no early e no mid e 47% no late. A build é espiritual com alcance: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:1193964439}.",
+  "spike": "A build é espiritual com alcance: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} e {i:1193964439}.",
   "opener": "Joga a {a:1} pra deixar lento, manda o alvo pro hotel com o {a:4} e espera ele voltar com outra {a:1} e o {a:3}.",
   "abilities": [
    {
@@ -165,8 +164,7 @@
    "Control",
    "Utility"
   ],
-  "verdict": "Below average, especially early and mid.",
-  "spike": "He wins only 44% early and mid and 47% late. Spirit build with range: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:1193964439}.",
+  "spike": "Spirit build with range: {i:754480263}, {i:1998374645}, {i:3776945997}, {i:2121044373} and {i:1193964439}.",
   "opener": "Throw {a:1} to slow, send the target to the hotel with {a:4}, and greet their return with another {a:1} and {a:3}.",
   "abilities": [
    {

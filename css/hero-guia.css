@@ -146,3 +146,8 @@ body[data-aba="guia"] .pr-note{display:none}
 .hg-lvl.is-any{background:none;border-color:transparent}
 .hg-lvl.is-any::before{content:'';width:6px;height:6px;border-radius:50%;background:#e4cd94}
 .hg-pro-t{margin:0;font-size:15px;line-height:1.5;color:#ece6f6}
+
+/* números ao vivo (data/hero-matchups.json) */
+.hg-ph-wr{display:block;margin-top:4px;font-size:.78rem;opacity:.75;font-variant-numeric:tabular-nums}
+.hg-live{margin:10px 0 0;font-size:.74rem;opacity:.55}
+.hg-mwr{font-size:.72em;opacity:.7;font-variant-numeric:tabular-nums}

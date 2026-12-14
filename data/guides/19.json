@@ -9,8 +9,7 @@
    "Corpo a corpo",
    "Execução"
   ],
-  "verdict": "Abaixo da média nas três fases.",
-  "spike": "Ele fica entre 45% e 47% o jogo todo. A build mistura espírito e sobrevivência: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} e {i:3144988365}.",
+  "spike": "A build mistura espírito e sobrevivência: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} e {i:3144988365}.",
   "opener": "Joga as {a:1}, entra com o {a:2}, aguenta a troca com a {a:3} e, com a fúria cheia, executa com o {a:4}.",
   "abilities": [
    {
@@ -161,8 +160,7 @@
    "Melee",
    "Execute"
   ],
-  "verdict": "Below average in all three phases.",
-  "spike": "He sits between 45% and 47% all game. The build mixes spirit and survival: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} and {i:3144988365}.",
+  "spike": "The build mixes spirit and survival: {i:2603935618}, {i:3862866912}, {i:3776945997}, {i:2081037738}, {i:395944548} and {i:3144988365}.",
   "opener": "Throw {a:1}, dive with {a:2}, tank the trade with {a:3}, and at full rage execute with {a:4}.",
   "abilities": [
    {

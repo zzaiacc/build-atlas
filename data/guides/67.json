@@ -9,8 +9,7 @@
    "Espiritual",
    "Controle"
   ],
-  "verdict": "Uma das heroínas mais fortes do momento, em todas as fases.",
-  "spike": "Ela ganha 58% no early, 59% no mid e 55% no late. Até os piores confrontos dela passam de 50%. A build é espiritual com alcance e recarga: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} e {i:857669956}.",
+  "spike": "A build é espiritual com alcance e recarga: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} e {i:857669956}.",
   "opener": "Dá escudo com a {a:2} em quem vai entrar, prende o grupo com a {a:3} e solta o dragão da {a:1} por cima deles.",
   "abilities": [
    {
@@ -142,7 +141,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "Ela ganha até dos piores confrontos. Contra ela, quem entra rápido de perto é a melhor resposta."
+   "note": "Contra ela, quem entra rápido de perto é a melhor resposta."
   }
  },
  "en": {
@@ -152,8 +151,7 @@
    "Spirit",
    "Control"
   ],
-  "verdict": "One of the strongest heroes right now, in every phase.",
-  "spike": "She wins 58% early, 59% mid and 55% late. Even her worst matchups are over 50%. Spirit build with range and cooldown: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} and {i:857669956}.",
+  "spike": "Spirit build with range and cooldown: {i:754480263}, {i:3776945997}, {i:1193964439}, {i:3261353684} and {i:857669956}.",
   "opener": "Shield the ally going in with {a:2}, trap the group with {a:3}, run the {a:1} dragon over them.",
   "abilities": [
    {
@@ -285,7 +283,7 @@
     "Mina",
     "Pocket"
    ],
-   "note": "She beats even her worst matchups. Against her, fast divers are the best answer."
+   "note": "Against her, fast divers are the best answer."
   }
  },
  "power": {

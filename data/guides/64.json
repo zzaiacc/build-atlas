@@ -9,8 +9,7 @@
    "Corpo a corpo",
    "Caçador"
   ],
-  "verdict": "Forte o jogo todo, melhor no mid.",
-  "spike": "A build é de golpe e caça: {i:98582110}, {i:1437614329}, {i:3190916303} e {i:465043967} são os mais comprados. Ele é forte no mid porque é quando os inimigos começam a andar sozinhos pelo mapa.",
+  "spike": "A build é de golpe e caça: {i:98582110}, {i:1437614329}, {i:3190916303} e {i:465043967} são os mais comprados. Ele rende mais quando os inimigos começam a andar sozinhos pelo mapa.",
   "opener": "Acha alguém isolado com o {a:3}, marca com a {a:2}, teleporta pra trás dele e solta o {a:1} de perto.",
   "abilities": [
    {
@@ -149,8 +148,7 @@
    "Melee",
    "Hunter"
   ],
-  "verdict": "Strong all game, best mid.",
-  "spike": "Melee and hunting build: {i:98582110}, {i:1437614329}, {i:3190916303} and {i:465043967} are the most bought. He peaks mid game, when enemies start walking the map alone.",
+  "spike": "Melee and hunting build: {i:98582110}, {i:1437614329}, {i:3190916303} and {i:465043967} are the most bought. He shines once enemies start walking the map alone.",
   "opener": "Find someone isolated with {a:3}, mark with {a:2}, teleport behind them, {a:1} up close.",
   "abilities": [
    {

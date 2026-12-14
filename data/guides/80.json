@@ -9,8 +9,7 @@
    "Corpo a corpo",
    "Duelista"
   ],
-  "verdict": "Abaixo da média nas três fases.",
-  "spike": "Ela fica entre 46% e 48% o jogo todo. A build é de arma de perto e golpe: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} e {i:2095565695}.",
+  "spike": "A build é de arma de perto e golpe: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} e {i:2095565695}.",
   "opener": "Prende com a {a:3}, chuta com a {a:2}, recarrega com o {a:1} e atira. Quando a sede encher, vira lobo com a {a:4}.",
   "abilities": [
    {
@@ -159,8 +158,7 @@
    "Melee",
    "Duelist"
   ],
-  "verdict": "Below average in all three phases.",
-  "spike": "She sits between 46% and 48% all game. Close-range gun and melee build: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} and {i:2095565695}.",
+  "spike": "Close-range gun and melee build: {i:1342610602}, {i:1437614329}, {i:98582110}, {i:3862866912} and {i:2095565695}.",
   "opener": "Snare with {a:3}, kick with {a:2}, reload with {a:1} and shoot. When bloodlust fills, go wolf with {a:4}.",
   "abilities": [
    {

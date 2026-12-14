@@ -9,8 +9,7 @@
    "Tanque",
    "Iniciador"
   ],
-  "verdict": "Fraco no early, melhora com o tempo. Mais forte no late.",
-  "spike": "A build é de golpe: {i:1252627263}, {i:800008313} e {i:26002154} estão entre os mais comprados, junto com {i:3190916303}. Ele perde muito no early (45%) e só fica bom quando os itens de golpe chegam.",
+  "spike": "A build é de golpe: {i:1252627263}, {i:800008313} e {i:26002154} estão entre os mais comprados, junto com {i:3190916303}.",
   "opener": "Liga o {a:3}, entra com a {a:2}, desce com a {a:1} e emenda golpes fortes.",
   "abilities": [
    {
@@ -124,7 +123,7 @@
    "Tacada olhando pra baixo"
   ],
   "avoid": [
-   "Lutar 1x1 no começo da partida",
+   "Lutar 1x1 sem os itens de golpe",
    "Perder a linha de visão durante a ult",
    "Golpe forte em quem está esperando pra aparar"
   ],
@@ -149,8 +148,7 @@
    "Tank",
    "Initiator"
   ],
-  "verdict": "Weak early, gets better over time. Strongest late.",
-  "spike": "Build melee: {i:1252627263}, {i:800008313} and {i:26002154} are among the most bought, plus {i:3190916303}. He loses a lot early (45%) and only comes online once the melee items arrive.",
+  "spike": "Build melee: {i:1252627263}, {i:800008313} and {i:26002154} are among the most bought, plus {i:3190916303}.",
   "opener": "Turn on {a:3}, go in with {a:2}, come down with {a:1}, chain heavy melees.",
   "abilities": [
    {
@@ -264,7 +262,7 @@
    "Bashdown looking down"
   ],
   "avoid": [
-   "Early 1v1s",
+   "1v1s before your melee items",
    "Breaking line of sight during the ult",
    "Heavy melee into someone waiting to parry"
   ],

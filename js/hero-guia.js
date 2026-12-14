@@ -57,21 +57,41 @@ function flags(d){
 }
 
 // ---------- schema 3 ----------
+// Força por fase e confrontos vêm de data/hero-matchups.json (atualizado toda semana).
+// O texto do guia não traz porcentagens, pra não ficar desatualizado.
+let LIVE=null;
+const lvlOf=wr=>wr>=51?3:wr>=49?2:1;
+function livePower(){
+  const ph=LIVE&&LIVE.phases;if(!ph||!ph.early||!ph.mid||!ph.late)return null;
+  const o={};['early','mid','late'].forEach(k=>o[k]={lvl:lvlOf(ph[k].wr),wr:ph[k].wr});return o;
+}
+function verdictOf(p){
+  const v=['early','mid','late'].map(k=>p[k].lvl);
+  const name={early:'early',mid:'mid',late:'late'};
+  if(v.every(x=>x===3))return T('Forte o jogo todo.','Strong all game.');
+  if(v.every(x=>x===1))return T('Abaixo da média nas três fases.','Below average in all three phases.');
+  if(v.every(x=>x===2))return T('Na média o jogo todo.','Average all game.');
+  const best=['early','mid','late'].reduce((a,k)=>p[k].wr>p[a].wr?k:a,'early');
+  return T('Melhor fase: ','Best phase: ')+name[best]+'.';
+}
 function powerCard(g,d){
   const c=card('hg-power',T('Quando é forte','When it’s strong'));
-  const p=g.power||{};
+  const live=livePower();
   const row=el('div','hg-phases3');
   [['early','Early'],['mid','Mid'],['late','Late']].forEach(([k,lab])=>{
-    const v=p[k]||0;
+    const v=live?live[k].lvl:((g.power||{})[k]||0);
     const box=el('div','hg-ph lvl-'+v);
     box.append(el('b',null,lab));
     const dots=el('span','hg-dots');for(let i=1;i<=3;i++)dots.append(el('i',i<=v?'on':null));
     box.append(dots,el('span','hg-ph-word',[T('Fraca','Weak'),T('Boa','Good'),T('Forte','Strong')][Math.max(0,v-1)]||''));
+    if(live)box.append(el('span','hg-ph-wr',live[k].wr.toFixed(1).replace('.',EN?'.':',')+'%'));
     row.append(box);
   });
   c.append(row);
-  if(d.verdict)c.append(rich('hg-text hg-peakline',d.verdict));
+  if(live)c.append(el('p','hg-text hg-peakline',verdictOf(live)));
+  else if(d.verdict)c.append(rich('hg-text hg-peakline',d.verdict));
   if(d.spike)c.append(rich('hg-text',d.spike));
+  if(live)c.append(el('p','hg-live',T('Taxa de vitória por duração da partida, de todos os ranks. Atualiza toda semana.','Win rate by match length, all ranks. Updated weekly.')));
   return c;
 }
 
@@ -104,11 +124,15 @@ function abilityCard(a,img){
 }
 
 function matchCard(d){
-  const m=d.matchups;if(!m)return null;
-  const c=card('hg-match',T('Lane','Lane'));
-  const row=(lab,names,cls)=>{const r=el('div','hg-mrow '+cls);r.append(el('span','hg-mlab',lab));const w=el('div','hg-tags');names.forEach(n=>w.append(el('span','hg-tag',n)));r.append(w);return r};
-  if(m.hard)c.append(row(T('Lanes difíceis','Hard lanes'),m.hard,'is-hard'));
-  if(m.good)c.append(row(T('Bons parceiros','Good teammates'),m.good,'is-good'));
+  const m=d.matchups||{};
+  const lh=LIVE&&LIVE.hard&&LIVE.hard.length?LIVE.hard.slice(0,3):null;
+  const le=LIVE&&LIVE.easy&&LIVE.easy.length?LIVE.easy.slice(0,3):null;
+  if(!lh&&!m.hard&&!m.note)return null;
+  const c=card('hg-match',T('Confrontos','Matchups'));
+  const row=(lab,list,cls)=>{const r=el('div','hg-mrow '+cls);r.append(el('span','hg-mlab',lab));const w=el('div','hg-tags');list.forEach(n=>{const t=el('span','hg-tag',typeof n==='string'?n:n.name);if(typeof n!=='string'){t.append(el('small','hg-mwr',' '+n.wr.toFixed(0)+'%'));t.title=T('Sua taxa de vitória contra ele','Your win rate against them')}w.append(t)});r.append(w);return r};
+  const hard=lh||m.hard, easy=le||m.good;
+  if(hard)c.append(row(T('Mais difíceis','Hardest'),hard,'is-hard'));
+  if(easy)c.append(row(T('Mais fáceis','Easiest'),easy,'is-good'));
   if(m.note)c.append(rich('hg-note',m.note));
   return c;
 }
@@ -152,7 +176,8 @@ async function getJson(u){try{const r=await fetch(u,{cache:'no-cache'});return r
   const d=g[L]||g.pt;if(!d)return;
   let root;
   if(g.schema>=3){
-    const [names,sk]=await Promise.all([getJson('data/item-names.json'),getJson('data/skills/'+id+'.json')]);
+    const [names,sk,mu]=await Promise.all([getJson('data/item-names.json'),getJson('data/skills/'+id+'.json'),getJson('data/hero-matchups.json')]);
+    LIVE=mu&&mu.heroes&&mu.heroes[String(id)]||null;
     REF.items=(names&&names.items)||{};
     (sk&&sk.abilities||[]).forEach(a=>{REF.abil[a.slot]={name:(a.name&&a.name[L])||(a.name&&a.name.en)||'',img:a.image}});
     root=build3(g,d);

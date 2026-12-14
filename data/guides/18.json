@@ -9,8 +9,7 @@
    "Controle",
    "Pegada"
   ],
-  "verdict": "Fraco no early e no mid. Melhora no late.",
-  "spike": "Ele ganha uns 47% no early e no mid e chega perto de 50% no late. A build é espiritual com recarga: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} e {i:1976391348}.",
+  "spike": "A build é espiritual com recarga: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} e {i:1976391348}.",
   "opener": "Entra pelo {a:2} até o alvo, sai jogando ele pro alto, desarma com o {a:3}, prende com a {a:4} e usa o {a:1} durante.",
   "abilities": [
    {
@@ -139,7 +138,7 @@
   "avoid": [
    "Cavar perto de quem dá golpe",
    "Ult em quem está com vida cheia",
-   "Lutar cedo sem itens"
+   "Lutar sem os itens principais"
   ],
   "matchups": {
    "hard": [
@@ -162,8 +161,7 @@
    "Control",
    "Pick"
   ],
-  "verdict": "Weak early and mid. Better late.",
-  "spike": "He wins about 47% early and mid and gets close to 50% late. Spirit and cooldown build: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} and {i:1976391348}.",
+  "spike": "Spirit and cooldown build: {i:1998374645}, {i:395944548}, {i:84321454}, {i:3261353684} and {i:1976391348}.",
   "opener": "Burrow to the target with {a:2}, pop out to knock them up, disarm with {a:3}, lock with {a:4} and use {a:1} during it.",
   "abilities": [
    {
@@ -292,7 +290,7 @@
   "avoid": [
    "Burrowing near melee heroes",
    "Ulting full-health targets",
-   "Fighting early without items"
+   "Fighting without your core items"
   ],
   "matchups": {
    "hard": [

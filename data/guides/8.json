@@ -9,8 +9,7 @@
    "Controle de área",
    "Suporte"
   ],
-  "verdict": "Na média, um pouco melhor no mid.",
-  "spike": "Ela fica entre 50% e 51% o jogo todo. A build é espiritual com recarga: {i:3776945997} pra mais torretas, {i:754480263}, {i:2081037738}, {i:787198704} e {i:3005970438}.",
+  "spike": "A build é espiritual com recarga: {i:3776945997} pra mais torretas, {i:754480263}, {i:2081037738}, {i:787198704} e {i:3005970438}.",
   "opener": "Planta as {a:1} antes da luta, corta o grupo com a {a:3}, deixa o {a:2} pro time e solta o {a:4} em quem ficar preso.",
   "abilities": [
    {
@@ -150,8 +149,7 @@
    "Zone control",
    "Support"
   ],
-  "verdict": "Average, slightly better mid.",
-  "spike": "She sits between 50% and 51% all game. Spirit and cooldown build: {i:3776945997} for more turrets, {i:754480263}, {i:2081037738}, {i:787198704} and {i:3005970438}.",
+  "spike": "Spirit and cooldown build: {i:3776945997} for more turrets, {i:754480263}, {i:2081037738}, {i:787198704} and {i:3005970438}.",
   "opener": "Plant {a:1} before the fight, split the group with {a:3}, leave {a:2} for the team, {a:4} whoever gets stuck.",
   "abilities": [
    {

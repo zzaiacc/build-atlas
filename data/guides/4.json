@@ -9,8 +9,7 @@
    "Roubo de vida",
    "Duelista"
   ],
-  "verdict": "Forte o jogo todo, melhor no mid.",
-  "spike": "Ela ganha 56% no early, 58% no mid e 53% no late. A build é espiritual com roubo de vida: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} e {i:3577481646}.",
+  "spike": "A build é espiritual com roubo de vida: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} e {i:3577481646}.",
   "opener": "Gasta vida com as {a:3} e a {a:1}, liga a {a:2} pra se curar e, com pouca vida, usa o {a:4} pra trocar com o alvo cheio.",
   "abilities": [
    {
@@ -158,8 +157,7 @@
    "Lifesteal",
    "Duelist"
   ],
-  "verdict": "Strong all game, best mid.",
-  "spike": "She wins 56% early, 58% mid and 53% late. Spirit and lifesteal build: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} and {i:3577481646}.",
+  "spike": "Spirit and lifesteal build: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} and {i:3577481646}.",
   "opener": "Spend health with {a:3} and {a:1}, tether {a:2} to heal, then at low health {a:4} a full-health target.",
   "abilities": [
    {

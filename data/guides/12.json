@@ -9,8 +9,7 @@
    "Cura",
    "Espiritual"
   ],
-  "verdict": "Fraco no early, muito forte do mid em diante.",
-  "spike": "Ele ganha só 48% no early, mas 54% no mid e no late. A build é espiritual: {i:3776945997} pra ter mais {a:1}, {i:968099481}, {i:7409189}, {i:787198704} e {i:2081037738}.",
+  "spike": "A build é espiritual: {i:3776945997} pra ter mais {a:1}, {i:968099481}, {i:7409189}, {i:787198704} e {i:2081037738}.",
   "opener": "Abre o {a:2} pro time chegar, joga a {a:1} no grupo, segura o {a:3} no alvo principal e guarda o {a:4} pra salvar a luta.",
   "abilities": [
    {
@@ -128,7 +127,7 @@
    "Cúpula pra salvar torre ou aliado"
   ],
   "avoid": [
-   "Lutar sozinho no early",
+   "Lutar sozinho, longe do time",
    "Contar com a cúpula contra ult em área",
    "Andar longe do time na trilha"
   ],
@@ -153,8 +152,7 @@
    "Healing",
    "Spirit"
   ],
-  "verdict": "Weak early, very strong from mid on.",
-  "spike": "He wins only 48% early, but 54% mid and late. Spirit build: {i:3776945997} for more {a:1}, {i:968099481}, {i:7409189}, {i:787198704} and {i:2081037738}.",
+  "spike": "Spirit build: {i:3776945997} for more {a:1}, {i:968099481}, {i:7409189}, {i:787198704} and {i:2081037738}.",
   "opener": "Open {a:2} for the team to arrive, throw {a:1} on the group, hold {a:3} on the main target, save {a:4} to rescue the fight.",
   "abilities": [
    {
@@ -272,7 +270,7 @@
    "Dome to save a tower or ally"
   ],
   "avoid": [
-   "Fighting alone early",
+   "Fighting alone, away from the team",
    "Trusting the dome against area ults",
    "Running far from the team on the trail"
   ],

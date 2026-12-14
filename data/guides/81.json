@@ -9,8 +9,7 @@
    "Dano em área",
    "Roubo de vida"
   ],
-  "verdict": "Um pouco abaixo da média nas três fases.",
-  "spike": "A build é espiritual com alcance: {i:754480263}, {i:1193964439} e {i:395944548}, com {i:3077079169} pra arma. Ela fica em uns 48% o jogo todo, então o que decide é acertar as {a:3} e a {a:4} no grupo.",
+  "spike": "A build é espiritual com alcance: {i:754480263}, {i:1193964439} e {i:395944548}, com {i:3077079169} pra arma.",
   "opener": "Marca o grupo com a {a:1}, joga as {a:3} em cima deles, atira pra ativar a marca e solta a {a:4}.",
   "abilities": [
    {
@@ -149,8 +148,7 @@
    "Area damage",
    "Lifesteal"
   ],
-  "verdict": "A bit below average in all three phases.",
-  "spike": "Spirit build with range: {i:754480263}, {i:1193964439} and {i:395944548}, with {i:3077079169} for the gun. She sits around 48% all game, so landing {a:3} and {a:4} on groups is what decides it.",
+  "spike": "Spirit build with range: {i:754480263}, {i:1193964439} and {i:395944548}, with {i:3077079169} for the gun.",
   "opener": "Mark the group with {a:1}, drop {a:3} on them, shoot to pop the mark, release {a:4}.",
   "abilities": [
    {

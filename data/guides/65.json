@@ -9,8 +9,7 @@
    "Execução",
    "Pegada"
   ],
-  "verdict": "Na média no early. Cai do mid em diante.",
-  "spike": "Ele ganha 50% no early e cai pra 45% depois. A build é de arma e sobrevivência: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} e {i:3585132399}.",
+  "spike": "A build é de arma e sobrevivência: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} e {i:3585132399}.",
   "opener": "Deixa a {a:3} no caminho, joga a {a:1}, empurra o alvo na parede com o {a:2} e fecha com as estacas da {a:4}.",
   "abilities": [
    {
@@ -136,7 +135,7 @@
   "avoid": [
    "Ult em quem pode desarmar",
    "Estacas no Rat King com armadura",
-   "Lutar longo no late"
+   "Lutas longas sem a {a:4}"
   ],
   "matchups": {
    "hard": [
@@ -159,8 +158,7 @@
    "Execute",
    "Pick"
   ],
-  "verdict": "Average early. Drops from mid on.",
-  "spike": "He wins 50% early and drops to 45% after. Gun and survival build: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} and {i:3585132399}.",
+  "spike": "Gun and survival build: {i:3862866912}, {i:1235347618}, {i:1342610602}, {i:2447176615}, {i:499683006} and {i:3585132399}.",
   "opener": "Lay {a:3} on the path, throw {a:1}, push the target into a wall with {a:2}, finish with {a:4} stakes.",
   "abilities": [
    {
@@ -286,7 +284,7 @@
   "avoid": [
    "Ult into disarms",
    "Stakes into an armored Rat King",
-   "Long late-game fights"
+   "Long fights without {a:4}"
   ],
   "matchups": {
    "hard": [

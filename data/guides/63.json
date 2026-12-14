@@ -9,8 +9,7 @@
    "Arma",
    "Mobilidade"
   ],
-  "verdict": "A heroína mais fraca do momento, em todas as fases.",
-  "spike": "Ela ganha só 42% no early, 41% no mid e 47% no late, e perde pra quase todo mundo. A build é espiritual: {i:7409189}, {i:968099481}, {i:1998374645} e {i:2121044373}. Melhor pegar a {a:4} cedo: cada mordida em herói aumenta os morcegos pra sempre.",
+  "spike": "A build é espiritual: {i:7409189}, {i:968099481}, {i:1998374645} e {i:2121044373}. Melhor pegar a {a:4} cedo: cada mordida em herói aumenta os morcegos pra sempre.",
   "opener": "Atira até a {a:3} ativar, usa a {a:1}, some com a {a:2} se apertar, e solta a {a:4} no grupo.",
   "abilities": [
    {
@@ -137,8 +136,7 @@
     "Mirage",
     "Pocket",
     "Sinclair"
-   ],
-   "note": "Até os melhores confrontos dela ficam perto de 50%. Se o time precisar ganhar a partida, ela é a escolha mais arriscada agora."
+   ]
   }
  },
  "en": {
@@ -148,8 +146,7 @@
    "Gun",
    "Mobility"
   ],
-  "verdict": "The weakest hero right now, in every phase.",
-  "spike": "She wins only 42% early, 41% mid and 47% late, and loses to almost everyone. Spirit build: {i:7409189}, {i:968099481}, {i:1998374645} and {i:2121044373}. Get {a:4} early: every bite on a hero permanently adds bats.",
+  "spike": "Spirit build: {i:7409189}, {i:968099481}, {i:1998374645} and {i:2121044373}. Get {a:4} early: every bite on a hero permanently adds bats.",
   "opener": "Shoot until {a:3} procs, use {a:1}, vanish with {a:2} if it gets tight, and drop {a:4} on the group.",
   "abilities": [
    {
@@ -276,8 +273,7 @@
     "Mirage",
     "Pocket",
     "Sinclair"
-   ],
-   "note": "Even her best matchups are around 50%. If your team needs the win, she's the riskiest pick right now."
+   ]
   }
  },
  "power": {

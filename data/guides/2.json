@@ -9,8 +9,7 @@
    "Arma",
    "Dano em área"
   ],
-  "verdict": "Um dos heróis mais fortes do momento, em todas as fases.",
-  "spike": "Ele ganha 57% no early, 59% no mid e 54% no late. Até o pior confronto dele fica perto de 50%. A build mistura espírito e arma: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} e {i:2717651715}.",
+  "spike": "A build mistura espírito e arma: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} e {i:2717651715}.",
   "opener": "Marca o alvo com a {a:2}, liga o {a:3}, joga o {a:1} e solta a {a:4} quando o grupo estiver atordoado.",
   "abilities": [
    {
@@ -143,7 +142,7 @@
     "Mirage",
     "Rem"
    ],
-   "note": "Ele é forte contra quase todo mundo. Contra ele, quem corta canalização de longe é a melhor resposta."
+   "note": "Contra ele, quem corta canalização de longe é a melhor resposta."
   }
  },
  "en": {
@@ -153,8 +152,7 @@
    "Gun",
    "Area damage"
   ],
-  "verdict": "One of the strongest heroes right now, in every phase.",
-  "spike": "He wins 57% early, 59% mid and 54% late. Even his worst matchup is close to 50%. The build mixes spirit and gun: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} and {i:2717651715}.",
+  "spike": "The build mixes spirit and gun: {i:2081037738}, {i:1009965641}, {i:3005970438}, {i:876563814} and {i:2717651715}.",
   "opener": "Mark the target with {a:2}, turn on {a:3}, throw {a:1}, and drop {a:4} once the group is stunned.",
   "abilities": [
    {
@@ -287,7 +285,7 @@
     "Mirage",
     "Rem"
    ],
-   "note": "He's strong against almost everyone. Against him, long-range channel interrupts are the best answer."
+   "note": "Against him, long-range channel interrupts are the best answer."
   }
  },
  "power": {

@@ -9,8 +9,7 @@
    "Assassina",
    "Mobilidade"
   ],
-  "verdict": "Fraca no early e no mid. Melhora no late.",
-  "spike": "A build mistura golpe e espírito: {i:1437614329}, {i:98582110}, {i:465043967} e {i:3190916303} estão entre os mais comprados. Ela ganha só 46% das partidas curtas, então o começo é pra farmar e esperar os itens.",
+  "spike": "A build mistura golpe e espírito: {i:1437614329}, {i:98582110}, {i:465043967} e {i:3190916303} estão entre os mais comprados.",
   "opener": "Chega como {a:3}, joga as {a:1} no centro do alvo, entra com o {a:2} e guarda a {a:4} pra sair ou finalizar.",
   "abilities": [
    {
@@ -108,7 +107,7 @@
    "Guardar a {a:4} pra se salvar"
   ],
   "avoid": [
-   "Lutar cedo sem itens",
+   "Lutar sem os itens principais",
    "Miar como Ava perto do inimigo",
    "Gastar a {a:4} só pelo dano"
   ],
@@ -133,8 +132,7 @@
    "Assassin",
    "Mobility"
   ],
-  "verdict": "Weak early and mid. Gets better late.",
-  "spike": "The build mixes melee and spirit: {i:1437614329}, {i:98582110}, {i:465043967} and {i:3190916303} are among the most bought. She wins only 46% of short games, so early on you farm and wait for items.",
+  "spike": "The build mixes melee and spirit: {i:1437614329}, {i:98582110}, {i:465043967} and {i:3190916303} are among the most bought.",
   "opener": "Arrive as {a:3}, throw {a:1} at the target's center, go in with {a:2}, save {a:4} to escape or finish.",
   "abilities": [
    {
@@ -232,7 +230,7 @@
    "Save {a:4} to survive"
   ],
   "avoid": [
-   "Fighting early without items",
+   "Fighting without your core items",
    "Meowing as Ava near enemies",
    "Burning {a:4} just for damage"
   ],
