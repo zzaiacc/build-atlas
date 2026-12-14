@@ -32,7 +32,7 @@ async function updatedAt(){
     try{const d=await getJson('data/tierlist.json');return toMs(d.generatedAt)}catch(e){return null}
   }
   if(portal==='hero'){
-    const id=new URLSearchParams(location.search).get('hero');
+    const id=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
     if(!/^[0-9]+$/.test(id||''))return null;
     try{const d=await getJson('data/rank-items/'+id+'.json',12000);return toMs(d.generatedAt||d.generated||d.updatedAt||d.updated)}catch(e){return null}
   }

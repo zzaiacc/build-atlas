@@ -1,0 +1,47 @@
+name: SEO (páginas dos heróis, sitemap e prévias)
+on:
+  schedule:
+    - cron: '20 7 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hero.html'
+      - 'heroes.json'
+      - 'data/guides/**'
+      - 'hero-palettes.json'
+      - 'scripts/gerar_seo.py'
+      - '.github/workflows/seo.yml'
+permissions:
+  contents: write
+concurrency:
+  group: seo
+  cancel-in-progress: false
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependências das imagens
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core >/dev/null
+          python3 -m pip install -q pillow
+      - name: Gerar
+        run: python3 scripts/gerar_seo.py --og
+      - name: Conferir
+        run: |
+          test -s sitemap.xml && test -s robots.txt
+          python3 -c "import glob;n=len(glob.glob('herois/*.html'));assert n>30,n;print(n,'páginas')"
+      - name: Gravar
+        run: |
+          git add -A -- herois sitemap.xml robots.txt js/hero-slugs.js assets/og *.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "seo: páginas dos heróis, sitemap e prévias"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

@@ -59,7 +59,7 @@ async function patchPanel(box){
   if(rows.length){
     const ul=el('ul','hd-heroes');
     rows.slice(0,8).forEach(r=>{
-      const li=el('li'),a=el('a','hd-hero');a.href='hero.html?hero='+encodeURIComponent(r.h.id);
+      const li=el('li'),a=el('a','hd-hero');a.href=(window.heroUrl?heroUrl(r.h.id):'hero.html?hero='+encodeURIComponent(r.h.id));
       a.title=r.h.name+' · '+r.n+' '+T(r.n===1?'mudança':'mudanças',r.n===1?'change':'changes');a.setAttribute('aria-label',a.title);
       a.append(face(r.h,images));li.append(a);ul.append(li);
     });
@@ -74,7 +74,7 @@ function col(title,list,cls,images){
   const s=el('section','hd-list '+cls);s.append(el('h3','hd-lab',title));
   const ul=el('ul');
   list.forEach((r,i)=>{
-    const li=el('li'),a=el('a','hd-row');a.href='hero.html?hero='+encodeURIComponent(r.h.id);
+    const li=el('li'),a=el('a','hd-row');a.href=(window.heroUrl?heroUrl(r.h.id):'hero.html?hero='+encodeURIComponent(r.h.id));
     a.title=r.h.name+' · '+nf.format(r.m)+' '+T('partidas','matches');
     a.append(el('span','hd-pos',String(i+1)),face(r.h,images),el('span','hd-name',r.h.name),el('span','hd-wr',pc(r.wr)));
     li.append(a);ul.append(li);

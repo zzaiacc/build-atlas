@@ -6,7 +6,7 @@
 'use strict';
 if(document.body.dataset.portal!=='hero')return;
 const main=document.querySelector('.portal-main');
-const id=Number(new URLSearchParams(location.search).get('hero'));
+const id=Number((document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero')));
 if(!main||!Number.isInteger(id))return;
 const EN=!!(window.I18N&&window.I18N.lang==='en');
 const L=EN?'en':'pt';

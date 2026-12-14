@@ -160,7 +160,7 @@ function render(){
     card.append(portrait(ans,st.won?'gloat':'crit'));
     const txt=el('div');
     txt.append(el('span','jg-kicker',st.won?T(`Acertou em ${st.g.length}!`,`Got it in ${st.g.length}!`):T('Não foi dessa vez','Not this time')),el('h2',null,ans.name));
-    const link=el('a','jg-link',T('Ver guia e builds','See guide and builds'));link.href='hero.html?hero='+ans.id;
+    const link=el('a','jg-link',T('Ver guia e builds','See guide and builds'));link.href=window.heroUrl?heroUrl(ans.id):'hero.html?hero='+ans.id;
     txt.append(link);card.append(txt);
     const sts=el('div','jg-stats');
     [[stats.played,T('Jogos','Played')],[stats.played?Math.round(stats.wins/stats.played*100)+'%':'0%',T('Vitórias','Wins')],[stats.streak,T('Sequência','Streak')],[stats.best,T('Recorde','Best')]].forEach(([v,l])=>{const s=el('div');s.append(el('b',null,String(v)),el('span',null,l));sts.append(s)});

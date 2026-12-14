@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 if(document.body.dataset.portal!=='hero')return;
-const raw=new URLSearchParams(location.search).get('hero');
+const raw=(document.documentElement.getAttribute('data-hero-page')||new URLSearchParams(location.search).get('hero'));
 if(!raw||!/^[0-9]+$/.test(raw))return;
 const heroId=Number(raw);
 const LOCAL=['webp','jpg','jpeg','png'].map(e=>'assets/heroes/'+heroId+'.'+e);

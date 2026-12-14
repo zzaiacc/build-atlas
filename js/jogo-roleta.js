@@ -129,7 +129,7 @@ card.append(pic,info);
 function showHero(){
   pic.replaceChildren(portrait(hero,'gloat'));
   card.style.setProperty('--hc',hero.color||'#e9d8a6');
-  heroName.textContent=hero.name;link.href='hero.html?hero='+hero.id;
+  heroName.textContent=hero.name;link.href=window.heroUrl?heroUrl(hero.id):'hero.html?hero='+hero.id;
 }
 async function showRule(animate){
   rule=pickRule();ruleBox.replaceChildren();
