@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 76,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Necromante que enche a luta de mortos-vivos. Rouba força com a arma, prende com as {a:2} e ergue um cemitério com o {a:4}.",
+  "tags": [
+   "Invocadora",
+   "Controle",
+   "Espiritual"
+  ],
+  "verdict": "A heroína mais forte do momento, em todas as fases.",
+  "spike": "Ela ganha 59% no early, 60% no mid e 55% no late. Os itens mais comprados misturam arma e espírito: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} e {i:395867183}.",
+  "opener": "Gruda a arma no alvo pra começar o {a:3}, joga o {a:1}, prende com as {a:2} quando ele tentar fugir e solta o {a:4} perto da luta.",
+  "abilities": [
+   {
+    "name": "Frasco dos Mortos",
+    "facts": [
+     "Passiva: junta \"morte\" quando qualquer coisa morre perto. Cada carga do frasco precisa de 12.",
+     "Ativa: joga o frasco e solta caveiras que dão dano espiritual e atacam o alvo da sua arma."
+    ],
+    "when": [
+     "Tropa e carniçal valem 1 de morte, acampamento vale 3, herói e chefe valem 5. Farmar enche o frasco.",
+     "Sem inimigo por perto, as caveiras seguem você. Joga só quando tiver alvo."
+    ],
+    "pro": [
+     {
+      "t": "As caveiras só morrem com bala e golpe. Habilidades e itens não fazem nada contra elas."
+     },
+     {
+      "t": "Cada caveira morta dá almas pro inimigo. Não joga à toa."
+     },
+     {
+      "lvl": 1,
+      "t": "Cada morte coletada cura 5."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 caveiras e +4 s de vida pra elas."
+     }
+    ]
+   },
+   {
+    "name": "Mãos Pegajosas",
+    "facts": [
+     "Cria uma linha de mãos e uma fenda. Quem passa toma dano espiritual e fica imobilizado por 1 s.",
+     "Também ergue um carniçal. O uso alternativo gira a parede."
+    ],
+    "when": [
+     "Coloca a linha atravessada no caminho de fuga do alvo.",
+     "Gira a parede com o uso alternativo pra fechar corredores."
+    ],
+    "pro": [
+     {
+      "t": "O carniçal dá o dano do {a:4}, então melhorias da ult deixam ele mais forte também."
+     },
+     {
+      "t": "O carniçal sai entre o centro e a ponta esquerda da linha. No uso alternativo, sai do lado mais perto de você."
+     },
+     {
+      "lvl": 2,
+      "t": "+90 de dano e +10 m de linha."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 carniçal, −14 s de recarga e +0,75 s de imobilização."
+     }
+    ]
+   },
+   {
+    "name": "Roubo de Essência",
+    "facts": [
+     "Sua arma rouba dano de arma e resistência espiritual do alvo com o tempo, até um limite por alvo.",
+     "Você ganha o que roubou."
+    ],
+    "when": [
+     "Mantém a arma no mesmo alvo pra chegar no máximo.",
+     "Cadência maior acumula mais rápido. A distância também reduz o acúmulo."
+    ],
+    "pro": [
+     {
+      "t": "Se o alvo morrer ou perder o efeito, você perde na hora o bônus que tirou dele."
+     },
+     {
+      "t": "Contra estruturas só rouba resistência espiritual, não dano de arma."
+     },
+     {
+      "lvl": 2,
+      "t": "+20% de dano de arma máximo roubado."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 alvo máximo e todas as invocações também aplicam o roubo."
+     }
+    ]
+   },
+   {
+    "name": "Decreto Emprestado",
+    "facts": [
+     "Inata: suas habilidades erguem carniçais que andam até a base inimiga e explodem perto de herói ou objetivo.",
+     "Ativa: cria um túmulo que ergue carniçais com o tempo, por 16 s."
+    ],
+    "when": [
+     "Coloca o túmulo onde a luta vai acontecer ou empurrando uma rota.",
+     "Os carniçais seguem heróis visíveis a até 30 m.",
+     "Protege o túmulo: dois golpes fortes quebram ele."
+    ],
+    "pro": [
+     {
+      "t": "O túmulo aparece no minimapa do inimigo e dá pra ver o contorno através de parede."
+     },
+     {
+      "t": "Carniçais atacam acampamentos neutros que estejam alertas. Dá pra farmar com eles."
+     },
+     {
+      "t": "Carniçais tomam 48% a mais de dano na cabeça e dão 25% menos dano em objetivos."
+     },
+     {
+      "lvl": 3,
+      "t": "Ao morrer, cada carniçal dá 5% da vida atual como dano, e eles saem mais rápido."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Arma sempre no mesmo alvo",
+   "Túmulo onde a luta vai ser",
+   "Mãos no caminho de fuga"
+  ],
+  "avoid": [
+   "Jogar o frasco sem alvo",
+   "Deixar o túmulo sozinho",
+   "Trocar de alvo no meio do roubo"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Ela é tão forte agora que até os piores confrontos dela são quase 50%. Contra ela, {i:1009965641} aumenta o dano nas invocações."
+  }
+ },
+ "en": {
+  "tagline": "A necromancer who floods fights with the dead. Steal power with the gun, trap with {a:2}, raise a graveyard with {a:4}.",
+  "tags": [
+   "Summoner",
+   "Control",
+   "Spirit"
+  ],
+  "verdict": "The strongest hero right now, in every phase.",
+  "spike": "She wins 59% early, 60% mid and 55% late. Most bought items mix gun and spirit: {i:3862866912}, {i:3696726732}, {i:876563814}, {i:2081037738} and {i:395867183}.",
+  "opener": "Latch the gun on the target to start {a:3}, throw {a:1}, trap with {a:2} when they run, drop {a:4} near the fight.",
+  "abilities": [
+   {
+    "name": "Jar of Dead",
+    "facts": [
+     "Passive: collect \"death\" when anything dies nearby. Each jar charge needs 12.",
+     "Active: throw the jar to release Deadheads that deal spirit damage and chase your gun's target."
+    ],
+    "when": [
+     "Troopers and ghouls give 1 death, camps 3, heroes and the mid-boss 5. Farming fills the jar.",
+     "With no enemy nearby, Deadheads follow you. Only throw with a target."
+    ],
+    "pro": [
+     {
+      "t": "Deadheads only die to bullets and melee. Abilities and items do nothing to them."
+     },
+     {
+      "t": "Every Deadhead killed gives the enemy souls. Don't waste them."
+     },
+     {
+      "lvl": 1,
+      "t": "Each death collected heals 5."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 Deadheads and +4 s lifetime."
+     }
+    ]
+   },
+   {
+    "name": "Grasping Hands",
+    "facts": [
+     "Raises a line of hands and a rift. Anyone crossing takes spirit damage and is immobilized for 1 s.",
+     "It also raises a Ghoul. Alt-cast rotates the wall."
+    ],
+    "when": [
+     "Lay it across the target's escape path.",
+     "Rotate it with alt-cast to close corridors."
+    ],
+    "pro": [
+     {
+      "t": "The Ghoul deals {a:4} damage, so ult upgrades buff it too."
+     },
+     {
+      "t": "The Ghoul spawns between the center and left end of the line. On alt-cast, on the end closest to you."
+     },
+     {
+      "lvl": 2,
+      "t": "+90 damage and +10 m wall length."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 Ghoul, −14 s cooldown and +0.75 s immobilize."
+     }
+    ]
+   },
+   {
+    "name": "Essence Theft",
+    "facts": [
+     "Your gun steals weapon damage and spirit resist over time, up to a cap per target.",
+     "You gain what you steal."
+    ],
+    "when": [
+     "Keep the beam on one target to reach the cap.",
+     "Higher fire rate builds faster. Distance slows the build-up."
+    ],
+    "pro": [
+     {
+      "t": "If the target dies or loses the effect, you instantly lose what you took from them."
+     },
+     {
+      "t": "On structures it only steals spirit resist, not weapon damage."
+     },
+     {
+      "lvl": 2,
+      "t": "+20% max weapon damage stolen."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 max target and every summon applies the theft."
+     }
+    ]
+   },
+   {
+    "name": "Borrowed Decree",
+    "facts": [
+     "Innate: your abilities raise Ghouls that walk to the enemy base and explode near heroes or objectives.",
+     "Active: create a gravestone that raises Ghouls over 16 s."
+    ],
+    "when": [
+     "Place it where the fight will be, or to push a lane.",
+     "Ghouls chase visible heroes within 30 m.",
+     "Guard it: two heavy melees break it."
+    ],
+    "pro": [
+     {
+      "t": "The gravestone shows on the enemy minimap and its outline is visible through walls."
+     },
+     {
+      "t": "Ghouls attack alerted neutral camps. You can farm with them."
+     },
+     {
+      "t": "Ghouls take 48% more headshot damage and deal 25% less to objectives."
+     },
+     {
+      "lvl": 3,
+      "t": "Each Ghoul deals 5% current health on death, and they spawn faster."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Beam stays on one target",
+   "Gravestone where the fight will be",
+   "Hands on the escape path"
+  ],
+  "avoid": [
+   "Throwing the jar with no target",
+   "Leaving the gravestone alone",
+   "Swapping targets mid-theft"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Rat King"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "She's so strong right now that even her worst matchups are close to 50%. Against her, {i:1009965641} adds damage to summons."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Graves",
+  "https://deadlock-api.com"
+ ]
+}
