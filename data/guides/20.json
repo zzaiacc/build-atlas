@@ -1,0 +1,314 @@
+{
+ "schema": 3,
+ "heroId": 20,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Gárgula de suporte que se liga a um aliado e carrega ele pelo mapa. Conecta com a {a:2}, vira pedra com a {a:3} e voa com a {a:4}.",
+  "tags": [
+   "Suporte",
+   "Controle",
+   "Arma"
+  ],
+  "verdict": "Forte do mid em diante. Ok no early.",
+  "spike": "A build mistura arma e espírito: {i:2356412290}, {i:1548066885}, {i:811521119} e {i:710436191}, com {i:754480263} e {i:2566692615}. Ela ganha 52% no mid e 51% no late.",
+  "opener": "Conecta com o aliado mais forte, joga os {a:1} no grupo e cai em cima deles com a {a:3}.",
+  "abilities": [
+   {
+    "name": "Espinhos Enredantes",
+    "facts": [
+     "Cria uma área de espinhos por 4 s que dá dano e deixa lento.",
+     "O dano e a lentidão são reaplicados o tempo todo enquanto o inimigo está dentro."
+    ],
+    "when": [
+     "Joga onde o grupo está brigando ou na saída de um corredor.",
+     "Quem usa {i:3731635960} dentro dos espinhos ganha a cura, mas volta a ficar lento no próximo tique."
+    ],
+    "pro": [
+     {
+      "t": "Quem está com {i:3357231760} ignora a lentidão e a imobilização."
+     },
+     {
+      "t": "Os espinhos passam pela cúpula do Kelvin."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 3,
+      "t": "Quem ficar 2 s nos espinhos é imobilizado por 1,6 s. Resistência a debuff só reduz essa imobilização."
+     }
+    ]
+   },
+   {
+    "name": "Conexão Puerária",
+    "facts": [
+     "Liga você a um aliado por 12 s: os dois ganham cadência, roubo de vida e não ficam lentos ao atirar.",
+     "A cura de um é copiada pro outro. Sem conexão, você ganha metade dos bônus."
+    ],
+    "when": [
+     "Não precisa de aliado perto pra usar. Usa sozinha pra ter metade dos bônus.",
+     "Liga no aliado que mais toma dano, ou no que mais cura: a cura dele vira sua também.",
+     "Precisa de linha de visão pra manter a ligação."
+    ],
+    "pro": [
+     {
+      "t": "Qualquer cura é copiada, até regeneração. A cura copiada não é afetada por itens de cura, mas o roubo de vida extra é."
+     },
+     {
+      "t": "{i:2617435668} corta a ligação. Com o nível 3, dá pra religar na hora."
+     },
+     {
+      "lvl": 2,
+      "t": "+8% de cadência e +8% de roubo de vida de bala."
+     },
+     {
+      "lvl": 3,
+      "t": "A ligação fica ativa o tempo todo."
+     }
+    ]
+   },
+   {
+    "name": "Forma de Pedra",
+    "facts": [
+     "Vira pedra invulnerável e cai no chão, com dano e atordoamento em volta.",
+     "Cura uma parte da sua vida máxima."
+    ],
+    "when": [
+     "Usa no ar pra cair em cima do grupo. Puxa pra baixo quem estiver voando perto do centro.",
+     "Dá pra usar até em tirolesa, durante golpe forte ou durante a conjuração de itens como {i:1371725689}.",
+     "Também serve pra se salvar: fica invulnerável e se cura."
+    ],
+    "pro": [
+     {
+      "t": "Você pode recarregar a arma enquanto está de pedra."
+     },
+     {
+      "t": "Usar logo antes da {a:4} evita o bloqueio de tomar dano e libera a ult na hora."
+     },
+     {
+      "lvl": 2,
+      "t": "+0,75 s de atordoamento."
+     },
+     {
+      "lvl": 3,
+      "t": "−25 s de recarga e mais dano com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Entrega Aérea",
+    "facts": [
+     "Agarra um aliado e voa com ele. Ao soltar, ele cai e explode com dano espiritual.",
+     "Os dois ganham dano extra quando o voo acaba. A recarga cai 30% se usar em aliado."
+    ],
+    "when": [
+     "Leva um aliado forte por cima e solta no meio do time inimigo.",
+     "Tomar dano bloqueia a ult por uns 4 s. Usa antes da luta começar.",
+     "Usada em você mesma, voa sozinha e solta uma bomba."
+    ],
+    "pro": [
+     {
+      "t": "Você pode recarregar, usar habilidades e itens enquanto voa."
+     },
+     {
+      "t": "Se você ou o aliado forem atordoados no ar, você fica bem mais lenta até o fim."
+     },
+     {
+      "t": "Carregar a urna também te deixa mais lenta."
+     },
+     {
+      "lvl": 2,
+      "t": "Ao terminar o voo, você e o aliado ganham 300 de barreira."
+     },
+     {
+      "lvl": 3,
+      "t": "Silencia por 3 s quem a explosão acertar."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Conectar no aliado certo",
+   "{a:3} pra cair em cima",
+   "Ult antes de tomar dano"
+  ],
+  "avoid": [
+   "Ult no meio da troca de tiro",
+   "Perder a linha de visão da conexão",
+   "Espinhos em quem tem {i:3357231760}"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Se o inimigo tiver {i:2617435668}, ele corta sua ligação. Pega o nível 3 da {a:2} cedo."
+  }
+ },
+ "en": {
+  "tagline": "A support gargoyle who links to an ally and carries them around the map. Link with {a:2}, turn to stone with {a:3}, fly with {a:4}.",
+  "tags": [
+   "Support",
+   "Control",
+   "Gun"
+  ],
+  "verdict": "Strong from mid on. Fine early.",
+  "spike": "The build mixes gun and spirit: {i:2356412290}, {i:1548066885}, {i:811521119} and {i:710436191}, with {i:754480263} and {i:2566692615}. She wins 52% mid and 51% late.",
+  "opener": "Link with your strongest ally, throw {a:1} on the group and drop on them with {a:3}.",
+  "abilities": [
+   {
+    "name": "Entangling Thorns",
+    "facts": [
+     "Creates a thorn patch for 4 s that damages and slows.",
+     "Damage and slow reapply constantly while the enemy stays inside."
+    ],
+    "when": [
+     "Throw it where the group is fighting or at a corridor exit.",
+     "Using {i:3731635960} inside gives the heal, but the slow comes back next tick."
+    ],
+    "pro": [
+     {
+      "t": "Anyone with {i:3357231760} ignores the slow and the immobilize."
+     },
+     {
+      "t": "The thorns go through Kelvin's dome."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 3,
+      "t": "Anyone in the thorns for 2 s is immobilized 1.6 s. Debuff resist only shortens that immobilize."
+     }
+    ]
+   },
+   {
+    "name": "Kudzu Connection",
+    "facts": [
+     "Links you to an ally for 12 s: both get fire rate, lifesteal and no slow while shooting.",
+     "Healing on one is copied to the other. With no link, you get half the bonuses."
+    ],
+    "when": [
+     "It doesn't need an ally nearby. Cast it alone for half the bonuses.",
+     "Link the ally taking the most damage, or the one healing most: their healing becomes yours too.",
+     "It needs line of sight to hold."
+    ],
+    "pro": [
+     {
+      "t": "Any healing is copied, even regen. Copied healing ignores healing items, but the extra lifesteal doesn't."
+     },
+     {
+      "t": "{i:2617435668} cuts the link. With level 3 you can relink instantly."
+     },
+     {
+      "lvl": 2,
+      "t": "+8% fire rate and +8% bullet lifesteal."
+     },
+     {
+      "lvl": 3,
+      "t": "The link is always active."
+     }
+    ]
+   },
+   {
+    "name": "Stone Form",
+    "facts": [
+     "Turn into invulnerable stone and slam down, damaging and stunning around you.",
+     "Heals a portion of your max health."
+    ],
+    "when": [
+     "Use it in the air to drop on the group. It drags down nearby airborne enemies near the center.",
+     "It works even on a zipline, during heavy melee, or during item casts like {i:1371725689}.",
+     "It's also a save: you're invulnerable and heal."
+    ],
+    "pro": [
+     {
+      "t": "You can reload while in stone."
+     },
+     {
+      "t": "Using it right before {a:4} dodges the damage lockout and frees the ult."
+     },
+     {
+      "lvl": 2,
+      "t": "+0.75 s stun."
+     },
+     {
+      "lvl": 3,
+      "t": "−25 s cooldown and more spirit damage."
+     }
+    ]
+   },
+   {
+    "name": "Air Drop",
+    "facts": [
+     "Grab an ally and fly with them. Release to drop them for a spirit explosion.",
+     "Both get bonus damage when flight ends. Cooldown is 30% shorter on allies."
+    ],
+    "when": [
+     "Carry a strong ally over and drop them into the enemy team.",
+     "Taking damage locks the ult for about 4 s. Cast before the fight starts.",
+     "Self-cast flies solo and drops a bomb."
+    ],
+    "pro": [
+     {
+      "t": "You can reload, cast abilities and use items while flying."
+     },
+     {
+      "t": "If you or the ally get stunned midair, you're much slower for the rest of it."
+     },
+     {
+      "t": "Carrying the urn also slows you down."
+     },
+     {
+      "lvl": 2,
+      "t": "When the flight ends, you and the ally get a 300 barrier."
+     },
+     {
+      "lvl": 3,
+      "t": "Silences anyone hit by the explosion for 3 s."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Link the right ally",
+   "{a:3} to drop in",
+   "Ult before taking damage"
+  ],
+  "avoid": [
+   "Ult in the middle of a gunfight",
+   "Breaking the link's line of sight",
+   "Thorns on {i:3357231760} users"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "If the enemy has {i:2617435668}, it cuts your link. Get {a:2} level 3 early."
+  }
+ },
+ "power": {
+  "early": 2,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Ivy",
+  "https://deadlock-api.com"
+ ]
+}

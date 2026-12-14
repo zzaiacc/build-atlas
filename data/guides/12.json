@@ -1,0 +1,302 @@
+{
+ "schema": 3,
+ "heroId": 12,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Suporte de gelo que cura, congela e protege o time. Joga a {a:1}, abre o {a:2} e fecha todo mundo no {a:4}.",
+  "tags": [
+   "Suporte",
+   "Cura",
+   "Espiritual"
+  ],
+  "verdict": "Fraco no early, muito forte do mid em diante.",
+  "spike": "Ele ganha só 48% no early, mas 54% no mid e no late. A build é espiritual: {i:3776945997} pra ter mais {a:1}, {i:968099481}, {i:7409189}, {i:787198704} e {i:2081037738}.",
+  "opener": "Abre o {a:2} pro time chegar, joga a {a:1} no grupo, segura o {a:3} no alvo principal e guarda o {a:4} pra salvar a luta.",
+  "abilities": [
+   {
+    "name": "Granada Congelante",
+    "facts": [
+     "Explode numa nuvem de gelo: dano espiritual e lentidão nos inimigos, cura nos aliados.",
+     "Duas cargas, 30 s de recarga."
+    ],
+    "when": [
+     "Joga entre os dois times: cura quem é seu e machuca quem não é.",
+     "Usa as duas cargas seguidas pra cura grande numa luta."
+    ],
+    "pro": [
+     {
+      "t": "Acertar o Deadman Danny tira 10% do calor do jetpack dele."
+     },
+     {
+      "lvl": 1,
+      "t": "+30 de dano e +30 de cura."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s de recarga e congela a recuperação de vigor dos inimigos."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m de raio e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Caminho de Gelo",
+    "facts": [
+     "Cria uma trilha de gelo flutuante por 8 s que acelera você e os aliados.",
+     "Você ganha 60% de resistência a lentidão. Os inimigos também podem andar nela."
+    ],
+    "when": [
+     "Usa pra rodar o mapa com o time ou pra fugir.",
+     "Aperta avanço, agachar ou deslizar pra subir e descer.",
+     "Os bônus só valem até 5 m de você."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra quebrar a trilha com tiro, e quebrar um pedaço quebra os vizinhos. Quem for derrubado em cima dela também quebra."
+     },
+     {
+      "t": "{i:1193964439} não aumenta o raio dos bônus."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 m/s e +35% de resistência a bala pra você em cima da trilha."
+     },
+     {
+      "lvl": 3,
+      "t": "+30% e +20 de espírito em cima da trilha. O valor mostrado nas outras habilidades fica errado, como se fosse sempre ativo."
+     }
+    ]
+   },
+   {
+    "name": "Feixe Ártico",
+    "facts": [
+     "Dispara um feixe de gelo por 5 s. Quanto mais tempo no alvo, mais dano você dá e mais lento e com menos cadência ele fica.",
+     "Você anda mais devagar enquanto usa."
+    ],
+    "when": [
+     "Segura no mesmo alvo pra chegar no máximo.",
+     "Usa contra quem atira muito: a redução de cadência corta o dano dele.",
+     "O feixe também pega orbes de alma."
+    ],
+    "pro": [
+     {
+      "t": "O tempo que o debuff fica depois não é reduzido por resistência a debuff."
+     },
+     {
+      "lvl": 1,
+      "t": "−20% a mais de cadência e velocidade no alvo."
+     },
+     {
+      "lvl": 3,
+      "t": "−13 s de recarga e mais dois feixes em alvos a até 10 m do último."
+     }
+    ]
+   },
+   {
+    "name": "Abrigo Gélido",
+    "facts": [
+     "Cria uma cúpula intransponível em você ou num herói por 5 s. Dentro, aliados se curam rápido e inimigos ficam lentos.",
+     "Objetivos dentro ficam invulneráveis."
+    ],
+    "when": [
+     "Usa pra salvar um aliado ou uma torre que está caindo.",
+     "Dá pra usar num herói inimigo pra prender ele com seu time."
+    ],
+    "pro": [
+     {
+      "t": "Algumas habilidades em área passam pela parede: a Tacada do Billy, a Singularidade do Dynamo, a nuvem do Seven, a ult da Paige e outras."
+     },
+     {
+      "t": "O tempo da urna fica pausado dentro da cúpula."
+     },
+     {
+      "lvl": 2,
+      "t": "+1,5 s de duração e −20% de cadência nos inimigos."
+     },
+     {
+      "lvl": 3,
+      "t": "Remove os debuffs que não são ult de você e dos aliados, e +75 de regeneração."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Granada entre os dois times",
+   "Feixe sempre no mesmo alvo",
+   "Cúpula pra salvar torre ou aliado"
+  ],
+  "avoid": [
+   "Lutar sozinho no early",
+   "Contar com a cúpula contra ult em área",
+   "Andar longe do time na trilha"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "Contra o Seven, a nuvem dele passa pela cúpula. Usa a cúpula só depois que ele gastar a ult."
+  }
+ },
+ "en": {
+  "tagline": "An ice support who heals, freezes and protects the team. Throw {a:1}, open {a:2}, lock everyone in {a:4}.",
+  "tags": [
+   "Support",
+   "Healing",
+   "Spirit"
+  ],
+  "verdict": "Weak early, very strong from mid on.",
+  "spike": "He wins only 48% early, but 54% mid and late. Spirit build: {i:3776945997} for more {a:1}, {i:968099481}, {i:7409189}, {i:787198704} and {i:2081037738}.",
+  "opener": "Open {a:2} for the team to arrive, throw {a:1} on the group, hold {a:3} on the main target, save {a:4} to rescue the fight.",
+  "abilities": [
+   {
+    "name": "Frost Grenade",
+    "facts": [
+     "Explodes into an ice cloud: spirit damage and slow on enemies, healing on allies.",
+     "Two charges, 30 s cooldown."
+    ],
+    "when": [
+     "Throw it between both teams: it heals yours and hurts theirs.",
+     "Use both charges back to back for a big heal in a fight."
+    ],
+    "pro": [
+     {
+      "t": "Hitting Deadman Danny removes 10% of his jetpack heat."
+     },
+     {
+      "lvl": 1,
+      "t": "+30 damage and +30 heal."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s cooldown and freezes enemy stamina regen."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 m radius and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Ice Path",
+    "facts": [
+     "Creates a floating ice trail for 8 s that speeds up you and allies.",
+     "You get 60% slow resist. Enemies can walk on it too."
+    ],
+    "when": [
+     "Use it to rotate with the team or escape.",
+     "Press dash, crouch or slide to go up and down.",
+     "Buffs only apply within 5 m of you."
+    ],
+    "pro": [
+     {
+      "t": "The trail breaks to gunfire, and breaking one section breaks its neighbors. Heroes knocked down on it break it too."
+     },
+     {
+      "t": "{i:1193964439} doesn't increase the buff radius."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 m/s and +35% bullet resist for you on the trail."
+     },
+     {
+      "lvl": 3,
+      "t": "+30% and +20 spirit on the trail. Other abilities' tooltips show it wrong, as if it were always on."
+     }
+    ]
+   },
+   {
+    "name": "Arctic Beam",
+    "facts": [
+     "Fires an ice beam for 5 s. The longer it stays on a target, the more damage you deal and the slower and weaker-firing they get.",
+     "You move slower while using it."
+    ],
+    "when": [
+     "Keep it on one target to reach the max.",
+     "Use it on heavy shooters: the fire rate cut kills their damage.",
+     "The beam also collects soul orbs."
+    ],
+    "pro": [
+     {
+      "t": "The lingering debuff isn't shortened by debuff resist."
+     },
+     {
+      "lvl": 1,
+      "t": "An extra −20% fire rate and speed on the target."
+     },
+     {
+      "lvl": 3,
+      "t": "−13 s cooldown and two extra beams on targets within 10 m of the last one."
+     }
+    ]
+   },
+   {
+    "name": "Frozen Shelter",
+    "facts": [
+     "Creates an impenetrable dome on you or a hero for 5 s. Inside, allies heal fast and enemies are slowed.",
+     "Objectives inside become invulnerable."
+    ],
+    "when": [
+     "Use it to save an ally or a dying tower.",
+     "You can drop it on an enemy hero to trap them with your team."
+    ],
+    "pro": [
+     {
+      "t": "Some area abilities go through the wall: Billy's Bashdown, Dynamo's Singularity, Seven's storm cloud, Paige's ult and others."
+     },
+     {
+      "t": "The urn timer pauses inside the dome."
+     },
+     {
+      "lvl": 2,
+      "t": "+1.5 s duration and −20% fire rate on enemies."
+     },
+     {
+      "lvl": 3,
+      "t": "Purges non-ult debuffs from you and allies, plus +75 regen."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Grenade between both teams",
+   "Beam on one target",
+   "Dome to save a tower or ally"
+  ],
+  "avoid": [
+   "Fighting alone early",
+   "Trusting the dome against area ults",
+   "Running far from the team on the trail"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "Against Seven, his storm cloud goes through the dome. Only dome after he uses his ult."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Kelvin",
+  "https://deadlock-api.com"
+ ]
+}

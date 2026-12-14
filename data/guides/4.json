@@ -1,0 +1,312 @@
+{
+ "schema": 3,
+ "heroId": 4,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Bruxa de sangue que gasta a própria vida pra causar dano e rouba a vida de quem está na frente. Fecha a luta trocando a vida com o inimigo no {a:4}.",
+  "tags": [
+   "Espiritual",
+   "Roubo de vida",
+   "Duelista"
+  ],
+  "verdict": "Forte o jogo todo, melhor no mid.",
+  "spike": "Ela ganha 56% no early, 58% no mid e 53% no late. A build é espiritual com roubo de vida: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} e {i:3577481646}.",
+  "opener": "Gasta vida com as {a:3} e a {a:1}, liga a {a:2} pra se curar e, com pouca vida, usa o {a:4} pra trocar com o alvo cheio.",
+  "abilities": [
+   {
+    "name": "Bomba de Essência",
+    "facts": [
+     "Gasta um pouco da sua vida pra lançar uma bomba que explode depois de um tempo.",
+     "O dano em você é espiritual, metade do dano da bomba, e não mata."
+    ],
+    "when": [
+     "A contagem só começa quando a bomba bate no chão ou num inimigo. Joga em quem está parado.",
+     "Gastar vida não é problema: quanto menos vida você tiver, melhor fica o {a:4}."
+    ],
+    "pro": [
+     {
+      "t": "Se a bomba bate num inimigo, ela continua até o chão. O círculo que aparece no inimigo não dá dano."
+     },
+     {
+      "t": "Resistência espiritual diminui o dano que você toma."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 m de raio e +45 de dano."
+     },
+     {
+      "lvl": 3,
+      "t": "A bomba deixa uma poça tóxica por 6 s. Ela não passa pela cúpula do Kelvin."
+     }
+    ]
+   },
+   {
+    "name": "Drenagem de Vida",
+    "facts": [
+     "Liga você a um inimigo e drena a vida dele pra você.",
+     "Dá pra atirar e usar habilidades enquanto drena, mas você anda mais devagar."
+    ],
+    "when": [
+     "Usa depois de gastar vida com as outras habilidades pra recuperar.",
+     "O uso alternativo passa vida pra um aliado, gastando a sua.",
+     "A ligação continua mesmo se o alvo sair da linha de visão ou do alcance. Dá pra ver onde ele está se esconder."
+    ],
+    "pro": [
+     {
+      "t": "A lentidão em você só vale enquanto o alvo está tomando dano."
+     },
+     {
+      "t": "Passar vida pra um aliado com vida cheia não te dá dano."
+     },
+     {
+      "lvl": 2,
+      "t": "+2,5 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "2 cargas e escala melhor com espírito."
+     }
+    ]
+   },
+   {
+    "name": "Malícia",
+    "facts": [
+     "Gasta vida pra lançar fragmentos de sangue. Cada acúmulo deixa o alvo lento e faz ele tomar mais dano de você.",
+     "Recarga de 6 s."
+    ],
+    "when": [
+     "Usa sempre: recarga curta e cada acúmulo aumenta seu dano.",
+     "O custo é pela vida atual, então gasta menos quando você está baixa."
+    ],
+    "pro": [
+     {
+      "t": "O dano em você é espiritual, não mata e resistência espiritual diminui."
+     },
+     {
+      "t": "Os fragmentos pegam orbes de alma."
+     },
+     {
+      "lvl": 1,
+      "t": "−3 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+8% de amplificação de dano."
+     }
+    ]
+   },
+   {
+    "name": "Permuta Anímica",
+    "facts": [
+     "Troca a porcentagem de vida com um inimigo a até 5,5 m.",
+     "O inimigo nunca cai abaixo de 30% por ela."
+    ],
+    "when": [
+     "Usa com a sua vida baixa num inimigo com vida alta. A troca é direta.",
+     "Se a sua vida não for menor, o alvo perde 30% da vida atual e você ganha isso.",
+     "É dano puro: ignora resistência e anticura."
+    ],
+    "pro": [
+     {
+      "t": "Tem um tempo de conjuração antes da troca. {i:1414025773} bem cronometrado bloqueia."
+     },
+     {
+      "t": "Se o alvo já estiver abaixo de 30%, ele não perde nada, mas você ganha a vida que ele perderia."
+     },
+     {
+      "t": "Não ativa {i:3577481646}."
+     },
+     {
+      "lvl": 2,
+      "t": "Silencia os inimigos a até 25 m por 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "Ao usar, +60 de espírito, +40% de cadência e +50% de resistência espiritual por 8 s."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Gastar vida antes da ult",
+   "{a:3} sempre que der",
+   "Ult com vida baixa no alvo cheio"
+  ],
+  "avoid": [
+   "Ult com vida cheia",
+   "Ult em quem tem {i:1414025773} pronto",
+   "Drenar longe do time"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Contra quem tem muita anticura, a drenagem cura menos, mas o {a:4} ignora anticura."
+  }
+ },
+ "en": {
+  "tagline": "A blood witch who spends her own health to deal damage and drains whoever's in front of her. She closes fights by swapping health with {a:4}.",
+  "tags": [
+   "Spirit",
+   "Lifesteal",
+   "Duelist"
+  ],
+  "verdict": "Strong all game, best mid.",
+  "spike": "She wins 56% early, 58% mid and 53% late. Spirit and lifesteal build: {i:1998374645}, {i:754480263}, {i:876563814}, {i:2121044373} and {i:3577481646}.",
+  "opener": "Spend health with {a:3} and {a:1}, tether {a:2} to heal, then at low health {a:4} a full-health target.",
+  "abilities": [
+   {
+    "name": "Essence Bomb",
+    "facts": [
+     "Spends some of your health to launch a bomb that explodes after a delay.",
+     "The self damage is spirit, half the bomb's damage, and can't kill you."
+    ],
+    "when": [
+     "The timer only starts when it hits the ground or an enemy. Throw it at stationary targets.",
+     "Spending health is fine: the lower you are, the better {a:4} gets."
+    ],
+    "pro": [
+     {
+      "t": "If the bomb hits an enemy, it keeps going until the ground. The circle shown on the enemy deals no damage."
+     },
+     {
+      "t": "Spirit resist reduces the self damage."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 m radius and +45 damage."
+     },
+     {
+      "lvl": 3,
+      "t": "Leaves a toxic puddle for 6 s. It doesn't go through Kelvin's dome."
+     }
+    ]
+   },
+   {
+    "name": "Life Drain",
+    "facts": [
+     "Tethers you to an enemy and drains their health to you.",
+     "You can shoot and cast while draining, but you move slower."
+    ],
+    "when": [
+     "Use it after spending health with your other abilities to recover.",
+     "Alt-cast gives health to an ally, spending your own.",
+     "The tether holds even out of sight or past max range. You can see where they hide."
+    ],
+    "pro": [
+     {
+      "t": "Your slow only applies while the target is taking damage."
+     },
+     {
+      "t": "Giving health to a full-health ally doesn't hurt you."
+     },
+     {
+      "lvl": 2,
+      "t": "+2.5 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "2 charges and better spirit scaling."
+     }
+    ]
+   },
+   {
+    "name": "Malice",
+    "facts": [
+     "Spends health to throw blood shards. Each stack slows the target and makes them take more damage from you.",
+     "6 s cooldown."
+    ],
+    "when": [
+     "Use it constantly: short cooldown and every stack raises your damage.",
+     "The cost is based on current health, so it costs less when you're low."
+    ],
+    "pro": [
+     {
+      "t": "The self damage is spirit, non-lethal and reduced by spirit resist."
+     },
+     {
+      "t": "The shards collect soul orbs."
+     },
+     {
+      "lvl": 1,
+      "t": "−3 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+8% damage amp."
+     }
+    ]
+   },
+   {
+    "name": "Soul Exchange",
+    "facts": [
+     "Swaps health percentage with an enemy within 5.5 m.",
+     "It never takes the enemy below 30%."
+    ],
+    "when": [
+     "Use it at low health on a high-health enemy. The swap is direct.",
+     "If your health isn't lower, the target loses 30% of current health and you gain it.",
+     "It's pure damage: it ignores resist and anti-heal."
+    ],
+    "pro": [
+     {
+      "t": "There's a cast time before the swap. A well-timed {i:1414025773} blocks it."
+     },
+     {
+      "t": "If the target is already under 30%, they lose nothing, but you gain what they would have lost."
+     },
+     {
+      "t": "It doesn't proc {i:3577481646}."
+     },
+     {
+      "lvl": 2,
+      "t": "Silences enemies within 25 m for 3 s."
+     },
+     {
+      "lvl": 3,
+      "t": "On cast, +60 spirit, +40% fire rate and +50% spirit resist for 8 s."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Spend health before the ult",
+   "{a:3} whenever possible",
+   "Ult at low health on a full target"
+  ],
+  "avoid": [
+   "Ulting at full health",
+   "Ulting into a ready {i:1414025773}",
+   "Draining far from your team"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ],
+   "note": "Against heavy anti-heal, the drain heals less, but {a:4} ignores anti-heal."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Lady_Geist",
+  "https://deadlock-api.com"
+ ]
+}
