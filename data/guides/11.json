@@ -1,0 +1,298 @@
+{
+ "schema": 3,
+ "heroId": 11,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Cientista de suporte que segura o time e trava a luta. Cura com a {a:3}, salva com o {a:2} e prende todo mundo com a {a:4}.",
+  "tags": [
+   "Suporte",
+   "Controle",
+   "Espiritual"
+  ],
+  "verdict": "Forte o jogo todo.",
+  "spike": "A build é de utilidade: {i:754480263}, {i:3776945997}, {i:1193964439} e itens de recarga como {i:3261353684} e {i:787198704}. Ele ganha mais de 51% em todas as fases, porque a ult decide luta em qualquer momento.",
+  "opener": "Entra com o {a:2}, solta a {a:4} no meio do grupo e deixa o time atirar. Se não tiver ult, abre com o {a:1}.",
+  "abilities": [
+   {
+    "name": "Pulso Cinético",
+    "facts": [
+     "Pisa no chão e solta uma onda que anda pelo chão, dá dano espiritual e joga pra cima.",
+     "Tem um tempo de animação antes da onda sair."
+    ],
+    "when": [
+     "A onda segue o chão, sobe escada e rampa, e pode contornar parede inclinada.",
+     "O inimigo pode pular duas vezes por cima. Usa quando ele já gastou o pulo.",
+     "Alcance aumenta a distância, mas não a largura."
+    ],
+    "pro": [
+     {
+      "t": "Itens de duração jogam os inimigos mais alto e deixam eles mais tempo no ar."
+     },
+     {
+      "t": "Ativar {i:3357231760} depois de ser lançado não ajuda, mas quem já está imparável não é lançado."
+     },
+     {
+      "lvl": 2,
+      "t": "−15% de resistência a bala e −24% de velocidade por 4 s. {i:3357231760} não tira a redução de resistência."
+     },
+     {
+      "lvl": 3,
+      "t": "+135 de dano e +20 m de alcance."
+     }
+    ]
+   },
+   {
+    "name": "Emaranhamento Quântico",
+    "facts": [
+     "Fica intocável por um instante e teleporta pro ponto escolhido. Devolve vigor e reseta pulo e avanço no ar.",
+     "O uso alternativo leva os aliados por perto junto."
+    ],
+    "when": [
+     "Usa pra desviar de habilidades lentas e avisadas, como a ult do Infernus.",
+     "Mirando no chão, todo mundo vai pro mesmo ponto. Mirando no ar, os aliados mantêm a posição em volta de você.",
+     "Dá pra levar aliados através de parede e teto."
+    ],
+    "pro": [
+     {
+      "t": "Os aliados teleportados ganham uma barra de vigor."
+     },
+     {
+      "t": "Alcance aumenta a distância do teleporte, mas não a distância pra pegar aliados."
+     },
+     {
+      "lvl": 3,
+      "t": "Reduz pela metade os debuffs que não são ult e devolve meia carga das habilidades com carga dos aliados."
+     }
+    ]
+   },
+   {
+    "name": "Aurora Revigorante",
+    "facts": [
+     "Canaliza por 5 s curando você e os aliados por perto.",
+     "Dá pra dar avanço e golpe sem cortar a canalização."
+    ],
+    "when": [
+     "Usa depois da luta pra recuperar o time, ou no meio dela atrás de cobertura.",
+     "Sem o nível 3, você não consegue deslizar enquanto canaliza.",
+     "Também cura tropas aliadas. Guardiões não."
+    ],
+    "pro": [
+     {
+      "t": "Golpes não cortam a cura, então dá pra curar enquanto bate no Sacrifício do Pecador."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s de recarga e +1 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "Movimento e habilidades livres, e cura extra de 2,5% da vida máxima por segundo."
+     }
+    ]
+   },
+   {
+    "name": "Singularidade",
+    "facts": [
+     "Canaliza uma singularidade que puxa, atordoa e dá dano espiritual em quem estiver perto.",
+     "Dura 2,75 s e tem 250 s de recarga."
+    ],
+    "when": [
+     "Entra com o {a:2} e solta no meio do time inimigo.",
+     "O puxão é contínuo: quem está dentro não consegue sair, só com teleporte instantâneo.",
+     "Avisa o time antes. A ult sozinha não mata, quem mata é o time atirando."
+    ],
+    "pro": [
+     {
+      "t": "Não ativa {i:951866250}."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 m de raio."
+     },
+     {
+      "lvl": 2,
+      "t": "+0,75 s de canalização."
+     },
+     {
+      "lvl": 3,
+      "t": "Dano extra igual a 6% da vida máxima por segundo. Forte contra tanque."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Ult com o time pronto pra atirar",
+   "{a:2} pra salvar aliado",
+   "{a:3} depois de toda luta"
+  ],
+  "avoid": [
+   "Ult sozinho",
+   "{a:1} em quem ainda tem pulo",
+   "Gastar o {a:2} só pra andar"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Contra quem tem {i:3357231760}, espera ele gastar o item antes de soltar a ult."
+  }
+ },
+ "en": {
+  "tagline": "A support scientist who holds the team up and locks fights down. Heal with {a:3}, save with {a:2}, trap everyone with {a:4}.",
+  "tags": [
+   "Support",
+   "Control",
+   "Spirit"
+  ],
+  "verdict": "Strong all game.",
+  "spike": "Utility build: {i:754480263}, {i:3776945997}, {i:1193964439} and cooldown items like {i:3261353684} and {i:787198704}. He wins over 51% in every phase because his ult decides fights at any time.",
+  "opener": "Go in with {a:2}, drop {a:4} in the middle of the group and let the team shoot. Without ult, open with {a:1}.",
+  "abilities": [
+   {
+    "name": "Kinetic Pulse",
+    "facts": [
+     "Stomps and sends a wave along the ground that deals spirit damage and knocks up.",
+     "There's an animation before the wave comes out."
+    ],
+    "when": [
+     "The wave follows the ground, climbs stairs and ramps, and can slide around slanted walls.",
+     "Enemies can double-jump over it. Use it once they've spent their jump.",
+     "Range adds distance, not width."
+    ],
+    "pro": [
+     {
+      "t": "Duration items launch enemies higher and keep them airborne longer."
+     },
+     {
+      "t": "Activating {i:3357231760} after being launched doesn't help, but anyone already unstoppable isn't launched."
+     },
+     {
+      "lvl": 2,
+      "t": "−15% bullet resist and −24% move speed for 4 s. {i:3357231760} doesn't remove the resist shred."
+     },
+     {
+      "lvl": 3,
+      "t": "+135 damage and +20 m range."
+     }
+    ]
+   },
+   {
+    "name": "Quantum Entanglement",
+    "facts": [
+     "Briefly untargetable while teleporting to the chosen spot. Restores stamina and resets air jumps and dashes.",
+     "Alt-cast brings nearby allies with you."
+    ],
+    "when": [
+     "Use it to dodge slow, telegraphed abilities like Infernus' ult.",
+     "Aimed at the ground, everyone lands on the same spot. Aimed in the air, allies keep their positions around you.",
+     "You can bring allies through walls and roofs."
+    ],
+    "pro": [
+     {
+      "t": "Teleported allies get a bar of stamina."
+     },
+     {
+      "t": "Range increases teleport distance, but not how far allies can be picked up."
+     },
+     {
+      "lvl": 3,
+      "t": "Halves non-ult debuffs and refunds half a charge of allies' charged abilities."
+     }
+    ]
+   },
+   {
+    "name": "Rejuvenating Aurora",
+    "facts": [
+     "Channels for 5 s healing you and nearby allies.",
+     "You can dash and melee without breaking the channel."
+    ],
+    "when": [
+     "Use it after a fight to reset the team, or mid-fight behind cover.",
+     "Without level 3 you can't slide while channeling.",
+     "It heals allied troopers too. Not guardians."
+    ],
+    "pro": [
+     {
+      "t": "Melee doesn't break it, so you can heal while hitting a Sinner's Sacrifice."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s cooldown and +1 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "Full movement and abilities, plus 2.5% max health healed per second."
+     }
+    ]
+   },
+   {
+    "name": "Singularity",
+    "facts": [
+     "Channels a singularity that pulls, stuns and deals spirit damage to anyone nearby.",
+     "Lasts 2.75 s, 250 s cooldown."
+    ],
+    "when": [
+     "Go in with {a:2} and drop it in the middle of their team.",
+     "The pull is constant: nobody inside can walk out, only instant teleports escape.",
+     "Call it to your team first. The ult alone doesn't kill, your team shooting does."
+    ],
+    "pro": [
+     {
+      "t": "It doesn't trigger {i:951866250}."
+     },
+     {
+      "lvl": 1,
+      "t": "+2 m radius."
+     },
+     {
+      "lvl": 2,
+      "t": "+0.75 s channel."
+     },
+     {
+      "lvl": 3,
+      "t": "Bonus damage equal to 6% max health per second. Great against tanks."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Ult with the team ready to shoot",
+   "{a:2} to save allies",
+   "{a:3} after every fight"
+  ],
+  "avoid": [
+   "Ulting alone",
+   "{a:1} on someone with a jump left",
+   "Wasting {a:2} just to travel"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ],
+   "note": "Against {i:3357231760}, wait for them to use it before you ult."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Dynamo",
+  "https://deadlock-api.com"
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "schema": 3,
+ "heroId": 64,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Vampiro caçador de quem anda sozinho. Marca com a {a:2}, aparece atrás e rasga com o {a:1}.",
+  "tags": [
+   "Assassino",
+   "Corpo a corpo",
+   "Caçador"
+  ],
+  "verdict": "Forte o jogo todo, melhor no mid.",
+  "spike": "A build é de golpe e caça: {i:98582110}, {i:1437614329}, {i:3190916303} e {i:465043967} são os mais comprados. Ele é forte no mid porque é quando os inimigos começam a andar sozinhos pelo mapa.",
+  "opener": "Acha alguém isolado com o {a:3}, marca com a {a:2}, teleporta pra trás dele e solta o {a:1} de perto.",
+  "abilities": [
+   {
+    "name": "Lacerar",
+    "facts": [
+     "Golpe em cone até 16 m com dano espiritual.",
+     "Quem estiver a até 8 m toma dano de golpe extra."
+    ],
+    "when": [
+     "Sempre usa de perto: o dano extra é o que importa.",
+     "Emenda logo depois do teleporte da {a:2}, quando você aparece colado nas costas do alvo."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "−8 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Passa a dar 55% do dano de golpe forte e silencia por 2 s de perto. Também conta como golpe forte: ativa {i:26002154} e {i:3190916303}, e quebra o túmulo da Graves."
+     }
+    ]
+   },
+   {
+    "name": "Marca do Perseguidor",
+    "facts": [
+     "Lança uma marca que sangra o primeiro alvo: 2% da vida atual por segundo, por 5 s.",
+     "Enquanto ele sangra, usa de novo pra aparecer nas costas dele."
+    ],
+    "when": [
+     "Não tem limite de alcance. Dá pra marcar alguém do outro lado do mapa e ir até ele.",
+     "O dano é pela vida atual, então é melhor em quem está cheio. Pra finalizar, usa arma e {a:1}.",
+     "Teleporta antes da marca acabar: se a duração acabar durante o teleporte, você não vai."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra marcar o Rejuvenescedor e teleportar até ele."
+     },
+     {
+      "t": "O teleporte não encerra o sangramento. Ele dura até o fim de qualquer jeito."
+     },
+     {
+      "t": "{i:1813726886} bloqueia só o teleporte, não a marca."
+     },
+     {
+      "lvl": 3,
+      "t": "+1,5% de sangramento e −40% de cura recebida no alvo."
+     }
+    ]
+   },
+   {
+    "name": "Cheiro de Sangue",
+    "facts": [
+     "Passiva. Heróis isolados deixam rastro e você ouve o coração deles de longe, até 80 m.",
+     "Você dá 15% a mais de dano neles, e quando um isolado morre perto de você, ganha dano de arma permanente."
+    ],
+    "when": [
+     "Caça quem anda sozinho: é aí que o dano extra e os acúmulos entram.",
+     "Assistência num isolado também conta como abate. Mas se ele morrer sem você participar, não ganha nada."
+    ],
+    "pro": [
+     {
+      "t": "O dano de arma permanente vale pra bala e pra golpe."
+     },
+     {
+      "lvl": 1,
+      "t": "+3 m/s perto de um herói isolado, e dura uns 7 s depois que ele sai do alcance."
+     },
+     {
+      "lvl": 2,
+      "t": "Matar um isolado cura 24% da vida que falta e devolve 2 de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "+12% de amplificação de dano."
+     }
+    ]
+   },
+   {
+    "name": "Noite Eterna",
+    "facts": [
+     "Cobre os inimigos próximos de escuridão: eles quase não enxergam nada em volta.",
+     "Por 6,5 s, eles contam como isolados e aparecem pra você por um instante. Você ganha velocidade de corrida."
+    ],
+    "when": [
+     "Usa no meio de uma luta em grupo: todo mundo vira isolado, e o {a:3} vale em todos.",
+     "No chão, você fica parado durante a conjuração. No ar, mantém o embalo.",
+     "Dá um avanço com pulo antes de usar no ar pra cair já se movendo."
+    ],
+    "pro": [
+     {
+      "t": "Ao terminar de conjurar, você sai de combate na hora e ganha regeneração e corrida de fora de combate."
+     },
+     {
+      "t": "Itens de duração aumentam o tempo em que os inimigos aparecem pra você."
+     },
+     {
+      "lvl": 2,
+      "t": "−40 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+2,75 s de duração e +1 alvo máximo."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Caçar quem anda sozinho",
+   "{a:1} sempre de perto",
+   "Ult no meio da luta em grupo"
+  ],
+  "avoid": [
+   "Marcar e deixar a duração acabar",
+   "Brigar contra o time inteiro sem a ult",
+   "Conjurar a ult parado no chão no meio de tiro"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Sinclair",
+    "Mina"
+   ],
+   "note": "Contra quem tem {i:1813726886}, marca de longe e espera o silêncio passar antes de teleportar."
+  }
+ },
+ "en": {
+  "tagline": "A vampire who hunts anyone alone. Mark with {a:2}, appear behind them, tear in with {a:1}.",
+  "tags": [
+   "Assassin",
+   "Melee",
+   "Hunter"
+  ],
+  "verdict": "Strong all game, best mid.",
+  "spike": "Melee and hunting build: {i:98582110}, {i:1437614329}, {i:3190916303} and {i:465043967} are the most bought. He peaks mid game, when enemies start walking the map alone.",
+  "opener": "Find someone isolated with {a:3}, mark with {a:2}, teleport behind them, {a:1} up close.",
+  "abilities": [
+   {
+    "name": "Rend",
+    "facts": [
+     "Cone swipe up to 16 m for spirit damage.",
+     "Anyone within 8 m takes bonus melee damage."
+    ],
+    "when": [
+     "Always use it up close: the bonus is what matters.",
+     "Chain it right after {a:2}'s teleport, when you land on their back."
+    ],
+    "pro": [
+     {
+      "lvl": 2,
+      "t": "−8 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "Now deals 55% heavy melee damage and silences for 2 s up close. It counts as heavy melee: procs {i:26002154} and {i:3190916303}, and breaks Graves' tomb."
+     }
+    ]
+   },
+   {
+    "name": "Stalker's Mark",
+    "facts": [
+     "Fires a mark that bleeds the first target: 2% of current health per second for 5 s.",
+     "While they bleed, recast to appear behind them."
+    ],
+    "when": [
+     "No range limit. You can mark someone across the map and go to them.",
+     "Damage is based on current health, so it's best on full-health targets. Finish with gun and {a:1}.",
+     "Teleport before it ends: if the duration expires during the cast, you don't go."
+    ],
+    "pro": [
+     {
+      "t": "You can mark the Rejuvenator and teleport to it."
+     },
+     {
+      "t": "Teleporting doesn't end the bleed. It runs its full duration either way."
+     },
+     {
+      "t": "{i:1813726886} only blocks the teleport, not the mark."
+     },
+     {
+      "lvl": 3,
+      "t": "+1.5% bleed and −40% healing received on the target."
+     }
+    ]
+   },
+   {
+    "name": "Bloodscent",
+    "facts": [
+     "Passive. Isolated heroes leave a trail and you hear their heartbeat from afar, up to 80 m.",
+     "You deal 15% more damage to them, and when an isolated hero dies near you, you gain permanent weapon damage."
+    ],
+    "when": [
+     "Hunt loners: that's where the bonus damage and stacks come from.",
+     "An assist on an isolated hero counts like a kill. If they die without you involved, you get nothing."
+    ],
+    "pro": [
+     {
+      "t": "The permanent weapon damage applies to both bullets and melee."
+     },
+     {
+      "lvl": 1,
+      "t": "+3 m/s near an isolated hero, lingering about 7 s after they leave range."
+     },
+     {
+      "lvl": 2,
+      "t": "Killing an isolated hero heals 24% of missing health and restores 2 stamina."
+     },
+     {
+      "lvl": 3,
+      "t": "+12% damage amp."
+     }
+    ]
+   },
+   {
+    "name": "Eternal Night",
+    "facts": [
+     "Covers nearby enemies in darkness: they can barely see anything around them.",
+     "For 6.5 s they count as isolated and are briefly revealed to you. You gain sprint speed."
+    ],
+    "when": [
+     "Use it in a teamfight: everyone becomes isolated, and {a:3} applies to all of them.",
+     "On the ground you stop during the cast. In the air you keep momentum.",
+     "Dash-jump before casting mid-air to land already moving."
+    ],
+    "pro": [
+     {
+      "t": "When the cast finishes you leave combat instantly and get out-of-combat regen and sprint."
+     },
+     {
+      "t": "Duration items extend how long enemies are revealed to you."
+     },
+     {
+      "lvl": 2,
+      "t": "−40 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+2.75 s duration and +1 max target."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Hunt anyone alone",
+   "{a:1} always up close",
+   "Ult in the middle of a teamfight"
+  ],
+  "avoid": [
+   "Marking and letting it expire",
+   "Fighting the whole team without ult",
+   "Casting ult standing on the ground under fire"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Sinclair",
+    "Mina"
+   ],
+   "note": "Against {i:1813726886}, mark from range and wait for the silence to end before teleporting."
+  }
+ },
+ "power": {
+  "early": 2,
+  "mid": 3,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Drifter",
+  "https://deadlock-api.com"
+ ]
+}
