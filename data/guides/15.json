@@ -1,0 +1,296 @@
+{
+ "schema": 3,
+ "heroId": 15,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Robô que puxa e explode. A {a:3} traz o alvo, a {a:2} gruda e o {a:1} joga pro alto.",
+  "tags": [
+   "Espiritual",
+   "Controle",
+   "Pegada"
+  ],
+  "verdict": "Muito forte no early. Cai bastante do mid em diante.",
+  "spike": "Ganha 54% das partidas que acabam antes de 25 min. Os itens mais comprados são {i:465043967}, {i:1998374645} e {i:3190916303}. Como a {a:2} ganha dano permanente por acerto, cada luta cedo deixa o resto da partida mais fácil.",
+  "opener": "Gruda a {a:2} em você ou num aliado, puxa com a {a:3}, solta o {a:1} e atira.",
+  "abilities": [
+   {
+    "name": "Soco Explosivo",
+    "facts": [
+     "Acerta tudo até uns 5 m na sua frente e 2 a 3 m em volta, e joga pro alto.",
+     "Quem estiver onde o alvo cair toma dano espiritual e fica com cadência reduzida por 5 s. Quem foi lançado não toma esse dano."
+    ],
+    "when": [
+     "Mira pro lado do time inimigo: o alvo cai em cima dos amigos dele e reduz a cadência de todo mundo.",
+     "Olhar pra baixo encurta o voo, pra cima aumenta.",
+     "Se não tiver inimigo perto, ele lança o aliado do lado. Cuidado pra não jogar seu time pra longe."
+    ],
+    "pro": [
+     {
+      "t": "Itens de duração aumentam os 5 s de cadência reduzida."
+     },
+     {
+      "lvl": 2,
+      "t": "Acertar um herói dá arma com o dobro de alcance, +30% de dano e sem tempo pra girar por 9 s. Atira logo depois do soco."
+     },
+     {
+      "lvl": 3,
+      "t": "Acertar um herói zera a recarga da {a:3} e cura 18% da vida que falta. Puxa, soca e puxa de novo."
+     }
+    ]
+   },
+   {
+    "name": "Bomba Pegajosa",
+    "facts": [
+     "Gruda uma bomba que explode depois de 3,5 s com dano espiritual em área.",
+     "Cada acerto e cada morte de herói dão dano permanente à bomba. Depois de 60 acertos e 7 mortes, os novos bônus valem metade."
+    ],
+    "when": [
+     "O dano é calculado na hora em que você gruda. Se tiver {i:3190916303}, ativa antes de grudar.",
+     "Dá pra grudar em aliado e mandar ele entrar na luta.",
+     "Com o uso alternativo você gruda em si mesmo e toma 20% do dano. Bom pra entrar com a {a:3} já armada."
+    ],
+    "pro": [
+     {
+      "t": "Se o alvo usar {i:3731635960}, a bomba cai no chão mas explode mesmo assim. Saia de perto."
+     },
+     {
+      "t": "Acerto bloqueado por {i:1414025773} ainda conta pro bônus permanente."
+     },
+     {
+      "t": "O bônus por acúmulo cresce com seu espírito atual, então cada item de espírito melhora os acúmulos antigos também."
+     },
+     {
+      "lvl": 3,
+      "t": "Ao usar, +5 m/s e +25% de resistência a debuff por 6 s, e isso acumula com usos seguidos."
+     }
+    ]
+   },
+   {
+    "name": "Garra",
+    "facts": [
+     "Lança uma mão que puxa o primeiro personagem atingido até você. Alcance de 30 m.",
+     "Também funciona em aliado: puxa ele pra fora de perigo."
+    ],
+    "when": [
+     "O alvo cai pra onde você está virado. Vira pro seu time ou pra baixo da sua torre antes de puxar.",
+     "O primeiro que bater é puxado. Não joga no meio de tropas.",
+     "Puxa um aliado que está morrendo antes de puxar um inimigo."
+    ],
+    "pro": [
+     {
+      "t": "O alvo chega lento. Emenda o {a:1} na hora."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% de dano de arma contra quem foi puxado por 6 s. É um debuff: {i:3731635960} remove e resistência a debuff encurta."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 m de alcance. Dá pra puxar gente de outra rota."
+     },
+     {
+      "lvl": 3,
+      "t": "−11,5 s de recarga. Junto com o nível 3 do {a:1}, quase sempre tem garra."
+     }
+    ]
+   },
+   {
+    "name": "Hiper-Raio",
+    "facts": [
+     "Canaliza um raio por até 11 s com dano espiritual e lentidão. Você fica no ar o tempo todo.",
+     "Tem um tempo de preparo antes do raio ligar."
+    ],
+    "when": [
+     "Não usa colado no inimigo: todo dano a menos de uns 9 m do braço é 25% menor.",
+     "Usa de longe ou de cima, varrendo o grupo.",
+     "Dá só 50% de dano em objetivos. Prefira heróis."
+    ],
+    "pro": [
+     {
+      "t": "A lentidão é reaplicada o tempo todo, então resistência a debuff não ajuda quem está no raio."
+     },
+     {
+      "t": "Alcance aumenta o raio e as áreas de dano, mas também aumenta a área perto de você onde o dano cai 25%."
+     },
+     {
+      "lvl": 3,
+      "t": "Cura 65% do dano causado em heróis. Com isso, o raio também é sua cura."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Lutar muito no early",
+   "Virar pro seu time antes de puxar",
+   "Ult de longe, varrendo o grupo"
+  ],
+  "avoid": [
+   "Ult colado no inimigo",
+   "Garra no meio das tropas",
+   "Esperar o late pra fazer diferença"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Contra quem usa muito {i:3731635960}, gruda a bomba e saia de perto: ela cai no chão mas explode."
+  }
+ },
+ "en": {
+  "tagline": "A robot that hooks and explodes. {a:3} brings them in, {a:2} sticks, {a:1} sends them flying.",
+  "tags": [
+   "Spirit",
+   "Control",
+   "Pick"
+  ],
+  "verdict": "Very strong early. Drops off hard from mid on.",
+  "spike": "He wins 54% of games that end before 25 min. The most bought items are {i:465043967}, {i:1998374645} and {i:3190916303}. Since {a:2} gains permanent damage per hit, every early fight makes the rest of the game easier.",
+  "opener": "Stick {a:2} on yourself or an ally, hook with {a:3}, {a:1}, then shoot.",
+  "abilities": [
+   {
+    "name": "Exploding Uppercut",
+    "facts": [
+     "Hits everything about 5 m in front and 2-3 m around you and launches it.",
+     "Enemies where the target lands take spirit damage and reduced fire rate for 5 s. The launched target doesn't take that damage."
+    ],
+    "when": [
+     "Aim toward their team: the target lands on their friends and slows everyone's fire rate.",
+     "Look down for a shorter flight, up for a longer one.",
+     "With no enemy nearby, it launches the ally next to you. Don't punt your own team."
+    ],
+    "pro": [
+     {
+      "t": "Duration items extend the 5 s fire rate slow."
+     },
+     {
+      "lvl": 2,
+      "t": "Hitting a hero gives double weapon range, +30% damage and instant spin-up for 9 s. Shoot right after."
+     },
+     {
+      "lvl": 3,
+      "t": "Hitting a hero resets {a:3} and heals 18% of missing health. Hook, punch, hook again."
+     }
+    ]
+   },
+   {
+    "name": "Sticky Bomb",
+    "facts": [
+     "Sticks a bomb that explodes after 3.5 s for area spirit damage.",
+     "Every hero hit and kill gives the bomb permanent damage. After 60 hits and 7 kills, new stacks are worth half."
+    ],
+    "when": [
+     "Damage is locked when you attach it. With {i:3190916303}, activate it first.",
+     "You can stick it on an ally and send them in.",
+     "Alt-cast sticks it on yourself for 20% self damage. Good for hooking in already armed."
+    ],
+    "pro": [
+     {
+      "t": "If the target uses {i:3731635960}, the bomb drops to the ground and still explodes. Step away."
+     },
+     {
+      "t": "A hit blocked by {i:1414025773} still counts for the permanent bonus."
+     },
+     {
+      "t": "The stack bonus scales with your current spirit, so every spirit item buffs old stacks too."
+     },
+     {
+      "lvl": 3,
+      "t": "On cast, +5 m/s and +25% debuff resist for 6 s, and it stacks with repeated casts."
+     }
+    ]
+   },
+   {
+    "name": "Grapple Arm",
+    "facts": [
+     "Throws a hand that pulls the first character hit to you. 30 m range.",
+     "Works on allies too: pull them out of danger."
+    ],
+    "when": [
+     "The target lands where you're facing. Face your team or your tower before pulling.",
+     "The first thing hit gets pulled. Don't throw through troopers.",
+     "Save a dying ally before pulling an enemy."
+    ],
+    "pro": [
+     {
+      "t": "The target arrives slowed. Follow up with {a:1} right away."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% weapon damage against the pulled target for 6 s. It's a debuff: {i:3731635960} removes it and debuff resist shortens it."
+     },
+     {
+      "lvl": 2,
+      "t": "+30 m range. You can pull people from another lane."
+     },
+     {
+      "lvl": 3,
+      "t": "−11.5 s cooldown. With {a:1} level 3, you almost always have a hook."
+     }
+    ]
+   },
+   {
+    "name": "Hyper Beam",
+    "facts": [
+     "Channels a beam for up to 11 s for spirit damage and slow. You stay in the air the whole time.",
+     "There's a wind-up before the beam turns on."
+    ],
+    "when": [
+     "Don't use it point-blank: all damage within about 9 m of the arm is 25% lower.",
+     "Use it from range or above, sweeping the group.",
+     "Only 50% damage to objectives. Aim at heroes."
+    ],
+    "pro": [
+     {
+      "t": "The slow is reapplied constantly, so debuff resist doesn't help anyone inside the beam."
+     },
+     {
+      "t": "Range makes the beam and its damage areas bigger, but also grows the reduced-damage area around you."
+     },
+     {
+      "lvl": 3,
+      "t": "Heals 65% of damage dealt to heroes. The beam becomes your heal too."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Fight a lot early",
+   "Face your team before pulling",
+   "Ult from range, sweeping the group"
+  ],
+  "avoid": [
+   "Point-blank ult",
+   "Hooking through troopers",
+   "Waiting for late game to matter"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Against heavy {i:3731635960} users, stick the bomb and step back: it drops and still explodes."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Bebop",
+  "https://deadlock-api.com"
+ ]
+}
