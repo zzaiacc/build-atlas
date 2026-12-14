@@ -1,0 +1,280 @@
+{
+ "schema": 3,
+ "heroId": 58,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Serpente que desliza pelo mapa, envenena e petrifica. Acumula as {a:1}, injeta o {a:2} e trava o alvo com a {a:4}.",
+  "tags": [
+   "Arma",
+   "Mobilidade",
+   "Finalizadora"
+  ],
+  "spike": "A build é de arma com cadência: {i:2739107182}, {i:1342610602}, {i:668299740}, {i:84321454}, {i:3919289022} e {i:3647584222}.",
+  "opener": "Desliza até o alvo, joga as {a:1}, injeta o {a:2}, atira e finaliza quando o veneno explodir.",
+  "abilities": [
+   {
+    "name": "Adaga Serrada",
+    "facts": [
+     "Joga uma adaga que dá dano espiritual e deixa lento. Cada adaga a mais no mesmo alvo acumula dano e lentidão.",
+     "Duas cargas."
+    ],
+    "when": [
+     "Joga todas no mesmo alvo pra acumular.",
+     "Também machuca tropas e objetivos."
+    ],
+    "pro": [
+     {
+      "t": "A parte de baixo do cristal do Rejuvenescedor bloqueia a adaga."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 2,
+      "t": "Cada acerto reduz resistência a bala, e mais a cada acúmulo."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 acúmulos máximos e cada acerto devolve parte da recarga."
+     }
+    ]
+   },
+   {
+    "name": "Veneno Letal",
+    "facts": [
+     "Injeta veneno num alvo. Depois de um tempo, ele explode com dano espiritual que cresce pela vida que falta.",
+     "Ignora o bloqueio de dano da {a:4}."
+    ],
+    "when": [
+     "Injeta e atira: quanto menos vida o alvo tiver quando explodir, mais dano.",
+     "Só pega jogadores, neutros e estruturas. Tropas não."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra injetar num alvo petrificado: o veneno passa pelo bloqueio da pedra."
+     },
+     {
+      "lvl": 2,
+      "t": "−40% de cura recebida e −12 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "Suas balas e golpes também acumulam veneno."
+     }
+    ]
+   },
+   {
+    "name": "Escorregadia",
+    "facts": [
+     "Passiva: desliza mais longe, consegue deslizar subindo rampas e vira mais rápido deslizando."
+    ],
+    "when": [
+     "Desliza em vez de correr: subindo rampa você não perde velocidade.",
+     "Use pra entrar e sair das trocas de tiro."
+    ],
+    "pro": [
+     {
+      "t": "O rastro da Violet desliga seu deslize em rampa."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "Deslizar dá 180 de barreira por 4 s, com recarga de 8 s."
+     }
+    ]
+   },
+   {
+    "name": "Bola Petrificante",
+    "facts": [
+     "Joga uma boleadeira explosiva. A explosão deixa lento e dá dano na área.",
+     "Acerto direto petrifica: o alvo não toma dano, mas não pode agir."
+    ],
+    "when": [
+     "Petrifica quem vai fugir ou soltar uma ult.",
+     "A bola voa reta, sem arco, até uns 100 m."
+    ],
+    "pro": [
+     {
+      "t": "Também dá dano em tropas, neutros e objetivos."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 s de petrificação e petrifica todos na área."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Todas as adagas no mesmo alvo",
+   "Veneno e tiro em seguida",
+   "Deslizar em vez de correr"
+  ],
+  "avoid": [
+   "Atirar em alvo petrificado sem veneno",
+   "Ficar parada na troca",
+   "Bola em quem está longe e se movendo"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ]
+  }
+ },
+ "en": {
+  "tagline": "A serpent who slides across the map, poisons and petrifies. Stack {a:1}, inject {a:2}, lock the target with {a:4}.",
+  "tags": [
+   "Gun",
+   "Mobility",
+   "Finisher"
+  ],
+  "spike": "Gun and fire-rate build: {i:2739107182}, {i:1342610602}, {i:668299740}, {i:84321454}, {i:3919289022} and {i:3647584222}.",
+  "opener": "Slide to the target, throw {a:1}, inject {a:2}, shoot and finish when the venom pops.",
+  "abilities": [
+   {
+    "name": "Screwjab Dagger",
+    "facts": [
+     "Throws a dagger that deals spirit damage and slows. Each extra dagger on the same target stacks damage and slow.",
+     "Two charges."
+    ],
+    "when": [
+     "Throw them all at one target to stack.",
+     "It also hurts troopers and objectives."
+    ],
+    "pro": [
+     {
+      "t": "The lower half of the Rejuvenator crystal blocks the dagger."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 2,
+      "t": "Each hit shreds bullet resist, more per stack."
+     },
+     {
+      "lvl": 3,
+      "t": "+2 max stacks and each hit refunds part of the cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Lethal Venom",
+    "facts": [
+     "Injects venom into a target. After a delay it bursts for spirit damage that grows with missing health.",
+     "It ignores {a:4}'s damage block."
+    ],
+    "when": [
+     "Inject and shoot: the lower their health when it pops, the more it hits.",
+     "Only players, neutrals and structures. Not troopers."
+    ],
+    "pro": [
+     {
+      "t": "You can inject a petrified target: the venom goes through the stone's block."
+     },
+     {
+      "lvl": 2,
+      "t": "−40% healing received and −12 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "Your bullets and melee also build venom."
+     }
+    ]
+   },
+   {
+    "name": "Slither",
+    "facts": [
+     "Passive: you slide further, can slide uphill and turn faster while sliding."
+    ],
+    "when": [
+     "Slide instead of running: uphill you don't lose speed.",
+     "Use it to dart in and out of gunfights."
+    ],
+    "pro": [
+     {
+      "t": "Violet's trail disables your uphill slide."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 stamina."
+     },
+     {
+      "lvl": 3,
+      "t": "Sliding grants a 180 barrier for 4 s, on an 8 s cooldown."
+     }
+    ]
+   },
+   {
+    "name": "Petrifying Bola",
+    "facts": [
+     "Throws an explosive bola. The blast slows and damages the area.",
+     "A direct hit petrifies: the target takes no damage but can't act."
+    ],
+    "when": [
+     "Petrify someone about to escape or ult.",
+     "It flies straight, with no arc, up to about 100 m."
+    ],
+    "pro": [
+     {
+      "t": "It also damages troopers, neutrals and objectives."
+     },
+     {
+      "lvl": 2,
+      "t": "−20 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 s petrify and petrifies everyone in the area."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "All daggers on one target",
+   "Venom then shoot",
+   "Slide instead of running"
+  ],
+  "avoid": [
+   "Shooting a petrified target without venom",
+   "Standing still in a trade",
+   "Bola on a far, moving target"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Paige",
+    "Seven"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ]
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Vyper",
+  "https://deadlock-api.com"
+ ]
+}

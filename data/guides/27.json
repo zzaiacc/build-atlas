@@ -1,0 +1,290 @@
+{
+ "schema": 3,
+ "heroId": 27,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Espadachim que puxa, corta e vira sombra. Entra com o {a:2}, carrega o {a:1}, se cura com o {a:3} e fica imparável na {a:4}.",
+  "tags": [
+   "Corpo a corpo",
+   "Espiritual",
+   "Mergulho"
+  ],
+  "spike": "A build mistura espírito e sobrevivência: {i:465043967}, {i:3190916303}, {i:7409189}, {i:3862866912}, {i:1437614329} e {i:2603935618}.",
+  "opener": "Puxa até o alvo com o {a:2}, corta com o {a:3}, carrega o {a:1} e, quando o time inimigo reagir, vira sombra com a {a:4}.",
+  "abilities": [
+   {
+    "name": "Corte Poderoso",
+    "facts": [
+     "Carrega por até 1,4 s e solta um corte de espada. Atravessa vários heróis.",
+     "Dá pra soltar antes, com menos dano."
+    ],
+    "when": [
+     "As chamas na mira mostram a fase: azul dá dano parcial, vermelho mais, e no fim sai sozinho com o dano todo.",
+     "Carregar te deixa lento. Dá um avanço antes de começar pra perder menos velocidade."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−32% de velocidade por 3 s nos atingidos."
+     },
+     {
+      "lvl": 2,
+      "t": "−4 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+8 m de alcance e +150 de dano."
+     }
+    ]
+   },
+   {
+    "name": "Voo Cortante",
+    "facts": [
+     "Lança um gancho e se puxa até o inimigo. Ao chegar, dá dano de golpe e deixa lento."
+    ],
+    "when": [
+     "Depois de prender, você atravessa paredes e não perde a ligação por distância.",
+     "Aperta de novo ou pula pra soltar no caminho, sem dano."
+    ],
+    "pro": [
+     {
+      "t": "O alvo solta a ligação com {i:3731635960} ou ficando invencível."
+     },
+     {
+      "lvl": 2,
+      "t": "+35 de espírito por 6 s, mesmo se soltar antes."
+     },
+     {
+      "lvl": 3,
+      "t": "Puxa aliados com o uso alternativo, +8 m de alcance e +1 carga."
+     }
+    ]
+   },
+   {
+    "name": "Corte Carmesim",
+    "facts": [
+     "Corta os inimigos na sua frente, dá dano e reduz a cadência deles.",
+     "Se acertar um herói, você se cura."
+    ],
+    "when": [
+     "Tem um pequeno atraso entre usar e acertar. Usa colado.",
+     "Acertar vários heróis não cura mais que acertar um."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+30% de dano de golpe por 4 s ao acertar."
+     },
+     {
+      "lvl": 2,
+      "t": "Cura 6% da vida máxima ao acertar herói."
+     },
+     {
+      "lvl": 3,
+      "t": "−10 s de recarga e escala melhor."
+     }
+    ]
+   },
+   {
+    "name": "Transformação Sombria",
+    "facts": [
+     "Vira sombra: depois de uma transformação invencível, suas habilidades recarregam e ficam 60% mais rápidas.",
+     "Fica imune a efeitos negativos e com muita resistência. Abater um herói cura e aumenta a duração."
+    ],
+    "when": [
+     "Usa quando o time inimigo tentar te travar: você remove todos os debuffs.",
+     "Encadeia as habilidades rápido e procura abates pra alongar."
+    ],
+    "pro": [
+     {
+      "t": "Anticura ainda funciona em você na sombra."
+     },
+     {
+      "t": "O {a:1} carrega bem mais rápido."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 de dano de arma por projétil, somando bastante por tiro."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 m/s e −30 s de recarga."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s e +30% de resistência a bala e espiritual."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Voo Cortante pra entrar",
+   "Corte Carmesim colado",
+   "Sombra quando tentarem te travar"
+  ],
+  "avoid": [
+   "Corte Poderoso parado no meio do tiro",
+   "Ult sem alvo pra abater",
+   "Ignorar anticura"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ]
+  }
+ },
+ "en": {
+  "tagline": "A swordswoman who grapples, slashes and becomes a shadow. Dive with {a:2}, charge {a:1}, heal with {a:3} and go unstoppable with {a:4}.",
+  "tags": [
+   "Melee",
+   "Spirit",
+   "Dive"
+  ],
+  "spike": "The build mixes spirit and survival: {i:465043967}, {i:3190916303}, {i:7409189}, {i:3862866912}, {i:1437614329} and {i:2603935618}.",
+  "opener": "Grapple to the target with {a:2}, slash with {a:3}, charge {a:1}, and when their team reacts, go shadow with {a:4}.",
+  "abilities": [
+   {
+    "name": "Power Slash",
+    "facts": [
+     "Charge up to 1.4 s and release a sword strike. It pierces multiple heroes.",
+     "You can release early for less damage."
+    ],
+    "when": [
+     "The flames on your crosshair show the stage: blue is partial, red is more, and at the end it fires on its own at full damage.",
+     "Charging slows you. Dash before starting to lose less speed."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−32% move speed for 3 s on targets."
+     },
+     {
+      "lvl": 2,
+      "t": "−4 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+8 m range and +150 damage."
+     }
+    ]
+   },
+   {
+    "name": "Flying Slash",
+    "facts": [
+     "Throws a grappling hook and reels you to an enemy. On arrival, melee damage and a slow."
+    ],
+    "when": [
+     "Once hooked, you pass through walls and distance doesn't break it.",
+     "Press again or jump to let go midway, with no damage."
+    ],
+    "pro": [
+     {
+      "t": "The target breaks it with {i:3731635960} or by going invincible."
+     },
+     {
+      "lvl": 2,
+      "t": "+35 spirit for 6 s, even if you let go early."
+     },
+     {
+      "lvl": 3,
+      "t": "Alt-cast grapples allies, +8 m range and +1 charge."
+     }
+    ]
+   },
+   {
+    "name": "Crimson Slash",
+    "facts": [
+     "Slashes enemies in front, dealing damage and cutting their fire rate.",
+     "Hitting a hero heals you."
+    ],
+    "when": [
+     "There's a short delay between cast and hit. Use it point-blank.",
+     "Hitting several heroes doesn't heal more than hitting one."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+30% melee damage for 4 s on hit."
+     },
+     {
+      "lvl": 2,
+      "t": "Heals 6% max health on hero hit."
+     },
+     {
+      "lvl": 3,
+      "t": "−10 s cooldown and better scaling."
+     }
+    ]
+   },
+   {
+    "name": "Shadow Transformation",
+    "facts": [
+     "Become a shadow: after an invincible transform, your abilities refresh and are 60% faster.",
+     "You're immune to negative effects with huge resists. Hero kills heal you and extend it."
+    ],
+    "when": [
+     "Use it when their team tries to lock you down: it removes every debuff.",
+     "Chain abilities fast and hunt kills to extend it."
+    ],
+    "pro": [
+     {
+      "t": "Anti-heal still works on you as a shadow."
+     },
+     {
+      "t": "{a:1} charges much faster."
+     },
+     {
+      "lvl": 1,
+      "t": "+7 weapon damage per pellet, adding up per shot."
+     },
+     {
+      "lvl": 2,
+      "t": "+4 m/s and −30 s cooldown."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s and +30% bullet and spirit resist."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Flying Slash to engage",
+   "Crimson Slash point-blank",
+   "Shadow when they try to lock you"
+  ],
+  "avoid": [
+   "Standing still charging under fire",
+   "Ulting with no kill in reach",
+   "Ignoring anti-heal"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Graves",
+    "Seven"
+   ],
+   "good": [
+    "Mirage",
+    "Pocket",
+    "Mina"
+   ]
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Yamato",
+  "https://deadlock-api.com"
+ ]
+}

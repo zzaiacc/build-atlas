@@ -1,0 +1,284 @@
+{
+ "schema": 3,
+ "heroId": 25,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Guarda que prende, aguenta e explode no meio do time. Joga o {a:1}, amarra com a {a:3} e fica de pé com a {a:4}.",
+  "tags": [
+   "Arma",
+   "Tanque",
+   "Controle"
+  ],
+  "spike": "A build é de arma e resistência: {i:84321454}, {i:2356412290}, {i:3077079169}, {i:2064029594}, {i:3919289022} e {i:3403085434}.",
+  "opener": "Joga o {a:1}, amarra o alvo com a {a:3}, atira na cabeça e, se o time inimigo entrar, solta a {a:4} no meio deles.",
+  "abilities": [
+   {
+    "name": "Frasco Alquímico",
+    "facts": [
+     "Joga um frasco que dá dano e reduz o dano de arma e a velocidade dos inimigos atingidos.",
+     "Recarga curta."
+    ],
+    "when": [
+     "Joga no atirador inimigo antes da troca: ele dá menos dano.",
+     "Usa sempre que estiver pronto."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "Os atingidos perdem 1 de vigor."
+     },
+     {
+      "lvl": 2,
+      "t": "+35 de dano e −25% de dano de arma."
+     },
+     {
+      "lvl": 3,
+      "t": "−7 s de recarga, +2 m de raio e −30% de cadência."
+     }
+    ]
+   },
+   {
+    "name": "Força de Vontade",
+    "facts": [
+     "Ganha uma barreira e velocidade."
+    ],
+    "when": [
+     "Usa pra entrar numa troca ou pra fugir."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+20% de velocidade e +50 de barreira."
+     },
+     {
+      "lvl": 2,
+      "t": "−24 s de recarga e +2 s de duração."
+     },
+     {
+      "lvl": 3,
+      "t": "+30% de resistência a debuff e barreira maior."
+     }
+    ]
+   },
+   {
+    "name": "Palavra Amarrada",
+    "facts": [
+     "Amaldiçoa um herói. Se ele não sair de perto de onde estava a tempo, toma dano e fica imobilizado."
+    ],
+    "when": [
+     "Usa em quem está parado atrás de cobertura ou canalizando.",
+     "Imobilizado, ele ainda pode agachar. Mira um pouco mais baixo se ele ficar agachando."
+    ],
+    "pro": [
+     {
+      "t": "{i:951866250} tira a imobilização, mas não o dano. Com o nível 3, o item ativa já no começo e cancela tudo."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% de dano de bala em quem ficar preso, por 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−14 s de recarga e silencia até ele escapar ou ser preso."
+     }
+    ]
+   },
+   {
+    "name": "Agora ou Nunca",
+    "facts": [
+     "Carrega por 2 s e solta pulsos que dão dano e te curam pelo dano causado.",
+     "Durante a carga, você ganha muita resistência a bala e espiritual."
+    ],
+    "when": [
+     "Entra no meio do time inimigo antes de usar.",
+     "Dá um avanço com pulo antes pra chegar mais perto durante a carga.",
+     "Depois de carregar, não pode ser cortada."
+    ],
+    "pro": [
+     {
+      "t": "A resistência extra e o imparável do nível 3 só valem nos 2 s de carga, não durante os pulsos."
+     },
+     {
+      "t": "Você não sente medo durante a ult, nem pela ult da Nurse Harrow."
+     },
+     {
+      "t": "Dá 50% de dano em objetivos."
+     },
+     {
+      "t": "Dá pra usar a queda do {i:600033864} durante a carga."
+     },
+     {
+      "lvl": 3,
+      "t": "+4 s de duração e imparável durante a carga."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Frasco no atirador inimigo",
+   "Amarrar quem está parado",
+   "Ult no meio do grupo"
+  ],
+  "avoid": [
+   "Ult longe dos inimigos",
+   "Amarrar quem tem {i:951866250}",
+   "Força de Vontade sem motivo"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ]
+  }
+ },
+ "en": {
+  "tagline": "A guard who binds, endures and explodes in the middle of the team. Throw {a:1}, bind with {a:3}, stand tall with {a:4}.",
+  "tags": [
+   "Gun",
+   "Tank",
+   "Control"
+  ],
+  "spike": "Gun and resist build: {i:84321454}, {i:2356412290}, {i:3077079169}, {i:2064029594}, {i:3919289022} and {i:3403085434}.",
+  "opener": "Throw {a:1}, bind the target with {a:3}, aim for the head, and if their team engages, drop {a:4} in the middle of them.",
+  "abilities": [
+   {
+    "name": "Alchemical Flask",
+    "facts": [
+     "Throws a flask that damages and reduces weapon damage and move speed on enemies hit.",
+     "Short cooldown."
+    ],
+    "when": [
+     "Throw it at the enemy shooter before the trade: they deal less damage.",
+     "Use it whenever it's up."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "Targets lose 1 stamina."
+     },
+     {
+      "lvl": 2,
+      "t": "+35 damage and −25% weapon damage."
+     },
+     {
+      "lvl": 3,
+      "t": "−7 s cooldown, +2 m radius and −30% fire rate."
+     }
+    ]
+   },
+   {
+    "name": "Willpower",
+    "facts": [
+     "Gain a barrier and move speed."
+    ],
+    "when": [
+     "Use it to enter a trade or escape."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "+20% move speed and +50 barrier."
+     },
+     {
+      "lvl": 2,
+      "t": "−24 s cooldown and +2 s duration."
+     },
+     {
+      "lvl": 3,
+      "t": "+30% debuff resist and a stronger barrier."
+     }
+    ]
+   },
+   {
+    "name": "Binding Word",
+    "facts": [
+     "Curses an enemy hero. If they don't move away from their spot in time, they take damage and are immobilized."
+    ],
+    "when": [
+     "Use it on someone sitting behind cover or channeling.",
+     "Immobilized enemies can still crouch. Aim a bit lower if they spam it."
+    ],
+    "pro": [
+     {
+      "t": "{i:951866250} removes the immobilize but not the damage. With level 3, it triggers right on cast and cancels it all."
+     },
+     {
+      "lvl": 1,
+      "t": "+20% bullet damage on trapped heroes for 5 s."
+     },
+     {
+      "lvl": 3,
+      "t": "−14 s cooldown and silences until they escape or get trapped."
+     }
+    ]
+   },
+   {
+    "name": "Last Stand",
+    "facts": [
+     "Charges for 2 s, then releases pulses that deal damage and heal you for the damage done.",
+     "While charging you get huge bullet and spirit resist."
+    ],
+    "when": [
+     "Get into the middle of their team before casting.",
+     "Dash-jump before casting to get closer during the charge.",
+     "Once charged, it can't be interrupted."
+    ],
+    "pro": [
+     {
+      "t": "The extra resist and level 3 unstoppable only apply during the 2 s charge, not the pulses."
+     },
+     {
+      "t": "You're immune to fear during the ult, even Nurse Harrow's."
+     },
+     {
+      "t": "50% damage to objectives."
+     },
+     {
+      "t": "You can use {i:600033864}'s drop during the charge."
+     },
+     {
+      "lvl": 3,
+      "t": "+4 s duration and unstoppable while charging."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Flask the enemy shooter",
+   "Bind stationary targets",
+   "Ult in the middle of the group"
+  ],
+  "avoid": [
+   "Ulting far from enemies",
+   "Binding {i:951866250} users",
+   "Wasting Willpower"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Pocket",
+    "Mirage",
+    "Mina"
+   ]
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Warden",
+  "https://deadlock-api.com"
+ ]
+}
