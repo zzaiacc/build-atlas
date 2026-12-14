@@ -40,7 +40,6 @@ const ab=n=>abil.find(x=>x.slot===n);
 const nonUlt=abil.filter(x=>x.slot<4);
 const quipAb=nonUlt.length?nonUlt[Math.floor(R()*nonUlt.length)]:null;
 const ult=ab(4);
-const dname=v=>v?[T('Muito fácil','Very easy'),T('Fácil','Easy'),T('Média','Medium'),T('Difícil','Hard'),T('Muito difícil','Very hard')][Math.max(0,Math.min(4,v-1))]:'?';
 const diffVal=typeof ans.diff==='object'&&ans.diff?(ans.diff.v||ans.diff.level||ans.diff.d):ans.diff;
 
 function clue(label,body,icon){
@@ -50,15 +49,17 @@ function clue(label,body,icon){
   return c;
 }
 // dica liberada depois de N erros (0 = já no começo, junto com o zoom)
+const cd=a=>{const c=a&&(a.stats||[]).find(x=>x.k==='cooldown');return c?Math.round(c.v)+' s':'?'};
+const traits=ans.traits.slice();const oneTrait=traits.length?traits[Math.floor(R()*traits.length)]:'?';
 const clues=[
-  [1,()=>clue(T('Perfil','Profile'),(ans.traits.join(' · ')||'?')+' · '+T('dificuldade ','difficulty ')+dname(diffVal).toLowerCase())],
-  [2,()=>clue(T('Uma fala da habilidade','An ability tagline'),quipAb?'“'+mask(L(quipAb.quip)||L(quipAb.desc).split('. ')[0])+'”':'?')],
-  [3,()=>{const a=ab(1);return clue(T('Ícone da 1ª habilidade','1st ability icon'),null,a&&a.image)}],
-  [4,()=>clue(T('O que a ult faz','What the ult does'),ult?mask(L(ult.desc).split(/(?<=\.)\s/)[0]):'?',ult&&ult.image)],
-  [5,()=>clue(T('Nome da ult','Ult name'),ult?L(ult.name):'?')],
+  [1,()=>clue(T('Números','Numbers'),T(`Dificuldade ${diffVal||'?'}/5 · recarga da ult ${cd(ult)}`,`Difficulty ${diffVal||'?'}/5 · ult cooldown ${cd(ult)}`))],
+  [2,()=>clue(T('Uma palavra sobre o herói','One word about the hero'),oneTrait)],
+  [3,()=>clue(T('Uma fala da habilidade','An ability tagline'),quipAb?'“'+mask(L(quipAb.quip)||L(quipAb.desc).split('. ')[0])+'”':'?')],
+  [4,()=>{const a=ab(1);return clue(T('1ª habilidade e perfil','1st ability and profile'),traits.join(' · ')||'?',a&&a.image)}],
+  [5,()=>clue(T('O que a ult faz','What the ult does'),ult?mask(L(ult.desc).split(/(?<=\.)\s/)[0]):'?',ult&&ult.image)],
 ];
 // zoom da arte por número de erros: escala, borrão, cinza
-const Z=[[6,1.2,1],[4.5,.8,1],[3.4,.4,.8],[2.5,0,.4],[1.8,0,.1],[1.3,0,0]];
+const Z=[[6,1.2,1],[5.3,1,1],[4.5,.8,1],[3.5,.4,.7],[2.5,0,.3],[1.7,0,0]];
 
 // ---------- montagem ----------
 const head=el('div','jg-head');
