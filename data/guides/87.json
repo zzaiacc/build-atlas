@@ -1,0 +1,336 @@
+{
+ "schema": 3,
+ "heroId": 87,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Enfermeira sinistra que cura com seringas e assusta com o que carrega na bolsa. Joga as {a:1}, acelera com os {a:2} e espanta todo mundo com os {a:4}.",
+  "tags": [
+   "Suporte",
+   "Cura",
+   "Arma"
+  ],
+  "verdict": "Forte no early e no mid. Na média no late.",
+  "spike": "Ela ganha 54% no early e 53% no mid. A build mistura arma e cura: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} e {i:1150006784}.",
+  "opener": "Joga as {a:1} no grupo, atira pra carregar as {a:3}, troca pras seringas pra curar e solta os {a:4} de frente pra eles.",
+  "abilities": [
+   {
+    "name": "Hirudoterapia",
+    "facts": [
+     "Joga um pote de sanguessugas que grudam nos inimigos, dão dano espiritual e comem a duração dos bônus deles.",
+     "As sanguessugas que estavam em heróis podem ser pegas por você."
+    ],
+    "when": [
+     "Joga em quem acabou de usar um bônus, como barreira ou velocidade.",
+     "Recolhe as sanguessugas depois: elas recarregam as {a:3} e aumentam os {a:4}.",
+     "Você vê as sanguessugas pra pegar no mapa todo, através de parede."
+    ],
+    "pro": [
+     {
+      "t": "Se o herói morrer com uma sanguessuga, dá pra pegar mesmo sem ela ter terminado de comer."
+     },
+     {
+      "t": "Você perde sanguessugas ao morrer: de 1 até 4, dependendo de quantas tem."
+     },
+     {
+      "t": "Sanguessugas cheias duram 2 minutos e mais um pouco conforme a partida avança."
+     },
+     {
+      "lvl": 1,
+      "t": "Drenam vigor e devolvem pra você ao pegar."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s de recarga e +4 de espírito por sanguessuga."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 m de raio, mais escala e +8 acúmulos máximos."
+     }
+    ]
+   },
+   {
+    "name": "Vapores Malditos",
+    "facts": [
+     "Joga um vapor em você ou num aliado. Primeiro vem a euforia: tudo fica mais rápido e o dano recebido vira espectros adiados.",
+     "Depois vem a queda: tudo fica mais lento e os espectros que sobraram dão o dano adiado com 30% a mais."
+    ],
+    "when": [
+     "Usa num aliado que vai entrar numa luta curta.",
+     "Cura durante a euforia apaga os espectros antes de baterem. Cura bastante depois de usar."
+    ],
+    "pro": [
+     {
+      "t": "A velocidade afeta tiros, pulos, avanços e animações, mas não recargas nem durações."
+     },
+     {
+      "t": "{i:2533252781} não bloqueia a queda. Resistência a debuff também não reduz."
+     },
+     {
+      "t": "Dano em barreira e dano de execução não são adiados."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s de duração e +20% de cura recebida durante tudo."
+     },
+     {
+      "lvl": 3,
+      "t": "+20% de velocidade na euforia e remove os debuffs que não são ult."
+     }
+    ]
+   },
+   {
+    "name": "Agulhas Curativas",
+    "facts": [
+     "Carrega a arma com seringas que curam aliados. Dar dano recupera as cargas, e cada sanguessuga recolhida também.",
+     "Recarregar gasta uma carga pra um pente novo. Usa de novo pra guardar."
+    ],
+    "when": [
+     "Troca pras seringas no meio da luta e mira nos aliados. As balas ficam 50% maiores.",
+     "Tiro na cabeça carrega mais que tiro no corpo. Dano em tropa carrega menos."
+    ],
+    "pro": [
+     {
+      "t": "A cura não cai com a distância."
+     },
+     {
+      "t": "{i:3647584222} solta várias seringas, {i:2480592370} cura aliados próximos com parte da cura, e {i:3862866912} e {i:4053935515} ativam ao acertar aliados."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga máxima."
+     },
+     {
+      "lvl": 2,
+      "t": "+16 de cura por tiro, e cada tiro devolve 0,6 de vigor."
+     },
+     {
+      "lvl": 3,
+      "t": "Cada tiro aumenta em 6% a duração dos bônus do aliado, até o máximo deles."
+     }
+    ]
+   },
+   {
+    "name": "Terrores à Espreita",
+    "facts": [
+     "Abre a bolsa por 7 s e dá dano espiritual em quem está na sua frente.",
+     "Quem olha pra você acumula medo, perde vigor e mobilidade, e no máximo foge de você."
+    ],
+    "when": [
+     "Fica de frente pro grupo: quem está de costas toma só metade do dano.",
+     "Cada sanguessuga recolhida aumenta a duração do medo.",
+     "De muito em cima ou muito embaixo, o medo não acumula."
+    ],
+    "pro": [
+     {
+      "t": "O Warden não sente medo durante a ult dele."
+     },
+     {
+      "lvl": 1,
+      "t": "−50 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "−20% de velocidade e cadência nos alvos e +30 de dano por segundo."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s de canalização, mais escala e você toma 50% menos dano enquanto canaliza."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Recolher as sanguessugas",
+   "Cura depois dos vapores",
+   "Ult de frente pro grupo"
+  ],
+  "avoid": [
+   "Vapores sem cura por perto",
+   "Ult de cima de um prédio",
+   "Morrer com muitas sanguessugas"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mina",
+    "Mirage",
+    "Venator"
+   ],
+   "note": "Os vapores são perigosos sem cura. Se não puder curar depois, usa só em quem tem vida sobrando."
+  }
+ },
+ "en": {
+  "tagline": "A sinister nurse who heals with syringes and scares with what's in her bag. Throw {a:1}, speed up with {a:2}, terrify everyone with {a:4}.",
+  "tags": [
+   "Support",
+   "Healing",
+   "Gun"
+  ],
+  "verdict": "Strong early and mid. Average late.",
+  "spike": "She wins 54% early and 53% mid. Gun and healing build: {i:2356412290}, {i:1548066885}, {i:2566692615}, {i:2717651715} and {i:1150006784}.",
+  "opener": "Throw {a:1} at the group, shoot to charge {a:3}, swap to syringes to heal, and open {a:4} facing them.",
+  "abilities": [
+   {
+    "name": "Leech Therapy",
+    "facts": [
+     "Throws a jar of leeches that attach to enemies, deal spirit damage and eat their buff durations.",
+     "Leeches that fed on heroes can be picked up by you."
+    ],
+    "when": [
+     "Throw it at someone who just used a buff, like a barrier or speed.",
+     "Collect leeches afterward: they recharge {a:3} and boost {a:4}.",
+     "You see pickable leeches across the map, through walls."
+    ],
+    "pro": [
+     {
+      "t": "If the hero dies with a leech on, you can pick it up even if it didn't finish feeding."
+     },
+     {
+      "t": "You lose leeches on death: 1 to 4, depending on how many you have."
+     },
+     {
+      "t": "Fed leeches last 2 minutes, plus a bit more as the match goes on."
+     },
+     {
+      "lvl": 1,
+      "t": "They drain stamina and give it to you on pickup."
+     },
+     {
+      "lvl": 2,
+      "t": "−10 s cooldown and +4 spirit per leech."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 m radius, more scaling and +8 max stacks."
+     }
+    ]
+   },
+   {
+    "name": "Wretched Vapors",
+    "facts": [
+     "Douses you or an ally in vapor. First the rush: everything is faster and damage taken becomes delayed specters.",
+     "Then the crash: everything is slower and remaining specters deal the delayed damage plus 30%."
+    ],
+    "when": [
+     "Use it on an ally about to take a short fight.",
+     "Healing during the rush erases specters before they hit. Heal a lot after using it."
+    ],
+    "pro": [
+     {
+      "t": "Speed affects shots, jumps, dashes and animations, but not cooldowns or durations."
+     },
+     {
+      "t": "{i:2533252781} doesn't block the crash. Debuff resist doesn't reduce it either."
+     },
+     {
+      "t": "Damage to barriers and execute damage aren't delayed."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 s duration and +20% healing received throughout."
+     },
+     {
+      "lvl": 3,
+      "t": "+20% rush speed and dispels non-ult debuffs."
+     }
+    ]
+   },
+   {
+    "name": "Healing Needles",
+    "facts": [
+     "Loads your gun with syringes that heal allies. Dealing damage refills charges, and each collected leech does too.",
+     "Reloading spends a charge for a fresh clip. Recast to put them away."
+    ],
+    "when": [
+     "Swap to syringes mid-fight and aim at allies. Bullets are 50% bigger.",
+     "Headshots charge more than body shots. Trooper damage charges less."
+    ],
+    "pro": [
+     {
+      "t": "The heal has no distance falloff."
+     },
+     {
+      "t": "{i:3647584222} fires several syringes, {i:2480592370} heals nearby allies for part of it, and {i:3862866912} and {i:4053935515} proc on allies."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 max charge."
+     },
+     {
+      "lvl": 2,
+      "t": "+16 heal per shot, and each shot restores 0.6 stamina."
+     },
+     {
+      "lvl": 3,
+      "t": "Each shot extends the ally's buffs by 6%, up to their max."
+     }
+    ]
+   },
+   {
+    "name": "Lurking Terrors",
+    "facts": [
+     "Opens the bag for 7 s, dealing spirit damage in front of you.",
+     "Anyone looking at you builds terror, loses stamina and mobility, and at max flees from you."
+    ],
+    "when": [
+     "Face the group: anyone turned away takes only half damage.",
+     "Each collected leech adds fear duration.",
+     "From far above or below, fear doesn't build."
+    ],
+    "pro": [
+     {
+      "t": "Warden is immune to fear during his ult."
+     },
+     {
+      "lvl": 1,
+      "t": "−50 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "−20% speed and fire rate on targets and +30 DPS."
+     },
+     {
+      "lvl": 3,
+      "t": "+3 s channel, more scaling and 50% less damage taken while channeling."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Collect leeches",
+   "Heal after vapors",
+   "Ult facing the group"
+  ],
+  "avoid": [
+   "Vapors with no heal nearby",
+   "Ulting from a rooftop",
+   "Dying with many leeches"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mina",
+    "Mirage",
+    "Venator"
+   ],
+   "note": "Vapors are dangerous without healing. If you can't heal after, only use them on targets with health to spare."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 2
+ },
+ "sources": [
+  "https://deadlock.wiki/Nurse_Harrow",
+  "https://deadlock-api.com"
+ ]
+}
