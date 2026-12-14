@@ -1,0 +1,33 @@
+name: Nomes dos itens (PT e EN)
+on:
+  schedule:
+    - cron: '20 7 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nomes-itens
+  cancel-in-progress: false
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Coletar nomes dos itens
+        run: python3 scripts/coletar_nomes_itens.py
+      - name: Conferir arquivo
+        run: python3 -c "import json;d=json.load(open('data/item-names.json',encoding='utf-8'));assert len(d['items'])>50"
+      - name: Gravar
+        run: |
+          git add -A -- data/item-names.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: nomes dos itens em PT e EN"
+          B="${GITHUB_REF_NAME}"
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash origin "$B" && git push origin "HEAD:$B" && exit 0
+            sleep 10
+          done
+          exit 1
