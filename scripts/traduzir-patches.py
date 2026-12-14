@@ -121,6 +121,8 @@ def main():
         lines = []
         for arr in (p.get('heroes') or {}).values():
             lines += arr
+        if p.get('intro'):
+            lines.append(p['intro'])
         lines += p.get('general', [])
         lines += p.get('items', [])
         seen = set()

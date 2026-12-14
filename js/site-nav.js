@@ -20,8 +20,13 @@ const CHEV='<svg class="lc-chev" viewBox="0 0 24 24" fill="none" stroke="current
 const LINKS=[['index.html#heroes','Heróis','Heroes'],['itens.html','Itens','Items'],['draft.html','Counter draft','Counter draft'],['tierlist.html','Tier list','Tier list'],['jogos.html','Joguinhos','Mini games'],['patches.html','Patch notes','Patch notes']];
 // Submenus. Para adicionar um joguinho novo, é só colocar mais uma linha aqui.
 const SUB={'jogos.html':[
+['jogo-heroi-do-dia.html','Herói do Dia','Daily Hero','<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/>'],
+['jogo-maior-menor.html','Maior ou Menor','Higher or Lower','<path d="M7 20V9M3.5 12.5 7 9l3.5 3.5M17 4v11M13.5 11.5 17 15l3.5-3.5"/>'],
+['jogo-habilidade.html','De quem é a habilidade?','Whose ability is it?','<path d="M12 3l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 15.4 6.9 18.3l1.2-5.6L3.9 8.9l5.7-.6z"/>'],
+['jogo-roleta.html','Roleta de Desafios','Challenge Roulette','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7"/>'],
 ['jogos.html#tierlist','Monte sua tier list','Make your tier list','<path d="M4 5h4M4 12h4M4 19h4"/><rect x="10" y="3" width="10" height="4" rx="1"/><rect x="10" y="10" width="7" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/>']
 ]};
+window.DL_GAMES=SUB['jogos.html'];
 const seg=s=>(s.split('/').pop()||'index').replace(/\.html$/,'')||'index';
 const here=seg(location.pathname);
 const st=document.createElement('style');st.textContent='#heroes{scroll-margin-top:16px}';document.head.append(st);
@@ -141,7 +146,7 @@ const col=(title,items)=>{const c=el('div','sf-col');c.append(el('span','sf-h',t
 const cols=el('div','sf-cols');
 cols.append(
   col(T('Explorar','Explore'),[['index.html#heroes',T('Heróis','Heroes')],['itens.html',T('Itens','Items')],['draft.html','Counter draft'],['tierlist.html','Tier list'],['patches.html','Patch notes']]),
-  col(T('Joguinhos','Mini games'),[['jogos.html#tierlist',T('Monte sua tier list','Make your tier list')]])
+  col(T('Joguinhos','Mini games'),(window.DL_GAMES||[]).map(([h,pt,en])=>[h,T(pt,en)]))
 );
 const com=el('div','sf-col');com.append(el('span','sf-h',T('Comunidade','Community')));
 const dc=link('https://discord.gg/m7JECUuM2W','Discord','sf-discord');dc.target='_blank';dc.rel='noopener';

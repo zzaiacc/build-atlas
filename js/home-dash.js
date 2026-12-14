@@ -35,15 +35,27 @@ async function patchPanel(box){
   const ago=days===0?T('hoje','today'):days===1?T('ontem','yesterday'):T('há '+days+' dias',days+' days ago');
   const date=new Date(p.date*1000).toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'});
   const rows=Object.entries(p.heroes||{}).map(([n,l])=>({h:byName.get(n),n:Array.isArray(l)?l.length:0})).filter(r=>r.h&&r.n>0).sort((a,b)=>b.n-a.n||a.h.name.localeCompare(b.h.name));
-  const general=(p.general||[]).filter(l=>typeof l==='string'&&l.length>25).slice(0,2);
+  const general=(p.intro?[p.intro]:[]).concat((p.general||[]).filter(l=>typeof l==='string'&&l.length>25)).slice(0,2);
+  // fundo temático: a arte do post na Steam; sem arte, a praça do jogo e o herói que mais mudou
+  box.classList.add('is-themed');
+  const bg=el('div','hd-pbg');bg.setAttribute('aria-hidden','true');
+  const art=new Image();art.alt='';art.decoding='async';art.referrerPolicy='no-referrer';
+  art.src=(typeof p.image==='string'&&p.image.startsWith('https://'))?p.image:'assets/fundo-plaza.jpg';
+  art.onerror=()=>{art.onerror=null;art.src='assets/fundo-plaza.jpg'};
+  bg.append(art);
+  if(!p.image&&rows[0]){const cut=new Image();cut.alt='';cut.className='hd-pcut';cut.src='assets/heroes/'+rows[0].h.id+'.webp';cut.onerror=()=>cut.remove();bg.append(cut)}
+  const body=el('div','hd-pbody');
   const top=el('div','hd-top');
-  top.append(el('span','hd-pill'+(live?' live':''),live?T('Patch novo','New patch'):T('Último patch','Latest patch')),el('span','hd-when',date+' · '+ago));
-  box.replaceChildren(top,el('h3','hd-title',p.title));
-  general.forEach(l=>box.append(el('p','hd-sum',txt(l))));
-  const st=el('ul','hd-stats');
-  st.append(el('li','',rows.length+' '+T(rows.length===1?'herói com mudanças':'heróis com mudanças',rows.length===1?'hero changed':'heroes changed')));
-  if(p.items&&p.items.length)st.append(el('li','',p.items.length+' '+T('mudanças em itens','item changes')));
-  box.append(st);
+  const pill=el('span','hd-pill'+(live?' live':''));pill.append(el('i'),document.createTextNode(live?T('Patch novo','Live patch'):T('Último patch','Latest patch')));
+  top.append(pill,el('span','hd-when',date),el('span','hd-ago',ago));
+  body.append(top,el('h3','hd-title',p.title));
+  general.forEach(l=>body.append(el('p','hd-sum',txt(l))));
+  if(rows.length||(p.items&&p.items.length)){
+    const st=el('ul','hd-stats');
+    if(rows.length)st.append(el('li','',rows.length+' '+T(rows.length===1?'herói com mudanças':'heróis com mudanças',rows.length===1?'hero changed':'heroes changed')));
+    if(p.items&&p.items.length)st.append(el('li','',p.items.length+' '+T('mudanças em itens','item changes')));
+    body.append(st);
+  }
   if(rows.length){
     const ul=el('ul','hd-heroes');
     rows.slice(0,8).forEach(r=>{
@@ -51,10 +63,11 @@ async function patchPanel(box){
       a.title=r.h.name+' · '+r.n+' '+T(r.n===1?'mudança':'mudanças',r.n===1?'change':'changes');a.setAttribute('aria-label',a.title);
       a.append(face(r.h,images));li.append(a);ul.append(li);
     });
-    box.append(ul);
+    body.append(ul);
   }
-  const go=el('a','hd-btn',T('Ver notas completas','Read full notes'));go.href='patches.html?p='+encodeURIComponent(p.id);
-  box.append(go);
+  const go=el('a','hd-btn',T('Notas completas','Full notes'));go.href='patches.html?p='+encodeURIComponent(p.id);go.append(el('span','hd-arr',' ›'));
+  body.append(go);
+  box.replaceChildren(bg,body);
   box.removeAttribute('aria-busy');
 }
 function col(title,list,cls,images){
