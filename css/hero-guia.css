@@ -151,3 +151,9 @@ body[data-aba="guia"] .pr-note{display:none}
 .hg-ph-wr{display:block;margin-top:4px;font-size:.78rem;opacity:.75;font-variant-numeric:tabular-nums}
 .hg-live{margin:10px 0 0;font-size:.74rem;opacity:.55}
 .hg-mwr{font-size:.72em;opacity:.7;font-variant-numeric:tabular-nums}
+
+/* rótulo do tipo de detalhe de main */
+.hg-kind{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;background:rgba(255,255,255,.08);color:#cfd6e4}
+.k-combo .hg-kind{background:rgba(245,167,66,.16);color:#f5a742}
+.k-vs .hg-kind{background:rgba(255,92,92,.15);color:#ff7a7a}
+.k-item .hg-kind{background:rgba(92,200,255,.15);color:#6fd0ff}

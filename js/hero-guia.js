@@ -95,6 +95,8 @@ function powerCard(g,d){
   return c;
 }
 
+// tipos de detalhe: combo/tech, como jogar contra, interação com item
+const KIND={combo:T('Combo','Combo'),vs:T('Como enfrentar','Counter'),item:T('Item','Item')};
 function abilityCard(a,img){
   const c=el('div','hg-card hg-abil');
   const head=el('div','hg-abil-head');
@@ -117,7 +119,7 @@ function abilityCard(a,img){
     const box=el('div','hg-pro');
     const h=el('span','hg-pro-h');h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 5.6 6 .5-4.6 3.9 1.4 5.9L12 14.8 6.8 17.9l1.4-5.9L3.6 8.1l6-.5z"/></svg>';h.append(document.createTextNode(T('Detalhe de main','Main tip')));
     box.append(h);
-    a.pro.forEach(p=>{const r=el('div','hg-pro-row');if(p.lvl){const lv=el('span','hg-lvl');lv.append(el('i',null,String(p.lvl)));lv.title=T('A partir do nível ','From level ')+p.lvl+T(' da habilidade',' of the ability');r.append(lv)}else r.append(el('span','hg-lvl is-any'));r.append(rich('hg-pro-t',p.t,'p'));box.append(r)});
+    a.pro.forEach(p=>{const r=el('div','hg-pro-row'+(p.k?' k-'+p.k:''));if(p.lvl){const lv=el('span','hg-lvl');lv.append(el('i',null,String(p.lvl)));lv.title=T('A partir do nível ','From level ')+p.lvl+T(' da habilidade',' of the ability');r.append(lv)}else r.append(el('span','hg-lvl is-any'));const tx=rich('hg-pro-t',p.t,'p');if(KIND[p.k]){const b=el('span','hg-kind',KIND[p.k]);tx.prepend(b)}r.append(tx);box.append(r)});
     c.append(box);
   }
   return c;
