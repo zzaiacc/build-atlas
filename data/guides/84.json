@@ -1,0 +1,324 @@
+{
+ "schema": 3,
+ "heroId": 84,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Rei dos esgotos que joga sucata, solta ratos e devolve as balas. Prende com a {a:1}, morde com a {a:2} e protege o time com a bandeira da {a:4}.",
+  "tags": [
+   "Arma",
+   "Tanque",
+   "Suporte"
+  ],
+  "verdict": "Um dos heróis mais fortes do momento, principalmente no early.",
+  "spike": "Ele ganha 61% no early, 58% no mid e 53% no late. A build é de arma e vida: {i:3633614685}, {i:3585132399}, {i:3077079169}, {i:2064029594}, {i:2447176615} e {i:1414319208}.",
+  "opener": "Solta a {a:2} no alvo, joga a {a:1} em cima, liga as {a:3} quando o dano chegar e finca a {a:4} no meio do time.",
+  "abilities": [
+   {
+    "name": "Granada de Sucata",
+    "facts": [
+     "Joga uma granada que explode várias vezes, com dano de bala e lentidão.",
+     "Dá pra dar um golpe nela pra lançar longe."
+    ],
+    "when": [
+     "Ela quica em direção a inimigos a até uns 50 m.",
+     "Dar golpe nela garante pelo menos 0,25 s antes de explodir. Dá pra chutar no último segundo."
+    ],
+    "pro": [
+     {
+      "t": "Ela ganha bônus de itens de arma condicionais: os de longa distância se o alvo estiver a mais de 15 m, os de perto se estiver a menos."
+     },
+     {
+      "lvl": 1,
+      "t": "−8 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+60 de dano por explosão."
+     },
+     {
+      "lvl": 3,
+      "t": "Uma explosão final maior."
+     }
+    ]
+   },
+   {
+    "name": "Rataria",
+    "facts": [
+     "Solta ratos que pulam nos inimigos, dão dano espiritual e reduzem a resistência a bala a cada mordida.",
+     "Quanto mais ratos no alvo, mais rápido mordem. Avanço no chão ou no ar arranca um rato."
+    ],
+    "when": [
+     "Mira pra cima pra espalhar os ratos mais largo.",
+     "Olhando reto pra cima, os ratos vão pra trás de você.",
+     "Solta antes de atirar: cada mordida deixa o alvo mais fraco contra suas balas."
+    ],
+    "pro": [
+     {
+      "t": "Cada mordida renova a duração do debuff, mesmo que o ícone não mostre."
+     },
+     {
+      "t": "Os ratos não atacam estruturas."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 carga."
+     },
+     {
+      "lvl": 3,
+      "t": "+8 de dano e −1% de resistência a bala a mais por mordida."
+     }
+    ]
+   },
+   {
+    "name": "Pestimentas Reais",
+    "facts": [
+     "Veste uma armadura de sucata que dá barreira pela sua vida máxima.",
+     "Enquanto ela durar, as balas inimigas têm chance de voltar pra quem atirou."
+    ],
+    "when": [
+     "Liga quando um atirador começar a focar você.",
+     "A barreira não ganha resistência, mas bloqueia até dano puro na maioria dos casos."
+    ],
+    "pro": [
+     {
+      "t": "Não bloqueia a ult da Lady Geist nem execuções, como a coruja do Grey Talon."
+     },
+     {
+      "t": "Com {i:3361075077}, os dois devolvem bala separado: até 165% do dano de arma volta."
+     },
+     {
+      "t": "Com {i:1378931225} ativo, a barreira não toma dano de bala, mas as balas não voltam mais."
+     },
+     {
+      "lvl": 2,
+      "t": "−8 s de recarga e +20% de chance de devolver bala."
+     },
+     {
+      "lvl": 3,
+      "t": "Nenhum golpe passa de 250 de dano, e +10% de vida máxima como barreira."
+     }
+    ]
+   },
+   {
+    "name": "Por Ratânia!",
+    "facts": [
+     "Carrega e finca a bandeira de Ratânia. Aliados perto ficam mais rápidos, imunes a lentidão e tomam menos dano."
+    ],
+    "when": [
+     "Finca no meio da luta, perto de onde seu time vai brigar.",
+     "O efeito pega em esfera em volta da bandeira, até através de parede.",
+     "O dano e o lançamento da batida só pegam quem você está vendo na hora."
+    ],
+    "pro": [
+     {
+      "t": "Depois de começar, dá pra usar itens, pular e pular na parede."
+     },
+     {
+      "t": "Correndo numa rampa íngreme, você pode ser lançado bem alto."
+     },
+     {
+      "t": "Se te atordoarem antes de fincar, a bandeira cai onde você está, sem o impacto, e a ult entra em recarga."
+     },
+     {
+      "t": "Duas bandeiras com {i:677738769} não somam."
+     },
+     {
+      "lvl": 2,
+      "t": "+5 s de bandeira e +8 m de raio."
+     },
+     {
+      "lvl": 3,
+      "t": "+150 de dano e +10% de redução de dano."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Ratos antes de atirar",
+   "Armadura quando focarem você",
+   "Bandeira no meio da luta"
+  ],
+  "avoid": [
+   "Bandeira com o time longe",
+   "Chutar a granada pra longe do alvo",
+   "Contar com a armadura contra execução"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Graves"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "Ele passa de 48% até nos piores confrontos. Contra ele, dano espiritual passa por cima da armadura que devolve bala."
+  }
+ },
+ "en": {
+  "tagline": "A sewer king who throws scrap, sends rats and reflects bullets. Pin with {a:1}, bite with {a:2}, protect the team with the {a:4} banner.",
+  "tags": [
+   "Gun",
+   "Tank",
+   "Support"
+  ],
+  "verdict": "One of the strongest heroes right now, especially early.",
+  "spike": "He wins 61% early, 58% mid and 53% late. Gun and health build: {i:3633614685}, {i:3585132399}, {i:3077079169}, {i:2064029594}, {i:2447176615} and {i:1414319208}.",
+  "opener": "Send {a:2} at the target, throw {a:1} on them, turn on {a:3} when damage comes, plant {a:4} in the middle of the team.",
+  "abilities": [
+   {
+    "name": "Scrap Grenade",
+    "facts": [
+     "Throws a grenade that detonates several times, dealing bullet damage and slow.",
+     "You can melee it to knock it away."
+    ],
+    "when": [
+     "It bounces toward enemies within about 50 m.",
+     "Meleeing it guarantees at least 0.25 s before it blows. You can kick it at the last second."
+    ],
+    "pro": [
+     {
+      "t": "It benefits from conditional gun items: long-range ones if the target is over 15 m away, close-range ones if under."
+     },
+     {
+      "lvl": 1,
+      "t": "−8 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+60 damage per detonation."
+     },
+     {
+      "lvl": 3,
+      "t": "A bigger final detonation."
+     }
+    ]
+   },
+   {
+    "name": "Rat Swarm",
+    "facts": [
+     "Sends rats that leap on enemies, dealing spirit damage and shredding bullet resist with every bite.",
+     "More rats bite faster. A ground or air dash shakes one off."
+    ],
+    "when": [
+     "Aim up to spread the rats wider.",
+     "Looking straight up sends the rats behind you.",
+     "Send it before shooting: each bite makes the target weaker to your bullets."
+    ],
+    "pro": [
+     {
+      "t": "Each bite refreshes the debuff, even if the icon doesn't show it."
+     },
+     {
+      "t": "Rats don't attack structures."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 charge."
+     },
+     {
+      "lvl": 3,
+      "t": "+8 damage and an extra −1% bullet resist per bite."
+     }
+    ]
+   },
+   {
+    "name": "Royal Pestments",
+    "facts": [
+     "Dons scrap armor that gives a barrier based on max health.",
+     "While it holds, enemy bullets have a chance to bounce back at the shooter."
+    ],
+    "when": [
+     "Turn it on when a shooter starts focusing you.",
+     "The barrier gets no resists, but blocks even most pure damage."
+    ],
+    "pro": [
+     {
+      "t": "It doesn't block Lady Geist's ult or executes like Grey Talon's owl."
+     },
+     {
+      "t": "With {i:3361075077}, both reflect separately: up to 165% of weapon damage comes back."
+     },
+     {
+      "t": "With {i:1378931225} active, the barrier takes no bullet damage, but bullets stop reflecting."
+     },
+     {
+      "lvl": 2,
+      "t": "−8 s cooldown and +20% reflect chance."
+     },
+     {
+      "lvl": 3,
+      "t": "No hit can exceed 250 damage, and +10% max health as barrier."
+     }
+    ]
+   },
+   {
+    "name": "Rule, Ratannia!",
+    "facts": [
+     "Charges up and plants the banner of Ratannia. Nearby allies get faster, slow immunity and take less damage."
+    ],
+    "when": [
+     "Plant it mid-fight, near where your team will fight.",
+     "The effect reaches in a sphere around the banner, even through walls.",
+     "The slam damage and knock-up only hit enemies you can see at that moment."
+    ],
+    "pro": [
+     {
+      "t": "After the windup you can use items, jump and wall-jump."
+     },
+     {
+      "t": "Running up a steep ramp can launch you very high."
+     },
+     {
+      "t": "If stunned before planting, the banner drops at your feet with no impact and the ult goes on cooldown."
+     },
+     {
+      "t": "Two banners from {i:677738769} don't stack."
+     },
+     {
+      "lvl": 2,
+      "t": "+5 s banner and +8 m radius."
+     },
+     {
+      "lvl": 3,
+      "t": "+150 damage and +10% damage reduction."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Rats before shooting",
+   "Armor when focused",
+   "Banner in the middle of the fight"
+  ],
+  "avoid": [
+   "Banner with your team far away",
+   "Kicking the grenade away from the target",
+   "Trusting the armor against executes"
+  ],
+  "matchups": {
+   "hard": [
+    "Paige",
+    "Seven",
+    "Graves"
+   ],
+   "good": [
+    "Mina",
+    "Pocket",
+    "Mirage"
+   ],
+   "note": "He stays above 48% even in his worst matchups. Against him, spirit damage gets past the bullet-reflecting armor."
+  }
+ },
+ "power": {
+  "early": 3,
+  "mid": 3,
+  "late": 3
+ },
+ "sources": [
+  "https://deadlock.wiki/Rat_King",
+  "https://deadlock-api.com"
+ ]
+}

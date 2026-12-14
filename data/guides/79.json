@@ -1,0 +1,330 @@
+{
+ "schema": 3,
+ "heroId": 79,
+ "updated": "2026-12-14",
+ "pt": {
+  "tagline": "Bichinho sonolento que dorme no ombro dos aliados e cura todo mundo. Pula com o {a:2}, manda os {a:3} trabalharem e faz o time inimigo dormir com a {a:4}.",
+  "tags": [
+   "Suporte",
+   "Cura",
+   "Controle"
+  ],
+  "verdict": "Abaixo da média, principalmente no early e no mid.",
+  "spike": "Ele ganha só 43% no early e no mid e 48% no late. A build é espiritual com cura: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} e {i:857669956}.",
+  "opener": "Joga o {a:1} pra diminuir as recargas, pula num aliado com o {a:2} e solta a {a:4} no grupo inimigo.",
+  "abilities": [
+   {
+    "name": "Guerra de Travesseiro",
+    "facts": [
+     "Joga o travesseiro: dano espiritual e empurrão forte.",
+     "Acertar diminui a recarga do {a:2} e da {a:4}."
+    ],
+    "when": [
+     "Acerta em qualquer coisa, até tropa, pra diminuir as recargas.",
+     "No ar, ao jogar, você para de cair por um instante."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−7 s de recarga."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 m de raio e −35% de cadência nos atingidos."
+     },
+     {
+      "lvl": 3,
+      "t": "+100 de dano e +1 carga."
+     }
+    ]
+   },
+   {
+    "name": "Ombro Amigo",
+    "facts": [
+     "Pula num aliado e dorme junto. Os dois recebem uma cura pela vida que falta e depois regeneram.",
+     "Pula de aliado em aliado pra curar cada um uma vez."
+    ],
+    "when": [
+     "Você fica intocável e imune a dano enquanto dorme no aliado.",
+     "Fica até o fim: a cura contínua só vem se você continuar. Sair cedo corta a cura.",
+     "Seus itens com alvo em você vão pro aliado."
+    ],
+    "pro": [
+     {
+      "t": "Dá pra pular em tropas que estão com um {a:3}."
+     },
+     {
+      "t": "Segura o golpe ao sair pra dar um golpe forte sem barulho."
+     },
+     {
+      "t": "Vai junto no teleporte do Mirage."
+     },
+     {
+      "t": "Usar faz você largar a urna. Pular pra outro aliado quebra a invisibilidade."
+     },
+     {
+      "lvl": 2,
+      "t": "+35% de alcance, duração e barreira dos itens enquanto dorme."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% e +35 de espírito enquanto dorme e por 10 s depois."
+     }
+    ]
+   },
+   {
+    "name": "Ajudantezinhos",
+    "facts": [
+     "Manda um ajudante fazer uma tarefa: quebrar caixas, jogar no Sacrifício do Pecador ou acompanhar aliados e tropas.",
+     "Seguindo um herói, dá resistência espiritual e velocidade. Seguindo uma tropa, dá cura, dano e resistência."
+    ],
+    "when": [
+     "Manda pegar caixas e estátuas de longe.",
+     "No Sacrifício do Pecador, eles sempre pegam o prêmio máximo.",
+     "Dá pra mandar comprar em lojas, até nas do inimigo. Você é o único herói que faz isso."
+    ],
+    "pro": [
+     {
+      "t": "Tropas com ajudante dão 20% a mais de almas pro inimigo quando morrem."
+     },
+     {
+      "t": "Ao morrer, seus ajudantes atiram em quem te matou."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 ajudante e +1,5 m/s."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 ajudante e +15% de dano e resistência pras tropas."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 ajudante e +15% de resistência espiritual."
+     }
+    ]
+   },
+   {
+    "name": "Hora da Soneca",
+    "facts": [
+     "Lança um olhar que atravessa paredes e chão. Quem estiver nele fica lento e sem habilidades de movimento.",
+     "No fim, eles dormem e acordam com uma dor de cabeça que dá muito dano espiritual."
+    ],
+    "when": [
+     "Usa no grupo inimigo antes do seu time entrar.",
+     "Passa por parede, então dá pra usar de trás da cobertura."
+    ],
+    "pro": [
+     {
+      "t": "Se te cortarem, a recarga cai pela metade."
+     },
+     {
+      "t": "Passa pela cúpula do Kelvin."
+     },
+     {
+      "lvl": 1,
+      "t": "Quem acorda perde 1 de vigor e não recupera vigor dormindo."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 m de raio e +0,75 s de sono."
+     },
+     {
+      "lvl": 3,
+      "t": "−55 s de recarga, e você toma menos dano e fica imparável enquanto canaliza."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Travesseiro em tudo pra baixar recarga",
+   "Ficar no aliado até o fim",
+   "Ajudantes nas caixas e lojas"
+  ],
+  "avoid": [
+   "Pular cedo de um aliado",
+   "Ult sem o time pronto",
+   "Ajudantes em tropas perto do inimigo"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "Ele perde muito no começo. Joga junto com um aliado forte e foca em farmar com os {a:3}."
+  }
+ },
+ "en": {
+  "tagline": "A sleepy critter who naps on allies' shoulders and heals everyone. Hop with {a:2}, put {a:3} to work, send the enemy team to sleep with {a:4}.",
+  "tags": [
+   "Support",
+   "Healing",
+   "Control"
+  ],
+  "verdict": "Below average, especially early and mid.",
+  "spike": "He wins only 43% early and mid and 48% late. Spirit and healing build: {i:3776945997}, {i:7409189}, {i:968099481}, {i:2566692615} and {i:857669956}.",
+  "opener": "Throw {a:1} to cut cooldowns, hop on an ally with {a:2}, drop {a:4} on the enemy group.",
+  "abilities": [
+   {
+    "name": "Pillow Toss",
+    "facts": [
+     "Throws your pillow: spirit damage and heavy knockback.",
+     "Hits cut the cooldowns of {a:2} and {a:4}."
+    ],
+    "when": [
+     "Hit anything, even troopers, to lower cooldowns.",
+     "In the air, throwing it stops your fall for a moment."
+    ],
+    "pro": [
+     {
+      "lvl": 1,
+      "t": "−7 s cooldown."
+     },
+     {
+      "lvl": 2,
+      "t": "+2 m radius and −35% fire rate on targets."
+     },
+     {
+      "lvl": 3,
+      "t": "+100 damage and +1 charge."
+     }
+    ]
+   },
+   {
+    "name": "Tag Along",
+    "facts": [
+     "Hop on an ally and nap together. Both get a heal based on missing health, then regen.",
+     "Hop between allies to heal each one once."
+    ],
+    "when": [
+     "You're untargetable and immune to damage while napping.",
+     "Stay to the end: the regen only comes if you stay. Leaving early cuts it.",
+     "Your self-targeted items go to the ally instead."
+    ],
+    "pro": [
+     {
+      "t": "You can hop on troopers that have a {a:3}."
+     },
+     {
+      "t": "Hold melee on exit for a silent heavy melee."
+     },
+     {
+      "t": "You go along with Mirage's teleport."
+     },
+     {
+      "t": "Using it drops the urn. Hopping to another ally breaks stealth."
+     },
+     {
+      "lvl": 2,
+      "t": "+35% item range, duration and barrier while napping."
+     },
+     {
+      "lvl": 3,
+      "t": "+15% and +35 spirit while napping and for 10 s after."
+     }
+    ]
+   },
+   {
+    "name": "Lil Helpers",
+    "facts": [
+     "Send a helper on a task: break crates, do Sinner's Sacrifice, or follow allies and troopers.",
+     "Following a hero gives spirit resist and speed. Following a trooper gives healing, damage and resist."
+    ],
+    "when": [
+     "Send them for crates and statues from afar.",
+     "At Sinner's Sacrifice they always take the full jackpot.",
+     "You can send them to shop, even at enemy shops. You're the only hero who can."
+    ],
+    "pro": [
+     {
+      "t": "Troopers with a helper give enemies 20% more souls when killed."
+     },
+     {
+      "t": "When you die, your helpers shoot your killer."
+     },
+     {
+      "lvl": 1,
+      "t": "+1 helper and +1.5 m/s."
+     },
+     {
+      "lvl": 2,
+      "t": "+1 helper and +15% trooper damage and resist."
+     },
+     {
+      "lvl": 3,
+      "t": "+1 helper and +15% spirit resist."
+     }
+    ]
+   },
+   {
+    "name": "Naptime",
+    "facts": [
+     "Cast a gaze that pierces walls and floors. Anyone in it is slowed and can't use movement abilities.",
+     "At the end they fall asleep and wake with a headache that deals heavy spirit damage."
+    ],
+    "when": [
+     "Use it on the enemy group before your team goes in.",
+     "It goes through walls, so cast it from behind cover."
+    ],
+    "pro": [
+     {
+      "t": "If interrupted, the cooldown is halved."
+     },
+     {
+      "t": "It goes through Kelvin's dome."
+     },
+     {
+      "lvl": 1,
+      "t": "Waking costs 1 stamina, and no stamina regen while asleep."
+     },
+     {
+      "lvl": 2,
+      "t": "+3 m radius and +0.75 s sleep."
+     },
+     {
+      "lvl": 3,
+      "t": "−55 s cooldown, plus less damage taken and unstoppable while channeling."
+     }
+    ]
+   }
+  ],
+  "do": [
+   "Pillow everything to cut cooldowns",
+   "Stay on the ally to the end",
+   "Helpers on crates and shops"
+  ],
+  "avoid": [
+   "Hopping off early",
+   "Ulting with the team not ready",
+   "Helpers on troopers near enemies"
+  ],
+  "matchups": {
+   "hard": [
+    "Graves",
+    "Seven",
+    "Paige"
+   ],
+   "good": [
+    "Mirage",
+    "Mina",
+    "Pocket"
+   ],
+   "note": "He loses a lot early. Stick to a strong ally and farm with your {a:3}."
+  }
+ },
+ "power": {
+  "early": 1,
+  "mid": 1,
+  "late": 1
+ },
+ "sources": [
+  "https://deadlock.wiki/Rem",
+  "https://deadlock-api.com"
+ ]
+}
