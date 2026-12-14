@@ -25,7 +25,8 @@
     ],
     "pro": [
      {
-      "t": "Itens de duração aumentam os 5 s de cadência reduzida."
+      "t": "Itens de duração aumentam os 5 s de cadência reduzida.",
+      "k": "item"
      },
      {
       "lvl": 2,
@@ -33,7 +34,15 @@
      },
      {
       "lvl": 3,
-      "t": "Acertar um herói zera a recarga da {a:3} e cura 18% da vida que falta. Puxa, soca e puxa de novo."
+      "t": "Acertar um herói zera a recarga da {a:3} e cura 18% da vida que falta. Puxa, soca e puxa de novo.",
+      "k": "combo"
+     },
+     {
+      "t": "Sem inimigo por perto, o soco lança o aliado do lado. Olha antes de apertar perto do seu time."
+     },
+     {
+      "t": "Quem é lançado não toma o dano da queda: o dano é pra quem está onde ele cai. Joga o alvo em cima do grupo dele.",
+      "k": "combo"
      }
     ]
    },
@@ -50,17 +59,28 @@
     ],
     "pro": [
      {
-      "t": "Se o alvo usar {i:3731635960}, a bomba cai no chão mas explode mesmo assim. Saia de perto."
+      "t": "Se o alvo usar {i:3731635960}, a bomba cai no chão mas explode mesmo assim. Saia de perto.",
+      "k": "vs"
      },
      {
-      "t": "Acerto bloqueado por {i:1414025773} ainda conta pro bônus permanente."
+      "t": "Acerto bloqueado por {i:1414025773} ainda conta pro bônus permanente.",
+      "k": "item"
      },
      {
-      "t": "O bônus por acúmulo cresce com seu espírito atual, então cada item de espírito melhora os acúmulos antigos também."
+      "t": "O bônus por acúmulo cresce com seu espírito atual, então cada item de espírito melhora os acúmulos antigos também.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "Ao usar, +5 m/s e +25% de resistência a debuff por 6 s, e isso acumula com usos seguidos."
+      "t": "Grudar em você com o uso alternativo e puxar com a {a:3}: a bomba explode no meio deles. Você toma 20% do dano, que resistência espiritual reduz.",
+      "k": "combo"
+     },
+     {
+      "t": "Ative {i:3190916303} antes de grudar: o dano é travado no espírito que você tem na hora.",
+      "k": "item"
+     },
+     {
+      "t": "Com {i:630839635}, duas bombas no mesmo herói só dão um acúmulo de abate.",
+      "k": "item"
      }
     ]
    },
@@ -77,19 +97,21 @@
     ],
     "pro": [
      {
-      "t": "O alvo chega lento. Emenda o {a:1} na hora."
+      "t": "O alvo chega lento. Emenda o {a:1} na hora.",
+      "k": "combo"
      },
      {
       "lvl": 1,
-      "t": "+20% de dano de arma contra quem foi puxado por 6 s. É um debuff: {i:3731635960} remove e resistência a debuff encurta."
+      "t": "+20% de dano de arma contra quem foi puxado por 6 s. É um debuff: {i:3731635960} remove e resistência a debuff encurta.",
+      "k": "vs"
      },
      {
       "lvl": 2,
       "t": "+30 m de alcance. Dá pra puxar gente de outra rota."
      },
      {
-      "lvl": 3,
-      "t": "−11,5 s de recarga. Junto com o nível 3 do {a:1}, quase sempre tem garra."
+      "t": "Puxa, soca, puxa de novo: com o nível 3 do {a:1}, o soco zera a garra e você pega o próximo.",
+      "k": "combo"
      }
     ]
    },
@@ -106,14 +128,20 @@
     ],
     "pro": [
      {
-      "t": "A lentidão é reaplicada o tempo todo, então resistência a debuff não ajuda quem está no raio."
+      "t": "A lentidão é reaplicada o tempo todo, então resistência a debuff não ajuda quem está no raio.",
+      "k": "vs"
      },
      {
-      "t": "Alcance aumenta o raio e as áreas de dano, mas também aumenta a área perto de você onde o dano cai 25%."
+      "t": "Alcance aumenta o raio e as áreas de dano, mas também aumenta a área perto de você onde o dano cai 25%.",
+      "k": "item"
      },
      {
       "lvl": 3,
       "t": "Cura 65% do dano causado em heróis. Com isso, o raio também é sua cura."
+     },
+     {
+      "t": "Você fica no ar o raio inteiro. Como o dano cai 25% a menos de uns 9 m do braço, começa de longe ou de cima de um prédio.",
+      "k": "combo"
      }
     ]
    }
@@ -165,7 +193,8 @@
     ],
     "pro": [
      {
-      "t": "Duration items extend the 5 s fire rate slow."
+      "t": "Duration items extend the 5 s fire rate slow.",
+      "k": "item"
      },
      {
       "lvl": 2,
@@ -173,7 +202,15 @@
      },
      {
       "lvl": 3,
-      "t": "Hitting a hero resets {a:3} and heals 18% of missing health. Hook, punch, hook again."
+      "t": "Hitting a hero resets {a:3} and heals 18% of missing health. Hook, punch, hook again.",
+      "k": "combo"
+     },
+     {
+      "t": "With no enemy nearby, the uppercut launches the ally next to you. Look before pressing near your team."
+     },
+     {
+      "t": "The launched target doesn't take the landing damage: it's for whoever is where they land. Throw the target onto their group.",
+      "k": "combo"
      }
     ]
    },
@@ -190,17 +227,28 @@
     ],
     "pro": [
      {
-      "t": "If the target uses {i:3731635960}, the bomb drops to the ground and still explodes. Step away."
+      "t": "If the target uses {i:3731635960}, the bomb drops to the ground and still explodes. Step away.",
+      "k": "vs"
      },
      {
-      "t": "A hit blocked by {i:1414025773} still counts for the permanent bonus."
+      "t": "A hit blocked by {i:1414025773} still counts for the permanent bonus.",
+      "k": "item"
      },
      {
-      "t": "The stack bonus scales with your current spirit, so every spirit item buffs old stacks too."
+      "t": "The stack bonus scales with your current spirit, so every spirit item buffs old stacks too.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "On cast, +5 m/s and +25% debuff resist for 6 s, and it stacks with repeated casts."
+      "t": "Alt-cast on yourself and hook in with {a:3}: the bomb blows up among them. You take 20% of the damage, reduced by spirit resist.",
+      "k": "combo"
+     },
+     {
+      "t": "Activate {i:3190916303} before sticking: damage is locked to your spirit at that moment.",
+      "k": "item"
+     },
+     {
+      "t": "With {i:630839635}, two bombs on the same hero only give one kill stack.",
+      "k": "item"
      }
     ]
    },
@@ -217,19 +265,21 @@
     ],
     "pro": [
      {
-      "t": "The target arrives slowed. Follow up with {a:1} right away."
+      "t": "The target arrives slowed. Follow up with {a:1} right away.",
+      "k": "combo"
      },
      {
       "lvl": 1,
-      "t": "+20% weapon damage against the pulled target for 6 s. It's a debuff: {i:3731635960} removes it and debuff resist shortens it."
+      "t": "+20% weapon damage against the pulled target for 6 s. It's a debuff: {i:3731635960} removes it and debuff resist shortens it.",
+      "k": "vs"
      },
      {
       "lvl": 2,
       "t": "+30 m range. You can pull people from another lane."
      },
      {
-      "lvl": 3,
-      "t": "−11.5 s cooldown. With {a:1} level 3, you almost always have a hook."
+      "t": "Hook, punch, hook again: with {a:1} level 3, the punch resets the hook and you grab the next one.",
+      "k": "combo"
      }
     ]
    },
@@ -246,14 +296,20 @@
     ],
     "pro": [
      {
-      "t": "The slow is reapplied constantly, so debuff resist doesn't help anyone inside the beam."
+      "t": "The slow is reapplied constantly, so debuff resist doesn't help anyone inside the beam.",
+      "k": "vs"
      },
      {
-      "t": "Range makes the beam and its damage areas bigger, but also grows the reduced-damage area around you."
+      "t": "Range makes the beam and its damage areas bigger, but also grows the reduced-damage area around you.",
+      "k": "item"
      },
      {
       "lvl": 3,
       "t": "Heals 65% of damage dealt to heroes. The beam becomes your heal too."
+     },
+     {
+      "t": "You stay airborne the whole beam. Since damage drops 25% within about 9 m of the arm, start from range or from a rooftop.",
+      "k": "combo"
      }
     ]
    }
@@ -284,7 +340,7 @@
  },
  "power": {
   "early": 3,
-  "mid": 1,
+  "mid": 2,
   "late": 1
  },
  "sources": [

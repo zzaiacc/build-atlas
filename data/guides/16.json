@@ -25,11 +25,16 @@
     "pro": [
      {
       "lvl": 2,
-      "t": "Cada bomba que toca o inimigo tira 6% de resistência a golpe por 6 s. Joga as bombas antes do {a:2}. {i:3731635960} e resistência a debuff cortam isso."
+      "t": "Cada bomba que toca o inimigo tira 6% de resistência a golpe por 6 s. Joga as bombas antes do {a:2}. {i:3731635960} e resistência a debuff cortam isso.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+3 bombas. Mais dano em quem está perto, e em grupo pega mais gente."
+      "t": "Até uns 8 m, mirar no centro do corpo garante todas as bombas no mesmo herói.",
+      "k": "combo"
+     },
+     {
+      "t": "{i:1047818222} e {i:3731635960} encurtam ou tiram a redução de resistência das bombas.",
+      "k": "vs"
      }
     ]
    },
@@ -49,8 +54,11 @@
       "t": "Herói que morrer até 3 s depois do corte dá +200 almas. Usa pra finalizar."
      },
      {
-      "lvl": 3,
-      "t": "+100 de dano e 60% da recarga volta se acertar herói. Dá pra cortar de novo logo em seguida."
+      "t": "O avanço para no primeiro herói que encostar. Em grupo, mira em quem você quer cortar, não no meio."
+     },
+     {
+      "t": "Bombas antes do salto: o corte é dano de golpe e ganha com a redução de resistência a golpe.",
+      "k": "combo"
      }
     ]
    },
@@ -70,12 +78,17 @@
       "t": "O golpe da Ava quebra caixas e estátuas, mas não dá dano."
      },
      {
-      "lvl": 2,
-      "t": "+15 de regeneração e +40% de velocidade máxima. Dá pra curar andando entre as lutas."
+      "lvl": 3,
+      "t": "Ganha até 18% de amplificação de dano com o tempo, e isso dura 8 s depois que sai. Quanto mais tempo como Ava antes de atacar, mais forte o ataque.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "Ganha até 18% de amplificação de dano com o tempo, e isso dura 8 s depois que sai. Quanto mais tempo como Ava antes de atacar, mais forte o ataque."
+      "t": "Não clica com o botão de atirar como Ava: ela mia e o inimigo ouve.",
+      "k": "vs"
+     },
+     {
+      "t": "Ava cabe nos dutos do mapa. Se acabar lá dentro, ativa a transformação pra ser empurrada pra fora.",
+      "k": "combo"
      }
     ]
    },
@@ -91,12 +104,13 @@
     ],
     "pro": [
      {
-      "lvl": 1,
-      "t": "−20 s de recarga."
+      "lvl": 3,
+      "t": "Ao terminar, cura 450 e zera a recarga das outras habilidades, mas não dela mesma. Volta e solta o combo inteiro de novo.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "Ao terminar, cura 450 e zera a recarga das outras habilidades, mas não dela mesma. Volta e solta o combo inteiro de novo."
+      "t": "Some antes do inimigo soltar a ult ou o combo: você fica intocável e volta dando dano.",
+      "k": "combo"
      }
     ]
    }
@@ -148,11 +162,16 @@
     "pro": [
      {
       "lvl": 2,
-      "t": "Each bomb that touches an enemy removes 6% melee resist for 6 s. Bombs before {a:2}. {i:3731635960} and debuff resist cut it."
+      "t": "Each bomb that touches an enemy removes 6% melee resist for 6 s. Bombs before {a:2}. {i:3731635960} and debuff resist cut it.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+3 bombs. More damage up close and more people hit in a group."
+      "t": "Within about 8 m, aiming at center of mass guarantees every bomb hits the same hero.",
+      "k": "combo"
+     },
+     {
+      "t": "{i:1047818222} and {i:3731635960} shorten or remove the bombs' resist shred.",
+      "k": "vs"
      }
     ]
    },
@@ -172,8 +191,11 @@
       "t": "Heroes who die within 3 s give +200 souls. Use it to finish."
      },
      {
-      "lvl": 3,
-      "t": "+100 damage and 60% cooldown refund on hero hit. You can slash again right away."
+      "t": "The dash stops at the first hero it touches. In a group, aim at who you want, not the middle."
+     },
+     {
+      "t": "Bombs before the slash: it's melee damage and benefits from the melee resist shred.",
+      "k": "combo"
      }
     ]
    },
@@ -193,12 +215,17 @@
       "t": "Ava's melee breaks boxes and statues but deals no damage."
      },
      {
-      "lvl": 2,
-      "t": "+15 regen and +40% max speed. You heal while rotating."
+      "lvl": 3,
+      "t": "Build up to 18% damage amp over time, lasting 8 s after leaving. The longer you stay Ava before attacking, the harder you hit.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "Build up to 18% damage amp over time, lasting 8 s after leaving. The longer you stay Ava before attacking, the harder you hit."
+      "t": "Don't click fire as Ava: she meows and enemies hear it.",
+      "k": "vs"
+     },
+     {
+      "t": "Ava fits in vents. If it ends inside, activate the transform to get pushed out.",
+      "k": "combo"
      }
     ]
    },
@@ -214,12 +241,13 @@
     ],
     "pro": [
      {
-      "lvl": 1,
-      "t": "−20 s cooldown."
+      "lvl": 3,
+      "t": "On finish, heal 450 and refresh your other cooldowns, but not its own. Come back and run the whole combo again.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "On finish, heal 450 and refresh your other cooldowns, but not its own. Come back and run the whole combo again."
+      "t": "Vanish right before the enemy's ult or combo: you're untargetable and come back dealing damage.",
+      "k": "combo"
      }
     ]
    }
@@ -250,8 +278,8 @@
  },
  "power": {
   "early": 1,
-  "mid": 1,
-  "late": 2
+  "mid": 2,
+  "late": 3
  },
  "sources": [
   "https://deadlock.wiki/Calico",

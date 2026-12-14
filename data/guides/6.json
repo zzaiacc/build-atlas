@@ -1,7 +1,7 @@
 {
  "power": {
   "early": 1,
-  "mid": 2,
+  "mid": 3,
   "late": 3
  },
  "sources": [
@@ -36,6 +36,14 @@
     "pro": [
      {
       "t": "Não é canalizada: depois de ativar você anda, dá dash, atira e usa a {a:2} normalmente. Atordoamento também não corta a drenagem, então ativa antes de entrar na luta, não no meio dela."
+     },
+     {
+      "t": "A cura aumenta com {i:2566692615} e ativa o efeito de {i:1427630806}.",
+      "k": "item"
+     },
+     {
+      "t": "Anticura, como {i:2603935618}, corta a cura do dreno. {i:3731635960} só tira um tique de dano: o resto continua.",
+      "k": "vs"
      }
     ]
    },
@@ -66,6 +74,26 @@
      },
      {
       "t": "O atordoamento da investida ignora a redução por controles seguidos: mesmo logo depois de outro atordoamento do seu time, ele dura o tempo cheio."
+     },
+     {
+      "t": "Cancelar a investida (espaço) mantém a velocidade dela. Cancela e pula ou desliza na hora pra não perder o embalo: vira uma fuga rápida ou uma troca de direção.",
+      "k": "combo"
+     },
+     {
+      "t": "No ar, a investida muda sua direção na hora. Pula, investe pro lado e cancela: ótimo pra subir em prédio com pulo na parede.",
+      "k": "combo"
+     },
+     {
+      "t": "Investida em cima de uma saída de ar te lança pra onde você está investindo, não pra onde a saída jogaria.",
+      "k": "combo"
+     },
+     {
+      "t": "Itens de duração aumentam o atordoamento na parede e a distância da investida. Alcance não muda nada.",
+      "k": "item"
+     },
+     {
+      "t": "Puxado, o inimigo ainda usa itens. {i:3357231760} e {i:951866250} evitam o atordoamento, e {i:1813726886} impede você de investir.",
+      "k": "vs"
      }
     ]
    },
@@ -85,6 +113,10 @@
      },
      {
       "t": "Com {i:3361811174}, enquanto você fica preso em 1 de vida, todo dano que você toma continua virando cura guardada. Quando o efeito acaba, você volta regenerando forte."
+     },
+     {
+      "t": "A regeneração aumenta com {i:2566692615} e ativa {i:1427630806}.",
+      "k": "item"
      }
     ]
    },
@@ -110,6 +142,14 @@
      },
      {
       "t": "Pega quem está voando até 6 m acima do chão, e se você bater em alguém no ar durante a descida, arrasta ele junto. Carregando até o fim, o pulo alcança uns 55 m: serve pra entrar de longe ou fugir."
+     },
+     {
+      "t": "Alcance aumenta o raio e a altura que o impacto pega, mas não o tamanho do pulo.",
+      "k": "item"
+     },
+     {
+      "t": "{i:3357231760} e {i:951866250} evitam o atordoamento, e {i:1813726886} impede o pulo. Contra Abrams no ar, guarda o item pra hora que ele cair.",
+      "k": "vs"
      }
     ]
    }
@@ -162,6 +202,14 @@
     "pro": [
      {
       "t": "It is not channeled: after you activate it you can walk, dash, shoot and use {a:2} normally. Stuns don't cut the drain either, so turn it on before you dive in, not in the middle of the fight."
+     },
+     {
+      "t": "Healing scales with {i:2566692615} and triggers {i:1427630806}.",
+      "k": "item"
+     },
+     {
+      "t": "Anti-heal like {i:2603935618} cuts the drain's healing. {i:3731635960} only removes one damage tick: the rest keeps going.",
+      "k": "vs"
      }
     ]
    },
@@ -192,6 +240,26 @@
      },
      {
       "t": "The charge stun ignores crowd control diminishing returns: even right after another stun from your team, it lasts the full duration."
+     },
+     {
+      "t": "Cancelling the charge (space) keeps its speed. Cancel then jump or slide right away to keep the momentum: a fast escape or a sudden direction change.",
+      "k": "combo"
+     },
+     {
+      "t": "In the air, the charge changes your direction instantly. Jump, charge sideways and cancel: great for wall-jumping up buildings.",
+      "k": "combo"
+     },
+     {
+      "t": "Charging on an air vent launches you where you're charging, not where the vent would.",
+      "k": "combo"
+     },
+     {
+      "t": "Duration items extend the wall stun and the charge distance. Range does nothing.",
+      "k": "item"
+     },
+     {
+      "t": "Pulled enemies can still use items. {i:3357231760} and {i:951866250} prevent the stun, and {i:1813726886} stops you from charging.",
+      "k": "vs"
      }
     ]
    },
@@ -211,6 +279,10 @@
      },
      {
       "t": "With {i:3361811174}, while you're held at 1 HP every hit you take still stores healing. When it ends, you come back regenerating hard."
+     },
+     {
+      "t": "The regen scales with {i:2566692615} and triggers {i:1427630806}.",
+      "k": "item"
      }
     ]
    },
@@ -236,6 +308,14 @@
      },
      {
       "t": "Hits targets flying up to 6 m above the ground, and if you collide with someone in the air on the way down, you drag them with you. Fully charged, the jump reaches about 55 m: use it to engage from far away or to escape."
+     },
+     {
+      "t": "Range grows the impact radius and height, but not the jump distance.",
+      "k": "item"
+     },
+     {
+      "t": "{i:3357231760} and {i:951866250} prevent the stun, and {i:1813726886} blocks the leap. Against an airborne Abrams, save the item for his landing.",
+      "k": "vs"
      }
     ]
    }

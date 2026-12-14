@@ -23,10 +23,12 @@
     ],
     "pro": [
      {
-      "t": "Espírito roubado de outro jeito também conta: com {i:3190916303}, o que você rouba vale 75% a mais e ativa o dano extra por bala."
+      "t": "Espírito roubado de outro jeito também conta: com {i:3190916303}, o que você rouba vale 75% a mais e ativa o dano extra por bala.",
+      "k": "item"
      },
      {
-      "t": "Se o inimigo usar {i:3731635960}, o espírito que você roubou dele some na hora. Contra quem tem dissipador, gasta o bônus rápido."
+      "t": "Se o inimigo usar {i:3731635960}, o espírito que você roubou dele some na hora. Contra quem tem dissipador, gasta o bônus rápido.",
+      "k": "vs"
      },
      {
       "lvl": 2,
@@ -35,6 +37,13 @@
      {
       "lvl": 3,
       "t": "Ganha uma segunda carga e o fio puxa 7 m. O puxão dura 0,6 s e não diminui com resistência a debuff: traz o alvo e emenda o chute das {a:2}."
+     },
+     {
+      "t": "Se você se afastar do ponto inicial, o fio estica até você. O caminho dele não muda depois de puxar."
+     },
+     {
+      "t": "{i:754480263} e outros itens de alcance aumentam o raio do projétil.",
+      "k": "item"
      }
     ]
    },
@@ -66,6 +75,10 @@
      {
       "lvl": 3,
       "t": "+15% de resistências e +50% de roubo de vida em golpes. É aqui que você para de ter medo de ficar na frente."
+     },
+     {
+      "t": "O chute e o pisão podem ser aparados, e ela fica atordoada. Quando ela pular em você, segura o aparo.",
+      "k": "vs"
      }
     ]
    },
@@ -105,8 +118,7 @@
       "t": "A recarga cai de 28 s pra 14 s. Dá pra ter uma bebidinha em toda troca."
      },
      {
-      "lvl": 3,
-      "t": "+33% de efeito em tudo: a barreira sobe de 90 pra 120, e a queimadura e o silêncio ficam mais fortes."
+      "t": "Dá pra travar e destravar a receita mesmo silenciada, mas não atordoada."
      }
     ]
    },
@@ -134,11 +146,16 @@
       "t": "Se você morrer antes de soltar, perde tudo. Se já tinha soltado, os pombos caem mesmo com você morta."
      },
      {
-      "t": "{i:3731635960} no pão para o dano dali pra frente. Contra quem tem dissipador, não espera o fim pra soltar nele."
+      "t": "{i:3731635960} no pão para o dano dali pra frente. Contra quem tem dissipador, não espera o fim pra soltar nele.",
+      "k": "vs"
      },
      {
-      "lvl": 2,
-      "t": "A recarga cai de 150 s pra 95 s. A ult volta a tempo da próxima luta grande."
+      "t": "Atordoar ela durante a canalização solta o efeito na hora, com poucos pães. Corta cedo.",
+      "k": "vs"
+     },
+     {
+      "t": "{i:1662311306} anula tudo, usada a qualquer momento. {i:951866250} impede a transformação. A ult não ativa {i:1644605047}.",
+      "k": "item"
      }
     ]
    }
@@ -189,10 +206,12 @@
     ],
     "pro": [
      {
-      "t": "Spirit stolen other ways counts too: with {i:3190916303}, what you steal gets the 75% bonus and enables the per-bullet damage."
+      "t": "Spirit stolen other ways counts too: with {i:3190916303}, what you steal gets the 75% bonus and enables the per-bullet damage.",
+      "k": "item"
      },
      {
-      "t": "If the enemy uses {i:3731635960}, the spirit you stole from them is gone instantly. Against someone with dispel, spend the bonus fast."
+      "t": "If the enemy uses {i:3731635960}, the spirit you stole from them is gone instantly. Against someone with dispel, spend the bonus fast.",
+      "k": "vs"
      },
      {
       "lvl": 2,
@@ -201,6 +220,13 @@
      {
       "lvl": 3,
       "t": "Gains a second charge and the thread pulls 7 m. The pull lasts 0.6 s and isn't reduced by debuff resist: drag the target in and follow with the {a:2} kick."
+     },
+     {
+      "t": "If you move away from the starting point, the thread stretches to you. Its path doesn't change once pulled."
+     },
+     {
+      "t": "{i:754480263} and other range items grow the projectile radius.",
+      "k": "item"
      }
     ]
    },
@@ -232,6 +258,10 @@
      {
       "lvl": 3,
       "t": "+15% resists and +50% melee lifesteal. This is where you stop being afraid of standing in front."
+     },
+     {
+      "t": "The kick and the stomp can be parried, and she gets stunned. When she jumps on you, hold parry.",
+      "k": "vs"
      }
     ]
    },
@@ -271,8 +301,7 @@
       "t": "Cooldown goes from 28 s to 14 s. You can have a brew for every trade."
      },
      {
-      "lvl": 3,
-      "t": "+33% effectiveness on everything: the barrier goes from 90 to 120, and the burn and silence get stronger."
+      "t": "You can lock and unlock the recipe even while silenced, but not while stunned."
      }
     ]
    },
@@ -300,11 +329,16 @@
       "t": "If you die before releasing, you lose everything. If you already released, the pigeons drop even with you dead."
      },
      {
-      "t": "{i:3731635960} on the bread stops the damage from that point on. Against someone with dispel, don't wait for the end to release on them."
+      "t": "{i:3731635960} on the bread stops the damage from that point on. Against someone with dispel, don't wait for the end to release on them.",
+      "k": "vs"
      },
      {
-      "lvl": 2,
-      "t": "Cooldown drops from 150 s to 95 s. The ult is back in time for the next big fight."
+      "t": "Stunning her mid-channel releases it right away, with few breads. Cut it early.",
+      "k": "vs"
+     },
+     {
+      "t": "{i:1662311306} cancels everything, used at any moment. {i:951866250} prevents the transformation. The ult doesn't trigger {i:1644605047}.",
+      "k": "item"
      }
     ]
    }
@@ -337,7 +371,7 @@
  "power": {
   "early": 2,
   "mid": 3,
-  "late": 1
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Baba",

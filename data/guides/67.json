@@ -289,7 +289,7 @@
  "power": {
   "early": 3,
   "mid": 3,
-  "late": 3
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Paige",

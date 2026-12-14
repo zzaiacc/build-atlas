@@ -290,7 +290,7 @@
  },
  "power": {
   "early": 1,
-  "mid": 3,
+  "mid": 2,
   "late": 3
  },
  "sources": [

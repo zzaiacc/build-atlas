@@ -151,3 +151,14 @@ body[data-aba="guia"] .pr-note{display:none}
 .hg-ph-wr{display:block;margin-top:4px;font-size:.78rem;opacity:.75;font-variant-numeric:tabular-nums}
 .hg-live{margin:10px 0 0;font-size:.74rem;opacity:.55}
 .hg-mwr{font-size:.72em;opacity:.7;font-variant-numeric:tabular-nums}
+
+/* rótulo do tipo de detalhe de main */
+.hg-kind{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px;background:rgba(255,255,255,.08);color:#cfd6e4}
+.k-combo .hg-kind{background:rgba(245,167,66,.16);color:#f5a742}
+.k-vs .hg-kind{background:rgba(255,92,92,.15);color:#ff7a7a}
+.k-item .hg-kind{background:rgba(92,200,255,.15);color:#6fd0ff}
+.hg-overall{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff12}
+.hg-ov-lab{font:700 12px/1 var(--font-label,'Josefin Sans',sans-serif);letter-spacing:.14em;text-transform:uppercase;color:#a59fb8}
+.hg-overall b{font-size:14px;color:#d4cfe0}
+.hg-overall.lvl-3 b{color:#7be0a0}
+.hg-overall.lvl-1 b{color:#ff9a8a}

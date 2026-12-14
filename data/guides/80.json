@@ -301,9 +301,9 @@
   }
  },
  "power": {
-  "early": 1,
-  "mid": 1,
-  "late": 1
+  "early": 3,
+  "mid": 3,
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Silver",

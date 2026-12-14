@@ -24,12 +24,17 @@
     ],
     "pro": [
      {
-      "lvl": 2,
-      "t": "−8 s de recarga."
+      "lvl": 3,
+      "t": "Passa a dar 55% do dano de golpe forte e silencia por 2 s de perto. Também conta como golpe forte: ativa {i:26002154} e {i:3190916303}, e quebra o túmulo da Graves.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "Passa a dar 55% do dano de golpe forte e silencia por 2 s de perto. Também conta como golpe forte: ativa {i:26002154} e {i:3190916303}, e quebra o túmulo da Graves."
+      "t": "{i:3919289022} dá o bônus duas vezes em quem está perto. {i:84321454} não.",
+      "k": "item"
+     },
+     {
+      "t": "Teleporta com a {a:2} e solta o corte nas costas: você aparece já no alcance curto do dano extra.",
+      "k": "combo"
      }
     ]
    },
@@ -46,17 +51,19 @@
     ],
     "pro": [
      {
-      "t": "Dá pra marcar o Rejuvenescedor e teleportar até ele."
+      "t": "Dá pra marcar o Rejuvenescedor e teleportar até ele.",
+      "k": "combo"
      },
      {
       "t": "O teleporte não encerra o sangramento. Ele dura até o fim de qualquer jeito."
      },
      {
-      "t": "{i:1813726886} bloqueia só o teleporte, não a marca."
+      "t": "{i:1813726886} bloqueia só o teleporte, não a marca.",
+      "k": "vs"
      },
      {
-      "lvl": 3,
-      "t": "+1,5% de sangramento e −40% de cura recebida no alvo."
+      "t": "A marca também pega em tropas, acampamentos e invocações. Marca uma tropa longe e teleporta pra rotacionar rápido.",
+      "k": "combo"
      }
     ]
    },
@@ -75,16 +82,11 @@
       "t": "O dano de arma permanente vale pra bala e pra golpe."
      },
      {
-      "lvl": 1,
-      "t": "+3 m/s perto de um herói isolado, e dura uns 7 s depois que ele sai do alcance."
+      "t": "Assistência num isolado conta como abate. Mas se ele morrer sem você participar, não ganha nada."
      },
      {
-      "lvl": 2,
-      "t": "Matar um isolado cura 24% da vida que falta e devolve 2 de vigor."
-     },
-     {
-      "lvl": 3,
-      "t": "+12% de amplificação de dano."
+      "t": "A velocidade aparece a até 80 m de um isolado, mais ou menos a distância entre os dois guardiões azuis. Usa pra achar quem está sozinho.",
+      "k": "combo"
      }
     ]
    },
@@ -101,18 +103,24 @@
     ],
     "pro": [
      {
-      "t": "Ao terminar de conjurar, você sai de combate na hora e ganha regeneração e corrida de fora de combate."
+      "t": "Ao terminar de conjurar, você sai de combate na hora e ganha regeneração e corrida de fora de combate.",
+      "k": "combo"
      },
      {
-      "t": "Itens de duração aumentam o tempo em que os inimigos aparecem pra você."
+      "t": "Itens de duração aumentam o tempo em que os inimigos aparecem pra você.",
+      "k": "item"
      },
      {
-      "lvl": 2,
-      "t": "−40 s de recarga."
+      "t": "No chão você para durante a conjuração. No ar mantém o embalo: dá um avanço com pulo antes e solta no ar pra cair já correndo.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+2,75 s de duração e +1 alvo máximo."
+      "t": "O bônus de corrida faz itens como {i:3074274290} e {i:1798666702} chegarem no máximo bem mais rápido.",
+      "k": "item"
+     },
+     {
+      "t": "Como você sai de combate antes de conjurar, a ult não ativa {i:2221211450} nem {i:2947183272}.",
+      "k": "item"
      }
     ]
    }
@@ -163,12 +171,17 @@
     ],
     "pro": [
      {
-      "lvl": 2,
-      "t": "−8 s cooldown."
+      "lvl": 3,
+      "t": "Now deals 55% heavy melee damage and silences for 2 s up close. It counts as heavy melee: procs {i:26002154} and {i:3190916303}, and breaks Graves' tomb.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "Now deals 55% heavy melee damage and silences for 2 s up close. It counts as heavy melee: procs {i:26002154} and {i:3190916303}, and breaks Graves' tomb."
+      "t": "{i:3919289022} applies its bonus twice up close. {i:84321454} doesn't.",
+      "k": "item"
+     },
+     {
+      "t": "Teleport with {a:2} and slash their back: you arrive already in the close-range bonus.",
+      "k": "combo"
      }
     ]
    },
@@ -185,17 +198,19 @@
     ],
     "pro": [
      {
-      "t": "You can mark the Rejuvenator and teleport to it."
+      "t": "You can mark the Rejuvenator and teleport to it.",
+      "k": "combo"
      },
      {
       "t": "Teleporting doesn't end the bleed. It runs its full duration either way."
      },
      {
-      "t": "{i:1813726886} only blocks the teleport, not the mark."
+      "t": "{i:1813726886} only blocks the teleport, not the mark.",
+      "k": "vs"
      },
      {
-      "lvl": 3,
-      "t": "+1.5% bleed and −40% healing received on the target."
+      "t": "The mark also hits troopers, camps and summons. Mark a far trooper and teleport to rotate fast.",
+      "k": "combo"
      }
     ]
    },
@@ -214,16 +229,11 @@
       "t": "The permanent weapon damage applies to both bullets and melee."
      },
      {
-      "lvl": 1,
-      "t": "+3 m/s near an isolated hero, lingering about 7 s after they leave range."
+      "t": "An assist on an isolated hero counts as a kill. If they die without you, you get nothing."
      },
      {
-      "lvl": 2,
-      "t": "Killing an isolated hero heals 24% of missing health and restores 2 stamina."
-     },
-     {
-      "lvl": 3,
-      "t": "+12% damage amp."
+      "t": "The speed kicks in within 80 m of an isolated hero, about the distance between the two blue guardians. Use it to find loners.",
+      "k": "combo"
      }
     ]
    },
@@ -240,18 +250,24 @@
     ],
     "pro": [
      {
-      "t": "When the cast finishes you leave combat instantly and get out-of-combat regen and sprint."
+      "t": "When the cast finishes you leave combat instantly and get out-of-combat regen and sprint.",
+      "k": "combo"
      },
      {
-      "t": "Duration items extend how long enemies are revealed to you."
+      "t": "Duration items extend how long enemies are revealed to you.",
+      "k": "item"
      },
      {
-      "lvl": 2,
-      "t": "−40 s cooldown."
+      "t": "On the ground you stop during the cast. In the air you keep momentum: dash-jump first and cast mid-air to land already running.",
+      "k": "combo"
      },
      {
-      "lvl": 3,
-      "t": "+2.75 s duration and +1 max target."
+      "t": "The sprint bonus makes items like {i:3074274290} and {i:1798666702} reach max speed much faster.",
+      "k": "item"
+     },
+     {
+      "t": "Since you leave combat before the cast completes, the ult doesn't trigger {i:2221211450} or {i:2947183272}.",
+      "k": "item"
      }
     ]
    }

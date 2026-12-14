@@ -283,7 +283,7 @@
   }
  },
  "power": {
-  "early": 2,
+  "early": 3,
   "mid": 3,
   "late": 2
  },

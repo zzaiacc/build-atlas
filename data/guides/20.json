@@ -303,7 +303,7 @@
  "power": {
   "early": 2,
   "mid": 3,
-  "late": 3
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Ivy",

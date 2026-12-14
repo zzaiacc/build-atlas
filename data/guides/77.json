@@ -34,6 +34,14 @@
      {
       "lvl": 3,
       "t": "Dá pra usar de novo em até 4 s. Uma carga pra entrar e outra pra sair."
+     },
+     {
+      "t": "Com o nível 2, explode o emblema colado no alvo: você recupera o avanço no ar e volta pra cima dele com a {a:3}.",
+      "k": "combo"
+     },
+     {
+      "t": "A lentidão do emblema diminui com resistência a debuff e sai com {i:3731635960}. {i:1813726886} impede o salto.",
+      "k": "vs"
      }
     ]
    },
@@ -61,6 +69,14 @@
      {
       "lvl": 3,
       "t": "75% de roubo de vida contra o alvo por 13 s. Depois de acertar o contra-ataque, foca só nele."
+     },
+     {
+      "t": "Ele só deflete o primeiro dano de habilidade. Solta uma habilidade fraca primeiro e guarda a forte pra depois do brilho.",
+      "k": "vs"
+     },
+     {
+      "t": "Se ele já está com um debuff e você aplica de novo, como um segundo {i:1813726886}, o Riposte não bloqueia.",
+      "k": "vs"
      }
     ]
    },
@@ -88,8 +104,8 @@
       "t": "−12 s de recarga e +60% de resistência a bala durante a investida. Dá pra entrar no meio dos tiros."
      },
      {
-      "lvl": 3,
-      "t": "+65 de dano perfeito e escala melhor com espírito, com investidas mais rápidas e longas."
+      "t": "Atordoar no meio da investida só devolve a carga. Guarda o controle pra depois que ele gastar todas.",
+      "k": "vs"
      }
     ]
    },
@@ -106,17 +122,20 @@
     ],
     "pro": [
      {
-      "t": "Quem tem {i:3357231760} não fica lento e toma o dano quase na hora. Se um aliado dele usar {i:1662311306}, o dano entra na hora em que a barreira sai."
+      "t": "Quem tem {i:3357231760} não fica lento e toma o dano quase na hora. Se um aliado dele usar {i:1662311306}, o dano entra na hora em que a barreira sai.",
+      "k": "vs"
      },
      {
-      "t": "Os atingidos ainda podem aparar e dar golpe. Podem bloquear com {i:1414025773}."
+      "t": "Os atingidos ainda podem aparar e dar golpe. Podem bloquear com {i:1414025773}.",
+      "k": "vs"
      },
      {
-      "t": "Itens que reduzem duração de debuff, como {i:1047818222}, não encurtam a câmera lenta."
+      "t": "Itens que reduzem duração de debuff, como {i:1047818222}, não encurtam a câmera lenta.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "+60% de dano extra. Com isso, a ult finaliza quase qualquer um que esteja na metade da vida."
+      "t": "A ult ativa a {i:1644605047} do alvo, mas não ativa {i:951866250}.",
+      "k": "item"
      }
     ]
    }
@@ -177,6 +196,14 @@
      {
       "lvl": 3,
       "t": "Recast within 4 s. One to go in, one to go out."
+     },
+     {
+      "t": "At level 2, pop the sigil on the target: you get your air dash back and dive right back in with {a:3}.",
+      "k": "combo"
+     },
+     {
+      "t": "The sigil slow is shortened by debuff resist and removed by {i:3731635960}. {i:1813726886} blocks the leap.",
+      "k": "vs"
      }
     ]
    },
@@ -204,6 +231,14 @@
      {
       "lvl": 3,
       "t": "75% lifesteal against the target for 13 s. After landing the counter, focus only them."
+     },
+     {
+      "t": "He only deflects the first ability hit. Throw a weak ability first and save the big one for after the flash.",
+      "k": "vs"
+     },
+     {
+      "t": "If he already has a debuff and you reapply it, like a second {i:1813726886}, Riposte can't block it.",
+      "k": "vs"
      }
     ]
    },
@@ -231,8 +266,8 @@
       "t": "−12 s cooldown and +60% bullet resist while lunging. You can dive through gunfire."
      },
      {
-      "lvl": 3,
-      "t": "+65 perfect damage and better spirit scaling, with faster, longer lunges."
+      "t": "Stunning him mid-lunge just refunds the charge. Save your CC for after he spends them all.",
+      "k": "vs"
      }
     ]
    },
@@ -249,17 +284,20 @@
     ],
     "pro": [
      {
-      "t": "Targets with {i:3357231760} aren't slowed and take the damage almost instantly. If an ally uses {i:1662311306} on them, the damage lands when the barrier goes up."
+      "t": "Targets with {i:3357231760} aren't slowed and take the damage almost instantly. If an ally uses {i:1662311306} on them, the damage lands when the barrier goes up.",
+      "k": "vs"
      },
      {
-      "t": "Struck enemies can still parry and melee. They can block it with {i:1414025773}."
+      "t": "Struck enemies can still parry and melee. They can block it with {i:1414025773}.",
+      "k": "vs"
      },
      {
-      "t": "Debuff duration items like {i:1047818222} don't shorten the slow motion."
+      "t": "Debuff duration items like {i:1047818222} don't shorten the slow motion.",
+      "k": "item"
      },
      {
-      "lvl": 3,
-      "t": "+60% bonus damage. Now the ult finishes almost anyone at half health."
+      "t": "The ult triggers the target's {i:1644605047}, but not {i:951866250}.",
+      "k": "item"
      }
     ]
    }
@@ -291,7 +329,7 @@
  "power": {
   "early": 3,
   "mid": 2,
-  "late": 1
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Apollo",

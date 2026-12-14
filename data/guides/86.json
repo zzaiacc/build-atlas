@@ -312,8 +312,8 @@
  },
  "power": {
   "early": 3,
-  "mid": 1,
-  "late": 1
+  "mid": 2,
+  "late": 2
  },
  "sources": [
   "https://deadlock.wiki/Violet",

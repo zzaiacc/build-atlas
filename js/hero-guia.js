@@ -60,41 +60,37 @@ function flags(d){
 // Força por fase e confrontos vêm de data/hero-matchups.json (atualizado toda semana).
 // O texto do guia não traz porcentagens, pra não ficar desatualizado.
 let LIVE=null;
-const lvlOf=wr=>wr>=51?3:wr>=49?2:1;
-function livePower(){
-  const ph=LIVE&&LIVE.phases;if(!ph||!ph.early||!ph.mid||!ph.late)return null;
-  const o={};['early','mid','late'].forEach(k=>o[k]={lvl:lvlOf(ph[k].wr),wr:ph[k].wr});return o;
-}
-function verdictOf(p){
-  const v=['early','mid','late'].map(k=>p[k].lvl);
-  const name={early:'early',mid:'mid',late:'late'};
-  if(v.every(x=>x===3))return T('Forte o jogo todo.','Strong all game.');
-  if(v.every(x=>x===1))return T('Abaixo da média nas três fases.','Below average in all three phases.');
-  if(v.every(x=>x===2))return T('Na média o jogo todo.','Average all game.');
-  const best=['early','mid','late'].reduce((a,k)=>p[k].wr>p[a].wr?k:a,'early');
-  return T('Melhor fase: ','Best phase: ')+name[best]+'.';
+function overall(){
+  if(!LIVE||!LIVE.phases)return null;
+  let w=0,m=0;['early','mid','late'].forEach(k=>{const x=LIVE.phases[k];if(x){w+=x.wr*x.m;m+=x.m}});
+  return m?w/m:null;
 }
 function powerCard(g,d){
   const c=card('hg-power',T('Quando é forte','When it’s strong'));
-  const live=livePower();
   const row=el('div','hg-phases3');
   [['early','Early'],['mid','Mid'],['late','Late']].forEach(([k,lab])=>{
-    const v=live?live[k].lvl:((g.power||{})[k]||0);
+    const v=(g.power||{})[k]||0;
     const box=el('div','hg-ph lvl-'+v);
     box.append(el('b',null,lab));
     const dots=el('span','hg-dots');for(let i=1;i<=3;i++)dots.append(el('i',i<=v?'on':null));
-    box.append(dots,el('span','hg-ph-word',[T('Fraca','Weak'),T('Boa','Good'),T('Forte','Strong')][Math.max(0,v-1)]||''));
-    if(live)box.append(el('span','hg-ph-wr',live[k].wr.toFixed(1).replace('.',EN?'.':',')+'%'));
+    box.append(dots,el('span','hg-ph-word',[T('Fraco','Weak'),T('Bom','Good'),T('Pico','Peak')][Math.max(0,v-1)]||''));
     row.append(box);
   });
   c.append(row);
-  if(live)c.append(el('p','hg-text hg-peakline',verdictOf(live)));
-  else if(d.verdict)c.append(rich('hg-text hg-peakline',d.verdict));
+  const ov=overall();
+  if(ov!=null){
+    const lv=ov>=51.5?3:ov>=48.5?2:1;
+    const o=el('div','hg-overall lvl-'+lv);
+    o.append(el('span','hg-ov-lab',T('Força geral','Overall')),
+      el('b',null,[T('Abaixo da média','Below average'),T('Na média','Average'),T('Acima da média','Above average')][lv-1]));
+    c.append(o);
+  }
   if(d.spike)c.append(rich('hg-text',d.spike));
-  if(live)c.append(el('p','hg-live',T('Taxa de vitória por duração da partida, de todos os ranks. Atualiza toda semana.','Win rate by match length, all ranks. Updated weekly.')));
   return c;
 }
 
+// tipos de detalhe: combo/tech, como jogar contra, interação com item
+const KIND={combo:T('Combo','Combo'),vs:T('Como enfrentar','Counter'),item:T('Item','Item')};
 function abilityCard(a,img){
   const c=el('div','hg-card hg-abil');
   const head=el('div','hg-abil-head');
@@ -117,7 +113,7 @@ function abilityCard(a,img){
     const box=el('div','hg-pro');
     const h=el('span','hg-pro-h');h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 5.6 6 .5-4.6 3.9 1.4 5.9L12 14.8 6.8 17.9l1.4-5.9L3.6 8.1l6-.5z"/></svg>';h.append(document.createTextNode(T('Detalhe de main','Main tip')));
     box.append(h);
-    a.pro.forEach(p=>{const r=el('div','hg-pro-row');if(p.lvl){const lv=el('span','hg-lvl');lv.append(el('i',null,String(p.lvl)));lv.title=T('A partir do nível ','From level ')+p.lvl+T(' da habilidade',' of the ability');r.append(lv)}else r.append(el('span','hg-lvl is-any'));r.append(rich('hg-pro-t',p.t,'p'));box.append(r)});
+    a.pro.forEach(p=>{const r=el('div','hg-pro-row'+(p.k?' k-'+p.k:''));if(p.lvl){const lv=el('span','hg-lvl');lv.append(el('i',null,String(p.lvl)));lv.title=T('A partir do nível ','From level ')+p.lvl+T(' da habilidade',' of the ability');r.append(lv)}else r.append(el('span','hg-lvl is-any'));const tx=rich('hg-pro-t',p.t,'p');if(KIND[p.k]){const b=el('span','hg-kind',KIND[p.k]);tx.prepend(b)}r.append(tx);box.append(r)});
     c.append(box);
   }
   return c;
