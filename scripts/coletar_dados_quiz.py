@@ -18,23 +18,27 @@ weapons = {it['class_name']: it for it in get('https://api.deadlock-api.com/v1/a
            if isinstance(it, dict) and it.get('type') == 'weapon'}
 
 LINK = re.compile(r'\{\{Audio link\|[^|}]*\|([^}]*)\}\}')
-def falas(nome):
-    url = 'https://deadlock.wiki/' + urllib.parse.quote(nome.replace(' ', '_')) + '/Voice_lines?action=raw'
+antes = {}
+try:
+    antes = json.loads(Path('data/hero-quiz.json').read_text(encoding='utf-8'))['heroes']
+except Exception:
+    pass
+
+def falas(hid, nome):
+    """Falas de seleção do herói (seção 1 da página Voice lines). Se a wiki recusar, mantém as que já tinha."""
+    url = ('https://deadlock.wiki/api.php?action=parse&prop=wikitext&format=json&formatversion=2&section=1&page='
+           + urllib.parse.quote(nome.replace(' ', '_') + '/Voice_lines'))
     try:
-        raw = get(url, as_json=False)
+        raw = get(url)['parse']['wikitext']
     except Exception as e:
         print('sem falas', nome, e)
-        return []
+        return (antes.get(str(hid)) or {}).get('lines') or []
     out = []
-    for sec in ('Select', 'Unselect'):
-        m = re.search(r'==\s*' + sec + r'\s*==(.*?)(?:\n==[^=]|\Z)', raw, re.S)
-        if not m:
-            continue
-        for t in LINK.findall(m.group(1)):
-            t = re.sub(r"''+", '', t).replace('&nbsp;', ' ').strip()
-            t = re.sub(r'\s*\[[^\]]*\]\s*', ' ', t).strip()  # tira [Risos] e afins
-            if 8 <= len(t) <= 140 and t not in out:
-                out.append(t)
+    for t in LINK.findall(raw):
+        t = re.sub(r"''+", '', t).replace('&nbsp;', ' ').strip()
+        t = re.sub(r'\s*\[[^\]]*\]\s*', ' ', t).strip()  # tira [Risos] e afins
+        if 8 <= len(t) <= 140 and t not in out:
+            out.append(t)
     return out
 
 heroes = {}
@@ -51,7 +55,7 @@ for hid, nome in sorted(site.items()):
         'bullet': round(wi['bullet_damage'], 2) if wi.get('bullet_damage') else None,
         'pellets': wi.get('bullets') or 1,
         'tags': {'en': h.get('tags') or [], 'pt': (pt.get(hid) or {}).get('tags') or h.get('tags') or []},
-        'lines': falas(nome),
+        'lines': falas(hid, nome),
     }
     time.sleep(0.4)
 
