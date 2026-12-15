@@ -57,7 +57,7 @@ PAGES = [
     ('patches.html', '/patches', 'Patch notes de Deadlock em português | Deadlove',
      'Patch notes de Deadlock traduzidos para o português, com o que mudou em cada herói e item.', '0.8'),
     ('draft.html', '/draft', 'Counter draft de Deadlock | Deadlove',
-     'Escolha os heróis do time inimigo e veja quais heróis de Deadlock jogam melhor contra eles.', '0.8'),
+     'Monte o time inimigo de Deadlock e veja quais itens comprar contra ele, em ordem, com seus confrontos mais difíceis.', '0.8'),
     ('jogos.html', '/jogos', 'Joguinhos de Deadlock | Deadlove',
      'Mini jogos de Deadlock: Herói do Dia, Maior ou Menor e Roleta de Desafios.', '0.6'),
     ('jogo-heroi-do-dia.html', '/jogo-heroi-do-dia', 'Herói do Dia: adivinhe o herói de Deadlock | Deadlove',
