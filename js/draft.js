@@ -516,7 +516,7 @@ function buildPanel(){
     b.counters.forEach(x=>{
       const row=el('div','dr-cline'),c=catalogById?catalogById.get(x.id):null;
       const tx=el('p');tx.append(el('b','',iname(x.id)));
-      tx.append(document.createTextNode(counterLine(x.o)||x.o.why.map(w=>w[1]).join(' ')));
+      tx.append(document.createTextNode(' '+(counterLine(x.o)||x.o.why.map(w=>w[1]).join(' '))));
       row.append(art(c,iname(x.id)),tx);why.append(row);
     });
     sec.append(why);
