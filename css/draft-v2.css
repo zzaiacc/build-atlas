@@ -147,3 +147,6 @@ body .dr-plan-card .dr-mini{width:22px;height:22px}
 }
 @media(prefers-reduced-motion:reduce){.dr-chip,.dr-plan-card{transition:none}.dr-item.is-flash{animation:none}}
 .dr-phases .dr-cost{display:none}
+/* inimigos: vinheta vermelha parada, sem pulsar (o tabuleiro fica fixo na tela) */
+.dr-foes .dr-slot.is-on .dr-slot-btn::before{animation:none;opacity:.4}
+.dr-foes .dr-slot.is-on .dr-slot-btn::after{animation:none;opacity:.45}
