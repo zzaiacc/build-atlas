@@ -437,7 +437,9 @@ function renderResults(){
   if(!r.items.length){root.append(el('p','dr-empty',T.noItems))}
   else{
     const fitN=r.grouped?r.items.filter(o=>o.p>=MIN_PICK).length:0;
-    root.append(el('p','dr-sum',state.filter?T.onlyHere(r.items.length,byId.get(state.filter).name):T.sum(r.items.length,fitN)));
+    const sum=el('p','dr-sum',state.filter?T.onlyHere(r.items.length,byId.get(state.filter).name):T.sum(r.items.length,fitN));
+    if(state.me&&byId.has(state.me)){const a=el('a','dr-sum-build',(EN?'Builds for ':'Builds do ')+byId.get(state.me).name+' →');a.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';sum.append(a)}
+    root.append(sum);
     if(r.items.length>3)root.append(plan(r.items,r));
     root.append(phases(r.items,r.foes.length,r));
   }
