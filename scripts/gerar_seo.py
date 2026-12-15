@@ -103,7 +103,7 @@ def add_slugs_script(doc):
     if 'js/hero-slugs.js' in doc:
         return re.sub(r'js/hero-slugs\.js\?v=[0-9a-z]+', f'js/hero-slugs.js?v={SLUGS_V}', doc)
     # logo depois do charset/viewport, antes de qualquer outro script
-    return re.sub(r'(<meta name="viewport"[^>]*>)', r'\1' + f'<script src="js/hero-slugs.js?v={SLUGS_V}"></script>', doc, count=1)
+    return re.sub(r'(<meta name=["\']viewport["\'][^>]*>)', r'\1' + f'<script src="js/hero-slugs.js?v={SLUGS_V}"></script>', doc, count=1)
 
 
 def social(doc, title, desc, url, image, alt):
