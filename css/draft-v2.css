@@ -133,7 +133,7 @@ body .dr-plan-card .dr-mini{width:22px;height:22px}
   .dr-board .dr-foes .dr-slot-name{display:none}
   .dr-board .dr-foes .dr-slot-btn{aspect-ratio:1;border-radius:10px}
   .dr-board .dr-plus{width:18px;height:18px}
-  .dr-builds{display:none}
+  body .dr-me .dr-builds{display:none}
   .dr-sum-build{display:inline}
   .dr-board .dr-lab{margin-bottom:6px}
   .dr-builds{font-size:9.5px;letter-spacing:.1em}
