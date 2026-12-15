@@ -22,7 +22,12 @@ wrTip:(h,p)=>'Your win rate against '+h+': '+p,noData:'no data',
 plan:'Buy plan',planSub:'The best answer at each stage against this team. Tap to see why.',pickTag:'Priority',
 phase:'By phase',more:n=>'+'+n+' outside your build',less:'Hide',tipVs:h=>'Against '+h,
 sum:(n,f)=>n+' items answer this team'+(f?' · '+f+' fit your hero':''),
-onlyHere:(n,h)=>n+' items answer '+h,removeHero:'Remove',shareOk:'Shared'
+onlyHere:(n,h)=>n+' items answer '+h,removeHero:'Remove',shareOk:'Shared',
+bTitle:'Your build against this team',bSub:(h,c)=>'The core high-rank players buy on '+h+(c?', plus '+c+' counter'+(c>1?'s':'')+' for this team':'')+'. Up to 16 slots.',
+bPub:'Closest published build',bSim:(n,t)=>'Has '+n+' of your '+t+' items',bMatches:(m,w)=>m+' matches · '+w+' wins',bSwap:'In game, also buy:',bHow:'In game: shop (B) → Browse Builds → search the ID.',
+bCopy:'Copy ID',bCopied:'Copied!',bList:'Copy list',bListOk:'List copied',bAlso:'Already in your build and answers the enemy:',bEvolves:'upgrades later',
+bG:['Lane · 800','Early · 1,600','Mid · 3,200','Late · 6,400+'],bCounter:'Counter',bNone:'This team needs no extra counter: your core already covers it.',
+bWhy:'Why these counters',allAns:'Every answer, by phase'
 }:{
 title:'Counter draft',sub:'Escolha seu herói e o time inimigo. Veja quais itens respondem a eles.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
@@ -42,7 +47,12 @@ wrTip:(h,p)=>'Sua taxa de vitória contra '+h+': '+p,noData:'sem dados',
 plan:'Plano de compra',planSub:'A melhor resposta de cada fase contra esse time. Toque para ver o porquê.',pickTag:'Prioridade',
 phase:'Por fase',more:n=>'+'+n+' fora da sua build',less:'Esconder',tipVs:h=>'Contra '+h,
 sum:(n,f)=>n+' itens respondem a esse time'+(f?' · '+f+' combinam com seu herói':''),
-onlyHere:(n,h)=>n+' itens respondem a '+h,removeHero:'Remover',shareOk:'Compartilhado'
+onlyHere:(n,h)=>n+' itens respondem a '+h,removeHero:'Remover',shareOk:'Compartilhado',
+bTitle:'Sua build contra esse time',bSub:(h,c)=>'O núcleo que os jogadores de rank alto compram com '+h+(c?', mais '+c+' counter'+(c>1?'s':'')+' para esse time':'')+'. Até 16 espaços.',
+bPub:'Build publicada mais parecida',bSim:(n,t)=>'Tem '+n+' dos '+t+' itens da sua build',bMatches:(m,w)=>m+' partidas · '+w+' de vitórias',bSwap:'No jogo, compre também:',bHow:'No jogo: loja (B) → Procurar builds → busque o ID.',
+bCopy:'Copiar ID',bCopied:'Copiado!',bList:'Copiar lista',bListOk:'Lista copiada',bAlso:'Já está na sua build e responde:',bEvolves:'evolui depois',
+bG:['Lane · 800','Cedo · 1.600','Meio · 3.200','Fim · 6.400+'],bCounter:'Counter',bNone:'Esse time não pede counter extra: o seu núcleo já responde.',
+bWhy:'Por que esses counters',allAns:'Todas as respostas, por fase'
 };
 const LOC=EN?'en-US':'pt-BR';
 const nf=new Intl.NumberFormat(LOC);
@@ -52,7 +62,8 @@ const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const state={me:null,foes:Array(SLOTS).fill(null),filter:null};
-const openMore=new Set();
+const openMore=new Set(),topCache=new Map(),classId=new Map();
+let NAMES=null;
 let VS=null;
 const byId=new Map(),faces=new Map(),crit=new Map(),usage=new Map(),guide=new Map(),openKeys=new Set();
 let rmBtn=null,heroes=[],pal={},catalog=null,catalogById=null,focusKey=null,target=null,dlg=null,search=null,grid=null,emptyMsg=null,ttl=null,strip=null,doneBtn=null;
@@ -103,7 +114,7 @@ async function loadCatalog(){
         const k=norm(x.name);
         if(!byName.has(k)||(!cands(byName.get(k)).length&&cands(x).length))byName.set(k,x);
       });
-      catalog=byName;catalogById=ids;return;
+      ids.forEach(x=>{if(x.class_name)classId.set(x.class_name,x.id)});catalog=byName;catalogById=ids;return;
     }catch(e){}
   }
 }
@@ -116,12 +127,21 @@ async function ensureUsage(id){
     if(b&&Array.isArray(b.items)){
       const m=new Map();
       b.items.forEach(i=>{if(i&&typeof i.id==='number'&&typeof i.pick==='number')m.set(i.id,i.pick)});
-      v={pick:m,since:d.since};
+      // núcleo: faixa de rank alto quando tem amostra boa, senão todos os ranks
+      const hi=d.bands.high,src=hi&&hi.heroMatches>=30000&&Array.isArray(hi.items)?hi:b;
+      const pool=src.items.filter(i=>i&&typeof i.id==='number'&&typeof i.pick==='number').map(i=>({id:i.id,pick:i.pick,cost:i.cost||0}));
+      v={pick:m,since:d.since,pool,high:src===hi};
     }
   }catch(e){}
   usage.set(id,v);
   return v;
 }
+async function ensureTop(id){
+  if(topCache.has(id))return topCache.get(id);
+  let v=null;try{v=await getJson('data/top-builds/'+id+'.json',10000,true)}catch(e){}
+  topCache.set(id,v);return v;
+}
+async function loadNames(){try{const j=await getJson('data/item-names.json',10000,true);NAMES=(j&&j.items)||null}catch(e){}}
 const cands=x=>[x.shop_image_webp,x.shop_image,x.image_webp,x.image].filter(u=>typeof u==='string'&&u.startsWith('https://'));
 function faceFill(id,name,cls,hurt){
   const w=el('span',cls||'dr-face');
@@ -170,7 +190,7 @@ function weight(id){
   const v=vsOf(state.me,id);if(!v)return 1;
   return 1+Math.min(9,Math.max(0,-v.d))/3; // confronto difícil pesa até 4x
 }
-function compute(){
+function compute(all){
   const foes=state.foes.filter(Boolean),map=new Map(),missing=[];
   foes.forEach(id=>{
     const e=guideFor(id);
@@ -190,7 +210,7 @@ function compute(){
     if(grouped)o.score+=o.p>=.25?1.2:o.p>=MIN_PICK?.6:0;
   });
   if(state.filter&&!foes.includes(state.filter))state.filter=null;
-  if(state.filter)items=items.filter(o=>o.foes.includes(state.filter));
+  if(state.filter&&!all)items=items.filter(o=>o.foes.includes(state.filter));
   items.sort((a,b)=>b.score-a.score||a.cost-b.cost||a.name.localeCompare(b.name));
   return {foes,items,missing,grouped,since:u?u.since:null};
 }
@@ -198,7 +218,7 @@ function set(kind,i,id){
   if(kind==='me')state.me=id;else state.foes[i]=id;
   focusKey=kind+i;
   writeUrl();render();
-  if(kind==='me'&&id)ensureUsage(id).then(()=>{if(state.me===id)renderResults()});
+  if(kind==='me'&&id)Promise.all([ensureUsage(id),ensureTop(id)]).then(()=>{if(state.me===id)renderResults()});
 }
 function plus(){
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -367,6 +387,151 @@ function plan(items,ctx){
   });
   sec.append(row);return sec;
 }
+const BSLOTS=16,CORE_MIN=.18,GCUT=[800,1600,3200,6400];
+const iname=id=>{const n=NAMES&&NAMES[String(id)];if(n)return (EN?n.en:(n.pt||n.en))||String(id);const c=catalogById&&catalogById.get(id);return c?c.name:String(id)};
+const icost=id=>{const c=catalogById&&catalogById.get(id);return c&&c.cost||0};
+function compOf(id){const c=catalogById&&catalogById.get(id);return c&&Array.isArray(c.component_items)?c.component_items.map(n=>classId.get(n)).filter(Boolean):[]}
+function finalCount(list){const set=new Set(list),used=new Set();list.forEach(id=>compOf(id).forEach(c=>{if(set.has(c))used.add(c)}));return list.filter(id=>!used.has(id)).length}
+function makeBuild(){
+  const u=state.me?usage.get(state.me):null;
+  if(!u||!u.pool||!catalogById||!catalog)return null;
+  const pool=u.pool.filter(i=>i.pick>=CORE_MIN&&catalogById.has(i.id)).sort((a,b)=>b.pick-a.pick);
+  if(pool.length<8)return null;
+  const fill=extra=>{const out=[];for(const i of pool){if(extra.includes(i.id))continue;const next=out.concat(i.id);if(finalCount(next.concat(extra))>BSLOTS)continue;out.push(i.id);if(finalCount(out.concat(extra))>=BSLOTS)break}return out};
+  const r=compute(true);
+  const cand=r.items.map(o=>{const c=catalog.get(o.key);return c?{id:c.id,o}:null}).filter(Boolean);
+  let core=fill([]);
+  const inCore=new Set(core),covered=new Set();
+  const also=cand.filter(x=>inCore.has(x.id));
+  also.forEach(x=>x.o.foes.forEach(f=>covered.add(f)));
+  const picked=[],elig=cand.filter(x=>!inCore.has(x.id)&&!compOf(x.id).some(c=>picked.some(p=>p.id===c)));
+  while(picked.length<3){
+    let best=null,bs=0;
+    elig.forEach(x=>{
+      if(picked.includes(x))return;
+      if(picked.some(p=>compOf(p.id).includes(x.id)||compOf(x.id).includes(p.id)))return;
+      const fresh=x.o.foes.filter(f=>!covered.has(f));
+      let sc=0,maxW=0;
+      x.o.foes.forEach(f=>{const w=weight(f);if(!covered.has(f)){sc+=w;maxW=Math.max(maxW,w)}else sc+=w*.35});
+      if((u.pick.get(x.id)||0)>=MIN_PICK)sc+=1;
+      // só vale um espaço se responde a 2 inimigos ainda sem resposta ou ao seu confronto mais difícil
+      if(!(fresh.length>=2||maxW>=2))return;
+      if(sc>bs){bs=sc;best=x}
+    });
+    if(!best||bs<(picked.length<2?2.2:3.6))break;
+    picked.push(best);best.o.foes.forEach(f=>covered.add(f));
+  }
+  core=fill(picked.map(x=>x.id));
+  const fin=new Set(core);
+  return {core,counters:picked,also:also.filter(x=>fin.has(x.id)),high:u.high};
+}
+function closestPublished(b){
+  const t=topCache.get(state.me);if(!t||!t.builds)return null;
+  const ideal=b.core.map(id=>[id,1]).concat(b.counters.map(x=>[x.id,2]));
+  const total=ideal.reduce((a,[,w])=>a+w,0);
+  const def=t.views&&t.views[t.def],rows=new Map(((def&&def.rows)||[]).map(x=>[String(x.id),x]));
+  let best=null;
+  Object.entries(t.builds).forEach(([id,bd])=>{
+    const set=new Set();(bd.groups||[]).forEach(g=>(g.items||[]).forEach(i=>set.add(i)));
+    if(!set.size)return;
+    const has=i=>set.has(i)||compOf(i).some(c=>set.has(c))||[...set].some(s=>compOf(s).includes(i));
+    let got=0,n=0;const miss=[];
+    ideal.forEach(([i,w])=>{if(has(i)){got+=w;n++}else miss.push([i,w])});
+    const row=rows.get(id),m=row?row.matches:0;
+    // cobertura da sua build, com desconto para builds inchadas e sem partidas registradas
+    const rank=got/total-Math.max(0,set.size-22)*.006-(m<30?.04:0);
+    if(!best||rank>best.rank+1e-9||(Math.abs(rank-best.rank)<1e-9&&m>best.m))best={id,name:bd.name||'',rank,n,size:ideal.length,m,w:row?row.wins:0,miss};
+  });
+  if(best)best.miss.sort((a,b)=>b[1]-a[1]||(icost(a[0])-icost(b[0])));
+  return best;
+}
+function itemTile(id,o,isCounter,evolves){
+  const t=el('div','dr-bi'+(isCounter?' is-counter':''));
+  const c=catalogById?catalogById.get(id):null;
+  t.append(art(c,iname(id)));
+  const tx=el('span','dr-bi-tx');tx.append(el('b','',iname(id)));
+  if(isCounter)tx.append(el('span','dr-bi-tag',T.bCounter));
+  else if(evolves)tx.append(el('span','dr-bi-sub',T.bEvolves));
+  t.append(tx);
+  if(o){const fc=el('span','dr-faces');o.foes.forEach(f=>{const h=byId.get(f);const x=faceFill(f,h.name,'dr-face dr-mini',true);x.title=h.name;fc.append(x)});t.append(fc)}
+  return t;
+}
+function buildText(b,pub){
+  const me=byId.get(state.me).name,foes=state.foes.filter(Boolean).map(f=>byId.get(f).name);
+  const all=b.core.concat(b.counters.map(x=>x.id)),cmap=new Map(b.counters.map(x=>[x.id,x]));
+  const lines=['Deadlove · '+me+' vs '+foes.join(', ')];
+  T.bG.forEach((g,k)=>{
+    const lo=k?GCUT[k]:0,hi=GCUT[k+1]||Infinity;
+    const l=all.filter(i=>{const c=icost(i);return c>=lo&&c<hi}).map(i=>iname(i)+(cmap.has(i)?' ['+cmap.get(i).o.foes.map(f=>byId.get(f).name).join(', ')+']':''));
+    if(l.length)lines.push(g+': '+l.join(', '));
+  });
+  if(pub)lines.push('ID: '+pub.id);
+  lines.push(location.href);
+  return lines.join('\n');
+}
+function buildPanel(){
+  const b=makeBuild();if(!b)return null;
+  const me=byId.get(state.me);
+  const sec=el('section','dr-build'),h=el('h2','dr-gh');h.append(el('span','',T.bTitle));sec.append(h);
+  sec.append(el('p','dr-gsub',T.bSub(me.name,b.counters.length)));
+  const pub=closestPublished(b);
+  if(pub){
+    const card=el('div','dr-pub');
+    const top=el('div','dr-pub-top');
+    const left=el('div');left.append(el('span','dr-pub-lab',T.bPub));
+    if(pub.name)left.append(el('b','dr-pub-name',pub.name));
+    const idw=el('div','dr-pub-id');idw.append(el('code','',pub.id));
+    const cp=el('button','dr-pub-copy',T.bCopy);cp.type='button';
+    cp.onclick=()=>{try{navigator.clipboard.writeText(pub.id).then(()=>{cp.textContent=T.bCopied;cp.classList.add('is-ok');setTimeout(()=>{cp.textContent=T.bCopy;cp.classList.remove('is-ok')},1800)},()=>{})}catch(e){}};
+    idw.append(cp);top.append(left,idw);card.append(top);
+    const meta=[T.bSim(pub.n,pub.size)];
+    if(pub.m)meta.push(T.bMatches(nf.format(pub.m),pct(pub.w/pub.m*100)));
+    card.append(el('p','dr-pub-meta',meta.join(' · ')));
+    if(pub.miss.length){
+      const sw=el('div','dr-pub-swap');sw.append(el('span','dr-pub-lab',T.bSwap));
+      const row=el('div','dr-pub-chips');
+      pub.miss.slice(0,5).forEach(([i,w])=>{const c=el('span','dr-pub-chip'+(w>1?' is-counter':''),'+ '+iname(i));row.append(c)});
+      sw.append(row);card.append(sw);
+    }
+    card.append(el('p','dr-pub-how',T.bHow));
+    sec.append(card);
+  }
+  const all=b.core.concat(b.counters.map(x=>x.id)),cmap=new Map(b.counters.map(x=>[x.id,x])),amap=new Map(b.also.map(x=>[x.id,x]));
+  const consumed=new Set();all.forEach(i=>compOf(i).forEach(c=>{if(all.includes(c))consumed.add(c)}));
+  const u=usage.get(state.me);
+  const pick=i=>(u&&u.pool.find(x=>x.id===i)||{}).pick||0;
+  const grid=el('div','dr-bgroups');
+  T.bG.forEach((g,k)=>{
+    const lo=k?GCUT[k]:0,hi=GCUT[k+1]||Infinity;
+    const l=all.filter(i=>{const c=icost(i);return c>=lo&&c<hi}).sort((a,b)=>(cmap.has(a)-cmap.has(b))||pick(b)-pick(a));
+    if(!l.length)return;
+    const box=el('div','dr-bg');box.append(el('h3','dr-th',g));
+    const list=el('div','dr-bg-list');
+    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:(amap.has(i)?amap.get(i).o:null),cmap.has(i),consumed.has(i))));
+    box.append(list);grid.append(box);
+  });
+  sec.append(grid);
+  if(b.counters.length){
+    const why=el('div','dr-bwhy');why.append(el('h3','dr-th',T.bWhy));
+    b.counters.forEach(x=>{
+      x.o.why.forEach(([f,txt])=>{
+        const row=el('div','dr-why-row'),p=el('p');
+        p.append(el('b','',iname(x.id)+' · '+byId.get(f).name+' '),document.createTextNode(txt));
+        row.append(faceFill(f,byId.get(f).name,'dr-face dr-mini',true),p);why.append(row);
+      });
+    });
+    sec.append(why);
+  }else sec.append(el('p','dr-note',T.bNone));
+  if(b.also.length){
+    const a=el('p','dr-balso');a.append(el('span','',T.bAlso+' '));
+    a.append(document.createTextNode(b.also.map(x=>iname(x.id)+' ('+x.o.foes.map(f=>byId.get(f).name).join(', ')+')').join(' · ')));
+    sec.append(a);
+  }
+  const act=el('div','dr-bact'),cl=el('button','dr-more',T.bList);cl.type='button';
+  cl.onclick=()=>{try{navigator.clipboard.writeText(buildText(b,pub)).then(()=>{cl.textContent=T.bListOk;setTimeout(()=>{cl.textContent=T.bList},1800)},()=>{})}catch(e){}};
+  act.append(cl);sec.append(act);
+  return sec;
+}
 function chip(id,on){
   const h=byId.get(id),b=el('button','dr-chip'+(on?' is-on':''));b.type='button';
   b.setAttribute('aria-pressed',String(!!on));
@@ -440,8 +605,12 @@ function renderResults(){
     const sum=el('p','dr-sum',state.filter?T.onlyHere(r.items.length,byId.get(state.filter).name):T.sum(r.items.length,fitN));
     if(state.me&&byId.has(state.me)){const a=el('a','dr-sum-build',(EN?'Builds for ':'Builds do ')+byId.get(state.me).name+' →');a.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';sum.append(a)}
     root.append(sum);
-    if(r.items.length>3)root.append(plan(r.items,r));
-    root.append(phases(r.items,r.foes.length,r));
+    const bp=state.me?buildPanel():null;
+    if(bp)root.append(bp);
+    else if(r.items.length>3)root.append(plan(r.items,r));
+    const ph=phases(r.items,r.foes.length,r);
+    if(bp){const t=ph.querySelector('.dr-gh span');if(t)t.textContent=T.allAns}
+    root.append(ph);
   }
   const notes=[];
   if(r.missing.length)notes.push(T.noGuide+r.missing.map(id=>byId.get(id).name).join(', ')+'.');
@@ -569,7 +738,8 @@ async function init(){
   readUrl();
   if(!state.me&&!state.foes.some(Boolean)){loadLocal();writeUrl()}
   render();
-  if(state.me)ensureUsage(state.me).then(()=>renderResults());
+  if(state.me)Promise.all([ensureUsage(state.me),ensureTop(state.me)]).then(()=>renderResults());
+  loadNames().then(renderResults);
   loadFaces().then(render);
   loadCatalog().then(renderResults);
 }
