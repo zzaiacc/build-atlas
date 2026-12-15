@@ -4,7 +4,7 @@ const API='https://api.deadlock-api.com/v1/';
 const EN=!!(window.I18N&&window.I18N.lang==='en');
 const SLOTS=6,MIN_PICK=0.08;
 const T=EN?{
-title:'Counter draft',sub:'Pick your hero and the enemy team. See which items answer them.',
+title:'Counter draft',sub:'Set the enemy team and get the right build for the match.',
 me:'Your hero',foes:'Enemy team',pick:'Choose',foe:'Enemy',remove:'Remove',clear:'Clear',share:'Copy link',copied:'Link copied',
 pickTitle:'Choose a hero',done:'Done',search:'Search hero',none:'No hero found.',
 empty:'Pick your hero and add the enemies to see the items that answer their team.',
@@ -17,19 +17,19 @@ builds:n=>'Builds',unpickTip:'Click to remove this hero',
 you:'You',vs:'VS',start:'Pick your hero',onlyFoes:'Just the enemy team',
 s1:'Your hero',s2:'The 6 enemies',s3:'What to buy, in order',
 addFoes:'Add the enemy team',hardest:h=>'Toughest matchups for '+h,
-match:'Your matchups',filter:'Filter by enemy',avg:p=>'Your average: '+p,allF:'All',
+match:'Matchups',filter:'Filter by enemy',avg:p=>'Your WR: '+p,allF:'All',
 wrTip:(h,p)=>'Your win rate against '+h+': '+p,noData:'no data',
 plan:'Buy plan',planSub:'The best answer at each stage against this team. Tap to see why.',pickTag:'Priority',
 phase:'By phase',more:n=>'+'+n+' outside your build',less:'Hide',tipVs:h=>'Against '+h,
 sum:(n,f)=>n+' items answer this team'+(f?' · '+f+' fit your hero':''),
 onlyHere:(n,h)=>n+' items answer '+h,removeHero:'Remove',shareOk:'Shared',
-bTitle:'Your build against this team',bSub:(h,c)=>'The core high-rank players buy on '+h+(c?', plus '+c+' counter'+(c>1?'s':'')+' for this team':'')+'. Up to 16 slots.',
-bPub:'Closest published build',bSim:(n,t)=>'Has '+n+' of your '+t+' items',bMatches:(m,w)=>m+' matches · '+w+' wins',bSwap:'In game, also buy:',bHow:'In game: shop (B) → Browse Builds → search the ID.',
+bTitle:'Your build for this match',bSub:(h,c)=>c?h+' core + '+c+' counter'+(c>1?'s':'')+'.':h+' core. This team needs no extra counter.',
+bPub:'In-game build ID',bSim:(n,t)=>'Has '+n+' of your '+t+' items',bMatches:(m,w)=>m+' matches · '+w+' WR',bSwap:'Missing from it:',bHow:'Shop (B) → Builds → search the ID',
 bCopy:'Copy ID',bCopied:'Copied!',bList:'Copy list',bListOk:'List copied',bAlso:'Already in your build and answers the enemy:',bEvolves:n=>'becomes '+n,
-bG:['Lane · 800','Early · 1,600','Mid · 3,200','Late · 6,400+'],bCounter:'Counter',bNone:'This team needs no extra counter: your core already covers it.',
-bWhy:'Why these counters',allAns:'Every answer, by phase'
+bG:['Lane','Early','Mid','Late'],bCounter:'Counter',bNone:'This team needs no extra counter: your core already covers it.',
+bWhy:'Counters',allAns:'Every counter',showAll:n=>'See every counter ('+n+')',hideAll:'Hide counters',heroBuilds:h=>h+' builds →'
 }:{
-title:'Counter draft',sub:'Escolha seu herói e o time inimigo. Veja quais itens respondem a eles.',
+title:'Counter draft',sub:'Monte o time inimigo e pegue a build certa pra partida.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
 pickTitle:'Escolher herói',done:'Concluir',search:'Buscar herói',none:'Nenhum herói encontrado.',
 empty:'Escolha seu herói e adicione os inimigos para ver os itens que respondem ao time.',
@@ -42,17 +42,17 @@ builds:n=>'Builds',unpickTip:'Clique para remover este herói',
 you:'Você',vs:'VS',start:'Escolher meu herói',onlyFoes:'Só o time inimigo',
 s1:'Seu herói',s2:'Os 6 inimigos',s3:'O que comprar, em ordem',
 addFoes:'Adicionar o time inimigo',hardest:h=>'Confrontos mais difíceis do '+h,
-match:'Seus confrontos',filter:'Filtrar por inimigo',avg:p=>'Sua média: '+p,allF:'Todos',
+match:'Matchups',filter:'Filtrar por inimigo',avg:p=>'Seu WR: '+p,allF:'Todos',
 wrTip:(h,p)=>'Sua taxa de vitória contra '+h+': '+p,noData:'sem dados',
 plan:'Plano de compra',planSub:'A melhor resposta de cada fase contra esse time. Toque para ver o porquê.',pickTag:'Prioridade',
 phase:'Por fase',more:n=>'+'+n+' fora da sua build',less:'Esconder',tipVs:h=>'Contra '+h,
 sum:(n,f)=>n+' itens respondem a esse time'+(f?' · '+f+' combinam com seu herói':''),
 onlyHere:(n,h)=>n+' itens respondem a '+h,removeHero:'Remover',shareOk:'Compartilhado',
-bTitle:'Sua build contra esse time',bSub:(h,c)=>'O núcleo que os jogadores de rank alto compram com '+h+(c?', mais '+c+' counter'+(c>1?'s':'')+' para esse time':'')+'. Até 16 espaços.',
-bPub:'Build publicada mais parecida',bSim:(n,t)=>'Tem '+n+' dos '+t+' itens da sua build',bMatches:(m,w)=>m+' partidas · '+w+' de vitórias',bSwap:'No jogo, compre também:',bHow:'No jogo: loja (B) → Procurar builds → busque o ID.',
+bTitle:'Sua build pra essa partida',bSub:(h,c)=>c?'Core do '+h+' + '+c+' counter'+(c>1?'s':'')+'.':'Core do '+h+'. Esse time não pede counter extra.',
+bPub:'ID da build no jogo',bSim:(n,t)=>'Tem '+n+' dos '+t+' itens da sua build',bMatches:(m,w)=>m+' partidas · '+w+' WR',bSwap:'Essa build não tem:',bHow:'Loja (B) → Builds → busca pelo ID',
 bCopy:'Copiar ID',bCopied:'Copiado!',bList:'Copiar lista',bListOk:'Lista copiada',bAlso:'Já está na sua build e responde:',bEvolves:n=>'vira '+n,
-bG:['Lane · 800','Cedo · 1.600','Meio · 3.200','Fim · 6.400+'],bCounter:'Counter',bNone:'Esse time não pede counter extra: o seu núcleo já responde.',
-bWhy:'Por que esses counters',allAns:'Todas as respostas, por fase'
+bG:['Lane','Early','Mid','Late'],bCounter:'Counter',bNone:'Esse time não pede counter extra: o seu núcleo já responde.',
+bWhy:'Counters',allAns:'Todos os counters',showAll:n=>'Ver todos os counters ('+n+')',hideAll:'Esconder counters',heroBuilds:h=>'Builds do '+h+' →'
 };
 const LOC=EN?'en-US':'pt-BR';
 const nf=new Intl.NumberFormat(LOC);
@@ -63,7 +63,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]+/g,'');
 const state={me:null,foes:Array(SLOTS).fill(null),filter:null};
 const openMore=new Set(),topCache=new Map(),classId=new Map();
-let NAMES=null;
+let NAMES=null,LINES=null,showAll=false;
 let VS=null;
 const byId=new Map(),faces=new Map(),crit=new Map(),usage=new Map(),guide=new Map(),openKeys=new Set();
 let rmBtn=null,heroes=[],pal={},catalog=null,catalogById=null,focusKey=null,target=null,dlg=null,search=null,grid=null,emptyMsg=null,ttl=null,strip=null,doneBtn=null;
@@ -141,6 +141,9 @@ async function ensureTop(id){
   let v=null;try{v=await getJson('data/top-builds/'+id+'.json',10000,true)}catch(e){}
   topCache.set(id,v);return v;
 }
+async function loadLines(){try{const j=await getJson('data/counter-lines.json',10000,true);LINES=j&&j[EN?'en':'pt']||null}catch(e){}}
+const joinNames=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+(EN?' and ':' e ')+a[a.length-1];
+function counterLine(o){const en=o.name,t=LINES&&LINES[en];const f=joinNames(o.foes.map(x=>byId.get(x).name));return t?t.replace('{f}',f):null}
 async function loadNames(){try{const j=await getJson('data/item-names.json',10000,true);NAMES=(j&&j.items)||null}catch(e){}}
 const cands=x=>[x.shop_image_webp,x.shop_image,x.image_webp,x.image].filter(u=>typeof u==='string'&&u.startsWith('https://'));
 function faceFill(id,name,cls,hurt){
@@ -478,25 +481,22 @@ function buildPanel(){
   if(pub){
     const card=el('div','dr-pub');
     const top=el('div','dr-pub-top');
-    const left=el('div');left.append(el('span','dr-pub-lab',T.bPub));
-    if(pub.name)left.append(el('b','dr-pub-name',pub.name));
+    top.append(el('span','dr-pub-lab',T.bPub));
     const idw=el('div','dr-pub-id');idw.append(el('code','',pub.id));
     const cp=el('button','dr-pub-copy',T.bCopy);cp.type='button';
     cp.onclick=()=>{try{navigator.clipboard.writeText(pub.id).then(()=>{cp.textContent=T.bCopied;cp.classList.add('is-ok');setTimeout(()=>{cp.textContent=T.bCopy;cp.classList.remove('is-ok')},1800)},()=>{})}catch(e){}};
-    idw.append(cp);top.append(left,idw);card.append(top);
-    const meta=[T.bSim(pub.n,pub.size)];
+    idw.append(cp);top.append(idw);card.append(top);
+    const meta=[T.bHow];
     if(pub.m)meta.push(T.bMatches(nf.format(pub.m),pct(pub.w/pub.m*100)));
     card.append(el('p','dr-pub-meta',meta.join(' · ')));
     if(pub.miss.length){
-      const sw=el('div','dr-pub-swap');sw.append(el('span','dr-pub-lab',T.bSwap));
-      const row=el('div','dr-pub-chips');
-      pub.miss.slice(0,5).forEach(([i,w])=>{const c=el('span','dr-pub-chip'+(w>1?' is-counter':''),'+ '+iname(i));row.append(c)});
-      sw.append(row);card.append(sw);
+      const sw=el('p','dr-pub-swap');sw.append(el('b','',T.bSwap+' '));
+      sw.append(document.createTextNode(pub.miss.slice(0,4).map(([i])=>iname(i)).join(', ')));
+      card.append(sw);
     }
-    card.append(el('p','dr-pub-how',T.bHow));
     sec.append(card);
   }
-  const all=b.core.concat(b.counters.map(x=>x.id)),cmap=new Map(b.counters.map(x=>[x.id,x])),amap=new Map(b.also.map(x=>[x.id,x]));
+  const all=b.core.concat(b.counters.map(x=>x.id)),cmap=new Map(b.counters.map(x=>[x.id,x]));
   const consumed=new Map();all.forEach(i=>compOf(i).forEach(c=>{if(all.includes(c)&&!consumed.has(c))consumed.set(c,i)}));
   const u=usage.get(state.me);
   const pick=i=>(u&&u.pool.find(x=>x.id===i)||{}).pick||0;
@@ -507,29 +507,24 @@ function buildPanel(){
     if(!l.length)return;
     const box=el('div','dr-bg');box.append(el('h3','dr-th',g));
     const list=el('div','dr-bg-list');
-    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:(amap.has(i)?amap.get(i).o:null),cmap.has(i),consumed.get(i)||null)));
+    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:null,cmap.has(i),consumed.get(i)||null)));
     box.append(list);grid.append(box);
   });
   sec.append(grid);
   if(b.counters.length){
-    const why=el('div','dr-bwhy');why.append(el('h3','dr-th',T.bWhy));
+    const why=el('div','dr-bwhy');
     b.counters.forEach(x=>{
-      x.o.why.forEach(([f,txt])=>{
-        const row=el('div','dr-why-row'),p=el('p');
-        p.append(el('b','',iname(x.id)+' · '+byId.get(f).name+' '),document.createTextNode(txt));
-        row.append(faceFill(f,byId.get(f).name,'dr-face dr-mini',true),p);why.append(row);
-      });
+      const row=el('div','dr-cline'),c=catalogById?catalogById.get(x.id):null;
+      const tx=el('p');tx.append(el('b','',iname(x.id)));
+      tx.append(document.createTextNode(counterLine(x.o)||x.o.why.map(w=>w[1]).join(' ')));
+      row.append(art(c,iname(x.id)),tx);why.append(row);
     });
     sec.append(why);
-  }else sec.append(el('p','dr-note',T.bNone));
-  if(b.also.length){
-    const a=el('p','dr-balso');a.append(el('span','',T.bAlso+' '));
-    a.append(document.createTextNode(b.also.map(x=>iname(x.id)+' ('+x.o.foes.map(f=>byId.get(f).name).join(', ')+')').join(' · ')));
-    sec.append(a);
   }
   const act=el('div','dr-bact'),cl=el('button','dr-more',T.bList);cl.type='button';
   cl.onclick=()=>{try{navigator.clipboard.writeText(buildText(b,pub)).then(()=>{cl.textContent=T.bListOk;setTimeout(()=>{cl.textContent=T.bList},1800)},()=>{})}catch(e){}};
-  act.append(cl);sec.append(act);
+  const hb=el('a','dr-sum-build',T.heroBuilds(me.name));hb.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';
+  act.append(cl,hb);sec.append(act);
   return sec;
 }
 function chip(id,on){
@@ -601,20 +596,25 @@ function renderResults(){
   root.append(matchPanel(r.foes));
   if(!r.items.length){root.append(el('p','dr-empty',T.noItems))}
   else{
-    const fitN=r.grouped?r.items.filter(o=>o.p>=MIN_PICK).length:0;
-    const sum=el('p','dr-sum',state.filter?T.onlyHere(r.items.length,byId.get(state.filter).name):T.sum(r.items.length,fitN));
-    if(state.me&&byId.has(state.me)){const a=el('a','dr-sum-build',(EN?'Builds for ':'Builds do ')+byId.get(state.me).name+' →');a.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';sum.append(a)}
-    root.append(sum);
     const bp=state.me?buildPanel():null;
-    if(bp)root.append(bp);
-    else if(r.items.length>3)root.append(plan(r.items,r));
-    const ph=phases(r.items,r.foes.length,r);
-    if(bp){const t=ph.querySelector('.dr-gh span');if(t)t.textContent=T.allAns}
-    root.append(ph);
+    if(bp){
+      const open=showAll||!!state.filter;
+      if(!state.filter)root.append(bp);
+      if(!state.filter){
+        const tg=el('button','dr-toggle',open?T.hideAll:T.showAll(r.items.length));tg.type='button';tg.setAttribute('aria-expanded',String(open));
+        tg.onclick=()=>{showAll=!showAll;renderResults()};root.append(tg);
+      }
+      if(open){const ph=phases(r.items,r.foes.length,r);const t=ph.querySelector('.dr-gh span');if(t)t.textContent=T.allAns;root.append(ph)}
+      if(state.filter)root.append(bp);
+    }else{
+      const fitN=r.grouped?r.items.filter(o=>o.p>=MIN_PICK).length:0;
+      root.append(el('p','dr-sum',state.filter?T.onlyHere(r.items.length,byId.get(state.filter).name):T.sum(r.items.length,fitN)));
+      if(r.items.length>3)root.append(plan(r.items,r));
+      root.append(phases(r.items,r.foes.length,r));
+    }
   }
   const notes=[];
   if(r.missing.length)notes.push(T.noGuide+r.missing.map(id=>byId.get(id).name).join(', ')+'.');
-  if(r.grouped&&r.since)notes.push(T.since(new Date(r.since*1000).toLocaleDateString(LOC)));
   if(notes.length)root.append(el('p','dr-note',notes.join(' ')));
 }
 function render(){renderBoard();renderResults()}
@@ -739,7 +739,7 @@ async function init(){
   if(!state.me&&!state.foes.some(Boolean)){loadLocal();writeUrl()}
   render();
   if(state.me)Promise.all([ensureUsage(state.me),ensureTop(state.me)]).then(()=>renderResults());
-  loadNames().then(renderResults);
+  Promise.all([loadNames(),loadLines()]).then(renderResults);
   loadFaces().then(render);
   loadCatalog().then(renderResults);
 }
