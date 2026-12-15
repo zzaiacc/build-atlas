@@ -25,7 +25,7 @@ sum:(n,f)=>n+' items answer this team'+(f?' · '+f+' fit your hero':''),
 onlyHere:(n,h)=>n+' items answer '+h,removeHero:'Remove',shareOk:'Shared',
 bTitle:'Your build against this team',bSub:(h,c)=>'The core high-rank players buy on '+h+(c?', plus '+c+' counter'+(c>1?'s':'')+' for this team':'')+'. Up to 16 slots.',
 bPub:'Closest published build',bSim:(n,t)=>'Has '+n+' of your '+t+' items',bMatches:(m,w)=>m+' matches · '+w+' wins',bSwap:'In game, also buy:',bHow:'In game: shop (B) → Browse Builds → search the ID.',
-bCopy:'Copy ID',bCopied:'Copied!',bList:'Copy list',bListOk:'List copied',bAlso:'Already in your build and answers the enemy:',bEvolves:'upgrades later',
+bCopy:'Copy ID',bCopied:'Copied!',bList:'Copy list',bListOk:'List copied',bAlso:'Already in your build and answers the enemy:',bEvolves:n=>'becomes '+n,
 bG:['Lane · 800','Early · 1,600','Mid · 3,200','Late · 6,400+'],bCounter:'Counter',bNone:'This team needs no extra counter: your core already covers it.',
 bWhy:'Why these counters',allAns:'Every answer, by phase'
 }:{
@@ -50,7 +50,7 @@ sum:(n,f)=>n+' itens respondem a esse time'+(f?' · '+f+' combinam com seu heró
 onlyHere:(n,h)=>n+' itens respondem a '+h,removeHero:'Remover',shareOk:'Compartilhado',
 bTitle:'Sua build contra esse time',bSub:(h,c)=>'O núcleo que os jogadores de rank alto compram com '+h+(c?', mais '+c+' counter'+(c>1?'s':'')+' para esse time':'')+'. Até 16 espaços.',
 bPub:'Build publicada mais parecida',bSim:(n,t)=>'Tem '+n+' dos '+t+' itens da sua build',bMatches:(m,w)=>m+' partidas · '+w+' de vitórias',bSwap:'No jogo, compre também:',bHow:'No jogo: loja (B) → Procurar builds → busque o ID.',
-bCopy:'Copiar ID',bCopied:'Copiado!',bList:'Copiar lista',bListOk:'Lista copiada',bAlso:'Já está na sua build e responde:',bEvolves:'evolui depois',
+bCopy:'Copiar ID',bCopied:'Copiado!',bList:'Copiar lista',bListOk:'Lista copiada',bAlso:'Já está na sua build e responde:',bEvolves:n=>'vira '+n,
 bG:['Lane · 800','Cedo · 1.600','Meio · 3.200','Fim · 6.400+'],bCounter:'Counter',bNone:'Esse time não pede counter extra: o seu núcleo já responde.',
 bWhy:'Por que esses counters',allAns:'Todas as respostas, por fase'
 };
@@ -451,7 +451,7 @@ function itemTile(id,o,isCounter,evolves){
   t.append(art(c,iname(id)));
   const tx=el('span','dr-bi-tx');tx.append(el('b','',iname(id)));
   if(isCounter)tx.append(el('span','dr-bi-tag',T.bCounter));
-  else if(evolves)tx.append(el('span','dr-bi-sub',T.bEvolves));
+  else if(evolves)tx.append(el('span','dr-bi-sub',T.bEvolves(iname(evolves))));
   t.append(tx);
   if(o){const fc=el('span','dr-faces');o.foes.forEach(f=>{const h=byId.get(f);const x=faceFill(f,h.name,'dr-face dr-mini',true);x.title=h.name;fc.append(x)});t.append(fc)}
   return t;
@@ -497,7 +497,7 @@ function buildPanel(){
     sec.append(card);
   }
   const all=b.core.concat(b.counters.map(x=>x.id)),cmap=new Map(b.counters.map(x=>[x.id,x])),amap=new Map(b.also.map(x=>[x.id,x]));
-  const consumed=new Set();all.forEach(i=>compOf(i).forEach(c=>{if(all.includes(c))consumed.add(c)}));
+  const consumed=new Map();all.forEach(i=>compOf(i).forEach(c=>{if(all.includes(c)&&!consumed.has(c))consumed.set(c,i)}));
   const u=usage.get(state.me);
   const pick=i=>(u&&u.pool.find(x=>x.id===i)||{}).pick||0;
   const grid=el('div','dr-bgroups');
@@ -507,7 +507,7 @@ function buildPanel(){
     if(!l.length)return;
     const box=el('div','dr-bg');box.append(el('h3','dr-th',g));
     const list=el('div','dr-bg-list');
-    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:(amap.has(i)?amap.get(i).o:null),cmap.has(i),consumed.has(i))));
+    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:(amap.has(i)?amap.get(i).o:null),cmap.has(i),consumed.get(i)||null)));
     box.append(list);grid.append(box);
   });
   sec.append(grid);
