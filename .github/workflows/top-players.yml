@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: pocket-diario
+  group: top-players
   cancel-in-progress: false
 jobs:
   top-players:

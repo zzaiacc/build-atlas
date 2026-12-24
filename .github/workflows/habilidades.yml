@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: pocket-diario
+  group: habilidades
   cancel-in-progress: false
 jobs:
   coletar:
