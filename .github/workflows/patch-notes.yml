@@ -10,6 +10,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: pocket-diario
   cancel-in-progress: false
@@ -29,6 +30,7 @@ jobs:
         run: |
           git add -A -- data/patches.json data/auditoria/patches.log
           if git diff --cached --quiet; then exit 0; fi
+          if ! git diff --cached --quiet -- data/patches.json; then echo "NOVO_PATCH=1" >> "$GITHUB_ENV"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: patch notes atualizados"
@@ -37,3 +39,11 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Patch novo? Atualiza os dados na hora
+        if: env.NOVO_PATCH == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for w in herois-diario.yml piloto-rank.yml counters.yml tierlist.yml top-builds.yml; do
+            gh workflow run "$w" --ref main || echo "não deu pra disparar $w"
+          done
