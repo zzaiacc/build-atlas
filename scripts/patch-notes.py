@@ -61,6 +61,34 @@ def cover(text):
     return "https://clan.akamai.steamstatic.com/images/" + m.group(1) if m else ""
 
 
+def body(text):
+    """Post de evento completo, na ordem: títulos, parágrafos e imagens."""
+    text = html.unescape(text or "")
+    text = re.sub(r"\[/?p\]", "\n\n", text)
+    text = re.sub(r"\[/?(i|u|strike|h[1-6]|list|olist|\*)\]", " ", text)
+    text = re.sub(r'\[url="?([^"\]]+)"?\](.*?)\[/url\]', lambda m: " \u27e6" + m.group(1) + "\u27e7 ", text, flags=re.S)
+    out = []
+    for m in re.finditer(r'\[img src="\{STEAM_CLAN_LOC_IMAGE\}/([^"\]]+)"\]\[/img\]|\[b\](.*?)\[/b\]|([^\[]+)|\[[^\]]*\]', text, re.S):
+        img, head, plain = m.group(1), m.group(2), m.group(3)
+        if img:
+            out.append({"img": "https://clan.akamai.steamstatic.com/images/" + img})
+        elif head and head.strip():
+            out.append({"h": re.sub(r"\s+", " ", head).strip()[:120]})
+        elif plain:
+            for para in re.split(r"\n\s*\n", plain):
+                links = re.findall(r"\u27e6(https://[^\u27e7]+)\u27e7", para)
+                t = re.sub(r"\s+", " ", re.sub(r"\u27e6[^\u27e7]*\u27e7", "", para)).strip()
+                if len(t) >= 2:
+                    b = {"p": t[:MAXLINE * 3]}
+                    if links:
+                        b["links"] = links[:3]
+                    out.append(b)
+    # a primeira imagem já é o banner
+    if out and "img" in out[0]:
+        out = out[1:]
+    return out[:40]
+
+
 def intro(lines):
     """Primeiro parágrafo de texto corrido do post (posts de evento). Corta numa frase, até ~300 letras."""
     for s in lines[:3]:
@@ -155,6 +183,9 @@ def main():
             txt = intro(lines)
             if txt:
                 entry["intro"] = txt
+            blocks = body(it.get("contents", ""))
+            if blocks:
+                entry["body"] = blocks
         if general:
             entry["general"] = general
         if items:
