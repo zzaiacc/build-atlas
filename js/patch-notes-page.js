@@ -4,7 +4,7 @@
 const EN=!!(window.I18N&&window.I18N.lang==='en'),T=(p,e)=>EN?e:p,LOC=EN?'en-US':'pt-BR';
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const root=document.getElementById('pn-root');
-let byName=new Map(),palettes={},patches=[],images=new Map(),cur=null,query='',tab='heroes',trAll={},tr=[],tagsAll={},tags=[],showOrig=false;
+let EV=null,EVT={},evTier=1,evSlot='all',byName=new Map(),palettes={},patches=[],images=new Map(),cur=null,query='',tab='heroes',trAll={},tr=[],tagsAll={},tags=[],showOrig=false;
 const get=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error(u);return r.json()};
 const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
 const IC={b:['▲','Buff'],n:['▼','Nerf'],a:['▬',T('Ajuste','Adjustment')],f:['✓',T('Correção','Fix')]};
@@ -47,9 +47,10 @@ function spotlight(p){
   add(hn.length,T(hn.length===1?'herói':'heróis',hn.length===1?'hero':'heroes'),'heroes');
   add((p.items||[]).filter(l=>!isHead(l)).length,T('itens','items'),'items');
   add((p.general||[]).filter(l=>!isHead(l)).length,T('gerais','general'),'general');
+  if(EV&&EV.event&&EV.event.patch===p.id){const n=evItems().length;if(n){const c=el('li');c.append(el('b',null,String(n)),document.createTextNode(' '+T('itens novos','new items')));c.onclick=()=>document.querySelector('.px-ev')?.scrollIntoView({behavior:'smooth',block:'start'});chips.append(c)}}
   if(chips.children.length)b.append(chips);
   const act=el('div','px-actions');
-  const url=safeUrl(p.url);if(url){const a=el('a','px-btn',T('Ler na Steam','Read on Steam'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('span','px-arr',' ↗'));act.append(a)}
+  const url=p.body?'':safeUrl(p.url);if(url){const a=el('a','px-btn',T('Ler na Steam','Read on Steam'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('span','px-arr',' ↗'));act.append(a)}
   if(!EN&&tr.length){const t=el('button','px-btn ghost',showOrig?T('Ver tradução','Show translation'):'Ver original em inglês');t.type='button';t.onclick=()=>{showOrig=!showOrig;render()};act.append(t)}
   if(act.children.length)b.append(act);
   s.append(bg,b);return s;
@@ -105,12 +106,69 @@ function heroesPanel(p){
     for(const n of names)grid.append(heroCard(byName.get(n),p.heroes[n]))};
   s.oninput=()=>{query=s.value;draw()};draw();return wrap;
 }
+function linkOk(x){try{const u=new URL(x);return u.protocol==='https:'?u.href:''}catch{return ''}}
+function articlePanel(p){
+  const a=el('article','px-article');
+  for(const b of p.body||[]){
+    if(b.h)a.append(el('h3','px-art-h',txt(null,b.h)));
+    else if(b.p){const pp=el('p','px-art-p',txt(null,b.p));a.append(pp);
+      for(const l of b.links||[]){const u=linkOk(l);if(!u)continue;const ln=el('a','px-art-link',/lnk\.to|spotify|music/i.test(u)?T('Ouvir a trilha ↗','Listen ↗'):T('Abrir link ↗','Open link ↗'));ln.href=u;ln.target='_blank';ln.rel='noopener noreferrer';a.append(ln)}}
+    else if(b.img){const u=safeImg(b.img);if(!u)continue;const f=el('figure','px-art-fig'),i=new Image();i.src=u;i.alt='';i.loading='lazy';i.decoding='async';i.referrerPolicy='no-referrer';i.onerror=()=>f.remove();f.append(i);a.append(f)}
+  }
+  return a;
+}
+const TIER_AT={1:'7:00',2:'14:00',3:'21:00',4:'28:00'};
+const SLOT={weapon:T('Arma','Weapon'),vitality:T('Vitalidade','Vitality'),spirit:T('Espírito','Spirit')};
+function evItems(){
+  if(!EV||!EV.items)return [];
+  return EV.items.filter(i=>EVT[i.cls]).map(i=>Object.assign({},i,EVT[i.cls]));
+}
+function itemsPanel(){
+  const all=evItems();if(!all.length)return null;
+  const s=el('section','px-ev');
+  const h=el('div','px-ev-head');
+  h.append(el('h2','px-h',T('Os '+all.length+' itens do Broker','All '+all.length+' Broker items')));
+  h.append(el('p','px-ev-sub',T('De graça, 1 por fase. Escolha 1 entre 3 quando a barraca abrir.','Free, one per stage. Pick 1 of 3 when the booth opens.')));
+  s.append(h);
+  const tb=el('div','px-ev-tiers');tb.setAttribute('role','tablist');
+  [1,2,3,4].forEach(t=>{const n=all.filter(i=>i.tier===t).length;const b=el('button','px-ev-tier'+(t===evTier?' is-on':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(t===evTier));
+    b.append(el('b',null,'Tier '+t),el('span',null,TIER_AT[t]+' · '+n));b.onclick=()=>{evTier=t;draw()};tb.append(b)});
+  const fl=el('div','px-ev-slots');
+  [['all',T('Todos','All')],['weapon',SLOT.weapon],['vitality',SLOT.vitality],['spirit',SLOT.spirit]].forEach(([k,l])=>{const b=el('button','px-ev-slot s-'+k+(k===evSlot?' is-on':''),l);b.type='button';b.setAttribute('aria-pressed',String(k===evSlot));b.onclick=()=>{evSlot=k;draw()};fl.append(b)});
+  const grid=el('div','px-ev-grid');
+  s.append(tb,fl,grid);
+  function draw(){
+    tb.querySelectorAll('.px-ev-tier').forEach((b,k)=>{const on=k+1===evTier;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',String(on))});
+    fl.querySelectorAll('.px-ev-slot').forEach(b=>{const on=b.classList.contains('s-'+evSlot);b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',String(on))});
+    grid.replaceChildren();
+    const list=all.filter(i=>i.tier===evTier&&(evSlot==='all'||i.slot===evSlot)).sort((a,b)=>String(a.slot).localeCompare(String(b.slot))||a.name.localeCompare(b.name));
+    for(const i of list){
+      const c=el('article','px-evi s-'+(i.slot||'x'));
+      const im=new Image();im.alt='';im.loading='lazy';im.decoding='async';im.src=i.img;im.onerror=()=>{im.replaceWith(el('span','px-evi-mono',i.name.slice(0,2).toUpperCase()))};
+      const ic=el('span','px-evi-ic');ic.append(im);
+      const tx=el('div','px-evi-tx');
+      const top=el('div','px-evi-top');top.append(el('b',null,i.name));
+      if(i.active)top.append(el('em','px-evi-tag',T('Ativo','Active')));
+      tx.append(top,el('p',null,EN?i.en:i.pt));
+      const tags=(i.tags||[]).map(t=>t==='team'?T('1 por time','1 per team'):T('Fora do Street Brawl','Not in Street Brawl'));
+      if(tags.length)tx.append(el('small',null,tags.join(' · ')));
+      c.append(ic,tx);grid.append(c);
+    }
+  }
+  draw();return s;
+}
 function eventPanel(p){
-  const e=el('div','px-event');const i=el('span','px-event-ic');i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 5.6 6 .5-4.6 3.9 1.4 5.9L12 14.8 6.8 17.9l1.4-5.9L3.6 8.1l6-.5z"/></svg>';
-  const t=el('div');t.append(el('h3',null,T('Post de evento, sem mudanças de balanceamento','Event post, no balance changes')));
-  t.append(el('p',null,T('Esse post da Valve é sobre um evento ou novidade do jogo: heróis, itens e regras continuam iguais. As mudanças de balanceamento mais recentes estão nos outros patches do histórico.','This Valve post covers an event or game news: heroes, items and rules stay the same. The latest balance changes are in the other patches in the history.')));
-  const url=safeUrl(p.url);if(url){const a=el('a','px-btn',T('Ler o post completo na Steam','Read the full post on Steam'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';t.append(a)}
-  e.append(i,t);return e;
+  const box=el('div','px-evwrap');
+  if(p.body&&p.body.length)box.append(articlePanel(p));
+  const ip=EV&&EV.event&&EV.event.patch===p.id?itemsPanel():null;if(ip)box.append(ip);
+  if(!box.children.length){
+    const e=el('div','px-event');const t=el('div');
+    t.append(el('h3',null,T('Post de evento, sem mudanças de balanceamento','Event post, no balance changes')));
+    t.append(el('p',null,T('Esse post é sobre um evento ou novidade do jogo: heróis, itens e regras continuam iguais.','This post covers an event or game news: heroes, items and rules stay the same.')));
+    e.append(t);box.append(e);
+  }
+  const url=safeUrl(p.url);if(url){const a=el('a','px-src',T('Post original na Steam ↗','Original post on Steam ↗'));a.href=url;a.target='_blank';a.rel='noopener noreferrer';box.append(a)}
+  return box;
 }
 function tabs(p){
   const list=[['heroes',T('Heróis','Heroes'),heroNames(p).length],['items',T('Itens','Items'),(p.items||[]).filter(l=>!isHead(l)).length],['general',T('Geral','General'),(p.general||[]).filter(l=>!isHead(l)).length]].filter(x=>x[2]>0);
@@ -134,7 +192,8 @@ function render(){
 async function enrich(){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),6000);try{const r=await fetch('https://api.deadlock-api.com/v1/assets/heroes?language=english',{signal:ctl.signal});if(!r.ok)return;const raw=await r.json();if(!Array.isArray(raw))return;for(const h of raw){const im=h.images||{};const src=['icon_hero_card_webp','icon_image_small_webp','icon_hero_card','icon_image_small'].map(k=>im[k]).find(v=>typeof v==='string'&&v.startsWith('https://'));if(src)images.set(h.id,src)}render()}catch{}finally{clearTimeout(t)}}
 async function init(){
   document.getElementById('pn-eyebrow').textContent='PATCH NOTES';document.getElementById('pn-title').textContent=T('O que mudou no jogo','What changed in the game');document.getElementById('pn-lead').textContent=T('Cada atualização do Deadlock, herói por herói.','Every Deadlock update, hero by hero.');if(EN)document.title='Deadlock patch notes | Deadlove';
-  try{const [hs,pj,pal,ptj,tgj]=await Promise.all([get('heroes.json'),get('data/patches.json'),get('hero-palettes.json').catch(()=>({})),get('data/patches-pt.json').catch(()=>null),get('data/patches-tags.json').catch(()=>null)]);
+  try{const [hs,pj,pal,ptj,tgj,evj,evt]=await Promise.all([get('heroes.json'),get('data/patches.json'),get('hero-palettes.json').catch(()=>({})),get('data/patches-pt.json').catch(()=>null),get('data/patches-tags.json').catch(()=>null),get('data/event-items.json').catch(()=>null),get('data/event-items-text.json').catch(()=>null)]);
+    EV=evj;EVT=(evt&&evt.items)||{};
     for(const h of hs.heroes||[])byName.set(h.name,h);palettes=(pal&&pal.heroes)||{};
     for(const [id,arr] of Object.entries((ptj&&ptj.patches)||{}))trAll[id]=(Array.isArray(arr)?arr:[]).filter(e=>e&&e.k&&e.pt).map(e=>({k:norm(e.k),pt:e.pt}));
     for(const [id,arr] of Object.entries((tgj&&tgj.patches)||{}))tagsAll[id]=(Array.isArray(arr)?arr:[]).filter(e=>e&&e.k&&e.t).map(e=>({k:norm(e.k),t:e.t}));

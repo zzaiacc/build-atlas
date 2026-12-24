@@ -125,11 +125,13 @@ def main():
             lines.append(p['intro'])
         lines += p.get('general', [])
         lines += p.get('items', [])
+        body = [b.get('p') or b.get('h') for b in (p.get('body') or []) if b.get('p') or b.get('h')]
+        lines += body
         seen = set()
         todo = []
         for l in lines:
             n = norm(l)
-            if l in seen or is_head(l) or any(n.startswith(k) for k in have):
+            if l in seen or (is_head(l) and l not in body) or any(n.startswith(k) for k in have):
                 continue
             seen.add(l)
             todo.append(l)
