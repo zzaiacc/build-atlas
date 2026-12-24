@@ -162,3 +162,10 @@ body[data-portal="patches"] .portal-main{max-width:1240px}
   .px-ev-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
   .px-ev-grid{grid-template-columns:1fr}
 }
+/* destaque de evento: arte inteira no topo, texto embaixo */
+.px-hero.is-event{display:grid;align-items:stretch;min-height:0}
+.px-hero.is-event .px-hero-bg{position:relative;inset:auto;z-index:0;aspect-ratio:16/8;overflow:hidden}
+.px-hero.is-event .px-hero-bg>img:first-child{object-position:28% 62%}
+.px-hero.is-event .px-hero-bg::after{background:linear-gradient(0deg,#0c0d14 0%,#0c0d1400 45%)}
+.px-hero.is-event .px-hero-body{max-width:none;padding:4px 28px 26px;margin-top:-56px}
+@media(max-width:620px){.px-hero.is-event .px-hero-bg{aspect-ratio:16/10}.px-hero.is-event .px-hero-body{padding:4px 18px 20px;margin-top:-40px}}
