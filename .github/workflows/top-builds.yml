@@ -1,7 +1,7 @@
 name: Top real de builds
 on:
   schedule:
-    - cron: '23 7 * * *'
+    - cron: '23 7 */3 * *'
   workflow_dispatch:
 permissions:
   contents: write

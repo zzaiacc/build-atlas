@@ -1,7 +1,7 @@
 name: Itens por rank
 on:
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '0 6 */3 * *'
   push:
     branches: [main]
     paths:

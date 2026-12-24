@@ -6,7 +6,7 @@ on:
       - '.github/workflows/habilidades.yml'
       - 'scripts/coletar_habilidades.py'
   schedule:
-    - cron: '45 8 * * *'
+    - cron: '45 8 * * 2'
   workflow_dispatch:
 permissions:
   contents: write
