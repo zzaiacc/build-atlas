@@ -66,7 +66,7 @@ function history(){
     if(p===cur)btn.setAttribute('aria-current','true');
     const [tk,tl]=type(p);
     const th=el('span','px-thumb t-'+tk);const im=safeImg(p.image);if(im){const i=new Image();i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.src=im;i.onerror=()=>i.remove();th.append(i)}else th.append(el('em',null,fmt(p,{day:'2-digit',month:'2-digit'})));
-    const tx=el('span','px-htx');tx.append(el('b',null,p.title));
+    const tx=el('span','px-htx');const tt=(()=>{if(EN)return p.title;const n=norm(p.title),e=(trAll[p.id]||[]).find(x=>n.startsWith(x.k)&&x.k.length>=n.length-4);return e?e.pt:p.title})();tx.append(el('b',null,tt));
     const meta=el('small');const n=heroNames(p).length;meta.textContent=fmt(p,{day:'numeric',month:'short'})+' · '+(n?n+' '+T(n===1?'herói':'heróis',n===1?'hero':'heroes'):tl);tx.append(meta);
     btn.append(th,tx);btn.onclick=()=>{cur=p;tab='heroes';query='';history_.replaceState(null,'','?p='+encodeURIComponent(p.id));render();root.scrollIntoView({behavior:'smooth',block:'start'})};
     li.append(btn);ul.append(li);
