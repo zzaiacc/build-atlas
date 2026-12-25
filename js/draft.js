@@ -27,7 +27,7 @@ bTitle:'Your build for this match',bSub:(h,c)=>c?h+' core + '+c+' counter'+(c>1?
 bPub:'In-game build ID',bSim:(n,t)=>'Has '+n+' of your '+t+' items',bMatches:(m,w)=>m+' matches · '+w+' WR',bSwap:'Missing from it:',bHow:'Shop (B) → Builds → search the ID',
 bCopy:'Copy ID',bCopied:'Copied!',bList:'Copy list',bListOk:'List copied',bAlso:'Already in your build and answers the enemy:',bEvolves:n=>'becomes '+n,
 bG:['Lane','Early','Mid','Late'],bCounter:'Counter',bNone:'This team needs no extra counter: your core already covers it.',
-bWhy:'Counters',allAns:'Every counter',showAll:n=>'See every counter ('+n+')',hideAll:'Hide counters',heroBuilds:h=>h+' builds →'
+bWhy:'Counters',colBuild:'Your build',colCounters:'Counters by enemy',goldNote:'Gold = in your build and also a counter',allAns:'Every counter',showAll:n=>'See every counter ('+n+')',hideAll:'Hide counters',heroBuilds:h=>h+' builds →'
 }:{
 title:'Counter draft',sub:'Monte o time inimigo e pegue a build certa pra partida.',
 me:'Seu herói',foes:'Time inimigo',pick:'Escolher',foe:'Inimigo',remove:'Remover',clear:'Limpar',share:'Copiar link',copied:'Link copiado',
@@ -52,7 +52,7 @@ bTitle:'Sua build pra essa partida',bSub:(h,c)=>c?'Core do '+h+' + '+c+' counter
 bPub:'ID da build no jogo',bSim:(n,t)=>'Tem '+n+' dos '+t+' itens da sua build',bMatches:(m,w)=>m+' partidas · '+w+' WR',bSwap:'Essa build não tem:',bHow:'Loja (B) → Builds → busca pelo ID',
 bCopy:'Copiar ID',bCopied:'Copiado!',bList:'Copiar lista',bListOk:'Lista copiada',bAlso:'Já está na sua build e responde:',bEvolves:n=>'vira '+n,
 bG:['Lane','Early','Mid','Late'],bCounter:'Counter',bNone:'Esse time não pede counter extra: o seu núcleo já responde.',
-bWhy:'Counters',allAns:'Todos os counters',showAll:n=>'Ver todos os counters ('+n+')',hideAll:'Esconder counters',heroBuilds:h=>'Builds do '+h+' →'
+bWhy:'Counters',colBuild:'Sua build',colCounters:'Counters por inimigo',goldNote:'Dourado = está na sua build e também é counter',allAns:'Todos os counters',showAll:n=>'Ver todos os counters ('+n+')',hideAll:'Esconder counters',heroBuilds:h=>'Builds do '+h+' →'
 };
 const LOC=EN?'en-US':'pt-BR';
 const nf=new Intl.NumberFormat(LOC);
@@ -500,27 +500,50 @@ function buildPanel(){
   const consumed=new Map();all.forEach(i=>compOf(i).forEach(c=>{if(all.includes(c)&&!consumed.has(c))consumed.set(c,i)}));
   const u=usage.get(state.me);
   const pick=i=>(u&&u.pool.find(x=>x.id===i)||{}).pick||0;
+  // ids que respondem a algum inimigo (lado direito)
+  const foes=state.foes.filter(Boolean);
+  const answers=new Map();
+  foes.forEach(f=>{const e=guideFor(f);(e&&e.i||[]).forEach(r=>{const c=catalog&&catalog.get(norm(r[1]));if(!c)return;if(!answers.has(c.id))answers.set(c.id,[]);answers.get(c.id).push([f,r[1]])})});
+  const inBuild=new Set(all);
+  const gold=id=>inBuild.has(id)&&answers.has(id);
+  const two=el('div','dr-two');
+  // esquerda: a build
+  const left=el('div','dr-col');left.append(el('h3','dr-colh',T.colBuild));
   const grid=el('div','dr-bgroups');
   T.bG.forEach((g,k)=>{
     const lo=k?GCUT[k]:0,hi=GCUT[k+1]||Infinity;
     const l=all.filter(i=>{const c=icost(i);return c>=lo&&c<hi}).sort((a,b)=>(cmap.has(a)-cmap.has(b))||pick(b)-pick(a));
     if(!l.length)return;
-    const box=el('div','dr-bg');box.append(el('h3','dr-th',g));
+    const box=el('div','dr-bg');box.append(el('h4','dr-th',g));
     const list=el('div','dr-bg-list');
-    l.forEach(i=>list.append(itemTile(i,cmap.has(i)?cmap.get(i).o:null,cmap.has(i),consumed.get(i)||null)));
+    l.forEach(i=>{const t=itemTile(i,null,cmap.has(i),consumed.get(i)||null);if(gold(i))t.classList.add('is-gold');list.append(t)});
     box.append(list);grid.append(box);
   });
-  sec.append(grid);
-  if(b.counters.length){
-    const why=el('div','dr-bwhy');
-    b.counters.forEach(x=>{
-      const row=el('div','dr-cline'),c=catalogById?catalogById.get(x.id):null;
-      const tx=el('p');tx.append(el('b','',iname(x.id)));
-      tx.append(document.createTextNode(' '+(counterLine(x.o)||x.o.why.map(w=>w[1]).join(' '))));
-      row.append(art(c,iname(x.id)),tx);why.append(row);
+  left.append(grid);
+  // direita: counters de cada inimigo (pode repetir item)
+  const right=el('div','dr-col');right.append(el('h3','dr-colh',T.colCounters));
+  let order=foes.slice();
+  if(state.me&&VS)order.sort((a,b)=>{const x=vsOf(state.me,a),y=vsOf(state.me,b);return (x?x.d:0)-(y?y.d:0)});
+  order.forEach(f=>{
+    const e=guideFor(f);if(!e||!Array.isArray(e.i))return;
+    const h=byId.get(f);
+    const rows=e.i.map(r=>{const c=catalog&&catalog.get(norm(r[1]));return c?{id:c.id,cost:r[0],name:r[1]}:null}).filter(Boolean);
+    rows.sort((a,b)=>(inBuild.has(b.id)-inBuild.has(a.id))||((u&&u.pick.get(b.id)||0)-(u&&u.pick.get(a.id)||0))||a.cost-b.cost);
+    const box=el('div','dr-fbox');
+    const head=el('div','dr-fhead');head.append(faceFill(f,h.name,'dr-face dr-fface',true),el('b','',h.name));
+    const v=state.me?vsOf(state.me,f):null;
+    if(v)head.append(el('span','dr-wr '+(v.d<=-3?'is-bad':v.d>=3?'is-good':'is-mid'),pct(v.wr)));
+    box.append(head);
+    const list=el('div','dr-flist');
+    rows.slice(0,3).forEach(r=>{
+      const t=itemTile(r.id,null,false,null);t.classList.add('is-mini');if(inBuild.has(r.id))t.classList.add('is-gold');
+      const line=counterLine({name:r.name,foes:[f]});if(line)t.title=line;
+      list.append(t);
     });
-    sec.append(why);
-  }
+    box.append(list);right.append(box);
+  });
+  two.append(left,right);sec.append(two);
+  if([...answers.keys()].some(gold))sec.append(el('p','dr-goldnote',T.goldNote));
   const act=el('div','dr-bact'),cl=el('button','dr-more',T.bList);cl.type='button';
   cl.onclick=()=>{try{navigator.clipboard.writeText(buildText(b,pub)).then(()=>{cl.textContent=T.bListOk;setTimeout(()=>{cl.textContent=T.bList},1800)},()=>{})}catch(e){}};
   const hb=el('a','dr-sum-build',T.heroBuilds(me.name));hb.href=window.heroUrl?heroUrl(state.me,'#aba=builds'):'hero.html?hero='+state.me+'#aba=builds';
