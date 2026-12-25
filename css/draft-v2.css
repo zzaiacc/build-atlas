@@ -209,3 +209,30 @@ body .dr-bi .dr-mini{width:20px;height:20px;margin-left:-6px}
 .dr-toggle{justify-self:center;padding:10px 18px;border-radius:999px;border:1px solid #4b3787;background:#150c2acc;color:#c4b5fd;font:700 12.5px/1 'Source Sans 3',system-ui,sans-serif;cursor:pointer}
 .dr-toggle:hover,.dr-toggle:focus-visible{border-color:#a78bfa;color:#fff;outline:0}
 @media(max-width:620px){.dr-pub-top{flex-direction:row}}
+
+/* ---------- duas colunas: build | counters por inimigo ---------- */
+.dr-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.dr-col{display:grid;gap:10px;min-width:0}
+.dr-colh{margin:0;padding-bottom:6px;border-bottom:1px solid #4b378788;font:700 11px/1.2 var(--font-label,'Josefin Sans',system-ui,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:#c4b5fd}
+.dr-col .dr-bgroups{gap:10px}
+.dr-col .dr-bg-list{grid-template-columns:1fr;gap:5px}
+.dr-col .dr-th{font-size:12px;color:#a59fb8}
+.dr-col .dr-bi{grid-template-columns:28px minmax(0,1fr);gap:7px;padding:5px 7px 5px 5px}
+.dr-col .dr-bi .dr-art{width:28px;height:28px;border-radius:7px}
+.dr-col .dr-bi-tx b{font-size:12px;white-space:normal;line-height:1.15}
+.dr-col .dr-bi .dr-faces{display:none}
+.dr-fbox{display:grid;gap:6px;padding:8px;border-radius:12px;background:#0b0716aa;border:1px solid #ff6b6b33}
+.dr-fhead{display:flex;align-items:center;gap:7px;min-width:0}
+.dr-fhead b{font-size:12.5px;color:#ffd0d0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dr-fhead .dr-wr{margin-left:auto;font-size:11.5px}
+body .dr-fface{width:24px;height:24px;flex:none;border-radius:50%;background:#241547}
+body .dr-fface img{object-fit:cover;object-position:50% 15%;padding:0;transform:none}
+.dr-flist{display:grid;gap:5px}
+/* item que está na build e também é counter */
+.dr-bi.is-gold{border-color:#e4cd94;background:linear-gradient(135deg,#3a2e12d9,#150c2acc);box-shadow:0 0 0 1px #e4cd9466,0 0 14px #e4cd9426}
+.dr-bi.is-gold .dr-bi-tx b{color:#f5e3b0}
+.dr-bi.is-gold::after{content:'★';align-self:start;font-size:11px;color:#e4cd94}
+.dr-col .dr-bi.is-gold{grid-template-columns:28px minmax(0,1fr) auto}
+.dr-goldnote{margin:0;font-size:12px;color:#e4cd94}
+.dr-goldnote::before{content:'★ '}
+@media(max-width:620px){.dr-two{gap:8px}.dr-fbox{padding:6px}.dr-col .dr-bi-tx b{font-size:11.5px}}
