@@ -5,7 +5,7 @@
   "patch": "1852363463753014",
   "since": 1797890400
  },
- "updated": "2026-12-25T18:57:27.024243+00:00",
+ "updated": "2026-12-26T06:33:30.709968+00:00",
  "items": [
   {
    "id": 3071536463,
@@ -79,8 +79,8 @@
    "img": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/white_elephant.webp",
    "desc_en": "",
    "desc_pt": "",
-   "matches": 303609,
-   "wins": 149321
+   "matches": 338297,
+   "wins": 166460
   },
   {
    "id": 2581589262,
@@ -304,8 +304,8 @@
    "img": "https://assets-bucket.deadlock-api.com/assets-api-res/images/items/seasonal/christmas/six_geese_a_laying.webp",
    "desc_en": "",
    "desc_pt": "",
-   "matches": 291663,
-   "wins": 156755
+   "matches": 326674,
+   "wins": 175630
   },
   {
    "id": 401807582,
